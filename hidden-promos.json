@@ -1,5 +1,5 @@
 {
- "at": 1795929563159,
+ "at": 1795931385713,
  "items": [
   {
    "id": "tg:Phemex_Announcements/8058",
@@ -1216,8 +1216,8 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 52.02,
-   "netUsd": 0.69
+   "perUserUsd": 52.33,
+   "netUsd": 0.7
   },
   {
    "id": "tg:MEXCofficialNews/38898",
@@ -1249,7 +1249,7 @@
    "title": "Weekend Power Station: Register to Claim 75 XRP, Trade to Earn Another 150 XRP",
    "url": "https://www.gate.com/announcements/article/103027",
    "why": "raffle",
-   "perUserUsd": 140.13,
+   "perUserUsd": 140.20499999999998,
    "netUsd": -0.19
   },
   {
@@ -1319,7 +1319,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 882.5805976,
+   "perUserUsd": 871.4143451,
    "netUsd": -0.06
   },
   {
@@ -1344,7 +1344,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.96
+   "netUsd": 3.97
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1461,7 +1461,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2207.2,
+   "perUserUsd": 2211.2,
    "netUsd": 0.53
   },
   {
@@ -1563,8 +1563,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5942.17,
-   "netUsd": 118.34
+   "perUserUsd": 5953.22,
+   "netUsd": 118.56
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1677,7 +1677,7 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1046.192,
+   "perUserUsd": 1044.4,
    "netUsd": 0.15
   },
   {
@@ -1836,7 +1836,7 @@
    "title": "LTC Trading Competition — Share 200 LTC!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64620266097817--LTC-Trading-Competition-Share-200-LTC",
    "why": "small",
-   "perUserUsd": 1403.84,
+   "perUserUsd": 1400.64,
    "netUsd": 0.38
   },
   {
@@ -2193,7 +2193,7 @@
    "title": "Trade Futures & Win: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/846cac318e224304af0bcb4364305220",
    "why": "raffle",
-   "perUserUsd": 132.432,
+   "perUserUsd": 132.672,
    "netUsd": 2.53
   },
   {
@@ -2220,7 +2220,7 @@
    "title": "KuCoin PROOF: Tis the Season — Win Your Share of 550,000 USDT",
    "url": "https://www.kucoin.com/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 5942.17,
+   "perUserUsd": 5953.22,
    "netUsd": 8.77
   },
   {
@@ -2672,7 +2672,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 35.01,
+   "perUserUsd": 34.805,
    "netUsd": -0.47
   },
   {
