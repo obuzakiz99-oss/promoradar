@@ -1,5 +1,5 @@
 {
- "at": 1795936879385,
+ "at": 1795938707415,
  "items": [
   {
    "id": "tg:Phemex_Announcements/8058",
@@ -319,6 +319,13 @@
    "url": "https://support.hibt.com/hc/en-us/articles/18401138213903",
    "why": "ended",
    "of": "2026-11-27T23:59"
+  },
+  {
+   "id": "biconomy:64494068237081",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – LINK, ICNT、IRYS & DCTCREW Locked Products: Enjoy Up to 40.56% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64494068237081-Biconomy-com-Earn-LINK-ICNT-IRYS-DCTCREW-Locked-Products-Enjoy-Up-to-40-56-APR-in-Rewards",
+   "why": "news"
   },
   {
    "id": "tg:Bitget_Announcements/18451",
@@ -1212,7 +1219,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 52.51,
+   "perUserUsd": 52.61,
    "netUsd": 0.7
   },
   {
@@ -1291,7 +1298,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 862.4813431000001,
+   "perUserUsd": 858.4614922000001,
    "netUsd": -0.07
   },
   {
@@ -1316,7 +1323,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.97
+   "netUsd": 3.96
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1433,7 +1440,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2208,
+   "perUserUsd": 2206.4,
    "netUsd": 0.53
   },
   {
@@ -1535,8 +1542,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5950.42,
-   "netUsd": 118.51
+   "perUserUsd": 5941.75,
+   "netUsd": 118.34
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1649,7 +1656,7 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1035.104,
+   "perUserUsd": 1036.896,
    "netUsd": 0.15
   },
   {
@@ -1808,7 +1815,7 @@
    "title": "LTC Trading Competition — Share 200 LTC!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64620266097817--LTC-Trading-Competition-Share-200-LTC",
    "why": "small",
-   "perUserUsd": 1392.96,
+   "perUserUsd": 1391.68,
    "netUsd": 0.37
   },
   {
@@ -2181,8 +2188,8 @@
    "title": "Trade Futures & Win: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/846cac318e224304af0bcb4364305220",
    "why": "raffle",
-   "perUserUsd": 132.48,
-   "netUsd": 2.53
+   "perUserUsd": 132.38400000000001,
+   "netUsd": 2.52
   },
   {
    "id": "bitget:12560603900606",
@@ -2208,7 +2215,7 @@
    "title": "KuCoin PROOF: Tis the Season — Win Your Share of 550,000 USDT",
    "url": "https://www.kucoin.com/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 5950.42,
+   "perUserUsd": 5941.75,
    "netUsd": 8.77
   },
   {
@@ -2614,14 +2621,6 @@
    "of": "tg:MEXCofficialNews/38890 (event)"
   },
   {
-   "id": "biconomy:64494068237081",
-   "venue": "Biconomy.com",
-   "title": "Biconomy.com Earn – LINK, ICNT、IRYS & DCTCREW Locked Products: Enjoy Up to 40.56% APR in Rewards!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64494068237081-Biconomy-com-Earn-LINK-ICNT-IRYS-DCTCREW-Locked-Products-Enjoy-Up-to-40-56-APR-in-Rewards",
-   "why": "duplicate",
-   "of": "biconomy:64750229882521 (series)"
-  },
-  {
    "id": "tg:coinstore_global/10388",
    "venue": "Coinstore",
    "title": "A rare and rare opportunity to win $2,000 cash with 0 threshold",
@@ -2643,7 +2642,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 33,
+   "perUserUsd": 33.83,
    "netUsd": -0.47
   },
   {
