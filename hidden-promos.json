@@ -1,5 +1,5 @@
 {
- "at": 1795910080513,
+ "at": 1795910888687,
  "items": [
   {
    "id": "tg:Phemex_Announcements/8058",
@@ -194,6 +194,14 @@
    "url": "https://www.kucoin.com/campaigns/Stablecoin_Yield_Boost?utm_source=global_Stablecoin_Yield_Boost&appNeedLang=true&loading=2&transparentTitle=true",
    "why": "ended",
    "of": "2026-11-26T23:59"
+  },
+  {
+   "id": "biconomy:64568483041049",
+   "venue": "Biconomy.com",
+   "title": "KCT Trading Competition — Share 19,940,180 KCT!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64568483041049--KCT-Trading-Competition-Share-19-940-180-KCT",
+   "why": "ended",
+   "of": "2026-11-28T23:59"
   },
   {
    "id": "tg:Kucoin_News/37262",
@@ -407,6 +415,14 @@
    "why": "news"
   },
   {
+   "id": "tg:LBanknews/20874",
+   "venue": "LBank",
+   "title": "3 copies of GTA 6 up for grabs — The top 3 traders by volume each win a copy for PlayStation or Xbox",
+   "url": "https://www.lbank.com/event-new/pointmall/10003934-Thanksgiving-YETI?qcode=9i4n9&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "ended",
+   "of": "2026-11-28T23:59"
+  },
+  {
    "id": "tg:LBanknews/20873",
    "venue": "LBank",
    "title": "$150,000 in rewards",
@@ -477,7 +493,8 @@
    "venue": "Binance",
    "title": "Binance Trading Master Tournament: 10 Traders From Around the World Compete Live on Binance Square",
    "url": "https://www.binance.com/en/support/announcement/detail/53d99d59696c41319b620b31d3525241",
-   "why": "news"
+   "why": "ended",
+   "of": "2026-11-28T23:59"
   },
   {
    "id": "tg:Phemex_Announcements/7992",
@@ -1167,7 +1184,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 53.04,
+   "perUserUsd": 52.88,
    "netUsd": 0.71
   },
   {
@@ -1200,7 +1217,7 @@
    "title": "Weekend Power Station: Register to Claim 75 XRP, Trade to Earn Another 150 XRP",
    "url": "https://www.gate.com/announcements/article/103027",
    "why": "raffle",
-   "perUserUsd": 140.98499999999999,
+   "perUserUsd": 140.95499999999998,
    "netUsd": -0.19
   },
   {
@@ -1216,7 +1233,7 @@
    "title": "Daily Convert Program: Check In to Share 300,000 USDT and Win GT Rewards",
    "url": "https://www.gate.com/announcements/article/103024",
    "why": "small",
-   "perUserUsd": 67.9,
+   "perUserUsd": 67.7,
    "netUsd": 0.5
   },
   {
@@ -1279,7 +1296,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 883.4738978,
+   "perUserUsd": 878.1140966,
    "netUsd": -0.06
   },
   {
@@ -1421,7 +1438,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2208.4,
+   "perUserUsd": 2208.8,
    "netUsd": 0.53
   },
   {
@@ -1531,8 +1548,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5936.89,
-   "netUsd": 118.24
+   "perUserUsd": 5934.150000000001,
+   "netUsd": 118.18
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1645,7 +1662,7 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1056.048,
+   "perUserUsd": 1055.824,
    "netUsd": 0.16
   },
   {
@@ -1804,7 +1821,7 @@
    "title": "LTC Trading Competition — Share 200 LTC!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64620266097817--LTC-Trading-Competition-Share-200-LTC",
    "why": "small",
-   "perUserUsd": 1400.32,
+   "perUserUsd": 1400.96,
    "netUsd": 0.38
   },
   {
@@ -1881,15 +1898,6 @@
    "netUsd": 250
   },
   {
-   "id": "biconomy:64568483041049",
-   "venue": "Biconomy.com",
-   "title": "KCT Trading Competition — Share 19,940,180 KCT!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64568483041049--KCT-Trading-Competition-Share-19-940-180-KCT",
-   "why": "small",
-   "perUserUsd": 1625.6000000000001,
-   "netUsd": 0.31
-  },
-  {
    "id": "tg:HTXGlobalAnnouncementChannel/15882",
    "venue": "HTX",
    "title": "The Daily Top 10 Trading Opportunities Contract Trading Competition Season 1 has officially concluded!",
@@ -1943,7 +1951,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1370.85,
+   "perUserUsd": 1378.35,
    "netUsd": -0.6
   },
   {
@@ -2185,7 +2193,7 @@
    "title": "Trade Futures & Win: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/846cac318e224304af0bcb4364305220",
    "why": "raffle",
-   "perUserUsd": 132.504,
+   "perUserUsd": 132.52800000000002,
    "netUsd": 2.53
   },
   {
@@ -2212,7 +2220,7 @@
    "title": "KuCoin PROOF: Tis the Season — Win Your Share of 550,000 USDT",
    "url": "https://www.kucoin.com/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 5936.89,
+   "perUserUsd": 5934.150000000001,
    "netUsd": 8.77
   },
   {
@@ -2659,21 +2667,13 @@
    "of": "tg:coinwofficialchannel/8153 (url)"
   },
   {
-   "id": "tg:LBanknews/20874",
-   "venue": "LBank",
-   "title": "3 copies of GTA 6 up for grabs — The top 3 traders by volume each win a copy for PlayStation or Xbox",
-   "url": "https://www.lbank.com/event-new/pointmall/10003934-Thanksgiving-YETI?qcode=9i4n9&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "duplicate",
-   "of": "tg:LBanknews/20961 (url)"
-  },
-  {
    "id": "kucoin:357101",
    "venue": "KuCoin",
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 32.044999999999995,
-   "netUsd": -0.48
+   "perUserUsd": 32.935,
+   "netUsd": -0.47
   },
   {
    "id": "bybit:wsot-2026-squad-or-solo-compete-to-win-up-to-10m--artfc6575ad9be4",
