@@ -1,5 +1,5 @@
 {
- "at": 1796011718314,
+ "at": 1796011971462,
  "items": [
   {
    "id": "binance:acde0dccdaad45268b091f363dc6988c",
@@ -1206,7 +1206,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.586,
+   "perUserUsd": 5.5760000000000005,
    "netUsd": 0.03
   },
   {
@@ -1406,8 +1406,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 810.2232814,
-   "netUsd": -0.09
+   "perUserUsd": 808.8833311000001,
+   "netUsd": -0.1
   },
   {
    "id": "binance:2bd181fe130a41868e054b959586cb40",
@@ -1548,7 +1548,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2234.4,
+   "perUserUsd": 2230.4,
    "netUsd": 0.54
   },
   {
@@ -1641,8 +1641,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6048.05,
-   "netUsd": 120.46
+   "perUserUsd": 6038.34,
+   "netUsd": 120.27
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1737,8 +1737,8 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1045.52,
-   "netUsd": 0.15
+   "perUserUsd": 1050.112,
+   "netUsd": 0.16
   },
   {
    "id": "tg:ourbitofficial/4260",
@@ -1887,7 +1887,7 @@
    "title": "LTC Trading Competition — Share 200 LTC!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64620266097817--LTC-Trading-Competition-Share-200-LTC",
    "why": "small",
-   "perUserUsd": 1392.64,
+   "perUserUsd": 1391.04,
    "netUsd": 0.37
   },
   {
@@ -2197,8 +2197,8 @@
    "title": "Trade Futures & Win: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/846cac318e224304af0bcb4364305220",
    "why": "raffle",
-   "perUserUsd": 134.064,
-   "netUsd": 2.56
+   "perUserUsd": 133.824,
+   "netUsd": 2.55
   },
   {
    "id": "bitget:12560603900606",
@@ -2224,7 +2224,7 @@
    "title": "KuCoin PROOF: Tis the Season — Win Your Share of 550,000 USDT",
    "url": "https://www.kucoin.com/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 6048.05,
+   "perUserUsd": 6038.34,
    "netUsd": 8.77
   },
   {
@@ -2616,7 +2616,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 31.085,
+   "perUserUsd": 31.015,
    "netUsd": -0.48
   }
  ]
