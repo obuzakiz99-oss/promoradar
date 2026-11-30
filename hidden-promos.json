@@ -1,5 +1,5 @@
 {
- "at": 1796029020266,
+ "at": 1796030603937,
  "items": [
   {
    "id": "binance:acde0dccdaad45268b091f363dc6988c",
@@ -963,21 +963,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bitrue_official/11231",
-   "venue": "Bitrue",
-   "title": "Grab 5% APR in ritual:native with no lock-up",
-   "url": "https://www.bitrue.com/flexible-staking/ritual?cn=399990",
-   "why": "news"
-  },
-  {
-   "id": "tg:MEXCofficialNews/38824",
-   "venue": "MEXC",
-   "title": "Share Your VVIP Story: 500 USDT Prize Pool",
-   "url": "https://t.me/MEXCofficialNews/38824",
-   "why": "ended",
-   "of": "2026-11-23T23:59"
-  },
-  {
    "id": "hibt:18401138213903",
    "venue": "Hibt",
    "title": "Hibt Event Contracts Challenge",
@@ -1169,6 +1154,23 @@
    "netUsd": 10
   },
   {
+   "id": "gate:103058",
+   "venue": "Gate",
+   "title": "Trenches Robinhood Stock Token Trading Competition: Returning Users Claim 10 USDT, Top Traders Win U..",
+   "url": "https://www.gate.com/announcements/article/103058",
+   "why": "small",
+   "perUserUsd": 1622,
+   "netUsd": -0.17
+  },
+  {
+   "id": "tg:Kucoin_News/37366",
+   "venue": "KuCoin",
+   "title": "Ribbon untied — Rewards unlocked!",
+   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
+   "why": "small",
+   "netUsd": -5.93
+  },
+  {
    "id": "tg:HTXGlobalAnnouncementChannel/15935",
    "venue": "HTX",
    "title": "49 winners — $12,800 prize pool",
@@ -1227,8 +1229,8 @@
    "title": "GT Rewards Upgrade: Enter the Draw to Win GT, Boost Rewards With Holding and Trading",
    "url": "https://www.gate.com/announcements/article/103049",
    "why": "raffle",
-   "perUserUsd": 34.75,
-   "netUsd": 2.48
+   "perUserUsd": 34.65,
+   "netUsd": 2.47
   },
   {
    "id": "binance:06c340f8882b42738a57dee5708be286",
@@ -1236,7 +1238,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.532000000000001,
+   "perUserUsd": 5.517,
    "netUsd": 0.03
   },
   {
@@ -1284,15 +1286,6 @@
    "netUsd": 0.1
   },
   {
-   "id": "tg:Kucoin_News/37338",
-   "venue": "KuCoin",
-   "title": "Every gathering needs a little friendly competition!",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 4
-  },
-  {
    "id": "tg:Kucoin_News/37336",
    "venue": "KuCoin",
    "title": "Final Call! — The KuCoin Crypto Loans November campaign is wrapping up",
@@ -1315,7 +1308,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 54.53,
+   "perUserUsd": 54.7,
    "netUsd": 0.73
   },
   {
@@ -1394,7 +1387,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 807.9900309,
+   "perUserUsd": 804.8634802000001,
    "netUsd": -0.1
   },
   {
@@ -1419,7 +1412,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.97
+   "netUsd": 3.96
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1536,7 +1529,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2212.8,
+   "perUserUsd": 2206.8,
    "netUsd": 0.53
   },
   {
@@ -1629,8 +1622,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5957.07,
-   "netUsd": 118.64
+   "perUserUsd": 5934.400000000001,
+   "netUsd": 118.19
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1725,7 +1718,7 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1034.656,
+   "perUserUsd": 1037.12,
    "netUsd": 0.15
   },
   {
@@ -1875,7 +1868,7 @@
    "title": "LTC Trading Competition — Share 200 LTC!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64620266097817--LTC-Trading-Competition-Share-200-LTC",
    "why": "small",
-   "perUserUsd": 1390.4,
+   "perUserUsd": 1386.88,
    "netUsd": 0.37
   },
   {
@@ -1981,7 +1974,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1425.6000000000001,
+   "perUserUsd": 1425.9,
    "netUsd": -0.6
   },
   {
@@ -2161,8 +2154,8 @@
    "title": "Trade Futures & Win: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/846cac318e224304af0bcb4364305220",
    "why": "raffle",
-   "perUserUsd": 132.768,
-   "netUsd": 2.53
+   "perUserUsd": 132.40800000000002,
+   "netUsd": 2.52
   },
   {
    "id": "bitget:12560603900606",
@@ -2188,7 +2181,7 @@
    "title": "KuCoin PROOF: Tis the Season — Win Your Share of 550,000 USDT",
    "url": "https://www.kucoin.com/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 5957.07,
+   "perUserUsd": 5934.400000000001,
    "netUsd": 8.77
   },
   {
@@ -2272,6 +2265,15 @@
    "url": "https://www.bitget.com/campaigns/super-earn-season",
    "why": "duplicate",
    "of": "bitget:12560603901858 (event)"
+  },
+  {
+   "id": "tg:Kucoin_News/37338",
+   "venue": "KuCoin",
+   "title": "Every gathering needs a little friendly competition!",
+   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
+   "why": "small",
+   "perUserUsd": 100,
+   "netUsd": 4
   },
   {
    "id": "tg:Toobit_announcements/6227",
@@ -2586,8 +2588,8 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 38.019999999999996,
-   "netUsd": -0.45
+   "perUserUsd": 37.28,
+   "netUsd": -0.46
   }
  ]
 }
