@@ -1,5 +1,5 @@
 {
- "at": 1796037930848,
+ "at": 1796038598343,
  "items": [
   {
    "id": "binance:acde0dccdaad45268b091f363dc6988c",
@@ -1147,13 +1147,39 @@
    "netUsd": 10
   },
   {
+   "id": "binance:bbbab645bfef4e0b95fabc91a5567213",
+   "venue": "Binance",
+   "title": "Team Up, Go Solo or Go Live — Split Up to $2,400,000 in USDC and BNB Token Vouchers!",
+   "url": "https://www.binance.com/en/support/announcement/detail/bbbab645bfef4e0b95fabc91a5567213",
+   "why": "small",
+   "perUserUsd": 500,
+   "netUsd": 13
+  },
+  {
+   "id": "tg:Bitget_Announcements/18543",
+   "venue": "Bitget",
+   "title": "Crazy 48 Hours — RT1 Exclusive Rewards Are Here!",
+   "url": "https://www.bitget.com/launchhub/trading-club/234064",
+   "why": "raffle",
+   "perUserUsd": 2000,
+   "netUsd": -4.17
+  },
+  {
+   "id": "tg:Bitget_Announcements/18540",
+   "venue": "Bitget",
+   "title": "Stock PoolX is LIVE: Share $30,000 USDT!",
+   "url": "https://www.bitget.com/support/articles/12560603902015",
+   "why": "small",
+   "netUsd": 0.63
+  },
+  {
    "id": "gate:103059",
    "venue": "Gate",
    "title": "Convert Lucky Draw: Unlock Mystery Boxes with $1, Win Up to 10 SOL",
    "url": "https://www.gate.com/announcements/article/103059",
    "why": "raffle",
-   "perUserUsd": 715.6,
-   "netUsd": 3.58
+   "perUserUsd": 713.7,
+   "netUsd": 3.57
   },
   {
    "id": "bitget:12560603902004",
@@ -1240,8 +1266,8 @@
    "title": "GT Rewards Upgrade: Enter the Draw to Win GT, Boost Rewards With Holding and Trading",
    "url": "https://www.gate.com/announcements/article/103049",
    "why": "raffle",
-   "perUserUsd": 35.1,
-   "netUsd": 2.51
+   "perUserUsd": 34.95,
+   "netUsd": 2.5
   },
   {
    "id": "poloniex:65050328368206",
@@ -1249,7 +1275,8 @@
    "title": "XMR Carnival: Share a 100,000 USDT Trading Prize Pool + Enjoy Boosted APY!",
    "url": "https://www.poloniex.com/announcement/65050328368206",
    "why": "small",
-   "netUsd": 3.95
+   "perUserUsd": 20000,
+   "netUsd": 4.95
   },
   {
    "id": "binance:06c340f8882b42738a57dee5708be286",
@@ -1257,7 +1284,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.531000000000001,
+   "perUserUsd": 5.529,
    "netUsd": 0.03
   },
   {
@@ -1327,7 +1354,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 55.34,
+   "perUserUsd": 55.43,
    "netUsd": 0.74
   },
   {
@@ -1406,7 +1433,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 803.97018,
+   "perUserUsd": 806.6500806,
    "netUsd": -0.1
   },
   {
@@ -1548,7 +1575,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2212.4,
+   "perUserUsd": 2211.6,
    "netUsd": 0.53
   },
   {
@@ -1641,8 +1668,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5969.92,
-   "netUsd": 118.9
+   "perUserUsd": 5964.030000000001,
+   "netUsd": 118.78
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1730,7 +1757,7 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1034.2079999999999,
+   "perUserUsd": 1032.3039999999999,
    "netUsd": 0.15
   },
   {
@@ -1864,7 +1891,7 @@
    "title": "LTC Trading Competition — Share 200 LTC!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64620266097817--LTC-Trading-Competition-Share-200-LTC",
    "why": "small",
-   "perUserUsd": 1392.32,
+   "perUserUsd": 1386.56,
    "netUsd": 0.37
   },
   {
@@ -1970,7 +1997,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1445.25,
+   "perUserUsd": 1445.6999999999998,
    "netUsd": -0.6
   },
   {
@@ -2141,7 +2168,7 @@
    "title": "Trade Futures & Win: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/846cac318e224304af0bcb4364305220",
    "why": "raffle",
-   "perUserUsd": 132.744,
+   "perUserUsd": 132.696,
    "netUsd": 2.53
   },
   {
@@ -2168,7 +2195,7 @@
    "title": "KuCoin PROOF: Tis the Season — Win Your Share of 550,000 USDT",
    "url": "https://www.kucoin.com/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 5969.92,
+   "perUserUsd": 5964.030000000001,
    "netUsd": 8.77
   },
   {
@@ -2522,6 +2549,14 @@
    "of": "tg:MEXCofficialNews/38908 (lead)"
   },
   {
+   "id": "tg:Kucoin_News/37276",
+   "venue": "KuCoin",
+   "title": "Affiliate Rewards for You & Your Users!",
+   "url": "https://www.kucoin.com/campaigns/all_existing_affiliate_event?appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37371 (url)"
+  },
+  {
    "id": "tg:ourbitofficial/4242",
    "venue": "Ourbit",
    "title": "Predict CS2 Major & Share 10,000 USDT!",
@@ -2583,8 +2618,8 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 36.125,
-   "netUsd": -0.46
+   "perUserUsd": 34.89,
+   "netUsd": -0.47
   }
  ]
 }
