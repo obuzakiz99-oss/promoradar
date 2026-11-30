@@ -1,6 +1,13 @@
 {
- "at": 1795999099860,
+ "at": 1796000924999,
  "items": [
+  {
+   "id": "binance:acde0dccdaad45268b091f363dc6988c",
+   "venue": "Binance",
+   "title": "APAC Exclusive: Shop the Holidays with Binance Pay — Earn Up to 150 USDT Cashback and Enjoy 15% Off on…",
+   "url": "https://www.binance.com/en/support/announcement/detail/acde0dccdaad45268b091f363dc6988c",
+   "why": "region"
+  },
   {
    "id": "tg:CEXIO_Announcements/3533",
    "venue": "CEX.IO",
@@ -21,14 +28,6 @@
    "title": "Compete for up to $100,000 in the xStocks Trading Challenge on Kraken Pro",
    "url": "https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
    "why": "region"
-  },
-  {
-   "id": "gate:103027",
-   "venue": "Gate",
-   "title": "Weekend Power Station: Register to Claim 75 XRP, Trade to Earn Another 150 XRP",
-   "url": "https://www.gate.com/announcements/article/103027",
-   "why": "ended",
-   "of": "2026-11-29T23:00"
   },
   {
    "id": "tg:HotsCoinAnnouncements/2822",
@@ -320,6 +319,13 @@
    "of": "2026-11-26T10:00"
   },
   {
+   "id": "tg:BingXAnnouncement/5397",
+   "venue": "BingX",
+   "title": "ANTHROPIC just went public! — Trade ANTUS(ANTHROPIC) on BingX and compete for a share of the 500,000 USDT…",
+   "url": "https://bingx.com/activity/contest/5427304063?themeType=2&ch=Telegram",
+   "why": "news"
+  },
+  {
    "id": "tg:Bybit_Announcements/10149",
    "venue": "Bybit",
    "title": "Following Anthropic’s IPO? — Trade it and earn Anthropic task rewards while stacking WSOT volume rewards",
@@ -333,6 +339,13 @@
    "url": "https://www.bitget.com/aboutus",
    "why": "ended",
    "of": "2026-11-22T07:00"
+  },
+  {
+   "id": "gate:102883",
+   "venue": "Gate",
+   "title": "Gate IPO Access Phase 3: Anthropic (ANT) Share Allocation Confirmed, Total Allocation: 92,100 ANT Sh..",
+   "url": "https://www.gate.com/announcements/article/102883",
+   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37246",
@@ -1045,7 +1058,7 @@
    "id": "kucoin:355011",
    "venue": "KuCoin",
    "title": "Matrix (MTX) Listing Campaign — 70,000 MTX Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-matrix-mtx-listing-campaign-70000-mtx-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-matrix-mtx-listing-campaign-70000-mtx-giveaway?lang=en_US",
    "why": "ended",
    "of": "2026-11-27T08:00"
   },
@@ -1121,7 +1134,7 @@
    "id": "kucoin:351781",
    "venue": "KuCoin",
    "title": "Kor Protocol (KOR) Listing Campaign — 1,800,000 KOR Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-kor-protocol-kor-listing-campaign-1800000-kor-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-kor-protocol-kor-listing-campaign-1800000-kor-giveaway?lang=en_US",
    "why": "ended",
    "of": "2026-11-20T08:00"
   },
@@ -1223,15 +1236,6 @@
    "netUsd": 4.95
   },
   {
-   "id": "gate:103039",
-   "venue": "Gate",
-   "title": "Gate Square Event Trading Challenge: Share Predictions & Trades, Win USDT Weekly",
-   "url": "https://www.gate.com/announcements/article/103039",
-   "why": "social",
-   "perUserUsd": 20,
-   "netUsd": 0.02
-  },
-  {
    "id": "tg:MEXCofficialNews/38900",
    "venue": "MEXC",
    "title": "First Prediction: 2–20 USDT prediction bonus",
@@ -1256,15 +1260,6 @@
    "why": "small",
    "perUserUsd": 100,
    "netUsd": 4
-  },
-  {
-   "id": "gate:103037",
-   "venue": "Gate",
-   "title": "Auto-Invest Championship: Share 20,000 USDT and Win a 5% APR Boost Voucher",
-   "url": "https://www.gate.com/announcements/article/103037",
-   "why": "small",
-   "perUserUsd": 500,
-   "netUsd": 0.47
   },
   {
    "id": "tg:Kucoin_News/37336",
@@ -1298,7 +1293,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 55.9,
+   "perUserUsd": 56.57,
    "netUsd": 0.75
   },
   {
@@ -1311,25 +1306,10 @@
    "netUsd": 10
   },
   {
-   "id": "gate:103030",
-   "venue": "Gate",
-   "title": "Gate Web3 BountyDrop: Join the USDD Thanksgiving Airdrop and Share 500 USDD in Rewards",
-   "url": "https://www.gate.com/announcements/article/103030",
-   "why": "small",
-   "netUsd": -0.08
-  },
-  {
-   "id": "gate:103029",
-   "venue": "Gate",
-   "title": "Gate Live Mining Program Bonuses Distribution Announcement (November 16 - November 22)",
-   "url": "https://www.gate.com/announcements/article/103029",
-   "why": "social"
-  },
-  {
    "id": "kucoin:361772",
    "venue": "KuCoin",
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US",
    "why": "raffle"
   },
   {
@@ -1392,7 +1372,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 822.7294842,
+   "perUserUsd": 816.9230329000001,
    "netUsd": -0.09
   },
   {
@@ -1534,7 +1514,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2221.6,
+   "perUserUsd": 2224.8,
    "netUsd": 0.54
   },
   {
@@ -1627,8 +1607,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6011.26,
-   "netUsd": 119.73
+   "perUserUsd": 6015.72,
+   "netUsd": 119.81
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1732,8 +1712,8 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1020.656,
-   "netUsd": 0.14
+   "perUserUsd": 1014.048,
+   "netUsd": 0.13
   },
   {
    "id": "tg:ourbitofficial/4260",
@@ -1882,7 +1862,7 @@
    "title": "LTC Trading Competition — Share 200 LTC!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64620266097817--LTC-Trading-Competition-Share-200-LTC",
    "why": "small",
-   "perUserUsd": 1397.76,
+   "perUserUsd": 1397.12,
    "netUsd": 0.37
   },
   {
@@ -1933,6 +1913,15 @@
    "why": "raffle",
    "perUserUsd": 5,
    "netUsd": 0.1
+  },
+  {
+   "id": "gate:102916",
+   "venue": "Gate",
+   "title": "Gate Square × Trader Champions League S2: Share Strategies, Split 50,000 USDT & Win 10 GT",
+   "url": "https://www.gate.com/announcements/article/102916",
+   "why": "social",
+   "perUserUsd": 200,
+   "netUsd": 0.33
   },
   {
    "id": "tg:coinstore_global/10397",
@@ -2004,7 +1993,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1395.3,
+   "perUserUsd": 1412.55,
    "netUsd": -0.6
   },
   {
@@ -2179,7 +2168,7 @@
    "id": "kucoin:352892",
    "venue": "KuCoin",
    "title": "KuMining Black Friday: Mine More, Get More!",
-   "url": "https://www.kucoin.cloud/announcement/en-kumining-black-friday-mine-more-get-more?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-kumining-black-friday-mine-more-get-more?lang=en_US",
    "why": "small",
    "perUserUsd": 72,
    "netUsd": 0.8
@@ -2199,8 +2188,8 @@
    "title": "Trade Futures & Win: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/846cac318e224304af0bcb4364305220",
    "why": "raffle",
-   "perUserUsd": 133.296,
-   "netUsd": 2.54
+   "perUserUsd": 133.488,
+   "netUsd": 2.55
   },
   {
    "id": "bitget:12560603900606",
@@ -2224,9 +2213,9 @@
    "id": "kucoin:354183",
    "venue": "KuCoin",
    "title": "KuCoin PROOF: Tis the Season — Win Your Share of 550,000 USDT",
-   "url": "https://www.kucoin.cloud/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 6011.26,
+   "perUserUsd": 6015.72,
    "netUsd": 8.77
   },
   {
@@ -2296,15 +2285,6 @@
    "netUsd": 2.95
   },
   {
-   "id": "binance:a8ed3a09053e4e49bbf313f314f776f0",
-   "venue": "Binance",
-   "title": "November Referral Tournament: Invite Friends, Climb the Dual Leaderboards & Earn Up to 3,000 USDC",
-   "url": "https://www.binance.com/en/support/announcement/detail/a8ed3a09053e4e49bbf313f314f776f0",
-   "why": "small",
-   "perUserUsd": 15,
-   "netUsd": 0.72
-  },
-  {
    "id": "bitget:12560603900791",
    "venue": "Bitget",
    "title": "NVIDIA, Nasdaq 100, and S&P 500 launch on Bitget PoolX: Stake U.S. stocks to share a 50,000 USDT airdrop",
@@ -2333,7 +2313,7 @@
    "id": "kucoin:361749",
    "venue": "KuCoin",
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US",
    "why": "raffle"
   },
   {
@@ -2366,7 +2346,7 @@
    "id": "kucoin:359317",
    "venue": "KuCoin",
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US",
    "why": "raffle"
   },
   {
@@ -2635,9 +2615,9 @@
    "id": "kucoin:357101",
    "venue": "KuCoin",
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 30.89,
+   "perUserUsd": 30.115,
    "netUsd": -0.48
   }
  ]
