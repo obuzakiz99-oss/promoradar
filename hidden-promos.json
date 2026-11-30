@@ -1,5 +1,5 @@
 {
- "at": 1796015974121,
+ "at": 1796017800792,
  "items": [
   {
    "id": "binance:acde0dccdaad45268b091f363dc6988c",
@@ -309,6 +309,13 @@
    "url": "https://support.hibt.com/hc/en-us/articles/18458866523663-Hibt-Popular-Spot-Trading-Competition",
    "why": "ended",
    "of": "2026-11-26T15:59"
+  },
+  {
+   "id": "tg:Bitrue_official/11273",
+   "venue": "Bitrue",
+   "title": "AI mining is NOT just a marketing stunt: Stake $PEARL to earn 7% APY on Bitrue!",
+   "url": "https://t.me/Bitrue_official/11273",
+   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37249",
@@ -1199,7 +1206,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.572000000000001,
+   "perUserUsd": 5.565,
    "netUsd": 0.03
   },
   {
@@ -1384,8 +1391,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 808.4366810000001,
-   "netUsd": -0.1
+   "perUserUsd": 822.2828341000001,
+   "netUsd": -0.09
   },
   {
    "id": "binance:2bd181fe130a41868e054b959586cb40",
@@ -1409,7 +1416,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 4.02
+   "netUsd": 4.01
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1526,7 +1533,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2228.8,
+   "perUserUsd": 2226,
    "netUsd": 0.54
   },
   {
@@ -1619,8 +1626,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6035.26,
-   "netUsd": 120.21
+   "perUserUsd": 6016.84,
+   "netUsd": 119.84
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1715,7 +1722,7 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1053.0240000000001,
+   "perUserUsd": 1053.696,
    "netUsd": 0.16
   },
   {
@@ -1865,7 +1872,7 @@
    "title": "LTC Trading Competition — Share 200 LTC!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64620266097817--LTC-Trading-Competition-Share-200-LTC",
    "why": "small",
-   "perUserUsd": 1394.88,
+   "perUserUsd": 1395.2,
    "netUsd": 0.37
   },
   {
@@ -1980,7 +1987,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1425.75,
+   "perUserUsd": 1419.4499999999998,
    "netUsd": -0.6
   },
   {
@@ -2168,7 +2175,7 @@
    "title": "Trade Futures & Win: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/846cac318e224304af0bcb4364305220",
    "why": "raffle",
-   "perUserUsd": 133.728,
+   "perUserUsd": 133.56,
    "netUsd": 2.55
   },
   {
@@ -2195,7 +2202,7 @@
    "title": "KuCoin PROOF: Tis the Season — Win Your Share of 550,000 USDT",
    "url": "https://www.kucoin.com/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 6035.26,
+   "perUserUsd": 6016.84,
    "netUsd": 8.77
   },
   {
@@ -2587,7 +2594,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 30.875,
+   "perUserUsd": 31.2,
    "netUsd": -0.48
   }
  ]
