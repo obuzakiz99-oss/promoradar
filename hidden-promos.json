@@ -1,5 +1,5 @@
 {
- "at": 1796000924999,
+ "at": 1796002768980,
  "items": [
   {
    "id": "binance:acde0dccdaad45268b091f363dc6988c",
@@ -28,6 +28,14 @@
    "title": "Compete for up to $100,000 in the xStocks Trading Challenge on Kraken Pro",
    "url": "https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
    "why": "region"
+  },
+  {
+   "id": "gate:103027",
+   "venue": "Gate",
+   "title": "Weekend Power Station: Register to Claim 75 XRP, Trade to Earn Another 150 XRP",
+   "url": "https://www.gate.com/announcements/article/103027",
+   "why": "ended",
+   "of": "2026-11-29T23:00"
   },
   {
    "id": "tg:HotsCoinAnnouncements/2822",
@@ -339,13 +347,6 @@
    "url": "https://www.bitget.com/aboutus",
    "why": "ended",
    "of": "2026-11-22T07:00"
-  },
-  {
-   "id": "gate:102883",
-   "venue": "Gate",
-   "title": "Gate IPO Access Phase 3: Anthropic (ANT) Share Allocation Confirmed, Total Allocation: 92,100 ANT Sh..",
-   "url": "https://www.gate.com/announcements/article/102883",
-   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37246",
@@ -1236,6 +1237,15 @@
    "netUsd": 4.95
   },
   {
+   "id": "gate:103039",
+   "venue": "Gate",
+   "title": "Gate Square Event Trading Challenge: Share Predictions & Trades, Win USDT Weekly",
+   "url": "https://www.gate.com/announcements/article/103039",
+   "why": "social",
+   "perUserUsd": 20,
+   "netUsd": 0.02
+  },
+  {
    "id": "tg:MEXCofficialNews/38900",
    "venue": "MEXC",
    "title": "First Prediction: 2–20 USDT prediction bonus",
@@ -1260,6 +1270,15 @@
    "why": "small",
    "perUserUsd": 100,
    "netUsd": 4
+  },
+  {
+   "id": "gate:103037",
+   "venue": "Gate",
+   "title": "Auto-Invest Championship: Share 20,000 USDT and Win a 5% APR Boost Voucher",
+   "url": "https://www.gate.com/announcements/article/103037",
+   "why": "small",
+   "perUserUsd": 500,
+   "netUsd": 0.47
   },
   {
    "id": "tg:Kucoin_News/37336",
@@ -1293,7 +1312,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 56.57,
+   "perUserUsd": 56.5,
    "netUsd": 0.75
   },
   {
@@ -1304,6 +1323,21 @@
    "why": "small",
    "perUserUsd": 50,
    "netUsd": 10
+  },
+  {
+   "id": "gate:103030",
+   "venue": "Gate",
+   "title": "Gate Web3 BountyDrop: Join the USDD Thanksgiving Airdrop and Share 500 USDD in Rewards",
+   "url": "https://www.gate.com/announcements/article/103030",
+   "why": "small",
+   "netUsd": -0.08
+  },
+  {
+   "id": "gate:103029",
+   "venue": "Gate",
+   "title": "Gate Live Mining Program Bonuses Distribution Announcement (November 16 - November 22)",
+   "url": "https://www.gate.com/announcements/article/103029",
+   "why": "social"
   },
   {
    "id": "kucoin:361772",
@@ -1372,7 +1406,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 816.9230329000001,
+   "perUserUsd": 815.5830826,
    "netUsd": -0.09
   },
   {
@@ -1397,7 +1431,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 4.01
+   "netUsd": 3.98
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1514,8 +1548,8 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2224.8,
-   "netUsd": 0.54
+   "perUserUsd": 2208.8,
+   "netUsd": 0.53
   },
   {
    "id": "biconomy:64736361543193",
@@ -1607,8 +1641,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6015.72,
-   "netUsd": 119.81
+   "perUserUsd": 5966.47,
+   "netUsd": 118.83
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1712,8 +1746,8 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1014.048,
-   "netUsd": 0.13
+   "perUserUsd": 998.2560000000001,
+   "netUsd": 0.12
   },
   {
    "id": "tg:ourbitofficial/4260",
@@ -1862,7 +1896,7 @@
    "title": "LTC Trading Competition — Share 200 LTC!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64620266097817--LTC-Trading-Competition-Share-200-LTC",
    "why": "small",
-   "perUserUsd": 1397.12,
+   "perUserUsd": 1386.24,
    "netUsd": 0.37
   },
   {
@@ -1913,15 +1947,6 @@
    "why": "raffle",
    "perUserUsd": 5,
    "netUsd": 0.1
-  },
-  {
-   "id": "gate:102916",
-   "venue": "Gate",
-   "title": "Gate Square × Trader Champions League S2: Share Strategies, Split 50,000 USDT & Win 10 GT",
-   "url": "https://www.gate.com/announcements/article/102916",
-   "why": "social",
-   "perUserUsd": 200,
-   "netUsd": 0.33
   },
   {
    "id": "tg:coinstore_global/10397",
@@ -1993,7 +2018,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1412.55,
+   "perUserUsd": 1392.45,
    "netUsd": -0.6
   },
   {
@@ -2188,8 +2213,8 @@
    "title": "Trade Futures & Win: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/846cac318e224304af0bcb4364305220",
    "why": "raffle",
-   "perUserUsd": 133.488,
-   "netUsd": 2.55
+   "perUserUsd": 132.52800000000002,
+   "netUsd": 2.53
   },
   {
    "id": "bitget:12560603900606",
@@ -2215,7 +2240,7 @@
    "title": "KuCoin PROOF: Tis the Season — Win Your Share of 550,000 USDT",
    "url": "https://www.kucoin.com/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 6015.72,
+   "perUserUsd": 5966.47,
    "netUsd": 8.77
   },
   {
@@ -2617,7 +2642,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 30.115,
+   "perUserUsd": 30.105,
    "netUsd": -0.48
   }
  ]
