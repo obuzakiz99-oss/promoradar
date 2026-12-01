@@ -1,5 +1,5 @@
 {
- "at": 1796091058215,
+ "at": 1796091891637,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/bstocks-for-xstocks-exchange-bonus",
@@ -1332,7 +1332,8 @@
    "title": "Gate Live Streamer Return Season: Exclusive Traffic Boost & Up to $100 in Rewards",
    "url": "https://www.gate.com/announcements/article/103066",
    "why": "social",
-   "perUserUsd": 30
+   "perUserUsd": 100,
+   "netUsd": 1
   },
   {
    "id": "gate:103065",
@@ -1340,8 +1341,8 @@
    "title": "Gate Live New Streamer Launch Gift: Win Up to 100 USDT & Limited-Time Referral Boost",
    "url": "https://www.gate.com/announcements/article/103065",
    "why": "social",
-   "perUserUsd": 10,
-   "netUsd": 0.5
+   "perUserUsd": 100,
+   "netUsd": 1
   },
   {
    "id": "gate:103063",
@@ -1349,7 +1350,8 @@
    "title": "Gate Square New Creator Rewards: Get 10 USDT for Your First Post & Win Up to 30 USDT Weekly",
    "url": "https://www.gate.com/announcements/article/103063",
    "why": "social",
-   "perUserUsd": 10
+   "perUserUsd": 70,
+   "netUsd": 1
   },
   {
    "id": "tg:Bitget_Announcements/18555",
@@ -1381,7 +1383,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5966.27,
+   "perUserUsd": 6022.76,
    "netUsd": 100
   },
   {
@@ -1472,8 +1474,8 @@
    "title": "Convert Lucky Draw: Unlock Mystery Boxes with $1, Win Up to 10 SOL",
    "url": "https://www.gate.com/announcements/article/103059",
    "why": "raffle",
-   "perUserUsd": 728.1,
-   "netUsd": 3.64
+   "perUserUsd": 733.4,
+   "netUsd": 3.67
   },
   {
    "id": "bitget:12560603902004",
@@ -1560,7 +1562,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.5520000000000005,
+   "perUserUsd": 5.593,
    "netUsd": 0.03
   },
   {
@@ -1604,8 +1606,8 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 54.89,
-   "netUsd": 0.73
+   "perUserUsd": 55.83,
+   "netUsd": 0.74
   },
   {
    "id": "kucoin:361772",
@@ -1674,7 +1676,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 832.1091363,
+   "perUserUsd": 830.769186,
    "netUsd": -0.08
   },
   {
@@ -1691,7 +1693,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.98
+   "netUsd": 4.02
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1791,7 +1793,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2220.8,
+   "perUserUsd": 2237.2,
    "netUsd": 0.54
   },
   {
@@ -1875,8 +1877,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5966.27,
-   "netUsd": 118.83
+   "perUserUsd": 6022.76,
+   "netUsd": 119.96
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1955,8 +1957,8 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 994.5600000000001,
-   "netUsd": 0.12
+   "perUserUsd": 1006.4319999999999,
+   "netUsd": 0.13
   },
   {
    "id": "tg:LBanknews/20939",
@@ -2152,7 +2154,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1560.9,
+   "perUserUsd": 1566.45,
    "netUsd": -0.6
   },
   {
