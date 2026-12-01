@@ -1,5 +1,5 @@
 {
- "at": 1796107260832,
+ "at": 1796108569177,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/bstocks-for-xstocks-exchange-bonus",
@@ -1096,13 +1096,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bitrue_official/11239",
-   "venue": "Bitrue",
-   "title": "What rewards do you want to see this Black Friday on Bitrue?",
-   "url": "https://t.me/Bitrue_official/11239",
-   "why": "news"
-  },
-  {
    "id": "bitget:12560603900389",
    "venue": "Bitget",
    "title": "Apply for a Bitget Wallet Card for a chance to win the 500 USDC grand prize",
@@ -1305,6 +1298,21 @@
    "of": "2026-11-04T16:00"
   },
   {
+   "id": "gate:103073",
+   "venue": "Gate",
+   "title": "Trenches Solana Treasure Hunt: 4 Daily Mystery Box Draws, 100% Win Rate",
+   "url": "https://www.gate.com/announcements/article/103073",
+   "why": "raffle"
+  },
+  {
+   "id": "gate:103072",
+   "venue": "Gate",
+   "title": "Gate Square Daily Share: Post & Earn Up to 100 USDT Weekly",
+   "url": "https://www.gate.com/announcements/article/103072",
+   "why": "social",
+   "netUsd": 0
+  },
+  {
    "id": "tg:MEXCofficialNews/38921",
    "venue": "MEXC",
    "title": "After reaching 1,000 USDT in daily prediction volume, earn 1 Silver Coin for every additional 500 USDT, up…",
@@ -1312,14 +1320,6 @@
    "why": "raffle",
    "perUserUsd": 1000,
    "netUsd": 50
-  },
-  {
-   "id": "gate:103071",
-   "venue": "Gate",
-   "title": "Gate Futures Points Airdrop #175: Claim 0.014 MUG & 100 USDT",
-   "url": "https://www.gate.com/announcements/article/103071",
-   "why": "small",
-   "perUserUsd": 9.65
   },
   {
    "id": "bitget:12560603901899",
@@ -1347,6 +1347,14 @@
    "why": "small",
    "perUserUsd": 20,
    "netUsd": 2.4
+  },
+  {
+   "id": "biconomy:64904789344409",
+   "venue": "Biconomy.com",
+   "title": "Share $2,000 XLA Airdrop, Enjoy Welfare from Xsolla Gas!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64904789344409-Share-2-000-XLA-Airdrop-Enjoy-Welfare-from-Xsolla-Gas",
+   "why": "small",
+   "netUsd": 0.25
   },
   {
    "id": "gate:103066",
@@ -1396,7 +1404,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 6026.84,
+   "perUserUsd": 6054.16,
    "netUsd": 100
   },
   {
@@ -1487,7 +1495,7 @@
    "title": "Convert Lucky Draw: Unlock Mystery Boxes with $1, Win Up to 10 SOL",
    "url": "https://www.gate.com/announcements/article/103059",
    "why": "raffle",
-   "perUserUsd": 729.6,
+   "perUserUsd": 730.4,
    "netUsd": 3.65
   },
   {
@@ -1557,7 +1565,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.602,
+   "perUserUsd": 5.62,
    "netUsd": 0.03
   },
   {
@@ -1653,7 +1661,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 820.4962337000001,
+   "perUserUsd": 815.5830826,
    "netUsd": -0.09
   },
   {
@@ -1662,7 +1670,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 4.02
+   "netUsd": 4.04
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1770,7 +1778,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2240.8,
+   "perUserUsd": 2248,
    "netUsd": 0.55
   },
   {
@@ -1854,8 +1862,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6026.84,
-   "netUsd": 120.04
+   "perUserUsd": 6054.16,
+   "netUsd": 120.58
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1934,8 +1942,8 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 999.824,
-   "netUsd": 0.12
+   "perUserUsd": 1007.664,
+   "netUsd": 0.13
   },
   {
    "id": "tg:LBanknews/20939",
@@ -2131,7 +2139,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1537.5,
+   "perUserUsd": 1542.9,
    "netUsd": -0.6
   },
   {
@@ -2657,8 +2665,8 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 33.09,
-   "netUsd": -0.47
+   "perUserUsd": 32.52,
+   "netUsd": -0.48
   },
   {
    "id": "bitget:12560603902015",
