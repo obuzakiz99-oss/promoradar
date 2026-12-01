@@ -1,5 +1,5 @@
 {
- "at": 1796081891758,
+ "at": 1796083735262,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/bstocks-for-xstocks-exchange-bonus",
@@ -20,7 +20,16 @@
    "venue": "CEX.IO",
    "title": "The Thanksgiving referral special closes Nov — …link and complete a $100+ crypto purchase or fiat…",
    "url": "https://go.cex.io/t6oq",
-   "why": "region"
+   "why": "ended",
+   "of": "2026-11-30T23:59"
+  },
+  {
+   "id": "tg:Toobit_announcements/6235",
+   "venue": "Toobit",
+   "title": "Toobit has allocated 200,000 USDT to support traders who experience eligible Futures liquidations during…",
+   "url": "https://t.me/Toobit_announcements/6235",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "tg:Kucoin_News/37345",
@@ -31,6 +40,14 @@
    "of": "2026-11-30T16:00"
   },
   {
+   "id": "tg:KCEX_announcements/5804",
+   "venue": "KCEX",
+   "title": "Trade $TRX Spot and share a 2,000 USDT Futures Bonus pool!",
+   "url": "https://www.kcex.com/zh-TW/hot-coin-special",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
+  },
+  {
    "id": "tg:Phemex_Announcements/8058",
    "venue": "Phemex",
    "title": "The countdown is on! Get ready for the Agent Lucky Draw starting November 30",
@@ -38,11 +55,27 @@
    "why": "teaser"
   },
   {
+   "id": "tg:Kucoin_News/37336",
+   "venue": "KuCoin",
+   "title": "Final Call! — The KuCoin Crypto Loans November campaign is wrapping up",
+   "url": "https://www.kucoin.com/campaigns/Crypto_Loans_Nov",
+   "why": "ended",
+   "of": "2026-12-01T00:00"
+  },
+  {
    "id": "kraken:https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
    "venue": "Kraken",
    "title": "Compete for up to $100,000 in the xStocks Trading Challenge on Kraken Pro",
    "url": "https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
    "why": "region"
+  },
+  {
+   "id": "tg:MEXCofficialNews/38898",
+   "venue": "MEXC",
+   "title": "Event 3: 10,000 USDT Reward Pool",
+   "url": "https://t.me/MEXCofficialNews/38898",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "tg:HotsCoinAnnouncements/2822",
@@ -57,7 +90,8 @@
    "venue": "CEX.IO",
    "title": "The crypto question always comes up at dinner — Answer it with your referral link",
    "url": "https://go.cex.io/t6oq",
-   "why": "region"
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "binance:04011e0d153f456897322f70dea20a92",
@@ -90,11 +124,27 @@
    "of": "2026-11-30T15:59"
   },
   {
+   "id": "tg:Kucoin_News/37308",
+   "venue": "KuCoin",
+   "title": "Last 5 days — Your exclusive rewards are waiting!",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261116?utm_source=FuturesTG&utm_medium=TG&utm_campaign=TisTheSeason&transparentTitle=true&loading=2&appNeedLang=true",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
+  },
+  {
    "id": "tg:BingXAnnouncement/5416",
    "venue": "BingX",
    "title": "BingXTradFi Giveaway — Thanksgiving is coming, and 10 winners each grab a 50 USDT position voucher",
    "url": "https://t.me/BingXAnnouncement/5416",
    "why": "teaser"
+  },
+  {
+   "id": "tg:LBanknews/20961",
+   "venue": "LBank",
+   "title": "This Thanksgiving, we're celebrating our amazing community with exciting trading challenges, fun activities, and 200 USDT in community rewards! 🎁",
+   "url": "https://www.lbank.com/event-new/pointmall/10003934-Thanksgiving-YETI?qcode=9i4n9&scode=smarket-ag&utm_source=ag&utm_medium=post&utm_campaign=activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "bitbase:5832222775326",
@@ -174,6 +224,14 @@
    "why": "region"
   },
   {
+   "id": "tg:MEXCofficialNews/38874",
+   "venue": "MEXC",
+   "title": "7 days left in Referral Rush",
+   "url": "https://www.mexc.com/campaigns/ReferralRush?utm_source=community&utm_medium=tg&utm_campaign=referral_rush",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
+  },
+  {
    "id": "tg:MEXCofficialNews/38872",
    "venue": "MEXC",
    "title": "Canton Carnival: final week — Ends Nov 30, 18:00 (UTC+8). Still open",
@@ -187,6 +245,14 @@
    "title": "New TradFi Listings: Win from 150,000 USDT!",
    "url": "https://www.toobit.com/activities/c/tradfi-listing13",
    "why": "region"
+  },
+  {
+   "id": "tg:MEXCofficialNews/38871",
+   "venue": "MEXC",
+   "title": "Better is Built — 500 USDT Prize Pool",
+   "url": "https://t.me/MEXCofficialNews/38871",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "tg:Bybit_Announcements/10183",
@@ -224,7 +290,8 @@
    "venue": "CEX.IO",
    "title": "Now’s the time to follow up with everyone who asked — Each friend who signs up through your referral link…",
    "url": "https://go.cex.io/t6oq",
-   "why": "region"
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "tg:coinwofficialchannel/8167",
@@ -240,6 +307,14 @@
    "title": "Brazil New User Exclusive: Subscribe to USDT Simple Earn to Enjoy 15% APR!",
    "url": "https://www.binance.com/en/support/announcement/detail/ee97d525160e4eb8b8b3ac40bda48323",
    "why": "region"
+  },
+  {
+   "id": "binance:5c077c7a5cb6455a90de786a36054d6d",
+   "venue": "Binance",
+   "title": "Binance Blockchain Week: Play the Mini Game, Complete Challenges to Share 1,500 USDC!",
+   "url": "https://www.binance.com/en/support/announcement/detail/5c077c7a5cb6455a90de786a36054d6d",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "tg:Bitget_Announcements/18474",
@@ -272,6 +347,14 @@
    "url": "https://t.me/coinwofficialchannel/8166",
    "why": "ended",
    "of": "2026-11-29T23:59"
+  },
+  {
+   "id": "biconomy:64620266097817",
+   "venue": "Biconomy.com",
+   "title": "LTC Trading Competition — Share 200 LTC!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64620266097817--LTC-Trading-Competition-Share-200-LTC",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "tg:btsenews/5736",
@@ -369,14 +452,16 @@
    "venue": "KuCoin",
    "title": "Black Friday margin rewards are here",
    "url": "https://www.kucoin.com/en-au/campaigns/aumargin_lego_blackfriday20261116?appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "region"
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "tg:CEXIO_Announcements/3515",
    "venue": "CEX.IO",
    "title": "Thanksgiving referral special: up to 50 USDC each",
    "url": "https://go.cex.io/t6oq",
-   "why": "region"
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "tg:Kucoin_News/37254",
@@ -531,13 +616,6 @@
    "url": "https://www.bitget.com/aboutus",
    "why": "ended",
    "of": "2026-11-22T07:00"
-  },
-  {
-   "id": "gate:102883",
-   "venue": "Gate",
-   "title": "Gate IPO Access Phase 3: Anthropic (ANT) Share Allocation Confirmed, Total Allocation: 92,100 ANT Sh..",
-   "url": "https://www.gate.com/announcements/article/102883",
-   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37246",
@@ -920,11 +998,27 @@
    "why": "news"
   },
   {
+   "id": "tg:Kucoin_News/37214",
+   "venue": "KuCoin",
+   "title": "PROOT: 'Tis the Season – Spot Lucky Draw!",
+   "url": "https://www.kucoin.com/competition/spotline_proof_tisseason261116?utm_source=SpotTG&utm_medium=TG&utm_campaign=TisTheSeason&transparentTitle=true&appNeedLang=true",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
+  },
+  {
    "id": "binance:fb40667e3c714d7f8aa2f1bac2b82aa9",
    "venue": "Binance",
    "title": "Region Exclusive: Join the Affiliate Referral Festival and Refer for Rewards",
    "url": "https://www.binance.com/en/support/announcement/detail/fb40667e3c714d7f8aa2f1bac2b82aa9",
    "why": "region"
+  },
+  {
+   "id": "tg:Kucoin_News/37213",
+   "venue": "KuCoin",
+   "title": "Earn extra draw entries for a chance to get surprise prizes",
+   "url": "https://www.kucoin.com/competition/margin_proof_TisSeason261116?utm_source=MarginTG&utm_medium=TG&utm_campaign=TisTheSeason&transparentTitle=true&appNeedLang=true",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "tg:Bitget_Announcements/18438",
@@ -940,6 +1034,14 @@
    "url": "https://www.bitget.com/events/activities/new/0ce71d1d04ef5d9d883d8e053f53eda1?color=dark&languageType=0",
    "why": "ended",
    "of": "2026-11-24T15:59"
+  },
+  {
+   "id": "binance:51ee8ac34c9f4603b514965aa291b668",
+   "venue": "Binance",
+   "title": "ANT & NVDA Perps Carnival: Trade Selected TradFi Perps and Share Up to 200,000 USDC in rewards!",
+   "url": "https://www.binance.com/en/support/announcement/detail/51ee8ac34c9f4603b514965aa291b668",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "tg:btsenews/5725",
@@ -1030,6 +1132,14 @@
    "why": "news"
   },
   {
+   "id": "tg:HTXGlobalAnnouncementChannel/15846",
+   "venue": "HTX",
+   "title": "HTX Black Friday — Nov 17–30 — $500 Prize Pool",
+   "url": "https://t.me/HTXGlobalAnnouncementChannel/15846",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
+  },
+  {
    "id": "tg:Bitget_Announcements/18414",
    "venue": "Bitget",
    "title": "Unlock Up to 10% APR in Just 2 Steps!",
@@ -1049,6 +1159,14 @@
    "title": "[WSOT 2026 Livestream] Trade the Future with Bybit AI: Share 4,900 USDT Worth of Red Packet + Apple Product…",
    "url": "https://announcements.bybit.com/en-US/article/wsot-2026-livestream-trade-the-future-with-bybit-ai-share-4-900-usdt-worth-of-red-packet-apple-produ--artb659833dcbac/",
    "why": "news"
+  },
+  {
+   "id": "binance:846cac318e224304af0bcb4364305220",
+   "venue": "Binance",
+   "title": "Trade Futures & Win: Complete Tasks to Share 200 BNB in Rewards!",
+   "url": "https://www.binance.com/en/support/announcement/detail/846cac318e224304af0bcb4364305220",
+   "why": "ended",
+   "of": "2026-11-30T23:59"
   },
   {
    "id": "hibt:18401138213903",
@@ -1216,40 +1334,6 @@
    "of": "2026-11-04T16:00"
   },
   {
-   "id": "bitget:rewards-center-new-user",
-   "venue": "Bitget",
-   "title": "Bitget new-user Rewards Center: welcome pack + deposit & trade challenge (50 / 400 / 6,000 USDT)",
-   "url": "https://www.bitget.com/events/rewards",
-   "why": "small",
-   "netUsd": -130.1
-  },
-  {
-   "id": "cryptocom:app-referral",
-   "venue": "Crypto.com",
-   "title": "Crypto.com app referral: up to $50 for you and your friend",
-   "url": "https://help.crypto.com/en/articles/3124990-app-referral-programme",
-   "why": "small",
-   "perUserUsd": 50,
-   "netUsd": 0.5
-  },
-  {
-   "id": "kraken:app-referral",
-   "venue": "Kraken",
-   "title": "Kraken app referral: $20 in crypto for you and your friend (up to $1,000)",
-   "url": "https://support.kraken.com/articles/kraken-app-referral-program",
-   "why": "small",
-   "perUserUsd": 20,
-   "netUsd": 10
-  },
-  {
-   "id": "bybit:referral-250",
-   "venue": "Bybit",
-   "title": "Bybit referral: up to 250 USDT for you and up to 250 USDT for your friend",
-   "url": "https://www.bybit.com/en/help-center/article/Bybit-Referral-Program-General-FAQ",
-   "why": "small",
-   "netUsd": 10
-  },
-  {
    "id": "tg:Bitget_Announcements/18555",
    "venue": "Bitget",
    "title": "1,000 USDT prize pool — 55 winning spots",
@@ -1265,12 +1349,21 @@
    "netUsd": 2.5
   },
   {
+   "id": "gate:103061",
+   "venue": "Gate",
+   "title": "Weekly Global Streamer Growth Program: Guaranteed Rewards",
+   "url": "https://www.gate.com/announcements/article/103061",
+   "why": "small",
+   "perUserUsd": 30,
+   "netUsd": 0
+  },
+  {
    "id": "tg:Phemex_Announcements/8069",
    "venue": "Phemex",
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5976.35,
+   "perUserUsd": 5946.39,
    "netUsd": 100
   },
   {
@@ -1356,6 +1449,15 @@
    "netUsd": 0.63
   },
   {
+   "id": "gate:103059",
+   "venue": "Gate",
+   "title": "Convert Lucky Draw: Unlock Mystery Boxes with $1, Win Up to 10 SOL",
+   "url": "https://www.gate.com/announcements/article/103059",
+   "why": "raffle",
+   "perUserUsd": 723.3,
+   "netUsd": 3.62
+  },
+  {
    "id": "bitget:12560603902004",
    "venue": "Bitget",
    "title": "Bitget CFD Championship (phase 24): Four reward pools, 75,000 USDT to share",
@@ -1363,6 +1465,15 @@
    "why": "raffle",
    "perUserUsd": 4000,
    "netUsd": 4.25
+  },
+  {
+   "id": "gate:103058",
+   "venue": "Gate",
+   "title": "Trenches Robinhood Stock Token Trading Competition: Returning Users Claim 10 USDT, Top Traders Win U..",
+   "url": "https://www.gate.com/announcements/article/103058",
+   "why": "small",
+   "perUserUsd": 1622,
+   "netUsd": 1
   },
   {
    "id": "tg:Kucoin_News/37366",
@@ -1399,6 +1510,42 @@
    "netUsd": 1.92
   },
   {
+   "id": "gate:103054",
+   "venue": "Gate",
+   "title": "SOXL, SOXS & QQQ Futures Hot Coin Airdrop: Register to Claim 5 USDT, Up to 240 USDT Per Person",
+   "url": "https://www.gate.com/announcements/article/103054",
+   "why": "small",
+   "perUserUsd": 240,
+   "netUsd": 2.5
+  },
+  {
+   "id": "gate:103053",
+   "venue": "Gate",
+   "title": "Gate ETF Treasure Hunt Edition 12: Up to 88 USDT per Draw & Trade for up to 900 USDT",
+   "url": "https://www.gate.com/announcements/article/103053",
+   "why": "raffle",
+   "perUserUsd": 88,
+   "netUsd": 4
+  },
+  {
+   "id": "gate:103050",
+   "venue": "Gate",
+   "title": "Deposit Rewards Bonanza: Deposit and Check In to Win Rewards, Earn Up to 520 USDT per User",
+   "url": "https://www.gate.com/announcements/article/103050",
+   "why": "raffle",
+   "perUserUsd": 520,
+   "netUsd": 4.87
+  },
+  {
+   "id": "gate:103049",
+   "venue": "Gate",
+   "title": "GT Rewards Upgrade: Enter the Draw to Win GT, Boost Rewards With Holding and Trading",
+   "url": "https://www.gate.com/announcements/article/103049",
+   "why": "raffle",
+   "perUserUsd": 35.15,
+   "netUsd": 2.52
+  },
+  {
    "id": "poloniex:65050328368206",
    "venue": "Poloniex",
    "title": "XMR Carnival: Share a 100,000 USDT Trading Prize Pool + Enjoy Boosted APY!",
@@ -1413,7 +1560,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.554,
+   "perUserUsd": 5.537000000000001,
    "netUsd": 0.03
   },
   {
@@ -1444,23 +1591,6 @@
    "netUsd": 2
   },
   {
-   "id": "tg:KCEX_announcements/5804",
-   "venue": "KCEX",
-   "title": "Trade $TRX Spot and share a 2,000 USDT Futures Bonus pool!",
-   "url": "https://www.kcex.com/zh-TW/hot-coin-special",
-   "why": "small",
-   "netUsd": 0.1
-  },
-  {
-   "id": "tg:Kucoin_News/37336",
-   "venue": "KuCoin",
-   "title": "Final Call! — The KuCoin Crypto Loans November campaign is wrapping up",
-   "url": "https://www.kucoin.com/campaigns/Crypto_Loans_Nov",
-   "why": "small",
-   "perUserUsd": 20,
-   "netUsd": 10
-  },
-  {
    "id": "tg:Toobit_announcements/6220",
    "venue": "Toobit",
    "title": "We've Got Everything Before GTA 6... Now It's Your Turn to Win!",
@@ -1474,17 +1604,8 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 55.59,
+   "perUserUsd": 55.5,
    "netUsd": 0.74
-  },
-  {
-   "id": "tg:MEXCofficialNews/38898",
-   "venue": "MEXC",
-   "title": "Event 3: 10,000 USDT Reward Pool",
-   "url": "https://t.me/MEXCofficialNews/38898",
-   "why": "small",
-   "perUserUsd": 50,
-   "netUsd": 10
   },
   {
    "id": "kucoin:361772",
@@ -1553,8 +1674,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 826.302685,
-   "netUsd": -0.09
+   "perUserUsd": 836.5756373,
+   "netUsd": -0.08
   },
   {
    "id": "toobit:1006107",
@@ -1570,7 +1691,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.98
+   "netUsd": 3.96
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1670,16 +1791,8 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2221.6,
-   "netUsd": 0.54
-  },
-  {
-   "id": "tg:Kucoin_News/37308",
-   "venue": "KuCoin",
-   "title": "Last 5 days — Your exclusive rewards are waiting!",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261116?utm_source=FuturesTG&utm_medium=TG&utm_campaign=TisTheSeason&transparentTitle=true&loading=2&appNeedLang=true",
-   "why": "raffle",
-   "netUsd": 3.28
+   "perUserUsd": 2214.8,
+   "netUsd": 0.53
   },
   {
    "id": "biconomy:64736361543193",
@@ -1724,15 +1837,6 @@
    "why": "news"
   },
   {
-   "id": "tg:LBanknews/20961",
-   "venue": "LBank",
-   "title": "This Thanksgiving, we're celebrating our amazing community with exciting trading challenges, fun activities, and 200 USDT in community rewards! 🎁",
-   "url": "https://www.lbank.com/event-new/pointmall/10003934-Thanksgiving-YETI?qcode=9i4n9&scode=smarket-ag&utm_source=ag&utm_medium=post&utm_campaign=activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "raffle",
-   "perUserUsd": 25,
-   "netUsd": 0.05
-  },
-  {
    "id": "tg:BingXAnnouncement/5413",
    "venue": "BingX",
    "title": "Earn up to 800 USDT in rewards!",
@@ -1771,8 +1875,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5976.35,
-   "netUsd": 119.03
+   "perUserUsd": 5946.39,
+   "netUsd": 118.43
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1839,15 +1943,6 @@
    "why": "news"
   },
   {
-   "id": "tg:MEXCofficialNews/38871",
-   "venue": "MEXC",
-   "title": "Better is Built — 500 USDT Prize Pool",
-   "url": "https://t.me/MEXCofficialNews/38871",
-   "why": "raffle",
-   "perUserUsd": 10,
-   "netUsd": 0.08
-  },
-  {
    "id": "tg:Kucoin_News/37288",
    "venue": "KuCoin",
    "title": "We’ve teamed up with @XPINNetwork & @coingate_cards to bring you massive Black Friday savings + a PS5 Giveaway! 🎮🔥",
@@ -1860,7 +1955,7 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1013.2639999999999,
+   "perUserUsd": 1013.152,
    "netUsd": 0.13
   },
   {
@@ -1887,6 +1982,22 @@
    "url": "https://www.bitrue.com/land/rwa-trading?cn=399990",
    "why": "small",
    "netUsd": 8
+  },
+  {
+   "id": "tg:KCEX_announcements/5774",
+   "venue": "KCEX",
+   "title": "Trade $TRX Spot and share 2,000 USDT in Futures Bonuses!",
+   "url": "https://kcex.com/hot-coin-special",
+   "why": "small",
+   "netUsd": 0.1
+  },
+  {
+   "id": "tg:Kucoin_News/37284",
+   "venue": "KuCoin",
+   "title": "Borrow More: Share a 3,000 USDT prize pool based on qualifying borrowing activity",
+   "url": "https://www.kucoin.com/campaigns/Crypto_Loans_Nov",
+   "why": "small",
+   "netUsd": 0.13
   },
   {
    "id": "biconomy:64652932025753",
@@ -1924,14 +2035,6 @@
    "netUsd": 0.01
   },
   {
-   "id": "binance:5c077c7a5cb6455a90de786a36054d6d",
-   "venue": "Binance",
-   "title": "Binance Blockchain Week: Play the Mini Game, Complete Challenges to Share 1,500 USDC!",
-   "url": "https://www.binance.com/en/support/announcement/detail/5c077c7a5cb6455a90de786a36054d6d",
-   "why": "small",
-   "netUsd": 0.01
-  },
-  {
    "id": "tg:btsenews/5738",
    "venue": "BTSE",
    "title": "Date and time - Friday (20.11.2026) at 10:00 UTC — The quiz will take place here in real time",
@@ -1965,15 +2068,6 @@
    "netUsd": 0.02
   },
   {
-   "id": "biconomy:64620266097817",
-   "venue": "Biconomy.com",
-   "title": "LTC Trading Competition — Share 200 LTC!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64620266097817--LTC-Trading-Competition-Share-200-LTC",
-   "why": "small",
-   "perUserUsd": 1410.88,
-   "netUsd": 0.38
-  },
-  {
    "id": "tg:Bybit_Announcements/10170",
    "venue": "Bybit",
    "title": "Trade with your AI Subaccount and compete for up to 1,000,000 USDT",
@@ -2005,15 +2099,6 @@
    "why": "raffle",
    "perUserUsd": 5,
    "netUsd": 0.1
-  },
-  {
-   "id": "gate:102916",
-   "venue": "Gate",
-   "title": "Gate Square × Trader Champions League S2: Share Strategies, Split 50,000 USDT & Win 10 GT",
-   "url": "https://www.gate.com/announcements/article/102916",
-   "why": "social",
-   "perUserUsd": 200,
-   "netUsd": 0.33
   },
   {
    "id": "tg:coinstore_global/10397",
@@ -2067,7 +2152,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1563.3,
+   "perUserUsd": 1564.95,
    "netUsd": -0.6
   },
   {
@@ -2163,14 +2248,6 @@
    "netUsd": 9.79
   },
   {
-   "id": "tg:Kucoin_News/37214",
-   "venue": "KuCoin",
-   "title": "PROOT: 'Tis the Season – Spot Lucky Draw!",
-   "url": "https://www.kucoin.com/competition/spotline_proof_tisseason261116?utm_source=SpotTG&utm_medium=TG&utm_campaign=TisTheSeason&transparentTitle=true&appNeedLang=true",
-   "why": "raffle",
-   "netUsd": 11.47
-  },
-  {
    "id": "tg:Bitget_Announcements/18436",
    "venue": "Bitget",
    "title": "ANTHROPIC Futures Trading Competition Is LIVE!",
@@ -2186,24 +2263,6 @@
    "url": "https://www.toobit.com/activities/c/BPTY-trading-event",
    "why": "raffle",
    "netUsd": 1.5
-  },
-  {
-   "id": "binance:51ee8ac34c9f4603b514965aa291b668",
-   "venue": "Binance",
-   "title": "ANT & NVDA Perps Carnival: Trade Selected TradFi Perps and Share Up to 200,000 USDC in rewards!",
-   "url": "https://www.binance.com/en/support/announcement/detail/51ee8ac34c9f4603b514965aa291b668",
-   "why": "small",
-   "perUserUsd": 26250,
-   "netUsd": -0.03
-  },
-  {
-   "id": "tg:HTXGlobalAnnouncementChannel/15846",
-   "venue": "HTX",
-   "title": "HTX Black Friday — Nov 17–30 — $500 Prize Pool",
-   "url": "https://t.me/HTXGlobalAnnouncementChannel/15846",
-   "why": "small",
-   "perUserUsd": 60,
-   "netUsd": 0.9
   },
   {
    "id": "binance:7bc53180b9cd4a53a809f7066b79eb34",
@@ -2222,15 +2281,6 @@
    "why": "small",
    "perUserUsd": 72,
    "netUsd": 0.8
-  },
-  {
-   "id": "binance:846cac318e224304af0bcb4364305220",
-   "venue": "Binance",
-   "title": "Trade Futures & Win: Complete Tasks to Share 200 BNB in Rewards!",
-   "url": "https://www.binance.com/en/support/announcement/detail/846cac318e224304af0bcb4364305220",
-   "why": "raffle",
-   "perUserUsd": 133.296,
-   "netUsd": 2.54
   },
   {
    "id": "bitget:12560603900606",
@@ -2487,14 +2537,6 @@
    "of": "tg:Bitget_Announcements/18538 (url)"
   },
   {
-   "id": "tg:MEXCofficialNews/38874",
-   "venue": "MEXC",
-   "title": "7 days left in Referral Rush",
-   "url": "https://www.mexc.com/campaigns/ReferralRush?utm_source=community&utm_medium=tg&utm_campaign=referral_rush",
-   "why": "duplicate",
-   "of": "tg:MEXCofficialNews/38909 (url)"
-  },
-  {
    "id": "tg:ourbitofficial/4260",
    "venue": "Ourbit",
    "title": "Trade NVDA / MU / SNDK / AMD / SOXL and unlock exclusive rewards!",
@@ -2533,22 +2575,6 @@
    "url": "https://mexc.com/events/star/tradfi-flip-card?utm_source=community&utm_medium=tg&utm_campaign=Tradfi_flip",
    "why": "raffle",
    "netUsd": 166.67
-  },
-  {
-   "id": "tg:KCEX_announcements/5774",
-   "venue": "KCEX",
-   "title": "Trade $TRX Spot and share 2,000 USDT in Futures Bonuses!",
-   "url": "https://kcex.com/hot-coin-special",
-   "why": "small",
-   "netUsd": 0.1
-  },
-  {
-   "id": "tg:Kucoin_News/37284",
-   "venue": "KuCoin",
-   "title": "Borrow More: Share a 3,000 USDT prize pool based on qualifying borrowing activity",
-   "url": "https://www.kucoin.com/campaigns/Crypto_Loans_Nov",
-   "why": "small",
-   "netUsd": 0.13
   },
   {
    "id": "mexc:17827791539918",
@@ -2651,7 +2677,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 33.745,
+   "perUserUsd": 33.47,
    "netUsd": -0.47
   },
   {
