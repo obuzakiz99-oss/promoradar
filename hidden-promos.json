@@ -1,5 +1,5 @@
 {
- "at": 1796122238003,
+ "at": 1796123728827,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/bstocks-for-xstocks-exchange-bonus",
@@ -114,6 +114,14 @@
    "url": "https://www.kucoin.com/campaigns/Futures_lego_copy2611?utm_source=Telegram_Futures_lego_copy2611&appNeedLang=true&loading=2&transparentTitle=true",
    "why": "ended",
    "of": "2026-11-30T15:59"
+  },
+  {
+   "id": "bitget:12560603901747",
+   "venue": "Bitget",
+   "title": "CandyBomb x XAUT: Trade to share 25,000 USDT",
+   "url": "https://www.bitget.com/support/articles/12560603901747",
+   "why": "ended",
+   "of": "2026-12-01T11:00"
   },
   {
    "id": "tg:Kucoin_News/37308",
@@ -624,6 +632,13 @@
    "of": "2026-11-22T07:00"
   },
   {
+   "id": "gate:102883",
+   "venue": "Gate",
+   "title": "Gate IPO Access Phase 3: Anthropic (ANT) Share Allocation Confirmed, Total Allocation: 92,100 ANT Sh..",
+   "url": "https://www.gate.com/announcements/article/102883",
+   "why": "news"
+  },
+  {
    "id": "tg:Kucoin_News/37246",
    "venue": "KuCoin",
    "title": "Thinking That Free Airdrop Is Money in Your Pocket?",
@@ -1073,6 +1088,14 @@
    "why": "news"
   },
   {
+   "id": "kucoin:352892",
+   "venue": "KuCoin",
+   "title": "KuMining Black Friday: Mine More, Get More!",
+   "url": "https://www.kucoin.com/announcement/en-kumining-black-friday-mine-more-get-more?lang=en_US",
+   "why": "ended",
+   "of": "2026-12-01T11:00"
+  },
+  {
    "id": "bybit:wsot-2026-livestream-trade-the-future-with-bybit-ai-share-4-900-usdt-worth-of-red-packet-apple-produ--artb659833dcbac",
    "venue": "Bybit",
    "title": "[WSOT 2026 Livestream] Trade the Future with Bybit AI: Share 4,900 USDT Worth of Red Packet + Apple Product…",
@@ -1345,15 +1368,6 @@
    "netUsd": 0.04
   },
   {
-   "id": "gate:103073",
-   "venue": "Gate",
-   "title": "Trenches Solana Treasure Hunt: 4 Daily Mystery Box Draws, 100% Win Rate",
-   "url": "https://www.gate.com/announcements/article/103073",
-   "why": "raffle",
-   "perUserUsd": 103.88829999999999,
-   "netUsd": 4.8
-  },
-  {
    "id": "tg:MEXCofficialNews/38921",
    "venue": "MEXC",
    "title": "After reaching 1,000 USDT in daily prediction volume, earn 1 Silver Coin for every additional 500 USDT, up…",
@@ -1371,48 +1385,12 @@
    "netUsd": -0.4
   },
   {
-   "id": "gate:103070",
-   "venue": "Gate",
-   "title": "Gate Prediction Markets × Event Contracts Challenge Week: Invite Friends and Share 40,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103070",
-   "why": "small",
-   "perUserUsd": 50,
-   "netUsd": 2
-  },
-  {
-   "id": "gate:103069",
-   "venue": "Gate",
-   "title": "Gate Prediction Markets F1 Prediction Challenge: Get 20 USDT for Your First Order and Share 40,000 U..",
-   "url": "https://www.gate.com/announcements/article/103069",
-   "why": "small",
-   "perUserUsd": 20,
-   "netUsd": 2.4
-  },
-  {
    "id": "biconomy:64904789344409",
    "venue": "Biconomy.com",
    "title": "Share $2,000 XLA Airdrop, Enjoy Welfare from Xsolla Gas!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64904789344409-Share-2-000-XLA-Airdrop-Enjoy-Welfare-from-Xsolla-Gas",
    "why": "small",
    "netUsd": 0.25
-  },
-  {
-   "id": "gate:103066",
-   "venue": "Gate",
-   "title": "Gate Live Streamer Return Season: Exclusive Traffic Boost & Up to $100 in Rewards",
-   "url": "https://www.gate.com/announcements/article/103066",
-   "why": "social",
-   "perUserUsd": 100,
-   "netUsd": 1
-  },
-  {
-   "id": "gate:103063",
-   "venue": "Gate",
-   "title": "Gate Square New Creator Rewards: Get 10 USDT for Your First Post & Win Up to 30 USDT Weekly",
-   "url": "https://www.gate.com/announcements/article/103063",
-   "why": "social",
-   "perUserUsd": 70,
-   "netUsd": 1
   },
   {
    "id": "tg:Bitget_Announcements/18555",
@@ -1435,7 +1413,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 6128.360000000001,
+   "perUserUsd": 6129.46,
    "netUsd": 100
   },
   {
@@ -1569,7 +1547,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.662000000000001,
+   "perUserUsd": 5.654,
    "netUsd": 0.03
   },
   {
@@ -1604,8 +1582,8 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 54.51,
-   "netUsd": 0.73
+   "perUserUsd": 54.28,
+   "netUsd": 0.72
   },
   {
    "id": "kucoin:361772",
@@ -1736,14 +1714,6 @@
    "netUsd": 1.9
   },
   {
-   "id": "bitget:12560603901747",
-   "venue": "Bitget",
-   "title": "CandyBomb x XAUT: Trade to share 25,000 USDT",
-   "url": "https://www.bitget.com/support/articles/12560603901747",
-   "why": "small",
-   "netUsd": 0.52
-  },
-  {
    "id": "tg:btsenews/5746",
    "venue": "BTSE",
    "title": "Thanksgiving giveaway — To say thanks, we’re dropping 500 $USDT across 5 winners (100 USDT each)",
@@ -1782,7 +1752,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2264.8,
+   "perUserUsd": 2261.6,
    "netUsd": 0.56
   },
   {
@@ -1866,8 +1836,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6128.360000000001,
-   "netUsd": 122.07
+   "perUserUsd": 6129.46,
+   "netUsd": 122.09
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1946,8 +1916,8 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1006.096,
-   "netUsd": 0.13
+   "perUserUsd": 1018.192,
+   "netUsd": 0.14
   },
   {
    "id": "tg:LBanknews/20939",
@@ -2059,14 +2029,6 @@
    "netUsd": 0.02
   },
   {
-   "id": "tg:Bybit_Announcements/10170",
-   "venue": "Bybit",
-   "title": "Trade with your AI Subaccount and compete for up to 1,000,000 USDT",
-   "url": "https://t.me/Bybit_Announcements/10170",
-   "why": "small",
-   "netUsd": 13.33
-  },
-  {
    "id": "zoomex:64612993255577",
    "venue": "Zoomex",
    "title": "Prediction Market Loss-Protection Voucher Rules",
@@ -2090,6 +2052,15 @@
    "why": "raffle",
    "perUserUsd": 5,
    "netUsd": 0.1
+  },
+  {
+   "id": "gate:102916",
+   "venue": "Gate",
+   "title": "Gate Square × Trader Champions League S2: Share Strategies, Split 50,000 USDT & Win 10 GT",
+   "url": "https://www.gate.com/announcements/article/102916",
+   "why": "social",
+   "perUserUsd": 200,
+   "netUsd": 0.33
   },
   {
    "id": "tg:coinstore_global/10397",
@@ -2136,7 +2107,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1556.7,
+   "perUserUsd": 1554.8999999999999,
    "netUsd": -0.6
   },
   {
@@ -2242,15 +2213,6 @@
    "netUsd": 0.7
   },
   {
-   "id": "kucoin:352892",
-   "venue": "KuCoin",
-   "title": "KuMining Black Friday: Mine More, Get More!",
-   "url": "https://www.kucoin.com/announcement/en-kumining-black-friday-mine-more-get-more?lang=en_US",
-   "why": "small",
-   "perUserUsd": 72,
-   "netUsd": 0.8
-  },
-  {
    "id": "bitget:12560603900606",
    "venue": "Bitget",
    "title": "Bitget Community Product Officer Program Returns! — Share Your Product Experience & Win from 3,000 USDT!",
@@ -2352,6 +2314,14 @@
    "netUsd": 0.3
   },
   {
+   "id": "tg:ourbitofficial/4281",
+   "venue": "Ourbit",
+   "title": "Elysium Spotlight: Limited-Time Spot Trading Rewards Are Live!",
+   "url": "https://www.ourbit.com/activity/kol?id=ca67c23ec4fc4f8a8b7498a169ac2760",
+   "why": "duplicate",
+   "of": "tg:ourbitofficial/4290 (url)"
+  },
+  {
    "id": "tg:Bitget_Announcements/18538",
    "venue": "Bitget",
    "title": "Bitget Super Earn Festival: My Super Earn Harvest",
@@ -2418,6 +2388,14 @@
    "of": "tg:coinwofficialchannel/8178 (url)"
   },
   {
+   "id": "biconomy:64750229882521",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – OPG, MOMENTUM、WMN & SKDDB Locked Products: Enjoy Up to 15.21% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64750229882521-Biconomy-com-Earn-OPG-MOMENTUM-WMN-SKDDB-Locked-Products-Enjoy-Up-to-15-21-APR-in-Rewards",
+   "why": "duplicate",
+   "of": "biconomy:64913359254425 (series)"
+  },
+  {
    "id": "tg:Kucoin_News/37316",
    "venue": "KuCoin",
    "title": "Unlock your extra 100 USDT Holiday Reward with simple tasks",
@@ -2472,7 +2450,7 @@
    "title": "Biconomy.com Earn – XLA Locked Products: Enjoy Up to 7.6% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64710415983385-Biconomy-com-Earn-XLA-Locked-Products-Enjoy-Up-to-7-6-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:64750229882521 (series)"
+   "of": "biconomy:64913359254425 (series)"
   },
   {
    "id": "biconomy:64709842495513",
@@ -2480,7 +2458,7 @@
    "title": "Biconomy.com Earn – AERO, PEAQ & PUMP Locked Products: Enjoy Up to 13.52% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64709842495513-Biconomy-com-Earn-AERO-PEAQ-PUMP-Locked-Products-Enjoy-Up-to-13-52-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:64750229882521 (series)"
+   "of": "biconomy:64913359254425 (series)"
   },
   {
    "id": "tg:Toobit_announcements/6187",
@@ -2529,7 +2507,7 @@
    "title": "Trade NVDA / MU / SNDK / AMD / SOXL and unlock exclusive rewards!",
    "url": "https://www.ourbit.com/activity/kol?id=7631997a0b5645ccbe2dc3c404bbbb71",
    "why": "duplicate",
-   "of": "tg:ourbitofficial/4281 (url)"
+   "of": "tg:ourbitofficial/4290 (url)"
   },
   {
    "id": "tg:Kucoin_News/37287",
@@ -2545,7 +2523,7 @@
    "title": "Biconomy.com Earn – DHN, GBCK、ATS & MTC Locked Products: Enjoy Up to 19.47% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64662106557849-Biconomy-com-Earn-DHN-GBCK-ATS-MTC-Locked-Products-Enjoy-Up-to-19-47-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:64750229882521 (series)"
+   "of": "biconomy:64913359254425 (series)"
   },
   {
    "id": "tg:coinstore_global/10398",
@@ -2577,7 +2555,7 @@
    "title": "Biconomy.com Earn – SKYAI, VVV、IDOL & YURU Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64631774686745-Biconomy-com-Earn-SKYAI-VVV-IDOL-YURU-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:64750229882521 (series)"
+   "of": "biconomy:64913359254425 (series)"
   },
   {
    "id": "tg:LBanknews/20931",
@@ -2611,6 +2589,14 @@
    "of": "tg:Toobit_announcements/6216 (link)"
   },
   {
+   "id": "tg:Bybit_Announcements/10170",
+   "venue": "Bybit",
+   "title": "Trade with your AI Subaccount and compete for up to 1,000,000 USDT",
+   "url": "https://t.me/Bybit_Announcements/10170",
+   "why": "duplicate",
+   "of": "bybit:bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a (bigpool)"
+  },
+  {
    "id": "tg:MEXCofficialNews/38851",
    "venue": "MEXC",
    "title": "How your Futures Earn APR stacks — 5% base APR: futures balance of 100+ USDT, no position needed",
@@ -2632,7 +2618,7 @@
    "title": "Predict CS2 Major & Share 10,000 USDT!",
    "url": "https://www.ourbit.com/activity/kol?id=5cd33c00d38d4b69a6057a0559f1ae78",
    "why": "duplicate",
-   "of": "tg:ourbitofficial/4281 (url)"
+   "of": "tg:ourbitofficial/4290 (url)"
   },
   {
    "id": "tg:Toobit_announcements/6156",
@@ -2664,7 +2650,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 32.505,
+   "perUserUsd": 32.135,
    "netUsd": -0.48
   }
  ]
