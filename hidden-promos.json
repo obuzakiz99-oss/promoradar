@@ -1,5 +1,5 @@
 {
- "at": 1796114586483,
+ "at": 1796116413220,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/bstocks-for-xstocks-exchange-bonus",
@@ -522,6 +522,13 @@
    "why": "region"
   },
   {
+   "id": "mexc:17827791539878",
+   "venue": "MEXC",
+   "title": "$200,000 Futures League: Choose Your Team and Compete to Win a Share",
+   "url": "https://www.mexc.com/announcements/article/200-000-futures-league-17827791539878",
+   "why": "news"
+  },
+  {
    "id": "biconomy:64536163317529",
    "venue": "Biconomy.com",
    "title": "Share 2,000,000 ARK — Biconomy × ARK DeFAI Trading Airdrop!",
@@ -738,6 +745,13 @@
    "venue": "Bitrue",
    "title": "Black Friday deals: Stake XRP for up to 5% APY on Bitrue!",
    "url": "https://www.bitrue.com/staking?cn=399990",
+   "why": "news"
+  },
+  {
+   "id": "mexc:17827791539811",
+   "venue": "MEXC",
+   "title": "Q4 Spotlights: New Listings Lucky Wheel",
+   "url": "https://www.mexc.com/announcements/article/q4-spotlights-17827791539811",
    "why": "news"
   },
   {
@@ -1209,6 +1223,13 @@
    "of": "2026-11-20T08:00"
   },
   {
+   "id": "mexc:17827791539537",
+   "venue": "MEXC",
+   "title": "MEXC Card Events Hub: Explore Trending Events and Exclusive Rewards in One Place",
+   "url": "https://www.mexc.com/announcements/article/mexc-card-events-hub-17827791539537",
+   "why": "news"
+  },
+  {
    "id": "okx:sol-solana-staking-additional-rewards-campaign-announcement",
    "venue": "OKX",
    "title": "SOL (Solana) Staking Additional Rewards Campaign Announcement",
@@ -1245,6 +1266,15 @@
    "of": "2026-11-04T16:00"
   },
   {
+   "id": "tg:Bitget_Announcements/18570",
+   "venue": "Bitget",
+   "title": "Onchain Trading Competition #138 (SOL Special) Is Now Live!",
+   "url": "https://www.bitget.com/support/articles/12560603901899",
+   "why": "small",
+   "perUserUsd": 5,
+   "netUsd": 0.2
+  },
+  {
    "id": "tg:Kucoin_News/37378",
    "venue": "KuCoin",
    "title": "Share the baton, boost your rewards!",
@@ -1252,14 +1282,6 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 1.57
-  },
-  {
-   "id": "tg:LBanknews/21002",
-   "venue": "LBank",
-   "title": "100,000 USDT in rewards — An iPhone Duo up for grabs",
-   "url": "https://www.lbank.com/event-new/10004089-Deposit-Trade-Cash?qcode=9iszu&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=fiat-activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "raffle",
-   "netUsd": 50
   },
   {
    "id": "tg:Bitget_Announcements/18568",
@@ -1320,7 +1342,7 @@
    "title": "Trenches Solana Treasure Hunt: 4 Daily Mystery Box Draws, 100% Win Rate",
    "url": "https://www.gate.com/announcements/article/103073",
    "why": "raffle",
-   "perUserUsd": 103.74539999999999,
+   "perUserUsd": 104.7457,
    "netUsd": 4.8
   },
   {
@@ -1348,15 +1370,6 @@
    "url": "https://kcex.com/hot-coin-special",
    "why": "small",
    "netUsd": -0.4
-  },
-  {
-   "id": "bitget:12560603901899",
-   "venue": "Bitget",
-   "title": "Onchain trading challenge round 138 (SOL)—trade for triple rewards, with the top 100 sharing 100,000 USDT",
-   "url": "https://www.bitget.com/support/articles/12560603901899",
-   "why": "small",
-   "perUserUsd": 3550,
-   "netUsd": 0.3
   },
   {
    "id": "gate:103070",
@@ -1394,15 +1407,6 @@
    "netUsd": 1
   },
   {
-   "id": "gate:103063",
-   "venue": "Gate",
-   "title": "Gate Square New Creator Rewards: Get 10 USDT for Your First Post & Win Up to 30 USDT Weekly",
-   "url": "https://www.gate.com/announcements/article/103063",
-   "why": "social",
-   "perUserUsd": 70,
-   "netUsd": 1
-  },
-  {
    "id": "tg:Bitget_Announcements/18555",
    "venue": "Bitget",
    "title": "1,000 USDT prize pool — 55 winning spots",
@@ -1423,7 +1427,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 6079.14,
+   "perUserUsd": 6091.41,
    "netUsd": 100
   },
   {
@@ -1557,7 +1561,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.636,
+   "perUserUsd": 5.665,
    "netUsd": 0.03
   },
   {
@@ -1592,7 +1596,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 54.54,
+   "perUserUsd": 54.81,
    "netUsd": 0.73
   },
   {
@@ -1653,7 +1657,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 831.2158361000002,
+   "perUserUsd": 832.1091363,
    "netUsd": -0.08
   },
   {
@@ -1662,7 +1666,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 4.05
+   "netUsd": 4.06
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1671,13 +1675,6 @@
    "url": "https://www.coinstore.com/help/article/hc_ji5wdvitjz",
    "why": "raffle",
    "netUsd": 125
-  },
-  {
-   "id": "mexc:17827791539961",
-   "venue": "MEXC",
-   "title": "Esports Claw Machine: Play to Win the GTA 6 Ultimate Setup & More",
-   "url": "https://www.mexc.com/announcements/article/esports-claw-machine-17827791539961",
-   "why": "raffle"
   },
   {
    "id": "tg:LBanknews/20964",
@@ -1770,8 +1767,8 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2254.4,
-   "netUsd": 0.55
+   "perUserUsd": 2266,
+   "netUsd": 0.56
   },
   {
    "id": "biconomy:64736361543193",
@@ -1834,13 +1831,6 @@
    "netUsd": 3.45
   },
   {
-   "id": "mexc:17827791539942",
-   "venue": "MEXC",
-   "title": "MEXC Earn Thanksgiving Season: iPhone Duo Giveaway & 60,000 USDT Prize Pool",
-   "url": "https://www.mexc.com/announcements/article/mexc-earn-thanksgiving-season-17827791539942",
-   "why": "raffle"
-  },
-  {
    "id": "bitget:12560603901610",
    "venue": "Bitget",
    "title": "CFD Super Wednesday (Round 5): Call XAUUSD up or down — Share a prize pool of up to $10,000!",
@@ -1854,8 +1844,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6079.14,
-   "netUsd": 121.08
+   "perUserUsd": 6091.41,
+   "netUsd": 121.33
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1934,8 +1924,8 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1022.672,
-   "netUsd": 0.14
+   "perUserUsd": 1015.616,
+   "netUsd": 0.13
   },
   {
    "id": "tg:LBanknews/20939",
@@ -2124,7 +2114,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1532.25,
+   "perUserUsd": 1529.3999999999999,
    "netUsd": -0.6
   },
   {
@@ -2339,6 +2329,23 @@
    "netUsd": 4.37
   },
   {
+   "id": "tg:LBanknews/21002",
+   "venue": "LBank",
+   "title": "100,000 USDT in rewards — An iPhone Duo up for grabs",
+   "url": "https://www.lbank.com/event-new/10004089-Deposit-Trade-Cash?qcode=9iszu&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=fiat-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "duplicate",
+   "of": "tg:LBanknews/21003 (url)"
+  },
+  {
+   "id": "bitget:12560603901899",
+   "venue": "Bitget",
+   "title": "Onchain trading challenge round 138 (SOL)—trade for triple rewards, with the top 100 sharing 100,000 USDT",
+   "url": "https://www.bitget.com/support/articles/12560603901899",
+   "why": "small",
+   "perUserUsd": 3550,
+   "netUsd": 0.3
+  },
+  {
    "id": "tg:Bitget_Announcements/18538",
    "venue": "Bitget",
    "title": "Bitget Super Earn Festival: My Super Earn Harvest",
@@ -2403,6 +2410,15 @@
    "url": "https://www.coinw.com/event/tethers-ark?utm_source=TG&utm_medium=EN&utm_campaign=nw&utm_id=tether94",
    "why": "duplicate",
    "of": "tg:coinwofficialchannel/8178 (url)"
+  },
+  {
+   "id": "tg:MEXCofficialNews/38895",
+   "venue": "MEXC",
+   "title": "Join the Giveback Season for a chance to share 1 BTC and a 1,000,000 USDT prize pool!",
+   "url": "https://www.mexc.com/campaigns/RewardsSeason?utm_source=community&utm_medium=tg&utm_campaign=prediction_rewards",
+   "why": "raffle",
+   "perUserUsd": 20,
+   "netUsd": 20
   },
   {
    "id": "tg:Kucoin_News/37316",
@@ -2551,14 +2567,6 @@
    "netUsd": 166.67
   },
   {
-   "id": "mexc:17827791539918",
-   "venue": "MEXC",
-   "title": "Golden Gratitude Gala: Win 40 oz Gold Bar & BTC from a 10,000,000 USDT Prize Pool",
-   "url": "https://www.mexc.com/announcements/article/golden-gratitude-gala-17827791539918",
-   "why": "duplicate",
-   "of": "tg:MEXCofficialNews/38896 (bigpool)"
-  },
-  {
    "id": "biconomy:64631774686745",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – SKYAI, VVV、IDOL & YURU Locked Products: Enjoy Up to 24.33% APR in Rewards!",
@@ -2651,8 +2659,8 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 32.635,
-   "netUsd": -0.47
+   "perUserUsd": 32.51,
+   "netUsd": -0.48
   }
  ]
 }
