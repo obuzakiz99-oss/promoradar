@@ -1,5 +1,5 @@
 {
- "at": 1796118266290,
+ "at": 1796120077073,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/bstocks-for-xstocks-exchange-bonus",
@@ -909,6 +909,14 @@
    "why": "news"
   },
   {
+   "id": "tg:Phemex_Announcements/7993",
+   "venue": "Phemex",
+   "title": "Phemex Lucky Draw #14 is LIVE!",
+   "url": "https://phemex.com/en/promo/activity/993",
+   "why": "ended",
+   "of": "2026-12-01T10:00"
+  },
+  {
    "id": "tg:HTXGlobalAnnouncementChannel/15859",
    "venue": "HTX",
    "title": "Refer a friend to HTX and you could both unlock up to 100 USDT, plus a lucky draw entry",
@@ -1245,28 +1253,20 @@
    "of": "2026-11-04T16:00"
   },
   {
+   "id": "tg:Toobit_announcements/6263",
+   "venue": "Toobit",
+   "title": "Got a Prediction? — Turn Your Perspective into Rewards!",
+   "url": "https://www.toobit.com/activities/c/Predictionmarket6",
+   "why": "small",
+   "netUsd": 9.38
+  },
+  {
    "id": "toobit:1006203",
    "venue": "Toobit",
    "title": "Explore the world of predictions for a share of 75,000 USDT",
    "url": "https://www.toobit.com/en-US/announcement/explore-the-world-of-predictions-for-a-share-of-75-000-usdt",
    "why": "small",
    "netUsd": 9.38
-  },
-  {
-   "id": "gate:103082",
-   "venue": "Gate",
-   "title": "Grid Bot Trading Challenge 12, Share 100,000 USDT Prize Pool",
-   "url": "https://www.gate.com/announcements/article/103082",
-   "why": "small",
-   "netUsd": 0.33
-  },
-  {
-   "id": "gate:103081",
-   "venue": "Gate",
-   "title": "Gate ETF XRP Bonus Rewards: For New ETF Traders, Futures Points Users, Stock Traders & VIP5+",
-   "url": "https://www.gate.com/announcements/article/103081",
-   "why": "small",
-   "perUserUsd": 10
   },
   {
    "id": "tg:LBanknews/21003",
@@ -1294,6 +1294,14 @@
    "netUsd": 1.57
   },
   {
+   "id": "mexc:17827791540037",
+   "venue": "MEXC",
+   "title": "BTC Launchpad Round 2: Share 100,000 USDT in BTC at Up to 50% Off",
+   "url": "https://www.mexc.com/announcements/article/btc-launchpad-round-2-17827791540037",
+   "why": "small",
+   "netUsd": 4.17
+  },
+  {
    "id": "tg:Bitget_Announcements/18568",
    "venue": "Bitget",
    "title": "Trading Competition Kicks Off at 16:00, GMT8",
@@ -1301,33 +1309,6 @@
    "why": "raffle",
    "perUserUsd": 3000,
    "netUsd": 3.33
-  },
-  {
-   "id": "gate:103076",
-   "venue": "Gate",
-   "title": "A-Shares Futures Challenge: 3 USDT for First Trade, Up to 8,000 USDT in Rewards",
-   "url": "https://www.gate.com/announcements/article/103076",
-   "why": "small",
-   "perUserUsd": 8000,
-   "netUsd": 1
-  },
-  {
-   "id": "gate:103075",
-   "venue": "Gate",
-   "title": "Stock Referral Rewards: Invite Friends to Trade Stocks and Share a $52,000 Prize Pool",
-   "url": "https://www.gate.com/announcements/article/103075",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 0.25
-  },
-  {
-   "id": "gate:103074",
-   "venue": "Gate",
-   "title": "December Options Challenge: Trade Weekly and Win on Both Leaderboards",
-   "url": "https://www.gate.com/announcements/article/103074",
-   "why": "small",
-   "perUserUsd": 2000,
-   "netUsd": 0.28
   },
   {
    "id": "tg:Bitrue_official/11324",
@@ -1352,7 +1333,7 @@
    "title": "Trenches Solana Treasure Hunt: 4 Daily Mystery Box Draws, 100% Win Rate",
    "url": "https://www.gate.com/announcements/article/103073",
    "why": "raffle",
-   "perUserUsd": 104.7457,
+   "perUserUsd": 104.317,
    "netUsd": 4.8
   },
   {
@@ -1408,6 +1389,24 @@
    "netUsd": 0.25
   },
   {
+   "id": "gate:103066",
+   "venue": "Gate",
+   "title": "Gate Live Streamer Return Season: Exclusive Traffic Boost & Up to $100 in Rewards",
+   "url": "https://www.gate.com/announcements/article/103066",
+   "why": "social",
+   "perUserUsd": 100,
+   "netUsd": 1
+  },
+  {
+   "id": "gate:103063",
+   "venue": "Gate",
+   "title": "Gate Square New Creator Rewards: Get 10 USDT for Your First Post & Win Up to 30 USDT Weekly",
+   "url": "https://www.gate.com/announcements/article/103063",
+   "why": "social",
+   "perUserUsd": 70,
+   "netUsd": 1
+  },
+  {
    "id": "tg:Bitget_Announcements/18555",
    "venue": "Bitget",
    "title": "1,000 USDT prize pool — 55 winning spots",
@@ -1423,12 +1422,21 @@
    "netUsd": 2.5
   },
   {
+   "id": "gate:103061",
+   "venue": "Gate",
+   "title": "Weekly Global Streamer Growth Program: Guaranteed Rewards",
+   "url": "https://www.gate.com/announcements/article/103061",
+   "why": "small",
+   "perUserUsd": 30,
+   "netUsd": 0
+  },
+  {
    "id": "tg:Phemex_Announcements/8069",
    "venue": "Phemex",
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 6117.030000000001,
+   "perUserUsd": 6102.530000000001,
    "netUsd": 100
   },
   {
@@ -1514,6 +1522,15 @@
    "netUsd": 0.63
   },
   {
+   "id": "gate:103059",
+   "venue": "Gate",
+   "title": "Convert Lucky Draw: Unlock Mystery Boxes with $1, Win Up to 10 SOL",
+   "url": "https://www.gate.com/announcements/article/103059",
+   "why": "raffle",
+   "perUserUsd": 734.5,
+   "netUsd": 3.67
+  },
+  {
    "id": "bitget:12560603902004",
    "venue": "Bitget",
    "title": "Bitget CFD Championship (phase 24): Four reward pools, 75,000 USDT to share",
@@ -1521,6 +1538,15 @@
    "why": "raffle",
    "perUserUsd": 4000,
    "netUsd": 4.25
+  },
+  {
+   "id": "gate:103058",
+   "venue": "Gate",
+   "title": "Trenches Robinhood Stock Token Trading Competition: Returning Users Claim 10 USDT, Top Traders Win U..",
+   "url": "https://www.gate.com/announcements/article/103058",
+   "why": "small",
+   "perUserUsd": 1622,
+   "netUsd": 1
   },
   {
    "id": "biconomy:64876729101209",
@@ -1562,7 +1588,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.662999999999999,
+   "perUserUsd": 5.648,
    "netUsd": 0.03
   },
   {
@@ -1597,8 +1623,8 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 54.54,
-   "netUsd": 0.73
+   "perUserUsd": 54.21,
+   "netUsd": 0.72
   },
   {
    "id": "kucoin:361772",
@@ -1658,8 +1684,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 835.2356870000001,
-   "netUsd": -0.08
+   "perUserUsd": 973.697218,
+   "netUsd": -0.01
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1667,7 +1693,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 4.08
+   "netUsd": 4.07
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1775,8 +1801,8 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2265.2,
-   "netUsd": 0.56
+   "perUserUsd": 2259.2,
+   "netUsd": 0.55
   },
   {
    "id": "biconomy:64736361543193",
@@ -1859,8 +1885,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6117.030000000001,
-   "netUsd": 121.84
+   "perUserUsd": 6102.530000000001,
+   "netUsd": 121.55
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1939,7 +1965,7 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1007.2159999999999,
+   "perUserUsd": 1004.416,
    "netUsd": 0.13
   },
   {
@@ -2129,7 +2155,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1547.85,
+   "perUserUsd": 1535.25,
    "netUsd": -0.6
   },
   {
@@ -2199,14 +2225,6 @@
    "why": "small",
    "perUserUsd": 10000,
    "netUsd": 0.4
-  },
-  {
-   "id": "tg:Phemex_Announcements/7993",
-   "venue": "Phemex",
-   "title": "Phemex Lucky Draw #14 is LIVE!",
-   "url": "https://phemex.com/en/promo/activity/993",
-   "why": "raffle",
-   "netUsd": 25
   },
   {
    "id": "bybit:fast-track-your-onboarding-as-a-verified-bybit-p2p-merchant--artefc35670d74e",
@@ -2673,7 +2691,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 31.884999999999998,
+   "perUserUsd": 31.805,
    "netUsd": -0.48
   }
  ]
