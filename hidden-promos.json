@@ -1,5 +1,5 @@
 {
- "at": 1796124075723,
+ "at": 1796125569138,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/bstocks-for-xstocks-exchange-bonus",
@@ -1269,6 +1269,15 @@
    "of": "2026-11-04T16:00"
   },
   {
+   "id": "tg:MEXCofficialNews/38926",
+   "venue": "MEXC",
+   "title": "Daily scratch cards, weekly spins and a 150,000 USDT grand prize await",
+   "url": "https://mexc.com/futures-activity/golden-age/2130?utm_source=community&utm_medium=tg&utm_campaign=goldbtcrush",
+   "why": "raffle",
+   "perUserUsd": 150000,
+   "netUsd": 7500
+  },
+  {
    "id": "tg:coinstore_global/10425",
    "venue": "Coinstore",
    "title": "Coinstore 7-day community challenge",
@@ -1401,7 +1410,7 @@
    "title": "Trenches Solana Treasure Hunt: 4 Daily Mystery Box Draws, 100% Win Rate",
    "url": "https://www.gate.com/announcements/article/103073",
    "why": "raffle",
-   "perUserUsd": 104.6028,
+   "perUserUsd": 105.46019999999999,
    "netUsd": 4.8
   },
   {
@@ -1468,7 +1477,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 6131.900000000001,
+   "perUserUsd": 6132.62,
    "netUsd": 100
   },
   {
@@ -1602,7 +1611,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.655,
+   "perUserUsd": 5.654,
    "netUsd": 0.03
   },
   {
@@ -1637,7 +1646,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 54.34,
+   "perUserUsd": 54.35,
    "netUsd": 0.72
   },
   {
@@ -1698,7 +1707,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 925.0123571,
+   "perUserUsd": 923.6724068000001,
    "netUsd": -0.04
   },
   {
@@ -1807,7 +1816,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2262,
+   "perUserUsd": 2261.6,
    "netUsd": 0.56
   },
   {
@@ -1891,8 +1900,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6131.900000000001,
-   "netUsd": 122.14
+   "perUserUsd": 6132.62,
+   "netUsd": 122.15
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1971,8 +1980,8 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1019.4240000000001,
-   "netUsd": 0.14
+   "perUserUsd": 1009.7919999999999,
+   "netUsd": 0.13
   },
   {
    "id": "tg:LBanknews/20939",
@@ -2153,7 +2162,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1541.25,
+   "perUserUsd": 1548.6,
    "netUsd": -0.6
   },
   {
@@ -2588,14 +2597,6 @@
    "netUsd": 166.67
   },
   {
-   "id": "mexc:17827791539918",
-   "venue": "MEXC",
-   "title": "Golden Gratitude Gala: Win 40 oz Gold Bar & BTC from a 10,000,000 USDT Prize Pool",
-   "url": "https://www.mexc.com/announcements/article/golden-gratitude-gala-17827791539918",
-   "why": "duplicate",
-   "of": "tg:MEXCofficialNews/38896 (bigpool)"
-  },
-  {
    "id": "biconomy:64631774686745",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – SKYAI, VVV、IDOL & YURU Locked Products: Enjoy Up to 24.33% APR in Rewards!",
@@ -2608,8 +2609,8 @@
    "venue": "LBank",
    "title": "A $100,000 prize pool — Lucky draws with a prize every time",
    "url": "https://www.lbank.com/event-new/10004003-BlackFriday-organic?qcode=9i4n9&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "raffle",
-   "netUsd": 50
+   "why": "duplicate",
+   "of": "tg:LBanknews/20933 (url)"
   },
   {
    "id": "tg:Bitrue_official/11286",
@@ -2696,7 +2697,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 32.025,
+   "perUserUsd": 32.5,
    "netUsd": -0.48
   }
  ]
