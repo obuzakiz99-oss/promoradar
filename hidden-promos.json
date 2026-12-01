@@ -1,5 +1,5 @@
 {
- "at": 1796098704311,
+ "at": 1796099117911,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/bstocks-for-xstocks-exchange-bonus",
@@ -1319,14 +1319,6 @@
    "of": "2026-11-04T16:00"
   },
   {
-   "id": "biconomy:64901832093977",
-   "venue": "Biconomy.com",
-   "title": "EVAA Futures Carnival · Trade & Win Up to 2,130 USDT!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64901832093977--EVAA-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
-   "why": "small",
-   "netUsd": -0.11
-  },
-  {
    "id": "tg:Bitget_Announcements/18555",
    "venue": "Bitget",
    "title": "1,000 USDT prize pool — 55 winning spots",
@@ -1347,7 +1339,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 6047.01,
+   "perUserUsd": 6039.900000000001,
    "netUsd": 100
   },
   {
@@ -1489,7 +1481,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.644,
+   "perUserUsd": 5.636,
    "netUsd": 0.03
   },
   {
@@ -1533,7 +1525,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 55.99,
+   "perUserUsd": 56.12,
    "netUsd": 0.75
   },
   {
@@ -1571,14 +1563,6 @@
    "netUsd": 2.45
   },
   {
-   "id": "tg:Toobit_announcements/6215",
-   "venue": "Toobit",
-   "title": "Now it's your chance to get in on the action and compete for a share of 80,000 USDT in rewards!",
-   "url": "https://www.toobit.com/activities/c/TradFi-trading-event",
-   "why": "small",
-   "netUsd": 8
-  },
-  {
    "id": "xt:64775743568665",
    "venue": "XT.com",
    "title": "ZRO · MIHAO · FLOAT · PIEVERSE · VVV Trading Carnival: Trade to Share $20,000 in Rewards!",
@@ -1611,7 +1595,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 831.6624862000001,
+   "perUserUsd": 833.0024365,
    "netUsd": -0.08
   },
   {
@@ -1720,7 +1704,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2257.6,
+   "perUserUsd": 2254.4,
    "netUsd": 0.55
   },
   {
@@ -1804,8 +1788,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6047.01,
-   "netUsd": 120.44
+   "perUserUsd": 6039.900000000001,
+   "netUsd": 120.3
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1884,7 +1868,7 @@
    "title": "MON Trading Competition — Share 700,000 MON!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
    "why": "small",
-   "perUserUsd": 1044.96,
+   "perUserUsd": 1038.912,
    "netUsd": 0.15
   },
   {
@@ -2090,7 +2074,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1563.1499999999999,
+   "perUserUsd": 1557.45,
    "netUsd": -0.6
   },
   {
@@ -2615,7 +2599,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 33.995,
+   "perUserUsd": 33.86,
    "netUsd": -0.47
   },
   {
