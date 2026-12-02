@@ -1,5 +1,5 @@
 {
- "at": 1796212321678,
+ "at": 1796212574193,
  "items": [
   {
    "id": "bybit:south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16",
@@ -1108,6 +1108,14 @@
    "why": "region"
   },
   {
+   "id": "tg:MEXCofficialNews/38937",
+   "venue": "MEXC",
+   "title": "VVIP Exclusive: Win an iPhone Duo & More!",
+   "url": "https://www.mexc.com/futures-activity/trading-protection/2132?utm_source=community&utm_medium=tg&utm_campaign=vvipalways",
+   "why": "raffle",
+   "perUserUsd": 1999
+  },
+  {
    "id": "bitget:12560603902194",
    "venue": "Bitget",
    "title": "CandyBomb x XAUT: Trade to share 20,000 USDT",
@@ -1173,7 +1181,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2214,
+   "perUserUsd": 2230,
    "netUsd": 0.15
   },
   {
@@ -1272,7 +1280,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2527.125,
+   "perUserUsd": 2530.125,
    "netUsd": 0.51
   },
   {
@@ -1459,7 +1467,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 6004.580000000001,
+   "perUserUsd": 6007.780000000001,
    "netUsd": 100
   },
   {
@@ -1680,8 +1688,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 867.8411443,
-   "netUsd": -0.07
+   "perUserUsd": 870.5210449000001,
+   "netUsd": -0.06
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1689,7 +1697,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 4
+   "netUsd": 4.01
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1864,8 +1872,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6004.580000000001,
-   "netUsd": 119.59
+   "perUserUsd": 6007.780000000001,
+   "netUsd": 119.66
   },
   {
    "id": "tg:Bitrue_official/11299",
