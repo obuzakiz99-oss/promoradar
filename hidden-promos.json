@@ -1,5 +1,5 @@
 {
- "at": 1796223549122,
+ "at": 1796223782227,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -1207,7 +1207,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2302,
+   "perUserUsd": 2286,
    "netUsd": 0.17
   },
   {
@@ -1306,7 +1306,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2530.125,
+   "perUserUsd": 2520,
    "netUsd": 0.51
   },
   {
@@ -1493,7 +1493,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5960.64,
+   "perUserUsd": 5950.040000000001,
    "netUsd": 100
   },
   {
@@ -1627,7 +1627,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.6339999999999995,
+   "perUserUsd": 5.627999999999999,
    "netUsd": 0.03
   },
   {
@@ -1890,8 +1890,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5960.64,
-   "netUsd": 118.71
+   "perUserUsd": 5950.040000000001,
+   "netUsd": 118.5
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2364,6 +2364,14 @@
    "of": "tg:ourbitofficial/4290 (url)"
   },
   {
+   "id": "tg:Kucoin_News/37370",
+   "venue": "KuCoin",
+   "title": "Stablecoin Yield Boost is back with its 2.0! Earn up to 7% APR with KCUSD",
+   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?utm_source=global_StablecoinYieldBoost_2&appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37399 (url)"
+  },
+  {
    "id": "tg:Bitget_Announcements/18538",
    "venue": "Bitget",
    "title": "Bitget Super Earn Festival: My Super Earn Harvest",
@@ -2699,7 +2707,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 27.805,
+   "perUserUsd": 27.985,
    "netUsd": -0.49
   }
  ]
