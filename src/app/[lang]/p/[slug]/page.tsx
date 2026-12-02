@@ -186,7 +186,9 @@ function BlockView({ b }: { b: Block }) {
 // from the post (no link here); rules cells kept "3,000 USDT" under "150 000 USDT"
 const CTA_LINE = /^[\s\p{Extended_Pictographic}\u{FE0F}\u{200D}→➡]*[\p{Extended_Pictographic}→➡][\s\p{Extended_Pictographic}\u{FE0F}\u{200D}→➡]*(https?:\/\/\S+|[^\d\n]{0,45})$/u;
 function Rules({ blocks: all, more, lang }: { blocks: Block[]; more: string; lang: string }) {
-  const L = (x: string) => localNums(x, lang);
+  // audit 02.12 (texts): en rules (and untranslated uk/ru lines) kept "NOW LIVE on #BitrueFutures!", "with #MEXC Earn Plus" —
+  // fixWording strips the sigil only from translations; here every shown line loses it (a "#4" campaign number stays)
+  const L = (x: string) => localNums(x.replace(/(^|[\s(«"])#(?=[A-Za-z][\w]{2,30}\b)/g, "$1"), lang);
   const blocks = all.filter((b) => b.t === "tr" || !CTA_LINE.test(b.x.trim()) || /[:：]$/.test(b.x.trim()))
     .map((b) => ({ ...b, x: L(b.x), cells: b.cells?.map(L) }));
   const groups: Array<Block | Block[]> = [];
@@ -654,7 +656,7 @@ export default async function PromoPage({ params }: { params: Params }) {
         {/* "how much would I get" — only when the amount you put in changes the result (audit 14.11: a calculator on fixed
             vouchers and points airdrops said "✓ threshold passed" for any number) */}
         {p.category !== "farming" && p.category !== "competition" && p.category !== "referral" && !/\b(giveaway|lucky draw|raffle|spin|mystery box|jackpot|competition|contest|leaderboard|tournament|creator)\b/i.test(p.titleOrig ?? p.title) && !m.noDeposit && !/\bpoints?\b|\bXP\b/i.test(p.titleOrig ?? p.title) && (m.aprPct !== undefined || (m.tiers?.length ?? 0) > 1 || (m.minEntry?.amount ?? 0) > 0) && (
-          <div data-tour="promo-calc"><EarnCalc lang={lang} m={m} endsAt={p.endsAt} now={now} lock={lock} /></div>
+          <div data-tour="promo-calc"><EarnCalc lang={lang} m={m} startsAt={p.startsAt} endsAt={p.endsAt} now={now} lock={lock} /></div>
         )}
 
         {/* everything below is detail: folded by default (audit 12.11); #rules opens it (Chrome expands <details> on a fragment) */}

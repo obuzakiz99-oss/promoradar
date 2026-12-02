@@ -60,6 +60,24 @@ export function aprText(x: number, lang: string, digits = 1): string {
 /** Decimal comma for uk/ru in an already formatted string ("7.05%" → "7,05%"); audit 23.11: boards mixed "7.05%" with
  *  translated "4,25%". */
 export const dec = (s: string, lang: string) => (lang === "en" ? s : s.replace(/(\d)\.(\d)/g, "$1,$2"));
+// audit 27.11 (texts): DefiLlama pool notes stayed English on uk/ru — "For LP | Maturity 17DEC2026", "Expert Mode",
+// "Concentrated - 0.1%"; the common ones are translated, the rest keep the decimal comma.
+// audit 02.12 (texts): moved here from DexBoard — farming promo titles showed the raw note on uk/ru ("Ekubo: WBTC-strkbtc ·
+// 0.01% fee | CL range 0.13%"), and /uk/dex/ kept "Mezzanine · Junior Hastra, 2-epoch withdrawal"
+const MON3 = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const META_TX: Record<"uk" | "ru", Array<[RegExp, string]>> = {
+  uk: [[/\bFor LP\b/gi, "для LP"], [/\bFor buying (PT)-\S+/gi, "купівля $1"], [/\bMaturity\b/gi, "погашення"], [/\bExpert Mode\b/gi, "експертний режим"], [/\bConcentrated\b/gi, "концентрована ліквідність"], [/\bStable\b/g, "стабільний"], [/\bVolatile\b/g, "волатильний"],
+    [/\bCL range\b/gi, "діапазон CL"], [/(\d%) fee\b/gi, "$1 комісія"], [/\bfee (\d)/gi, "комісія $1"], [/\b(\d+)-epoch withdrawal\b/gi, "виведення: $1 еп."], [/\bJunior\b/g, "молодший транш"], [/\bSenior\b/g, "старший транш"], [/\bMezzanine\b/g, "мезонін"]],
+  ru: [[/\bFor LP\b/gi, "для LP"], [/\bFor buying (PT)-\S+/gi, "покупка $1"], [/\bMaturity\b/gi, "погашение"], [/\bExpert Mode\b/gi, "экспертный режим"], [/\bConcentrated\b/gi, "концентрированная ликвидность"], [/\bStable\b/g, "стабильный"], [/\bVolatile\b/g, "волатильный"],
+    [/\bCL range\b/gi, "диапазон CL"], [/(\d%) fee\b/gi, "$1 комиссия"], [/\bfee (\d)/gi, "комиссия $1"], [/\b(\d+)-epoch withdrawal\b/gi, "вывод: $1 эп."], [/\bJunior\b/g, "младший транш"], [/\bSenior\b/g, "старший транш"], [/\bMezzanine\b/g, "мезонин"]],
+};
+export function poolMetaText(m: string, lang: string): string {
+  let s = m.replace(/\s*\|\s*/g, " · ").replace(/\s+-\s+/g, " · ");
+  if (lang !== "uk" && lang !== "ru") return s;
+  for (const [re, to] of META_TX[lang]) s = s.replace(re, to);
+  s = s.replace(/\b(\d{1,2})(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(20\d\d)\b/g, (_, d: string, mo: string, y: string) => d.padStart(2, "0") + "." + String(MON3.indexOf(mo) + 1).padStart(2, "0") + "." + y);
+  return dec(s, lang);
+}
 // audit 27.11 (texts): AI texts kept source dates — "з 2026-11-25 00:00", "Nov 13, 18:00 – Nov 30" — next to "24 листопада"
 const MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MON_GEN: Record<string, string[]> = {

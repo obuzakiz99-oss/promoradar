@@ -151,7 +151,9 @@ const MAJORS = new Set(["BTC", "ETH", "BNB", "SOL", "XRP", "GT", "KCS", "TON", "
 // audit 28.11 (texts): "Великий фонд винагород $153K" on uk/ru — compactUsd gives "$153 тис."
 const usd = (n: number, lang: string) => compactUsd(n, lang);
 // audit 28.11 (texts): "на старті було 1752%" on uk/ru — 4-digit APRs got no thousands space (localNums only regroups "1,752")
-const pct = (n: number) => { const a = Math.abs(n); return `${a >= 100 ? Math.round(n).toLocaleString("en-US") : a >= 10 ? n.toFixed(1) : n.toFixed(2)}%`; };
+// audit 02.12 (texts): that fix still printed "1,752%" (en grouping) and localNums skips numbers before "%" — uk/ru read
+// it as 1.752%. pct now gives bare digits ("1752%") and make() groups them per language ("1 752%" / "1,752%").
+const pct = (n: number) => { const a = Math.abs(n); return `${a >= 100 ? Math.round(n) : a >= 10 ? n.toFixed(1) : n.toFixed(2)}%`; };
 const sign = (n: number) => `${n > 0 ? "+" : ""}${pct(n)}`;
 
 /** Coins with deep books everywhere and long histories: no "thin order book", not "a new token" (audit 14.11: BTC, ETH, XAUT). */
@@ -159,7 +161,8 @@ const BIG = new Set(["BTC", "ETH", "BNB", "SOL", "XRP", "TRX", "TON", "DOGE", "A
 
 function make(lang: Locale) {
   const d = D[lang];
-  return (k: Key, x?: string | number, c?: string) => d[k].replace("{x}", localNums(String(x ?? ""), lang)).replace("{c}", c ?? "");
+  return (k: Key, x?: string | number, c?: string) => d[k].replace("{x}", localNums(String(x ?? ""), lang)
+    .replace(/(?<![\d.,])\d{4,}(?=%)/g, (m) => num(+m, lang, 0))).replace("{c}", c ?? "");
 }
 
 /* ---------------- hedge maths (shared with the board) ---------------- */

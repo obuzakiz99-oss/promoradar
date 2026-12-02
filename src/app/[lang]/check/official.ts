@@ -11,6 +11,8 @@ const ALIASES: Array<{ domain: string; venue: string }> = [
   { domain: "bybit.eu", venue: "bybit" },
   { domain: "gate.us", venue: "gate" },
   { domain: "gate.tr", venue: "gate" },
+  // audit 02.12 (sections): "bybitglobal.com" was called a fake — Bybit's own announcements link to www.bybitglobal.com
+  { domain: "bybitglobal.com", venue: "bybit" },
 ];
 
 /** The official list = every venue site we link to + their official Telegram channels (config/site.ts). */

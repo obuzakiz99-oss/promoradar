@@ -258,7 +258,12 @@ const PER_USER: RegExp[] = [
   new RegExp(`\\b(?:earn|get|receive|win|claim|grab|enjoy|unlock)\\s+(?:up to\\s+)?(?:a\\s+)?(?:total(?: of)?\\s+)?${NUM}${UNIT}`, "i"),
 ];
 
+// audit 02.12 (accuracy): MEXC Futures League "Champion Team: $70,000 … 🎁 New users: First 500 … can receive $50" showed
+// «до $50 на 1 людину · Усі користувачі» — a line about a newcomer extra is only used when no other line names a maximum
+// and there is no prize pool (unless the title itself is about new users)
+const NEWCOMER_LINE = /\bnew(?:ly registered)? (?:users?|traders?|accounts?|members?)\b|\bnewcomers?\b|\bfirst[- ]time (?:users?|traders?|depositors?)\b/i;
 function perUserOf(lines: string[], poolAmount?: number): PerUser | undefined {
+  let newcomer: PerUser | undefined;
   for (const re of PER_USER) {
     for (const line of lines) {
       const m = line.match(re);
@@ -289,10 +294,11 @@ function perUserOf(lines: string[], poolAmount?: number): PerUser | undefined {
       if (re === PER_USER[3] && /^\s*(%|apr|apy)/i.test(line.slice(m.index! + m[0].length, m.index! + m[0].length + 8))) continue;
       // audit 27.11 (evening): Gate "0.017 QQQG" showed as "до 0,02 QQQG" — amounts under 1 keep 3 significant digits
       amount = amount >= 1 ? Math.round(amount * 100) / 100 : +amount.toPrecision(3);
+      if (NEWCOMER_LINE.test(line) && !NEWCOMER_LINE.test(lines[0] ?? "")) { newcomer ??= { amount, unit, text: line }; continue; }
       return { amount, unit, text: line };
     }
   }
-  return undefined;
+  return poolAmount ? undefined : newcomer;   // next to a prize pool the newcomer gift is a side bonus, not the maximum
 }
 
 /**

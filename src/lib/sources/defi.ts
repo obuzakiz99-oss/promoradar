@@ -3,6 +3,7 @@ import type { Promo, Venue, VenueKind } from "../types";
 import { cached, decodeEntities, getJson, getText, parseRss } from "./util";
 import { llamaRaw } from "../dexpools";
 import { isPromo, classify, parseReward, cleanTitle } from "../parse";
+import { poolMetaText } from "../format";
 
 const blocked = (s: string) => BLOCKLIST.some((b) => s.toLowerCase().includes(b));
 
@@ -104,7 +105,7 @@ export async function farming(): Promise<Promo[]> {
       return {
         id: `llama:${p.pool}`,
         venue: autoVenue(family, name, kind, pr.logo ? `${pr.logo}?w=64&h=64` : undefined),
-        title: `${p.symbol}${p.poolMeta ? ` · ${p.poolMeta}` : ""}`,
+        title: `${p.symbol}${p.poolMeta ? ` · ${poolMetaText(String(p.poolMeta), "en")}` : ""}`,   // audit 02.12: "0.01% fee | CL range 0.13%" — no raw "|"
         url: `https://defillama.com/yields/pool/${p.pool}`,
         joinUrl: pr.url,
         category: "farming" as const,

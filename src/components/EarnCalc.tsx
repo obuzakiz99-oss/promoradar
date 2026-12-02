@@ -70,7 +70,7 @@ const entryPay = (t?: string): number | undefined => {
 
 /** "How much would I get" for one promo: threshold check, reward tier, exchange fees, net — or interest for APR promos. */
 /** `lock`: a fixed-term / locked product or Dual Investment (read from the title and rules on the page) — changes the risk line. */
-export function EarnCalc({ lang, m, endsAt, now, lock }: { lang: Locale; m: M; endsAt?: number; now: number; lock?: "lock" | "dual" | "futures" }) {
+export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Locale; m: M; startsAt?: number; endsAt?: number; now: number; lock?: "lock" | "dual" | "futures" }) {
   const T = TX[lang];
   const { usd, amt } = fmtOf(nfLocale(lang));
   const kind = m.aprPct !== undefined ? "apr" : m.minEntry?.kind ?? (m.tiers?.length ? "trade" : "any");
@@ -89,7 +89,10 @@ export function EarnCalc({ lang, m, endsAt, now, lock }: { lang: Locale; m: M; e
     lines.push({ text: T.short(usd(aprMin.amount - v)), tone: "bad" });
   } else if (m.aprPct !== undefined) {
     const day = (v * m.aprPct) / 100 / 365;
-    const left = m.aprDays ?? (endsAt && endsAt > now ? Math.max(1, Math.round((endsAt - now) / 86400_000)) : undefined);
+    // audit 02.12 (sections): KuCoin KCUSD (starts 13.12, ends 30.12) showed "+$5,37 до кінця акції (28 дн.)" — the days were
+    // counted from today, not from the start; interest only runs from the start date
+    const from = startsAt && startsAt > now ? startsAt : now;
+    const left = m.aprDays ?? (endsAt && endsAt > from ? Math.max(1, Math.round((endsAt - from) / 86400_000)) : undefined);
     // audit 28.11 (sections): the APR branch ignored the per-user cap — Bitget rToken S4 (20%, "up to 1,000 USDT per user")
     // showed "+$1 699 in total" on $100 000; income figures are now clipped to the cap with a note
     const cap = m.perUser?.usd && m.perUser.usd > 0 ? m.perUser.usd : undefined;
@@ -101,8 +104,11 @@ export function EarnCalc({ lang, m, endsAt, now, lock }: { lang: Locale; m: M; e
     if (m.aprPct > 50) lines.push({ text: ({ uk: "Підвищена ставка зазвичай діє кілька днів і на обмежену суму — строк і ліміт дивіться в умовах.", en: "A boosted rate usually lasts a few days and covers a capped amount — check the term and limit in the rules.", ru: "Повышенная ставка обычно действует несколько дней и на ограниченную сумму — срок и лимит смотрите в условиях." } as const)[lang], tone: "bad" });
     lines.push({ text: m.aprPct > 50 ? `${num(m.aprPct, lang)}% APR` : `+${usd(day)} ${T.perDay} · ${num(m.aprPct, lang)}% APR` });
     if (left && m.aprPct <= 50) lines.push({ text: m.aprDays
-      ? `+${usd(clip(day * left))} ${({ uk: "загалом", en: "in total", ru: "всего" } as const)[lang]} (${T.days(left)}, ${num(m.aprPct * left / 365, lang)}% ${({ uk: "від суми", en: "of the amount", ru: "от суммы" } as const)[lang]})`
+      ? `+${usd(clip(day * left))} ${({ uk: "загалом", en: "in total", ru: "всего" } as const)[lang]} (${T.days(left)}, ${num(v > 0 ? clip(day * left) / v * 100 : 0, lang)}% ${({ uk: "від суми", en: "of the amount", ru: "от суммы" } as const)[lang]})`
       : `+${usd(clip(day * left))} ${T.untilEnd} (${T.days(left)})` });
+    // audit 02.12 (sections): Bitget rToken S4 on $100 000 said "+$1 000 загалом (31 дн., 1,7% від суми)" — the % above is now
+    // taken from the capped income (1,0%)
+    if (from > now && !m.aprDays) lines.push({ text: ({ uk: "Акція ще не почалася — дохід порахований від дати старту.", en: "The promo hasn't started yet — income is counted from its start date.", ru: "Акция ещё не началась — доход посчитан от даты старта." } as const)[lang], tone: "muted" });
     if (capped) lines.push({ text: ({ uk: `Обмеження правил: не більше ${usd(cap!)} на одного учасника — більша сума дохід не збільшить.`, en: `Rules cap: at most ${usd(cap!)} per participant — a bigger amount won't earn more.`, ru: `Ограничение правил: не больше ${usd(cap!)} на одного участника — большая сумма доход не увеличит.` } as const)[lang], tone: "bad" });
     lines.push({ text: lock === "futures" ? T.keepFut : lock === "dual" ? T.keepDual : lock === "lock" ? T.keepLock : T.keep, tone: lock ? "bad" : "muted" });
   } else {

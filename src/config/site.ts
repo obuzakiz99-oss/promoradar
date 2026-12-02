@@ -381,9 +381,11 @@ export const MANUAL: Array<{
       "All verified Binance users pay zero maker and zero taker fees on the KGST/USDT spot pair.",
       "KGST is a stablecoin pegged 1:1 to the Kyrgyz som (KGS), fully backed by fiat reserves.",
       "KGST/USDT volume does not count toward VIP tiers or Liquidity Provider programs; BNB discounts and referral rebates do not apply to this pair during the campaign.",
-      "Trading the pair depends on your country or region of residence. Standard trading fees apply after the campaign ends.",
+      // audit 02.12 (accuracy): the page said «Регіон у правилах не вказано» — the announcement lists the excluded regions
+      "The KGST/USDT pair is not available to users residing in the following countries or regions: Canada, Cuba, Crimea Region, Iran, Netherlands, North Korea, Syria, United States of America and its territories (American Samoa, Guam, Puerto Rico, the Northern Mariana Islands, the U.S. Virgin Islands), and any non-government controlled areas of Ukraine.",
+      "Standard trading fees apply after the campaign ends.",
     ],
-    checked: "2026-11-16",
+    checked: "2026-12-02",
   },
   {
     id: "gemini:referral-50", venue: "gemini", category: "referral",

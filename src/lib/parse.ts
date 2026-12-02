@@ -58,6 +58,8 @@ function kindOf(t: string): Category {
   if (has(t, /(new user|newcomer|welcome|first deposit|fiat|sign[- ]?up|kyc|start your .*journey|deposit (&|and) (trade|earn)|new to [a-z]|complete (the |all |simple )?tasks|task (center|hub|centre)|super bonus|claim (your |a )?\d[\d,.]* ?usdt futures bonus)/i)) return "bonus";   // + KuCoin "claim your 100 USDT futures bonus" (26.11)
   // 25.11: "Binance Earn Yield Arena" is an Earn offer, not a contest
   if (has(t, /\b(yield|earn|apr|apy) arena\b|\barena\b.{0,40}\b(apr|apy)\b/i)) return "earn";
+  // audit 02.12 (accuracy): HTX "'Trade to Earn' #1 … Rebates: Maker 100%, Taker 105%" is a fee rebate, not a ranking contest
+  if (has(t, /\btrade[- ]to[- ]earn\b/i) && has(t, /\brebates?\b/i) && !has(t, /\b(rank\w*|leaderboard|prize pool|top \d+)\b/i)) return "other";
   if (has(t, /(competition|tournament|challenge|showdown|arena|\bleague\b|prize pool|trade[- ]to[- ](earn|share)|trading (contest|campaign)|leaderboard|wsot|trade\b.*\b(share|win)|futures .*share)/i)) return "competition";
   if (has(t, /deposit/i)) return "bonus";
   if (has(t, /(earn|staking|stake|savings|apr|apy|hold to|\bhold\b.*\bshare\b|yield|dual investment|loan|subscribe|subscription)/i)) return "earn";

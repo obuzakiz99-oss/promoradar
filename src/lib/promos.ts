@@ -12,6 +12,7 @@ import { getFaqs } from "./faq";
 import { payoutOf } from "./payout";
 import { junkReason, MIN_MAX_PER_USER_USD, RAFFLE, type JunkReason } from "./junk";
 import { isZeroFee } from "./zerofee";
+import { poolMetaText } from "./format";
 import { getAssessments, usdOf, valueOf, valueJunk } from "./value";
 import type { Promo, Venue } from "./types";
 
@@ -67,6 +68,9 @@ function localize(c: Collected, lang: "uk" | "ru"): Collected {
     const tidy = (x: string) => x.replace(/^\s*\d{1,2}\.\s+/, "").replace(/\s*@[A-Za-z0-9_]{3,}\b/g, "").replace(/\b(usdt|usdc|btc|eth|sol)\b/g, (m) => m.toUpperCase()).trim();
     return {
       ...p, ...(t ? { title: tidy(t), titleOrig: p.title } : {}),
+      // audit 02.12 (texts): a pool name keeps its English note on uk/ru ("WBTC-strkbtc · 0.01% fee | CL range 0.13%") —
+      // the DEX board's note translation + decimal comma now applies to the title too
+      ...(p.id.startsWith("llama:") ? { title: poolMetaText(p.title, lang) } : {}),
       meta: m && {
         ...m,
         actions: m.actions && tr(m.actions),
@@ -170,11 +174,12 @@ async function getPromosLive(): Promise<Collected> {
       if ((!p.endsAt || p.venue.id === "bybit") && !p.evergreen) {
         const M = "[Jj]an|[Ff]eb|[Mm]ar|[Aa]pr|May|[Jj]un|[Jj]ul|[Aa]ug|[Ss]ept?|[Oo]ct|[Nn]ov|[Dd]ec";   // "May" capitalised only ("users may 1…")
         const mon = (s: string) => ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(s.slice(0, 3).toLowerCase());
-        // audit 25.11: the title counts too ("Canton Carnival: final week — Ends Nov 30, 18:00 (UTC+8)")
+        // audit 25.11: the title counts too
+        // audit 02.12 (accuracy): MEXC "Earn Plus 13% APR Promotion Extended Until Dec 31, 2026" had no end — "Until" is capitalised in titles ("Canton Carnival: final week — Ends Nov 30, 18:00 (UTC+8)")
         const txt = [p.titleOrig ?? p.title, ...d.blocks.slice(0, 40).map((b) => b.x)].join(" ");
         const y0 = new Date(p.publishedAt || now).getUTCFullYear();
         const range = txt.match(new RegExp(String.raw`\b(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?(?:,? \d{1,2}:\d{2})?\s*(?:[-–—~～]|to|until|through)\s*(?:(${M})[a-z]*\.? )?(\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`))
-          ?? txt.match(new RegExp(String.raw`\b(?:until|till|through|[Ee]nds?(?: on)?|[Ee]nding(?: on)?)\s+()()()(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`));
+          ?? txt.match(new RegExp(String.raw`\b(?:[Uu]ntil|[Tt]ill|[Tt]hrough|[Ee]nds?(?: on)?|[Ee]nding(?: on)?)\s+()()()(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`));
         // weekly audit 26.11: the end time and the offset count ("Dec 8, 14:00 (UTC+8)" showed 08:00 UTC instead of 06:00),
         // and a verification / payout period is not the campaign end (Bitbase "May 5 to May 18" verification)
         const at = range ? (range.index ?? 0) : 0;
@@ -193,7 +198,8 @@ async function getPromosLive(): Promise<Collected> {
       // audit 23.11: BTSE "… closes tomorrow" had no end date, so it could never expire on the site
       if (!p.endsAt && p.publishedAt && !p.evergreen) {
         const head = [p.titleOrig ?? p.title, ...d.blocks.slice(0, 4).map((b) => b.x)].join(" ");
-        const when = /\b(closes?|ends?|ending|finish(es)?|last day( is)?)\s+(tomorrow|today|tonight)\b|\b(tomorrow|today) is the last day\b/i.exec(head);
+        // audit 02.12 (accuracy): MEXC "⏰ Last day of Referral Rush … Today is your last chance" (posted 30.11) stayed «Триває»
+        const when = /\b(closes?|ends?|ending|finish(es)?|last day( is)?)\s+(tomorrow|today|tonight)\b|\b(tomorrow|today) is the last day\b|\b(today|tonight) is (your|the) (last|final) (chance|day)\b|^\W*(last|final) day of\b/i.exec(head);
         if (when) {
           const pub = new Date(p.publishedAt), plus = /tomorrow/i.test(when[0]) ? 1 : 0;
           p.endsAt = Date.UTC(pub.getUTCFullYear(), pub.getUTCMonth(), pub.getUTCDate() + plus, 23, 59);
@@ -227,7 +233,9 @@ async function getPromosLive(): Promise<Collected> {
         if (last !== undefined && last < now - 86400_000) { p.endsAt = last + 86400_000 - 1; meta.datesFromRules = true; }
       }
       // "Bitbase Points is live" with a start months ahead: the parser took the end / verification date as the start
-      if (p.startsAt && p.startsAt > now && meta.datesFromRules && /\b(is (now )?live|now live|kicks? off|has (started|begun|launched)|is here|are live|is on)\b/i.test(p.titleOrig ?? p.title)) p.startsAt = undefined;
+      // audit 02.12 (accuracy): not when the title names the date — HTX "Trade to Earn #1 kicks off Dec 2, 12:00 UTC" lost its start
+      // and a day earlier the teaser would have shown as running
+      if (p.startsAt && p.startsAt > now && meta.datesFromRules && /\b(is (now )?live|now live|kicks? off|has (started|begun|launched)|is here|are live|is on)\b(?!\s+(on\s+)?([A-Z][a-z]{2,8}\.? \d|\d))/i.test(p.titleOrig ?? p.title)) p.startsAt = undefined;
       if (tm.perUser) {
         const u = usdOf(tm.perUser, px);
         meta.perUser = { ...tm.perUser, usd: u !== undefined ? Math.round(u * 100) / 100 : undefined };
@@ -359,6 +367,10 @@ async function getPromosLive(): Promise<Collected> {
     if (!meta.forNew && (AUD.test(p.titleOrig ?? p.title) || d?.facts.some((f) => f.k === "who" && /\b(only|exclusive(ly)?|eligible|open to|limited to)\b/i.test(f.text) && AUD.test(f.text))
       // audit 25.11 (deep): KuCoin "only for users bound to the ChartControl broker code"
       || (d?.blocks ?? []).slice(0, 25).some((b) => /\b(broker code|broker(?:'s)? referral code|(?:registered|signed up) (?:via|through|with) [\w' ]{2,40}broker|bound to (the )?broker|via (the )?[A-Z]\w+ broker|API (users|partners) only|institutional (users|clients) only|exclusively for returning|returning (users|traders|clients) only|(only|exclusively) for (users|traders) who (have not|haven't) (traded|logged))\b/i.test(b.x)))) meta.audience = true;   // weekly audit 26.11: Gate CFD "Exclusively for returning CFD traders"; 27.11: KuCoin "registered via ChartControl AI's Broker referral code"
+    // audit 02.12 (sections): KuCoin "Boost your earnings … on top of your regular commissions" (kucoin.com/campaigns/
+    // all_existing_affiliate_event) showed on /bonuses/ and in "Найпростіше для новачка" as "до $15 новачку" — an affiliate /
+    // partner programme (named in the link or the text) is for existing partners, whatever the AI tag says
+    if (/affiliate|[/_-]kol[/_-]|ambassador|[/_-]partners?[/_-]/i.test(`${p.url} ${p.joinUrl ?? ""}`) || /\b(on top of your (regular )?commissions?|existing affiliates?|for (our )?affiliates)\b/i.test(p.titleOrig ?? p.title)) { meta.audience = true; meta.forNew = false; }
     // (audit 14.11: a Toobit VIP draw needing 20,000 USDT of volume was pinned as "no deposit")
     const costs = /\b(trading volume|trade (at least|over|more than|a minimum)|volume of|cumulative (trading|futures)|net deposit|deposit (at least|of|a minimum)|minimum deposit|VIP\s?\d?|hold (at least|a minimum)|stake (at least|a minimum)|subscribe)\b/i;
     // audit 23.11 (beginner persona): HTX NVDA "free airdrop" needs a stock-token trade, a referral needs the friend to act —
