@@ -1,5 +1,5 @@
 {
- "at": 1796175005851,
+ "at": 1796176841790,
  "items": [
   {
    "id": "bybit:south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16",
@@ -564,8 +564,8 @@
   {
    "id": "biconomy:64542371125401",
    "venue": "Biconomy.com",
-   "title": "Biconomy.com Earn – $UPT, MNT,TUSD & BGSC Locked Products: Enjoy Up to 24.33% APR in Rewards!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64542371125401-Biconomy-com-Earn-UPT-MNT-TUSD-BGSC-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
+   "title": "Biconomy.com Earn – MNT,TUSD & BGSC Locked Products: Enjoy Up to 24.33% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64542371125401-Biconomy-com-Earn-MNT-TUSD-BGSC-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "news"
   },
   {
@@ -1506,15 +1506,6 @@
    "netUsd": 0.04
   },
   {
-   "id": "gate:103073",
-   "venue": "Gate",
-   "title": "Trenches Solana Treasure Hunt: 4 Daily Mystery Box Draws, 100% Win Rate",
-   "url": "https://www.gate.com/announcements/article/103073",
-   "why": "raffle",
-   "perUserUsd": 103.74539999999999,
-   "netUsd": 4.8
-  },
-  {
    "id": "tg:MEXCofficialNews/38921",
    "venue": "MEXC",
    "title": "After reaching 1,000 USDT in daily prediction volume, earn 1 Silver Coin for every additional 500 USDT, up…",
@@ -1560,7 +1551,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5976.900000000001,
+   "perUserUsd": 5971.290000000001,
    "netUsd": 100
   },
   {
@@ -1694,7 +1685,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.6610000000000005,
+   "perUserUsd": 5.653,
    "netUsd": 0.03
   },
   {
@@ -1729,7 +1720,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 56.82,
+   "perUserUsd": 56.71,
    "netUsd": 0.76
   },
   {
@@ -1790,8 +1781,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 849.0818401,
-   "netUsd": -0.08
+   "perUserUsd": 887.0470986,
+   "netUsd": -0.06
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1899,7 +1890,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2264.4,
+   "perUserUsd": 2261.2,
    "netUsd": 0.56
   },
   {
@@ -1983,8 +1974,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5976.900000000001,
-   "netUsd": 119.04
+   "perUserUsd": 5971.290000000001,
+   "netUsd": 118.93
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2219,7 +2210,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1652.55,
+   "perUserUsd": 1620.75,
    "netUsd": -0.6
   },
   {
@@ -2750,9 +2741,9 @@
    "venue": "KuCoin",
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
-   "why": "small",
-   "perUserUsd": 29.669999999999998,
-   "netUsd": -0.49
+   "why": "raffle",
+   "perUserUsd": 30.315,
+   "netUsd": -0.48
   }
  ]
 }
