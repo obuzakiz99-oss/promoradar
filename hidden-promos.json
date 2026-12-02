@@ -1,5 +1,5 @@
 {
- "at": 1796212574193,
+ "at": 1796214268670,
  "items": [
   {
    "id": "bybit:south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16",
@@ -411,6 +411,13 @@
    "of": "2026-11-30T03:00"
   },
   {
+   "id": "tg:Toobit_announcements/6156",
+   "venue": "Toobit",
+   "title": "Let your trading bots unlock more rewards!",
+   "url": "https://t.me/Toobit_announcements/6156",
+   "why": "news"
+  },
+  {
    "id": "tg:Kucoin_News/37272",
    "venue": "KuCoin",
    "title": "KuCoin KCUSD: Last 5 days to enjoy up to 7% APR on KCUSD!",
@@ -676,6 +683,14 @@
    "why": "news"
   },
   {
+   "id": "tg:Kucoin_News/37241",
+   "venue": "KuCoin",
+   "title": "This Black Friday, KuCoin Futures is bringing even more action with a brand-new Copy Trading integration and an upgraded 100,000 USDT new user sign-up prize pool!",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261116?utm_source=FuturesTG&utm_medium=Community&utm_campaign=TisTheSeason&transparentTitle=true&loading=2&appNeedLang=true",
+   "why": "ended",
+   "of": "2026-12-01T23:59"
+  },
+  {
    "id": "tg:WhiteBIT/13522",
    "venue": "WhiteBIT",
    "title": "Сoupons for the game, XAU₮ vouchers, and PS5 Slim drop today",
@@ -849,22 +864,6 @@
    "title": "New to CoinW? — Complete the qualifying tasks to receive a 100 USDT Super Bonus",
    "url": "https://t.me/coinwofficialchannel/8135",
    "why": "news"
-  },
-  {
-   "id": "tg:coinwofficialchannel/8133",
-   "venue": "CoinW",
-   "title": "To celebrate the launch of ANT, linked to Anthropic, the company behind Claude, we’ve got 3 ways to earn…",
-   "url": "https://www.coinw.com/help-center/announcement-center/event/latest-event/2026-11-18/ant-rewards/8227?utm_source=community&utm_campaign=ant",
-   "why": "ended",
-   "of": "2026-11-30T15:59"
-  },
-  {
-   "id": "tg:Kucoin_News/37235",
-   "venue": "KuCoin",
-   "title": "A SUPERCHARGED NEW USER SIGNUP PRIZE POOL TO 100K USDT - Earn up to 100 USDT in Airdrop Voucher",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261116?utm_source=FuturesTG&utm_medium=TG&utm_campaign=TisTheSeason&transparentTitle=true&loading=2&appNeedLang=true",
-   "why": "ended",
-   "of": "2026-12-01T23:59"
   },
   {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
@@ -1181,8 +1180,8 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2230,
-   "netUsd": 0.15
+   "perUserUsd": 2260,
+   "netUsd": 0.16
   },
   {
    "id": "gate:103109",
@@ -1280,7 +1279,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2530.125,
+   "perUserUsd": 2527.5,
    "netUsd": 0.51
   },
   {
@@ -1305,7 +1304,7 @@
    "title": "Bitget PoolX is listing Raydium (RAY) : Lock BGSOL to get 23,000 RAY airdrop",
    "url": "https://www.bitget.com/support/articles/12560603900884",
    "why": "small",
-   "netUsd": 0.65
+   "netUsd": 0.66
   },
   {
    "id": "tg:Kucoin_News/37387",
@@ -1467,7 +1466,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 6007.780000000001,
+   "perUserUsd": 6009.330000000001,
    "netUsd": 100
   },
   {
@@ -1601,7 +1600,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.6579999999999995,
+   "perUserUsd": 5.65,
    "netUsd": 0.03
   },
   {
@@ -1688,7 +1687,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 870.5210449000001,
+   "perUserUsd": 870.967695,
    "netUsd": -0.06
   },
   {
@@ -1872,8 +1871,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6007.780000000001,
-   "netUsd": 119.66
+   "perUserUsd": 6009.330000000001,
+   "netUsd": 119.69
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2313,6 +2312,14 @@
    "netUsd": 50
   },
   {
+   "id": "biconomy:64913359254425",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – SWARMS, RINGS、LYN & DOPE Locked Products: Enjoy Up to 24.33% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64913359254425-Biconomy-com-Earn-SWARMS-RINGS-LYN-DOPE-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
+   "why": "duplicate",
+   "of": "biconomy:64963346982297 (series)"
+  },
+  {
    "id": "bitget:12560603901899",
    "venue": "Bitget",
    "title": "Onchain trading challenge round 138 (SOL)—trade for triple rewards, with the top 100 sharing 100,000 USDT",
@@ -2441,7 +2448,7 @@
    "title": "Biconomy.com Earn – OPG, MOMENTUM、WMN & SKDDB Locked Products: Enjoy Up to 15.21% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64750229882521-Biconomy-com-Earn-OPG-MOMENTUM-WMN-SKDDB-Locked-Products-Enjoy-Up-to-15-21-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:64913359254425 (series)"
+   "of": "biconomy:64963346982297 (series)"
   },
   {
    "id": "tg:MEXCofficialNews/38890",
@@ -2489,7 +2496,7 @@
    "title": "Biconomy.com Earn – XLA Locked Products: Enjoy Up to 7.6% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64710415983385-Biconomy-com-Earn-XLA-Locked-Products-Enjoy-Up-to-7-6-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:64913359254425 (series)"
+   "of": "biconomy:64963346982297 (series)"
   },
   {
    "id": "biconomy:64709842495513",
@@ -2497,7 +2504,7 @@
    "title": "Biconomy.com Earn – AERO, PEAQ & PUMP Locked Products: Enjoy Up to 13.52% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64709842495513-Biconomy-com-Earn-AERO-PEAQ-PUMP-Locked-Products-Enjoy-Up-to-13-52-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:64913359254425 (series)"
+   "of": "biconomy:64963346982297 (series)"
   },
   {
    "id": "tg:Toobit_announcements/6187",
@@ -2562,7 +2569,7 @@
    "title": "Biconomy.com Earn – DHN, GBCK、ATS & MTC Locked Products: Enjoy Up to 19.47% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64662106557849-Biconomy-com-Earn-DHN-GBCK-ATS-MTC-Locked-Products-Enjoy-Up-to-19-47-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:64913359254425 (series)"
+   "of": "biconomy:64963346982297 (series)"
   },
   {
    "id": "tg:coinstore_global/10398",
@@ -2586,7 +2593,7 @@
    "title": "Biconomy.com Earn – SKYAI, VVV、IDOL & YURU Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64631774686745-Biconomy-com-Earn-SKYAI-VVV-IDOL-YURU-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:64913359254425 (series)"
+   "of": "biconomy:64963346982297 (series)"
   },
   {
    "id": "tg:LBanknews/20931",
@@ -2644,14 +2651,6 @@
    "of": "tg:ourbitofficial/4290 (url)"
   },
   {
-   "id": "tg:Toobit_announcements/6156",
-   "venue": "Toobit",
-   "title": "Let your trading bots unlock more rewards!",
-   "url": "https://t.me/Toobit_announcements/6156",
-   "why": "duplicate",
-   "of": "tg:Toobit_announcements/6216 (link)"
-  },
-  {
    "id": "tg:Bitrue_official/11278",
    "venue": "Bitrue",
    "title": "New Listing Fest Phase 6 — 200,000 USDT Prize Pool",
@@ -2681,7 +2680,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 26.78,
+   "perUserUsd": 27.195,
    "netUsd": -0.5
   }
  ]
