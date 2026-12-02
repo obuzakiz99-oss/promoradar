@@ -1,5 +1,5 @@
 {
- "at": 1796237984610,
+ "at": 1796238233853,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -915,7 +915,7 @@
    "id": "kucoin:352892",
    "venue": "KuCoin",
    "title": "KuMining Black Friday: Mine More, Get More!",
-   "url": "https://www.kucoin.cloud/announcement/en-kumining-black-friday-mine-more-get-more?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-kumining-black-friday-mine-more-get-more?lang=en_US",
    "why": "ended",
    "of": "2026-12-01T11:00"
   },
@@ -946,7 +946,7 @@
    "id": "kucoin:354183",
    "venue": "KuCoin",
    "title": "KuCoin PROOF: Tis the Season — Win Your Share of 550,000 USDT",
-   "url": "https://www.kucoin.cloud/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/PROOFTisTheSeasonFuturesContest?lang=en_US",
    "why": "ended",
    "of": "2026-11-30T16:00"
   },
@@ -983,7 +983,7 @@
    "id": "kucoin:355011",
    "venue": "KuCoin",
    "title": "Matrix (MTX) Listing Campaign — 70,000 MTX Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-matrix-mtx-listing-campaign-70000-mtx-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-matrix-mtx-listing-campaign-70000-mtx-giveaway?lang=en_US",
    "why": "ended",
    "of": "2026-11-27T08:00"
   },
@@ -1052,7 +1052,7 @@
    "id": "kucoin:351781",
    "venue": "KuCoin",
    "title": "Kor Protocol (KOR) Listing Campaign — 1,800,000 KOR Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-kor-protocol-kor-listing-campaign-1800000-kor-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-kor-protocol-kor-listing-campaign-1800000-kor-giveaway?lang=en_US",
    "why": "ended",
    "of": "2026-11-20T08:00"
   },
@@ -1206,8 +1206,8 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2346,
-   "netUsd": 0.18
+   "perUserUsd": 2356,
+   "netUsd": 0.19
   },
   {
    "id": "gate:103109",
@@ -1305,8 +1305,8 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2506.125,
-   "netUsd": 0.5
+   "perUserUsd": 2513.25,
+   "netUsd": 0.51
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1345,7 +1345,7 @@
    "id": "kucoin:351988",
    "venue": "KuCoin",
    "title": "Buy USDT with Pix Now Available!",
-   "url": "https://www.kucoin.cloud/announcement/en-Buy-USDT-with-Pix-Now-Available-Enjoy-Zero-Fees?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-Buy-USDT-with-Pix-Now-Available-Enjoy-Zero-Fees?lang=en_US",
    "why": "news"
   },
   {
@@ -1492,7 +1492,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5942.35,
+   "perUserUsd": 5951.37,
    "netUsd": 100
   },
   {
@@ -1617,7 +1617,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.635,
+   "perUserUsd": 5.638,
    "netUsd": 0.03
   },
   {
@@ -1650,7 +1650,7 @@
    "id": "kucoin:361772",
    "venue": "KuCoin",
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US",
    "why": "raffle"
   },
   {
@@ -1704,7 +1704,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 842.8287387000001,
+   "perUserUsd": 844.1686890000001,
    "netUsd": -0.08
   },
   {
@@ -1713,7 +1713,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.96
+   "netUsd": 3.97
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1880,8 +1880,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5942.35,
-   "netUsd": 118.35
+   "perUserUsd": 5951.37,
+   "netUsd": 118.53
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2431,7 +2431,7 @@
    "id": "kucoin:361749",
    "venue": "KuCoin",
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US",
    "why": "raffle"
   },
   {
@@ -2478,7 +2478,7 @@
    "id": "kucoin:359317",
    "venue": "KuCoin",
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US",
    "why": "raffle"
   },
   {
@@ -2678,7 +2678,7 @@
    "id": "kucoin:357101",
    "venue": "KuCoin",
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
-   "url": "https://www.kucoin.cloud/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
+   "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
    "perUserUsd": 27.555,
    "netUsd": -0.49
