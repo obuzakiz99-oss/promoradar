@@ -132,7 +132,11 @@ async function getPromosLive(): Promise<Collected> {
     // links scraped from HTML / Telegram keep "&amp;" — the second parameter (inviteCode, rcode…) was lost (audit 14.11)
     // audit 22.11: links copied from Telegram can be plain http (WhiteBIT) — exchanges all serve https
     p.url = p.url.replace(/&amp;/g, "&").replace(/^http:\/\//i, "https://");
+    // audit 02.12: Coinstore pasted its link twice in a row ("…?ts=1https://…?ts=1") and "Перейти" opened a broken address —
+    // when the same address is glued to itself, keep one copy
+    p.url = p.url.replace(/^(https:\/\/.+?)\1$/, "$1");
     if (p.joinUrl) p.joinUrl = p.joinUrl.replace(/&amp;/g, "&");
+    if (p.joinUrl) p.joinUrl = p.joinUrl.replace(/^(https:\/\/.+?)\1$/, "$1");
     // audit 25.11 (deep): links come straight from exchange feeds — only https web links are ever printed (no data:, javascript:)
     const safe = (u: string | undefined) => { try { return !!u && new URL(u).protocol === "https:"; } catch { return false; } };
     if (!safe(p.url)) p.url = VENUES[p.venue.id]?.site ?? `https://t.me/s/${p.id.replace(/^tg:/, "")}`;
