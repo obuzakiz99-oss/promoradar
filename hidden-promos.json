@@ -1,5 +1,5 @@
 {
- "at": 1796245525787,
+ "at": 1796245807083,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -1306,7 +1306,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2521.875,
+   "perUserUsd": 2523.75,
    "netUsd": 0.51
   },
   {
@@ -1493,7 +1493,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5948.490000000001,
+   "perUserUsd": 5950.21,
    "netUsd": 100
   },
   {
@@ -1618,7 +1618,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.648,
+   "perUserUsd": 5.651000000000001,
    "netUsd": 0.03
   },
   {
@@ -1704,8 +1704,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 854.8882914000001,
-   "netUsd": -0.07
+   "perUserUsd": 845.5086393,
+   "netUsd": -0.08
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1880,8 +1880,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5948.490000000001,
-   "netUsd": 118.47
+   "perUserUsd": 5950.21,
+   "netUsd": 118.5
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2680,7 +2680,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 26.8,
+   "perUserUsd": 27.255000000000003,
    "netUsd": -0.5
   }
  ]
