@@ -25,10 +25,12 @@ export function EasyStart({ promos, lang, now }: { promos: Promo[]; lang: Locale
       && !(p.startsAt && p.startsAt > now) && !(p.endsAt && p.endsAt < now)
       && (lang !== "uk" || geoAllowed(p, "ua")) && !p.meta?.audience && net(p) >= 3
       // audit 27.11 (night): MEXC "Share $10M — win a gold bar" (a lucky draw, conf low) showed as "реально ≈ $417"
-      && p.meta?.value?.conf !== "low" && p.meta?.value?.basis !== "chance")
+      && p.meta?.value?.conf !== "low" && p.meta?.value?.basis !== "chance"
+      // audit 02.12: Bitget "Stock Transfer Rewards" (you must already own shares at a broker) showed as a beginner offer
+      && !/stock transfer|stocks?-transfer|deposit stocks/i.test(`${p.titleOrig ?? p.title} ${p.url}`))
     .sort((a, b) => Number(!!b.meta?.forNew) - Number(!!a.meta?.forNew) || net(b) - net(a))
     .slice(0, 4);
-  if (list.length < 2) return null;
+  if (!list.length) return null;
   const T = TX[lang];
   return (
     <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
