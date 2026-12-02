@@ -1,5 +1,5 @@
 {
- "at": 1796225663792,
+ "at": 1796227237488,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -21,6 +21,14 @@
    "title": "Our 8th anniversary campaign is coming!",
    "url": "https://t.me/Bybit_Announcements/10220",
    "why": "teaser"
+  },
+  {
+   "id": "tg:Bitget_Announcements/18543",
+   "venue": "Bitget",
+   "title": "Crazy 48 Hours — RT1 Exclusive Rewards Are Here!",
+   "url": "https://www.bitget.com/launchhub/trading-club/234064",
+   "why": "ended",
+   "of": "2026-12-02T15:59"
   },
   {
    "id": "tg:Bybit_Announcements/10208",
@@ -213,6 +221,14 @@
    "url": "https://t.me/HTXGlobalAnnouncementChannel/15905",
    "why": "ended",
    "of": "2026-11-27T23:59"
+  },
+  {
+   "id": "tg:HTXGlobalAnnouncementChannel/15904",
+   "venue": "HTX",
+   "title": "The New Round of HTX Earn Carnival",
+   "url": "https://t.me/HTXGlobalAnnouncementChannel/15904",
+   "why": "ended",
+   "of": "2026-12-02T16:00"
   },
   {
    "id": "tg:Bitget_Announcements/18495",
@@ -438,14 +454,6 @@
    "title": "The second Luxury Grand Prize has been revealed: 1 ETH!",
    "url": "https://t.me/Phemex_Announcements/8024",
    "why": "news"
-  },
-  {
-   "id": "biconomy:64568483041049",
-   "venue": "Biconomy.com",
-   "title": "KCT Trading Competition — Share 19,940,180 KCT!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64568483041049--KCT-Trading-Competition-Share-19-940-180-KCT",
-   "why": "ended",
-   "of": "2026-11-28T23:59"
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15882",
@@ -1207,8 +1215,8 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2282,
-   "netUsd": 0.17
+   "perUserUsd": 2242,
+   "netUsd": 0.15
   },
   {
    "id": "gate:103109",
@@ -1306,7 +1314,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2500.875,
+   "perUserUsd": 2511,
    "netUsd": 0.5
   },
   {
@@ -1493,7 +1501,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5950.91,
+   "perUserUsd": 5968.92,
    "netUsd": 100
   },
   {
@@ -1562,15 +1570,6 @@
    "netUsd": 13
   },
   {
-   "id": "tg:Bitget_Announcements/18543",
-   "venue": "Bitget",
-   "title": "Crazy 48 Hours — RT1 Exclusive Rewards Are Here!",
-   "url": "https://www.bitget.com/launchhub/trading-club/234064",
-   "why": "raffle",
-   "perUserUsd": 2000,
-   "netUsd": -4.17
-  },
-  {
    "id": "tg:Bitget_Announcements/18540",
    "venue": "Bitget",
    "title": "Stock PoolX is LIVE: Share $30,000 USDT!",
@@ -1627,7 +1626,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.622000000000001,
+   "perUserUsd": 5.627999999999999,
    "netUsd": 0.03
   },
   {
@@ -1714,7 +1713,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 854.8882914000001,
+   "perUserUsd": 861.5880429000001,
    "netUsd": -0.07
   },
   {
@@ -1723,7 +1722,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.97
+   "netUsd": 3.98
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1890,8 +1889,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5950.91,
-   "netUsd": 118.52
+   "perUserUsd": 5968.92,
+   "netUsd": 118.88
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2707,8 +2706,8 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 27.384999999999998,
-   "netUsd": -0.5
+   "perUserUsd": 27.75,
+   "netUsd": -0.49
   }
  ]
 }
