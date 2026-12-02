@@ -1,5 +1,5 @@
 {
- "at": 1796225399213,
+ "at": 1796225663792,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -1097,9 +1097,16 @@
    "venue": "Phemex",
    "title": "Phemex Community Sprint – Quiz Challenge",
    "url": "https://t.me/Phemex_Announcements/8096",
-   "why": "small",
+   "why": "raffle",
    "perUserUsd": 10,
-   "netUsd": 0.5
+   "netUsd": 0.1
+  },
+  {
+   "id": "tg:LBanknews/21030",
+   "venue": "LBank",
+   "title": "Can both Madrid clubs win away tonight? 🇪🇸",
+   "url": "https://www.lbank.com/futures/prediction/event/lal-rso-rea-2026-12-02?qcode=9i4kb&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=prediction-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "news"
   },
   {
    "id": "tg:MEXCofficialNews/38941",
@@ -1299,7 +1306,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2499.75,
+   "perUserUsd": 2500.875,
    "netUsd": 0.5
   },
   {
@@ -1486,7 +1493,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5945.580000000001,
+   "perUserUsd": 5950.91,
    "netUsd": 100
   },
   {
@@ -1620,7 +1627,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.619,
+   "perUserUsd": 5.622000000000001,
    "netUsd": 0.03
   },
   {
@@ -1707,7 +1714,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 856.2282417,
+   "perUserUsd": 854.8882914000001,
    "netUsd": -0.07
   },
   {
@@ -1716,7 +1723,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.96
+   "netUsd": 3.97
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1883,8 +1890,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5945.580000000001,
-   "netUsd": 118.41
+   "perUserUsd": 5950.91,
+   "netUsd": 118.52
   },
   {
    "id": "tg:Bitrue_official/11299",
