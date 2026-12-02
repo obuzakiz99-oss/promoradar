@@ -1,5 +1,5 @@
 {
- "at": 1796223782227,
+ "at": 1796225399213,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -845,13 +845,6 @@
    "why": "news"
   },
   {
-   "id": "tg:OKXAnnouncements/7428",
-   "venue": "OKX",
-   "title": "Bring your market view to the Anthropic IPO Carnival, with 250,000 USDT in rewards across our pre-IPO perps…",
-   "url": "https://www.okx.com/campaigns/anthropic-ipo-campaign?channelid=ACE505900",
-   "why": "news"
-  },
-  {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
    "venue": "Binance",
    "title": "Binance Pay: Spend, Deposit, and Share Up to $140,000 Worth of Rewards This Black Friday!",
@@ -1207,7 +1200,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2286,
+   "perUserUsd": 2282,
    "netUsd": 0.17
   },
   {
@@ -1306,8 +1299,8 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2520,
-   "netUsd": 0.51
+   "perUserUsd": 2499.75,
+   "netUsd": 0.5
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1331,7 +1324,7 @@
    "title": "Bitget PoolX is listing Raydium (RAY) : Lock BGSOL to get 23,000 RAY airdrop",
    "url": "https://www.bitget.com/support/articles/12560603900884",
    "why": "small",
-   "netUsd": 0.66
+   "netUsd": 0.65
   },
   {
    "id": "tg:Kucoin_News/37387",
@@ -1493,7 +1486,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5950.040000000001,
+   "perUserUsd": 5945.580000000001,
    "netUsd": 100
   },
   {
@@ -1627,7 +1620,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.627999999999999,
+   "perUserUsd": 5.619,
    "netUsd": 0.03
   },
   {
@@ -1723,7 +1716,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.97
+   "netUsd": 3.96
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1890,8 +1883,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5950.040000000001,
-   "netUsd": 118.5
+   "perUserUsd": 5945.580000000001,
+   "netUsd": 118.41
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2707,8 +2700,8 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 27.985,
-   "netUsd": -0.49
+   "perUserUsd": 27.384999999999998,
+   "netUsd": -0.5
   }
  ]
 }
