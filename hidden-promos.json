@@ -1,5 +1,5 @@
 {
- "at": 1796205255584,
+ "at": 1796206356380,
  "items": [
   {
    "id": "bybit:south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16",
@@ -910,22 +910,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bitget_Announcements/18445",
-   "venue": "Bitget",
-   "title": "Onchain Trading Competition #135",
-   "url": "https://www.bitget.com/support/articles/12560603900790",
-   "why": "ended",
-   "of": "2026-11-25T15:59"
-  },
-  {
-   "id": "tg:Bitget_Announcements/18444",
-   "venue": "Bitget",
-   "title": "Predict whether XAUUSD (Gold) will move UP or DOWN and compete for a prize pool of up to $10,000!",
-   "url": "https://www.bitget.com/events/activities/new/eb4813ac88be544e8eb2265dd758afcf?color=dark",
-   "why": "ended",
-   "of": "2026-11-25T15:59"
-  },
-  {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
    "venue": "Binance",
    "title": "Binance Pay: Spend, Deposit, and Share Up to $140,000 Worth of Rewards This Black Friday!",
@@ -1167,12 +1151,38 @@
    "why": "region"
   },
   {
+   "id": "tg:Bitget_Announcements/18592",
+   "venue": "Bitget",
+   "title": "AI Tech Frontiers — Trade Hot AI Stocks & Share 80,000 USDT!",
+   "url": "https://www.bitget.com/launchhub/trading-club/234077",
+   "why": "small",
+   "perUserUsd": 3500,
+   "netUsd": 1.33
+  },
+  {
+   "id": "bitget:12560603902180",
+   "venue": "Bitget",
+   "title": "CFD Super Wednesday (Round 6): Call XAUUSD up or down — Share a prize pool of up to $10,000!",
+   "url": "https://www.bitget.com/support/articles/12560603902180",
+   "why": "small",
+   "netUsd": 0.17
+  },
+  {
+   "id": "tg:OKXAnnouncements/7452",
+   "venue": "OKX",
+   "title": "NVDA Perpetual Trade to Earn: 100,000 USDT in Total Rewards!",
+   "url": "https://okx.com/ul/ZY9FkG?channelid=ACE505900",
+   "why": "small",
+   "perUserUsd": 1500,
+   "netUsd": -1.17
+  },
+  {
    "id": "binance:2e7517b6f18b4f719142a9618e20c1b6",
    "venue": "Binance",
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2318,
+   "perUserUsd": 2342,
    "netUsd": 0.18
   },
   {
@@ -1257,14 +1267,6 @@
    "netUsd": 2
   },
   {
-   "id": "gate:103095",
-   "venue": "Gate",
-   "title": "Crazy Wednesday AI Evolution: Register to Draw, Unlock ESP, Top-Tier Annual Subscriptions and High-Y..",
-   "url": "https://www.gate.com/announcements/article/103095",
-   "why": "raffle",
-   "netUsd": 0.17
-  },
-  {
    "id": "hibt:18610694666767",
    "venue": "Hibt",
    "title": "Hibt Event Contracts Trading Competition: Get 2 USDT on Your First Trade & Share 10,000 USDT Prize Pool",
@@ -1279,7 +1281,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2503.125,
+   "perUserUsd": 2506.125,
    "netUsd": 0.5
   },
   {
@@ -1475,7 +1477,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5968.330000000001,
+   "perUserUsd": 5965.35,
    "netUsd": 100
   },
   {
@@ -1644,8 +1646,8 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 58.98,
-   "netUsd": 0.79
+   "perUserUsd": 58.15,
+   "netUsd": 0.78
   },
   {
    "id": "kucoin:361772",
@@ -1705,7 +1707,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 896.4267507000001,
+   "perUserUsd": 890.6202994,
    "netUsd": -0.05
   },
   {
@@ -1889,8 +1891,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5968.330000000001,
-   "netUsd": 118.87
+   "perUserUsd": 5965.35,
+   "netUsd": 118.81
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2154,13 +2156,6 @@
    "netUsd": 1.05
   },
   {
-   "id": "bybit:anthropic-is-live-on-bybit-more-reasons-to-trade--art4312c89a5fc6",
-   "venue": "Bybit",
-   "title": "Anthropic is Live on Bybit: More Reasons to Trade",
-   "url": "https://announcements.bybit.com/en-US/article/anthropic-is-live-on-bybit-more-reasons-to-trade--art4312c89a5fc6/",
-   "why": "news"
-  },
-  {
    "id": "tg:Phemex_Announcements/8010",
    "venue": "Phemex",
    "title": "Phemex Rewards Bot — Referral Boost",
@@ -2291,7 +2286,7 @@
    "id": "tg:Bitget_Announcements/18587",
    "venue": "Bitget",
    "title": "Bitget Super Earn Festival – rToken Edition",
-   "url": "https://www.bitget.com/campaigns/super-earn-season",
+   "url": "https://www.bitget.com/aboutus",
    "why": "duplicate",
    "of": "bitget:12560603901858 (event)"
   },
@@ -2358,7 +2353,7 @@
    "title": "Bitget Super Earn Festival: My Super Earn Harvest",
    "url": "https://www.bitget.com/campaigns/super-earn-season",
    "why": "duplicate",
-   "of": "tg:Bitget_Announcements/18587 (url)"
+   "of": "tg:Bitget_Announcements/18587 (event)"
   },
   {
    "id": "tg:Kucoin_News/37365",
@@ -2399,7 +2394,7 @@
    "title": "Meet the net deposit requirements and subscribe during the Bitget Super Earn Festival to earn up to 10% APR",
    "url": "https://www.bitget.com/campaigns/super-earn-season",
    "why": "duplicate",
-   "of": "tg:Bitget_Announcements/18587 (url)"
+   "of": "tg:Bitget_Announcements/18538 (url)"
   },
   {
    "id": "tg:Kucoin_News/37338",
@@ -2487,7 +2482,7 @@
    "title": "Celebrate this season of gratitude with Bitget Super Earn Festival and enjoy up to 10% APR on USDT Simple…",
    "url": "https://www.bitget.com/campaigns/super-earn-season",
    "why": "duplicate",
-   "of": "tg:Bitget_Announcements/18587 (url)"
+   "of": "tg:Bitget_Announcements/18538 (url)"
   },
   {
    "id": "tg:Toobit_announcements/6193",
@@ -2553,7 +2548,7 @@
    "title": "Bitget Super Earn Festival – Only 2 Weeks Left!",
    "url": "https://www.bitget.com/campaigns/super-earn-season",
    "why": "duplicate",
-   "of": "tg:Bitget_Announcements/18587 (url)"
+   "of": "tg:Bitget_Announcements/18538 (url)"
   },
   {
    "id": "tg:ourbitofficial/4260",
@@ -2688,7 +2683,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 26.759999999999998,
+   "perUserUsd": 27.055,
    "netUsd": -0.5
   }
  ]
