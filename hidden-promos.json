@@ -1,5 +1,5 @@
 {
- "at": 1796210748701,
+ "at": 1796212321678,
  "items": [
   {
    "id": "bybit:south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16",
@@ -867,20 +867,6 @@
    "of": "2026-12-01T23:59"
   },
   {
-   "id": "tg:KCEX_announcements/5737",
-   "venue": "KCEX",
-   "title": "Crypto101 — $SANC is Sanctum’s Solana token, born from its liquid-staking ecosystem",
-   "url": "https://t.me/KCEX_announcements/5737",
-   "why": "news"
-  },
-  {
-   "id": "tg:Kucoin_News/37234",
-   "venue": "KuCoin",
-   "title": "You can continue earning a est. 4% KCUSD APR rewards every day!",
-   "url": "https://www.kucoin.com/announcement/en-kcusd-now-supported-as-uta-margin-trade-while-earning-4-apr",
-   "why": "news"
-  },
-  {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
    "venue": "Binance",
    "title": "Binance Pay: Spend, Deposit, and Share Up to $140,000 Worth of Rewards This Black Friday!",
@@ -1122,12 +1108,12 @@
    "why": "region"
   },
   {
-   "id": "binance:7419ef617cc540e0a98651bd999f25de",
-   "venue": "Binance",
-   "title": "Binance Alpha Trading Competition: Trade Doppler Finance (XDP) and Share $200K Worth of Rewards (2026-12-02)",
-   "url": "https://www.binance.com/en/support/announcement/detail/7419ef617cc540e0a98651bd999f25de",
+   "id": "bitget:12560603902194",
+   "venue": "Bitget",
+   "title": "CandyBomb x XAUT: Trade to share 20,000 USDT",
+   "url": "https://www.bitget.com/support/articles/12560603902194",
    "why": "small",
-   "netUsd": 1.33
+   "netUsd": 0.42
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15957",
@@ -1187,7 +1173,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2240,
+   "perUserUsd": 2214,
    "netUsd": 0.15
   },
   {
@@ -1286,7 +1272,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2513.25,
+   "perUserUsd": 2527.125,
    "netUsd": 0.51
   },
   {
@@ -1473,7 +1459,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5984.76,
+   "perUserUsd": 6004.580000000001,
    "netUsd": 100
   },
   {
@@ -1607,7 +1593,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.6450000000000005,
+   "perUserUsd": 5.6579999999999995,
    "netUsd": 0.03
   },
   {
@@ -1694,8 +1680,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 879.0073968,
-   "netUsd": -0.06
+   "perUserUsd": 867.8411443,
+   "netUsd": -0.07
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1703,7 +1689,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.99
+   "netUsd": 4
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1878,8 +1864,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5984.76,
-   "netUsd": 119.2
+   "perUserUsd": 6004.580000000001,
+   "netUsd": 119.59
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2380,7 +2366,9 @@
    "venue": "KuCoin",
    "title": "Share your dream crypto wishlist with the KuCoin community for a chance to win a share of 100 USDT in rewards!",
    "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
-   "why": "raffle"
+   "why": "small",
+   "perUserUsd": 5,
+   "netUsd": 0
   },
   {
    "id": "tg:MEXCofficialNews/38900",
@@ -2685,7 +2673,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 26.87,
+   "perUserUsd": 26.78,
    "netUsd": -0.5
   }
  ]
