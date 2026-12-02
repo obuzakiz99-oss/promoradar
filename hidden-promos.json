@@ -1,5 +1,5 @@
 {
- "at": 1796208393877,
+ "at": 1796208913019,
  "items": [
   {
    "id": "bybit:south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16",
@@ -1179,31 +1179,13 @@
    "netUsd": -0.83
   },
   {
-   "id": "gate:103111",
-   "venue": "Gate",
-   "title": "Zero-Cost Copy Trading Episode 12: Receive 20 USDT and Share 100,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103111",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 1
-  },
-  {
    "id": "binance:2e7517b6f18b4f719142a9618e20c1b6",
    "venue": "Binance",
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2324,
-   "netUsd": 0.18
-  },
-  {
-   "id": "gate:103109",
-   "venue": "Gate",
-   "title": "Convert Rewards Round 5: 150,000 USDx in Rewards and Up to 237 USDT",
-   "url": "https://www.gate.com/announcements/article/103109",
-   "why": "small",
-   "perUserUsd": 237,
-   "netUsd": 4
+   "perUserUsd": 2274,
+   "netUsd": 0.16
   },
   {
    "id": "tg:coinstore_global/10429",
@@ -1215,24 +1197,6 @@
    "netUsd": 9
   },
   {
-   "id": "gate:103107",
-   "venue": "Gate",
-   "title": "TradFi Global Asset Carnival Week: Trade Popular Assets and Share 5,000 USDT in Rewards",
-   "url": "https://www.gate.com/announcements/article/103107",
-   "why": "small",
-   "perUserUsd": 110,
-   "netUsd": -0.41
-  },
-  {
-   "id": "gate:103106",
-   "venue": "Gate",
-   "title": "FIGHT & WLFI Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
-   "url": "https://www.gate.com/announcements/article/103106",
-   "why": "small",
-   "perUserUsd": 240,
-   "netUsd": 2.5
-  },
-  {
    "id": "bitget:12560603902072",
    "venue": "Bitget",
    "title": "Onchain trending coin trading challenge round 1—trade to share 10,000 USDT",
@@ -1240,33 +1204,6 @@
    "why": "small",
    "perUserUsd": 350,
    "netUsd": 0.3
-  },
-  {
-   "id": "gate:103105",
-   "venue": "Gate",
-   "title": "Dual Investment Phase 12: Earn $100 Daily",
-   "url": "https://www.gate.com/announcements/article/103105",
-   "why": "small",
-   "perUserUsd": 1300,
-   "netUsd": 10
-  },
-  {
-   "id": "gate:103102",
-   "venue": "Gate",
-   "title": "SOXL ETF Trading Challenge: Trade to Boost Your Points and Win up to 500 USDT",
-   "url": "https://www.gate.com/announcements/article/103102",
-   "why": "small",
-   "perUserUsd": 500,
-   "netUsd": 1.08
-  },
-  {
-   "id": "gate:103099",
-   "venue": "Gate",
-   "title": "Gate Prediction Markets DOTA2 Challenge: 40,000 USDT in Prediction Vouchers",
-   "url": "https://www.gate.com/announcements/article/103099",
-   "why": "small",
-   "perUserUsd": 20,
-   "netUsd": 2.4
   },
   {
    "id": "xt:64946072345625",
@@ -1292,7 +1229,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2500.5,
+   "perUserUsd": 2500.125,
    "netUsd": 0.5
   },
   {
@@ -1384,6 +1321,15 @@
    "url": "https://www.toobit.com/activities/c/Predictionmarket6",
    "why": "small",
    "netUsd": 9.38
+  },
+  {
+   "id": "gate:103086",
+   "venue": "Gate",
+   "title": "Become a Lead Trader and Earn Up to 530 USDT",
+   "url": "https://www.gate.com/announcements/article/103086",
+   "why": "small",
+   "perUserUsd": 530,
+   "netUsd": 1.2
   },
   {
    "id": "tg:LBanknews/21003",
@@ -1488,7 +1434,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5961.110000000001,
+   "perUserUsd": 5961.67,
    "netUsd": 100
   },
   {
@@ -1622,7 +1568,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.633,
+   "perUserUsd": 5.627999999999999,
    "netUsd": 0.03
   },
   {
@@ -1657,8 +1603,8 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 58.15,
-   "netUsd": 0.78
+   "perUserUsd": 57.75,
+   "netUsd": 0.77
   },
   {
    "id": "kucoin:361772",
@@ -1718,7 +1664,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 881.6872974,
+   "perUserUsd": 883.0272477,
    "netUsd": -0.06
   },
   {
@@ -1902,8 +1848,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5961.110000000001,
-   "netUsd": 118.72
+   "perUserUsd": 5961.67,
+   "netUsd": 118.73
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2100,6 +2046,15 @@
    "why": "raffle",
    "perUserUsd": 5,
    "netUsd": 0.1
+  },
+  {
+   "id": "gate:102916",
+   "venue": "Gate",
+   "title": "Gate Square × Trader Champions League S2: Share Strategies, Split 50,000 USDT & Win 10 GT",
+   "url": "https://www.gate.com/announcements/article/102916",
+   "why": "social",
+   "perUserUsd": 200,
+   "netUsd": 0.33
   },
   {
    "id": "tg:coinstore_global/10397",
