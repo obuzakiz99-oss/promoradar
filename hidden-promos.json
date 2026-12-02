@@ -1,5 +1,5 @@
 {
- "at": 1796199763330,
+ "at": 1796200556208,
  "items": [
   {
    "id": "bybit:south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16",
@@ -1206,6 +1206,14 @@
    "netUsd": 2.5
   },
   {
+   "id": "bitget:12560603902072",
+   "venue": "Bitget",
+   "title": "Onchain trending coin trading challenge round 1—trade to share 10,000 USDT",
+   "url": "https://www.bitget.com/support/articles/12560603902072",
+   "why": "small",
+   "netUsd": 0.07
+  },
+  {
    "id": "gate:103105",
    "venue": "Gate",
    "title": "Dual Investment Phase 12: Earn $100 Daily",
@@ -1233,6 +1241,15 @@
    "netUsd": 2.4
   },
   {
+   "id": "xt:64946072345625",
+   "venue": "XT.com",
+   "title": "XT Loan Carnival — Unlock Exclusive Interest Discounts!",
+   "url": "https://xtsupport.zendesk.com/hc/en-us/articles/64946072345625-XT-Loan-Carnival-Unlock-Exclusive-Interest-Discounts",
+   "why": "small",
+   "perUserUsd": 100,
+   "netUsd": 2
+  },
+  {
    "id": "gate:103095",
    "venue": "Gate",
    "title": "Crazy Wednesday AI Evolution: Register to Draw, Unlock ESP, Top-Tier Annual Subscriptions and High-Y..",
@@ -1246,7 +1263,7 @@
    "title": "Hibt Event Contracts Trading Competition: Get 2 USDT on Your First Trade & Share 10,000 USDT Prize Pool",
    "url": "https://support.hibt.com/hc/en-us/articles/18610694666767-Hibt-Event-Contracts-Trading-Competition-Get-2-USDT-on-Your-First-Trade-Share-10-000-USDT-Prize-Pool",
    "why": "small",
-   "perUserUsd": 150,
+   "perUserUsd": 1500,
    "netUsd": 0.35
   },
   {
@@ -1255,8 +1272,8 @@
    "title": "CandyDrop 194th: CandyDrop x Extended (XTEN) , Trade and Invite Friends to Share 354,426 XTEN",
    "url": "https://www.gate.com/announcements/article/103093",
    "why": "small",
-   "perUserUsd": 112.824,
-   "netUsd": 0.85
+   "perUserUsd": 111.312,
+   "netUsd": 0.83
   },
   {
    "id": "biconomy:64941865497753",
@@ -1264,8 +1281,8 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2534.25,
-   "netUsd": 0.51
+   "perUserUsd": 2541,
+   "netUsd": 0.52
   },
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/win-a-signed-atlassian-williams-f1-team-car-replica-halo",
@@ -1305,7 +1322,7 @@
    "title": "Bitget PoolX is listing Raydium (RAY) : Lock BGSOL to get 23,000 RAY airdrop",
    "url": "https://www.bitget.com/support/articles/12560603900884",
    "why": "small",
-   "netUsd": 0.66
+   "netUsd": 0.67
   },
   {
    "id": "tg:Kucoin_News/37387",
@@ -1468,7 +1485,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 6031.8,
+   "perUserUsd": 6032.610000000001,
    "netUsd": 100
   },
   {
@@ -1637,7 +1654,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 63.2,
+   "perUserUsd": 62.7,
    "netUsd": 0.84
   },
   {
@@ -1698,7 +1715,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 882.1339475000001,
+   "perUserUsd": 877.2207964,
    "netUsd": -0.06
   },
   {
@@ -1891,8 +1908,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 6031.8,
-   "netUsd": 120.14
+   "perUserUsd": 6032.610000000001,
+   "netUsd": 120.15
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1933,6 +1950,15 @@
    "why": "social",
    "perUserUsd": 20,
    "netUsd": 2
+  },
+  {
+   "id": "bitget:12560603901618",
+   "venue": "Bitget",
+   "title": "Bitget Insights Creator Incentive Program is now live! — …a total prize pool of 10,000 USDT, you can earn…",
+   "url": "https://www.bitget.com/support/articles/12560603901618",
+   "why": "small",
+   "perUserUsd": 200,
+   "netUsd": 0.17
   },
   {
    "id": "tg:BingXAnnouncement/5409",
@@ -2354,6 +2380,14 @@
    "of": "tg:ourbitofficial/4292 (url)"
   },
   {
+   "id": "tg:MEXCofficialNews/38908",
+   "venue": "MEXC",
+   "title": "How your Futures Earn APR stacks",
+   "url": "https://www.mexc.com/earn/futures-auto-earn?utm_source=community&utm_medium=tg&utm_campaign=futures_auto_earn",
+   "why": "duplicate",
+   "of": "tg:MEXCofficialNews/38932 (url)"
+  },
+  {
    "id": "tg:MEXCofficialNews/38900",
    "venue": "MEXC",
    "title": "First Prediction: 2–20 USDT prediction bonus",
@@ -2425,7 +2459,7 @@
    "title": "Turn on Futures Earn once and your USDT earns up to 20% APR, with no lock-up",
    "url": "https://mexc.com/earn/futures-auto-earn?utm_source=community&utm_medium=tg&utm_campaign=futures_auto_earn",
    "why": "duplicate",
-   "of": "tg:MEXCofficialNews/38908 (url)"
+   "of": "tg:MEXCofficialNews/38932 (url)"
   },
   {
    "id": "tg:Toobit_announcements/6198",
@@ -2604,14 +2638,6 @@
    "of": "bybit:bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a (bigpool)"
   },
   {
-   "id": "tg:MEXCofficialNews/38851",
-   "venue": "MEXC",
-   "title": "How your Futures Earn APR stacks — 5% base APR: futures balance of 100+ USDT, no position needed",
-   "url": "https://t.me/MEXCofficialNews/38851",
-   "why": "duplicate",
-   "of": "tg:MEXCofficialNews/38908 (lead)"
-  },
-  {
    "id": "tg:Kucoin_News/37276",
    "venue": "KuCoin",
    "title": "Affiliate Rewards for You & Your Users!",
@@ -2657,8 +2683,8 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 26.665000000000003,
-   "netUsd": -0.5
+   "perUserUsd": 27.404999999999998,
+   "netUsd": -0.49
   }
  ]
 }
