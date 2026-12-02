@@ -1,5 +1,5 @@
 {
- "at": 1796240060342,
+ "at": 1796240418317,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -1214,8 +1214,8 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2360,
-   "netUsd": 0.19
+   "perUserUsd": 2386,
+   "netUsd": 0.2
   },
   {
    "id": "gate:103109",
@@ -1313,7 +1313,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2520.75,
+   "perUserUsd": 2523,
    "netUsd": 0.51
   },
   {
@@ -1500,7 +1500,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5977.71,
+   "perUserUsd": 5978.030000000001,
    "netUsd": 100
   },
   {
@@ -1711,8 +1711,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 826.302685,
-   "netUsd": -0.09
+   "perUserUsd": 833.8957367,
+   "netUsd": -0.08
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1887,8 +1887,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5977.71,
-   "netUsd": 119.05
+   "perUserUsd": 5978.030000000001,
+   "netUsd": 119.06
   },
   {
    "id": "tg:Bitrue_official/11299",
