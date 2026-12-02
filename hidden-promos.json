@@ -1,5 +1,5 @@
 {
- "at": 1796232955406,
+ "at": 1796234560678,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -1206,7 +1206,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2368,
+   "perUserUsd": 2366,
    "netUsd": 0.19
   },
   {
@@ -1305,7 +1305,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2521.5,
+   "perUserUsd": 2513.25,
    "netUsd": 0.51
   },
   {
@@ -1492,7 +1492,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5957.46,
+   "perUserUsd": 5950.8,
    "netUsd": 100
   },
   {
@@ -1617,7 +1617,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.643,
+   "perUserUsd": 5.641,
    "netUsd": 0.03
   },
   {
@@ -1704,7 +1704,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 859.3547924000001,
+   "perUserUsd": 856.6748918,
    "netUsd": -0.07
   },
   {
@@ -1880,8 +1880,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5957.46,
-   "netUsd": 118.65
+   "perUserUsd": 5950.8,
+   "netUsd": 118.52
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2680,7 +2680,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 28.635,
+   "perUserUsd": 28.28,
    "netUsd": -0.49
   }
  ]
