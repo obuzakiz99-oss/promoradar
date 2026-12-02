@@ -1,5 +1,5 @@
 {
- "at": 1796194264112,
+ "at": 1796196081340,
  "items": [
   {
    "id": "bybit:south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16",
@@ -963,21 +963,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Phemex_Announcements/7993",
-   "venue": "Phemex",
-   "title": "Phemex Lucky Draw #14 is LIVE!",
-   "url": "https://phemex.com/en/promo/activity/993",
-   "why": "ended",
-   "of": "2026-12-01T10:00"
-  },
-  {
-   "id": "tg:HTXGlobalAnnouncementChannel/15859",
-   "venue": "HTX",
-   "title": "Refer a friend to HTX and you could both unlock up to 100 USDT, plus a lucky draw entry",
-   "url": "https://www.htx.com/en-us/topic/activities/h5/inviteEarnCoin",
-   "why": "news"
-  },
-  {
    "id": "binance:53d99d59696c41319b620b31d3525241",
    "venue": "Binance",
    "title": "Binance Trading Master Tournament: 10 Traders From Around the World Compete Live on Binance Square",
@@ -1106,13 +1091,6 @@
    "of": "2026-11-22T23:59"
   },
   {
-   "id": "toobit:1005769",
-   "venue": "Toobit",
-   "title": "The season of more: Celebrate Thanksgiving with 350,000 USDT",
-   "url": "https://www.toobit.com/en-US/announcement/the-season-of-more-celebrate-thanksgiving-with-350-000-usdt",
-   "why": "news"
-  },
-  {
    "id": "kucoin:355011",
    "venue": "KuCoin",
    "title": "Matrix (MTX) Listing Campaign — 70,000 MTX Giveaway",
@@ -1225,14 +1203,6 @@
    "why": "region"
   },
   {
-   "id": "hibt:18223840075407",
-   "venue": "Hibt",
-   "title": "Hibt Launches \"Trade FOREVER – Share a 15,500 FOREVER Reward Pool\" Campaign",
-   "url": "https://support.hibt.com/hc/en-us/articles/18223840075407-Hibt-Launches-Trade-FOREVER-Share-a-15-500-FOREVER-Reward-Pool-Campaign",
-   "why": "ended",
-   "of": "2026-11-04T16:00"
-  },
-  {
    "id": "gate:103102",
    "venue": "Gate",
    "title": "SOXL ETF Trading Challenge: Trade to Boost Your Points and Win up to 500 USDT",
@@ -1263,8 +1233,8 @@
    "title": "CandyDrop 194th: CandyDrop x Extended (XTEN) , Trade and Invite Friends to Share 354,426 XTEN",
    "url": "https://www.gate.com/announcements/article/103093",
    "why": "small",
-   "perUserUsd": 119.43,
-   "netUsd": 0.96
+   "perUserUsd": 118.566,
+   "netUsd": 0.95
   },
   {
    "id": "biconomy:64941865497753",
@@ -1272,7 +1242,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2507.625,
+   "perUserUsd": 2507.25,
    "netUsd": 0.5
   },
   {
@@ -1391,15 +1361,6 @@
    "netUsd": 0
   },
   {
-   "id": "gate:103084",
-   "venue": "Gate",
-   "title": "U.S. Stock Margin Trading Challenge : Earn Up to 40 USDT and Share 9,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103084",
-   "why": "small",
-   "perUserUsd": 1000,
-   "netUsd": 0.3
-  },
-  {
    "id": "toobit:1006203",
    "venue": "Toobit",
    "title": "Explore the world of predictions for a share of 75,000 USDT",
@@ -1503,7 +1464,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5988.85,
+   "perUserUsd": 5983.66,
    "netUsd": 100
   },
   {
@@ -1637,7 +1598,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.67,
+   "perUserUsd": 5.662000000000001,
    "netUsd": 0.03
   },
   {
@@ -1672,8 +1633,8 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c",
    "why": "small",
-   "perUserUsd": 61.03,
-   "netUsd": 0.81
+   "perUserUsd": 60.37,
+   "netUsd": 0.8
   },
   {
    "id": "kucoin:361772",
@@ -1733,8 +1694,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 925.4590072,
-   "netUsd": -0.04
+   "perUserUsd": 901.3399018,
+   "netUsd": -0.05
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1842,7 +1803,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48",
    "why": "small",
-   "perUserUsd": 2268,
+   "perUserUsd": 2264.8,
    "netUsd": 0.56
   },
   {
@@ -1926,8 +1887,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5988.85,
-   "netUsd": 119.28
+   "perUserUsd": 5983.66,
+   "netUsd": 119.17
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2153,7 +2114,7 @@
    "title": "ANTX & ANT Trading Carnival — Two Leaderboards, 20,000 USDT in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64537604172953--ANTX-ANT-Trading-Carnival-Two-Leaderboards-20-000-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 1617.45,
+   "perUserUsd": 1608.75,
    "netUsd": -0.6
   },
   {
@@ -2323,6 +2284,14 @@
    "why": "small",
    "perUserUsd": 27,
    "netUsd": 4.37
+  },
+  {
+   "id": "toobit:1006229",
+   "venue": "Toobit",
+   "title": "Turn friends into traders and earn up to 300 USDT (2026-12)",
+   "url": "https://www.toobit.com/en-US/announcement/detail/turn-friends-into-traders-and-earn-up-to-300-usdt-2026-12",
+   "why": "duplicate",
+   "of": "tg:Toobit_announcements/6272 (url)"
   },
   {
    "id": "tg:Kucoin_News/37378",
@@ -2693,8 +2662,8 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 26.71,
-   "netUsd": -0.5
+   "perUserUsd": 27.560000000000002,
+   "netUsd": -0.49
   }
  ]
 }
