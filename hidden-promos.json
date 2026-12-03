@@ -1,5 +1,5 @@
 {
- "at": 1796267501192,
+ "at": 1796269058055,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -424,6 +424,20 @@
    "url": "https://www.ourbit.com/activity/fortune-wheel",
    "why": "ended",
    "of": "2026-11-30T03:00"
+  },
+  {
+   "id": "tg:Bitrue_official/11280",
+   "venue": "Bitrue",
+   "title": "With @AnthropicAI in the spotlight following its Nasdaq debut, explore $ANTx on Bitrue Spot and unlock…",
+   "url": "https://www.bitrue.com/trade-and-earn/ANTX?cn=399990",
+   "why": "news"
+  },
+  {
+   "id": "tg:ourbitofficial/4244",
+   "venue": "Ourbit",
+   "title": "Ourbit Weekly Active + PnL Challenge！",
+   "url": "https://t.me/ourbitofficial/4244",
+   "why": "news"
   },
   {
    "id": "tg:Toobit_announcements/6156",
@@ -1052,13 +1066,6 @@
    "of": "2026-11-20T08:00"
   },
   {
-   "id": "okx:sol-solana-staking-additional-rewards-campaign-announcement",
-   "venue": "OKX",
-   "title": "SOL (Solana) Staking Additional Rewards Campaign Announcement",
-   "url": "https://www.okx.com/en-eu/help/sol-solana-staking-additional-rewards-campaign-announcement",
-   "why": "news"
-  },
-  {
    "id": "bybit:mena-exclucsive-vip-welcome-rewards-deposit-trade-for-up-to-1-750-usdt--art10376399e577",
    "venue": "Bybit",
    "title": "[MENA Exclucsive] VIP Welcome Rewards: Deposit & Trade to Earn Up to 1,750 USDT",
@@ -1194,7 +1201,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2300,
+   "perUserUsd": 2312,
    "netUsd": 0.17
   },
   {
@@ -1284,7 +1291,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2493.75,
+   "perUserUsd": 2492.625,
    "netUsd": 0.5
   },
   {
@@ -1471,7 +1478,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5940.6900000000005,
+   "perUserUsd": 5936.330000000001,
    "netUsd": 100
   },
   {
@@ -1596,7 +1603,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.617999999999999,
+   "perUserUsd": 5.62,
    "netUsd": 0.03
   },
   {
@@ -1682,7 +1689,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 842.8287387000001,
+   "perUserUsd": 841.9354385,
    "netUsd": -0.08
   },
   {
@@ -2012,24 +2019,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bitrue_official/11280",
-   "venue": "Bitrue",
-   "title": "With @AnthropicAI in the spotlight following its Nasdaq debut, explore $ANTx on Bitrue Spot and unlock…",
-   "url": "https://www.bitrue.com/trade-and-earn/ANTX?cn=399990",
-   "why": "small",
-   "perUserUsd": 250,
-   "netUsd": 1.25
-  },
-  {
-   "id": "tg:ourbitofficial/4244",
-   "venue": "Ourbit",
-   "title": "Ourbit Weekly Active + PnL Challenge！",
-   "url": "https://t.me/ourbitofficial/4244",
-   "why": "raffle",
-   "perUserUsd": 5,
-   "netUsd": 0.1
-  },
-  {
    "id": "tg:coinstore_global/10397",
    "venue": "Coinstore",
    "title": "PIXA Lucky Spin Campaign is Kicking Off",
@@ -2213,12 +2202,20 @@
    "netUsd": 4.37
   },
   {
+   "id": "tg:Bitget_Announcements/18600",
+   "venue": "Bitget",
+   "title": "Bitget Super Earn Festival – Earn While Holding rTokens!",
+   "url": "https://www.bitget.com/finance/savings?source1=earn&source2=savings",
+   "why": "duplicate",
+   "of": "bitget:12560603901858 (event)"
+  },
+  {
    "id": "tg:Bitget_Announcements/18587",
    "venue": "Bitget",
    "title": "Bitget Super Earn Festival – rToken Edition",
    "url": "https://www.bitget.com/aboutus",
    "why": "duplicate",
-   "of": "bitget:12560603901858 (event)"
+   "of": "tg:Bitget_Announcements/18600 (event)"
   },
   {
    "id": "toobit:1006166",
@@ -2235,6 +2232,14 @@
    "url": "https://www.toobit.com/en-US/announcement/detail/turn-friends-into-traders-and-earn-up-to-300-usdt-2026-12",
    "why": "duplicate",
    "of": "tg:Toobit_announcements/6272 (url)"
+  },
+  {
+   "id": "tg:coinstore_global/10428",
+   "venue": "Coinstore",
+   "title": "30-Day Fixed Staking — 10% APR",
+   "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
+   "why": "duplicate",
+   "of": "tg:coinstore_global/10432 (url)"
   },
   {
    "id": "tg:Kucoin_News/37378",
@@ -2299,7 +2304,7 @@
    "title": "Bitget Super Earn Festival: My Super Earn Harvest",
    "url": "https://www.bitget.com/campaigns/super-earn-season",
    "why": "duplicate",
-   "of": "tg:Bitget_Announcements/18587 (event)"
+   "of": "tg:Bitget_Announcements/18600 (event)"
   },
   {
    "id": "tg:Kucoin_News/37365",
@@ -2589,7 +2594,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 25.3,
+   "perUserUsd": 25.01,
    "netUsd": -0.5
   }
  ]
