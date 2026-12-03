@@ -1,5 +1,5 @@
 {
- "at": 1796273524904,
+ "at": 1796275183355,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -845,13 +845,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bitrue_official/11257",
-   "venue": "Bitrue",
-   "title": "Black Friday deals: Stake XRP for up to 5% APY on Bitrue!",
-   "url": "https://www.bitrue.com/staking?cn=399990",
-   "why": "news"
-  },
-  {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
    "venue": "Binance",
    "title": "Binance Pay: Spend, Deposit, and Share Up to $140,000 Worth of Rewards This Black Friday!",
@@ -1223,7 +1216,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2312,
+   "perUserUsd": 2286,
    "netUsd": 0.17
   },
   {
@@ -1304,8 +1297,8 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2476.875,
-   "netUsd": 0.49
+   "perUserUsd": 2452.5,
+   "netUsd": 0.48
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1491,7 +1484,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5876.16,
+   "perUserUsd": 5841.81,
    "netUsd": 100
   },
   {
@@ -1616,7 +1609,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.584,
+   "perUserUsd": 5.551,
    "netUsd": 0.03
   },
   {
@@ -1702,8 +1695,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 867.3944942,
-   "netUsd": -0.07
+   "perUserUsd": 848.63519,
+   "netUsd": -0.08
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1711,7 +1704,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.92
+   "netUsd": 3.89
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2232,14 +2225,6 @@
    "of": "tg:Toobit_announcements/6274 (bigpool)"
   },
   {
-   "id": "toobit:1006229",
-   "venue": "Toobit",
-   "title": "Turn friends into traders and earn up to 300 USDT (2026-12)",
-   "url": "https://www.toobit.com/en-US/announcement/detail/turn-friends-into-traders-and-earn-up-to-300-usdt-2026-12",
-   "why": "duplicate",
-   "of": "tg:Toobit_announcements/6272 (url)"
-  },
-  {
    "id": "tg:coinstore_global/10428",
    "venue": "Coinstore",
    "title": "30-Day Fixed Staking — 10% APR",
@@ -2608,7 +2593,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 25.03,
+   "perUserUsd": 25.32,
    "netUsd": -0.5
   }
  ]
