@@ -1,1 +1,1 @@
-{"id":"tg:coinstore_global/10432","h":"iR8FN-Db6b2Fg0oi","v":1,"at":1796270904029,"data":{"isPromo":true,"socialOnly":false,"mech":"apr","act":{"kind":"stake","lockDays":30},"pool":{"amount":15000,"unit":"USD"},"aprPct":10,"days":30}}
+{"id":"tg:coinstore_global/10432","h":"iR8FN-Db6b2Fg0oi","v":1,"at":1796270843067,"data":{"isPromo":true,"socialOnly":false,"mech":"apr","act":{"kind":"stake","lockDays":30},"pool":{"amount":15000,"unit":"USD"},"aprPct":10,"days":30}}

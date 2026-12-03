@@ -1,1 +1,1 @@
-{"id":"gate:103117","h":"BCOUAK_EFI3c8rLC","v":1,"at":1796270904026,"data":{"isPromo":true,"socialOnly":false,"mech":"first_n","act":{"kind":"register"},"typical":{"amount":10,"unit":"USDT"},"max":{"amount":2000,"unit":"USD"},"pool":{"amount":120000,"unit":"USD"},"winners":5000,"days":5}}
+{"id":"gate:103117","h":"BCOUAK_EFI3c8rLC","v":1,"at":1796270843066,"data":{"isPromo":true,"socialOnly":false,"mech":"first_n","act":{"kind":"register"},"typical":{"amount":10,"unit":"USDT"},"max":{"amount":500,"unit":"USDT"},"pool":{"amount":100000,"unit":"USD"},"winners":5000,"days":5}}
