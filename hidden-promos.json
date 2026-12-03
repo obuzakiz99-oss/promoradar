@@ -1,5 +1,5 @@
 {
- "at": 1796254704629,
+ "at": 1796256523810,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -169,6 +169,14 @@
    "of": "2026-11-30T15:59"
   },
   {
+   "id": "tg:MEXCofficialNews/38886",
+   "venue": "MEXC",
+   "title": "300 USDT Prize Pool — 30 Winners × 10 USDT",
+   "url": "https://www.mexc.com/events/star/tradfi-flip-card?utm_source=community&utm_medium=tg&utm_campaign=Tradfi_flip",
+   "why": "ended",
+   "of": "2026-12-02T23:59"
+  },
+  {
    "id": "tg:Kucoin_News/37308",
    "venue": "KuCoin",
    "title": "Last 5 days — Your exclusive rewards are waiting!",
@@ -245,6 +253,14 @@
    "url": "https://www.bitget.com/aboutus",
    "why": "ended",
    "of": "2026-11-29T23:59"
+  },
+  {
+   "id": "biconomy:64698696842777",
+   "venue": "Biconomy.com",
+   "title": "IRYS Trading Competition — Share 500,000 IRYS!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64698696842777--IRYS-Trading-Competition-Share-500-000-IRYS",
+   "why": "ended",
+   "of": "2026-12-02T23:59"
   },
   {
    "id": "hibt:18519418280591",
@@ -736,6 +752,14 @@
    "of": "2026-11-30T15:59"
   },
   {
+   "id": "tg:Phemex_Announcements/8010",
+   "venue": "Phemex",
+   "title": "Phemex Rewards Bot — Referral Boost",
+   "url": "https://t.me/Phemex_Announcements/8010",
+   "why": "ended",
+   "of": "2026-12-02T23:59"
+  },
+  {
    "id": "tg:Phemex_Announcements/8007",
    "venue": "Phemex",
    "title": "Today's your final chance to enter for a shot at a $100 Anthropic futures position voucher!",
@@ -1200,7 +1224,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2368,
+   "perUserUsd": 2374,
    "netUsd": 0.19
   },
   {
@@ -1299,7 +1323,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2475,
+   "perUserUsd": 2472.375,
    "netUsd": 0.49
   },
   {
@@ -1486,7 +1510,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5898.16,
+   "perUserUsd": 5910.56,
    "netUsd": 100
   },
   {
@@ -1611,7 +1635,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.59,
+   "perUserUsd": 5.599,
    "netUsd": 0.03
   },
   {
@@ -1697,7 +1721,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 812.4565319000001,
+   "perUserUsd": 812.0098818000001,
    "netUsd": -0.09
   },
   {
@@ -1706,7 +1730,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.93
+   "netUsd": 3.94
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1792,15 +1816,6 @@
    "why": "news"
   },
   {
-   "id": "tg:MEXCofficialNews/38886",
-   "venue": "MEXC",
-   "title": "300 USDT Prize Pool — 30 Winners × 10 USDT",
-   "url": "https://www.mexc.com/events/star/tradfi-flip-card?utm_source=community&utm_medium=tg&utm_campaign=Tradfi_flip",
-   "why": "raffle",
-   "perUserUsd": 10,
-   "netUsd": -0.45
-  },
-  {
    "id": "biconomy:64736361543193",
    "venue": "Biconomy.com",
    "title": "Black Friday Crypto Mega Deals — Welcome Rewards, Earn & Trading Showdown!",
@@ -1873,8 +1888,8 @@
    "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
    "why": "raffle",
-   "perUserUsd": 5898.16,
-   "netUsd": 117.46
+   "perUserUsd": 5910.56,
+   "netUsd": 117.71
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -1963,6 +1978,14 @@
    "url": "https://www.lbank.com/event-new/10004013-nvda-frenzy?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "small",
    "netUsd": 2.5
+  },
+  {
+   "id": "tg:MEXCofficialNews/38870",
+   "venue": "MEXC",
+   "title": "Welcome Power Reward ($50K)",
+   "url": "https://mexc.com/events/star/tradfi-flip-card?utm_source=community&utm_medium=tg&utm_campaign=Tradfi_flip",
+   "why": "raffle",
+   "netUsd": 166.67
   },
   {
    "id": "tg:Bitrue_official/11291",
@@ -2127,15 +2150,6 @@
    "why": "small",
    "perUserUsd": 3,
    "netUsd": 1.05
-  },
-  {
-   "id": "tg:Phemex_Announcements/8010",
-   "venue": "Phemex",
-   "title": "Phemex Rewards Bot — Referral Boost",
-   "url": "https://t.me/Phemex_Announcements/8010",
-   "why": "small",
-   "perUserUsd": 20,
-   "netUsd": 10
   },
   {
    "id": "tg:btsenews/5731",
@@ -2581,14 +2595,6 @@
    "of": "tg:coinstore_global/10411 (url)"
   },
   {
-   "id": "tg:MEXCofficialNews/38870",
-   "venue": "MEXC",
-   "title": "Welcome Power Reward ($50K)",
-   "url": "https://mexc.com/events/star/tradfi-flip-card?utm_source=community&utm_medium=tg&utm_campaign=Tradfi_flip",
-   "why": "raffle",
-   "netUsd": 166.67
-  },
-  {
    "id": "tg:LBanknews/20931",
    "venue": "LBank",
    "title": "A $100,000 prize pool — Lucky draws with a prize every time",
@@ -2673,8 +2679,8 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 25.045,
-   "netUsd": -0.5
+   "perUserUsd": 24.77,
+   "netUsd": -0.51
   }
  ]
 }
