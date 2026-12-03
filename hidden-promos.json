@@ -1,5 +1,5 @@
 {
- "at": 1796302475932,
+ "at": 1796302992941,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/apac-trading-challenge-vip-concert-tickets-10000-usdg",
@@ -1078,6 +1078,22 @@
    "why": "region"
   },
   {
+   "id": "bitget:12560603902250",
+   "venue": "Bitget",
+   "title": "Candybomb Carnival (Episode 19): Trade to share 110,000 USDT",
+   "url": "https://www.bitget.com/support/articles/12560603902250",
+   "why": "small",
+   "netUsd": 2.29
+  },
+  {
+   "id": "tg:coinstore_global/10436",
+   "venue": "Coinstore",
+   "title": "We’ve added two rewards for qualifying subscribers, plus a little mystery for the top 10",
+   "url": "https://www.coinstore.com/launchpadDetail?activityId=244",
+   "why": "small",
+   "netUsd": 1.2
+  },
+  {
    "id": "tg:Toobit_announcements/6295",
    "venue": "Toobit",
    "title": "Share the Christmas Joy, Unlock Exclusive Rewards!",
@@ -1166,8 +1182,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 9012.6,
-   "netUsd": 0.67
+   "perUserUsd": 9108,
+   "netUsd": 0.68
   },
   {
    "id": "gate:103134",
@@ -1184,7 +1200,7 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 87.65815,
+   "perUserUsd": 89.00745,
    "netUsd": 0.01
   },
   {
@@ -1425,8 +1441,8 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2241,
-   "netUsd": 0.4
+   "perUserUsd": 2275.125,
+   "netUsd": 0.41
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1604,7 +1620,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5105.39,
+   "perUserUsd": 5167.93,
    "netUsd": 100
   },
   {
@@ -1712,7 +1728,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.007,
+   "perUserUsd": 5.0600000000000005,
    "netUsd": 0.02
   },
   {
@@ -1782,7 +1798,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 779.8510746000001,
+   "perUserUsd": 781.1910249,
    "netUsd": -0.11
   },
   {
@@ -1791,7 +1807,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.4
+   "netUsd": 3.45
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2511,8 +2527,8 @@
    "venue": "Bitget",
    "title": "Candybomb Carnival (Episode 17): Trade to share 80,000 USDT",
    "url": "https://www.bitget.com/support/articles/12560603901741",
-   "why": "duplicate",
-   "of": "bitget:12560603902250 (event)"
+   "why": "small",
+   "netUsd": 1.67
   },
   {
    "id": "tg:MEXCofficialNews/38890",
