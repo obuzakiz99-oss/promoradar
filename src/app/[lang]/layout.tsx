@@ -24,15 +24,21 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = getDict(lang);
-  const title = `${SITE.name} — ${t.hero.title1} ${t.hero.title2}`;
+  // SEO 03.12: the home description was 217 characters (Google cuts at ~155) and the title had no "bonus"
+  const HOME = ({
+    uk: ["Бонуси та акції криптобірж сьогодні", "Бонуси, аірдропи, Launchpool і Earn з десятків криптобірж в одному місці: простими словами, скільки реально можна отримати й що для цього зробити."],
+    en: ["Crypto exchange bonuses and promos today", "Bonuses, airdrops, Launchpools and Earn from dozens of crypto exchanges in one place: in plain words, what you can really get and what to do."],
+    ru: ["Бонусы и акции криптобирж сегодня", "Бонусы, аирдропы, Launchpool и Earn с десятков криптобирж в одном месте: простыми словами, сколько реально можно получить и что для этого сделать."],
+  } as const)[lang];
+  const title = `${HOME[0]} — ${SITE.name}`;
   return {
     metadataBase: new URL(`https://${SITE.domain}`),
     title: { default: title, template: `%s · ${SITE.name}` },
-    description: t.hero.sub,
+    description: HOME[1],
     alternates: alt(lang),
     // audit 27.11 (night): /uk/, /en/, /ru/ had no og:url (inner pages get theirs from withOg; the noindex redirect stubs inherit this)
-    openGraph: { url: `/${lang}/`, title, description: t.hero.sub, siteName: SITE.name, locale: OG_LOCALE[lang], alternateLocale: Object.entries(OG_LOCALE).filter(([k]) => k !== lang).map(([, v]) => v), type: "website", images: [{ url: "/og-home.png", width: 1200, height: 630, alt: SITE.name }] },
-    twitter: { card: "summary_large_image", title, description: t.hero.sub, images: ["/og-home.png"] },
+    openGraph: { url: `/${lang}/`, title, description: HOME[1], siteName: SITE.name, locale: OG_LOCALE[lang], alternateLocale: Object.entries(OG_LOCALE).filter(([k]) => k !== lang).map(([, v]) => v), type: "website", images: [{ url: "/og-home.png", width: 1200, height: 630, alt: SITE.name }] },
+    twitter: { card: "summary_large_image", title, description: HOME[1], images: ["/og-home.png"] },
     // 25.11: + favicon.ico / PNG — Google results, Telegram and Bing don't use the SVG and showed a blank globe
     icons: {
       icon: [{ url: withBase("/favicon.ico"), sizes: "any" }, { url: withBase("/favicon-96.png"), type: "image/png", sizes: "96x96" }, { url: withBase("/favicon-32.png"), type: "image/png", sizes: "32x32" }, { url: withBase("/icon.svg"), type: "image/svg+xml" }],
