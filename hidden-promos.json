@@ -1,5 +1,5 @@
 {
- "at": 1796306139594,
+ "at": 1796309801616,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/apac-trading-challenge-vip-concert-tickets-10000-usdg",
@@ -821,20 +821,6 @@
    "of": "2026-11-22T07:00"
   },
   {
-   "id": "tg:Kucoin_News/37246",
-   "venue": "KuCoin",
-   "title": "Thinking That Free Airdrop Is Money in Your Pocket?",
-   "url": "https://www.kucoin.com/learn/crashcourse/article10",
-   "why": "news"
-  },
-  {
-   "id": "tg:LBanknews/20895",
-   "venue": "LBank",
-   "title": "$30,000 in rewards are up for grabs in LBank’s On-Chain Gold Rush",
-   "url": "https://www.lbank.com/event-new/pointmall/10003945-gold-points-event?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "news"
-  },
-  {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
    "venue": "Binance",
    "title": "Binance Pay: Spend, Deposit, and Share Up to $140,000 Worth of Rewards This Black Friday!",
@@ -1062,6 +1048,23 @@
    "why": "region"
   },
   {
+   "id": "tg:LBanknews/21039",
+   "venue": "LBank",
+   "title": "LBank and @eCash have $70,000 in rewards for the $XEC Power Up Reward Fest",
+   "url": "https://www.lbank.com/event-new/10004108-LBankxXEC?qcode=9it2j&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "small",
+   "netUsd": 2.8
+  },
+  {
+   "id": "tg:LBanknews/21038",
+   "venue": "LBank",
+   "title": "Put your strategy to the test in LBank’s December Futures Grid Growth Challenge",
+   "url": "https://www.lbank.com/event-new/10004035-DecemberFuturesGridGrowthChallenge?qcode=9isgd&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=FuturesGrid-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "small",
+   "perUserUsd": 250,
+   "netUsd": 5
+  },
+  {
    "id": "tg:Kucoin_News/37415",
    "venue": "KuCoin",
    "title": "Start with your timeline, not just the APR",
@@ -1136,12 +1139,13 @@
    "netUsd": 0
   },
   {
-   "id": "tg:LBanknews/21033",
-   "venue": "LBank",
-   "title": "Join LBank and @eCash for the $XEC Power Up Reward Fest",
-   "url": "https://www.lbank.com/event-new/10004108-LBankxXEC?qcode=9it2j&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "id": "gate:103138",
+   "venue": "Gate",
+   "title": "Gate ETF Grid Trading Rewards: Stack First-Trade Rewards & Trade More to Share 20,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103138",
    "why": "small",
-   "netUsd": 7
+   "perUserUsd": 50,
+   "netUsd": 0.2
   },
   {
    "id": "tg:LBanknews/21032",
@@ -1152,13 +1156,29 @@
    "netUsd": 25
   },
   {
+   "id": "gate:103136",
+   "venue": "Gate",
+   "title": "Gate Live Mining Program Bonuses Distribution Announcement (November 23 - November 29)",
+   "url": "https://www.gate.com/announcements/article/103136",
+   "why": "social"
+  },
+  {
    "id": "binance:e6d30217cb274e508ef3aa9a85ad5bc1",
    "venue": "Binance",
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 9214.199999999999,
-   "netUsd": 0.69
+   "perUserUsd": 9313.199999999999,
+   "netUsd": 0.71
+  },
+  {
+   "id": "gate:103134",
+   "venue": "Gate",
+   "title": "New Convert User Airdrop: Sign Up for 20 USDT, Trade to Share 50,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103134",
+   "why": "small",
+   "perUserUsd": 90,
+   "netUsd": 2.7
   },
   {
    "id": "hibt:18630227339151",
@@ -1166,8 +1186,8 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 89.68725,
-   "netUsd": 0.01
+   "perUserUsd": 97.5822,
+   "netUsd": 0.04
   },
   {
    "id": "tg:HotsCoinAnnouncements/2842",
@@ -1186,6 +1206,24 @@
    "why": "raffle"
   },
   {
+   "id": "gate:103130",
+   "venue": "Gate",
+   "title": "PLTR & BE Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
+   "url": "https://www.gate.com/announcements/article/103130",
+   "why": "small",
+   "perUserUsd": 240,
+   "netUsd": 2.5
+  },
+  {
+   "id": "gate:103129",
+   "venue": "Gate",
+   "title": "Lead Trading New User Gift Season 6: Receive 20 USDT Instantly",
+   "url": "https://www.gate.com/announcements/article/103129",
+   "why": "small",
+   "perUserUsd": 500,
+   "netUsd": 2
+  },
+  {
    "id": "xt:64994709495193",
    "venue": "XT.com",
    "title": "Eul · pump · evaa · btw · trump: Trade to Unlock Up to 174 USDT in Rewards",
@@ -1193,6 +1231,13 @@
    "why": "small",
    "perUserUsd": 174,
    "netUsd": -0.12
+  },
+  {
+   "id": "gate:103124",
+   "venue": "Gate",
+   "title": "Futures Welcome-Back Lucky Try: Scratch Cards to Win, Rewards Automatically Credited",
+   "url": "https://www.gate.com/announcements/article/103124",
+   "why": "raffle"
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15961",
@@ -1359,15 +1404,6 @@
    "netUsd": 9
   },
   {
-   "id": "gate:103106",
-   "venue": "Gate",
-   "title": "FIGHT & WLFI Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
-   "url": "https://www.gate.com/announcements/article/103106",
-   "why": "small",
-   "perUserUsd": 240,
-   "netUsd": 2.5
-  },
-  {
    "id": "bitget:12560603902072",
    "venue": "Bitget",
    "title": "Onchain trending coin trading challenge round 1—trade to share 10,000 USDT",
@@ -1391,8 +1427,8 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2323.125,
-   "netUsd": 0.43
+   "perUserUsd": 2407.5,
+   "netUsd": 0.46
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1416,7 +1452,7 @@
    "title": "Bitget PoolX is listing Raydium (RAY) : Lock BGSOL to get 23,000 RAY airdrop",
    "url": "https://www.bitget.com/support/articles/12560603900884",
    "why": "small",
-   "netUsd": 0.61
+   "netUsd": 0.63
   },
   {
    "id": "tg:Kucoin_News/37387",
@@ -1466,15 +1502,6 @@
    "url": "https://www.toobit.com/activities/c/Predictionmarket6",
    "why": "small",
    "netUsd": 9.38
-  },
-  {
-   "id": "gate:103086",
-   "venue": "Gate",
-   "title": "Become a Lead Trader and Earn Up to 530 USDT",
-   "url": "https://www.gate.com/announcements/article/103086",
-   "why": "small",
-   "perUserUsd": 530,
-   "netUsd": 1.2
   },
   {
    "id": "tg:LBanknews/21003",
@@ -1579,7 +1606,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5250.1,
+   "perUserUsd": 5295.32,
    "netUsd": 100
   },
   {
@@ -1687,7 +1714,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.119,
+   "perUserUsd": 5.1739999999999995,
    "netUsd": 0.02
   },
   {
@@ -1757,8 +1784,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 780.7443748,
-   "netUsd": -0.11
+   "perUserUsd": 797.7170786,
+   "netUsd": -0.1
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1766,7 +1793,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.5
+   "netUsd": 3.53
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2220,6 +2247,14 @@
    "why": "small",
    "perUserUsd": 27,
    "netUsd": 4.37
+  },
+  {
+   "id": "tg:LBanknews/21033",
+   "venue": "LBank",
+   "title": "Join LBank and @eCash for the $XEC Power Up Reward Fest",
+   "url": "https://www.lbank.com/event-new/10004108-LBankxXEC?qcode=9it2j&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "small",
+   "netUsd": 7
   },
   {
    "id": "tg:Bitget_Announcements/18600",
