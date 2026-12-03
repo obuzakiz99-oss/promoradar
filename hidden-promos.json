@@ -1,5 +1,5 @@
 {
- "at": 1796269338766,
+ "at": 1796270931434,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -416,6 +416,13 @@
    "url": "https://www.btse.com/en/events/fiesta_r2?utm_source=telegram&utm_medium=2&utm_campaign=00007471803",
    "why": "ended",
    "of": "2026-11-24T23:59"
+  },
+  {
+   "id": "tg:MEXCofficialNews/38851",
+   "venue": "MEXC",
+   "title": "How your Futures Earn APR stacks — 5% base APR: futures balance of 100+ USDT, no position needed",
+   "url": "https://t.me/MEXCofficialNews/38851",
+   "why": "news"
   },
   {
    "id": "zoomex:64612993255577",
@@ -845,14 +852,6 @@
    "why": "news"
   },
   {
-   "id": "tg:OKXAnnouncements/7430",
-   "venue": "OKX",
-   "title": "Trade tokenized market spotlight stocks on our DEX for a chance to get a share of 180K USDG in rewards",
-   "url": "https://web3.okx.com/ul/3mkWxk?channelid=ACE505900",
-   "why": "ended",
-   "of": "2026-11-27T11:00"
-  },
-  {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
    "venue": "Binance",
    "title": "Binance Pay: Spend, Deposit, and Share Up to $140,000 Worth of Rewards This Black Friday!",
@@ -1087,6 +1086,14 @@
    "why": "region"
   },
   {
+   "id": "tg:coinwofficialchannel/8183",
+   "venue": "CoinW",
+   "title": "Join now and grab your exclusive community bonus",
+   "url": "https://www.coinw.com/event/futures-protection-program?utm_source=MKT&utm_medium=GroupMember&utm_campaign=futuresprotection&utm_id=001",
+   "why": "small",
+   "perUserUsd": 20
+  },
+  {
    "id": "gate:103117",
    "venue": "Gate",
    "title": "Cash-In Thursday: Invite Friends to Win Up to $2,000 in XRP Plus Up to 500 USDT in Cash",
@@ -1203,21 +1210,12 @@
    "netUsd": -0.83
   },
   {
-   "id": "gate:103111",
-   "venue": "Gate",
-   "title": "Zero-Cost Copy Trading Episode 12: Receive 20 USDT and Share 100,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103111",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 1
-  },
-  {
    "id": "binance:2e7517b6f18b4f719142a9618e20c1b6",
    "venue": "Binance",
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2302,
+   "perUserUsd": 2290,
    "netUsd": 0.17
   },
   {
@@ -1275,15 +1273,6 @@
    "netUsd": 10
   },
   {
-   "id": "gate:103102",
-   "venue": "Gate",
-   "title": "SOXL ETF Trading Challenge: Trade to Boost Your Points and Win up to 500 USDT",
-   "url": "https://www.gate.com/announcements/article/103102",
-   "why": "small",
-   "perUserUsd": 500,
-   "netUsd": 1.08
-  },
-  {
    "id": "xt:64946072345625",
    "venue": "XT.com",
    "title": "XT Loan Carnival — Unlock Exclusive Interest Discounts!",
@@ -1307,7 +1296,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2497.5,
+   "perUserUsd": 2503.5,
    "netUsd": 0.5
   },
   {
@@ -1494,7 +1483,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5940.16,
+   "perUserUsd": 5939.290000000001,
    "netUsd": 100
   },
   {
@@ -1619,7 +1608,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.627000000000001,
+   "perUserUsd": 5.631,
    "netUsd": 0.03
   },
   {
@@ -1705,8 +1694,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 838.8088878000001,
-   "netUsd": -0.08
+   "perUserUsd": 874.0942457000001,
+   "netUsd": -0.06
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -2611,7 +2600,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 25.01,
+   "perUserUsd": 25.1,
    "netUsd": -0.5
   }
  ]
