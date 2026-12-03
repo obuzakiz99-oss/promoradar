@@ -1,5 +1,5 @@
 {
- "at": 1796278434102,
+ "at": 1796278749308,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -1122,7 +1122,7 @@
    "title": "Trenches Surprise Scratch Card: Guaranteed Win, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103119",
    "why": "raffle",
-   "perUserUsd": 98.45809999999999,
+   "perUserUsd": 98.17229999999999,
    "netUsd": 2.83
   },
   {
@@ -1271,8 +1271,8 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2248,
-   "netUsd": 0.16
+   "perUserUsd": 2228,
+   "netUsd": 0.15
   },
   {
    "id": "gate:103109",
@@ -1343,8 +1343,8 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2365.875,
-   "netUsd": 0.45
+   "perUserUsd": 2358.375,
+   "netUsd": 0.44
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1522,7 +1522,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5662.59,
+   "perUserUsd": 5637.150000000001,
    "netUsd": 100
   },
   {
@@ -1647,7 +1647,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.407000000000001,
+   "perUserUsd": 5.399,
    "netUsd": 0.03
   },
   {
@@ -1733,7 +1733,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.78
+   "netUsd": 3.76
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2631,7 +2631,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 25.02,
+   "perUserUsd": 25.25,
    "netUsd": -0.5
   }
  ]
