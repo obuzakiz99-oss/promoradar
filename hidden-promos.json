@@ -1,5 +1,5 @@
 {
- "at": 1796280551922,
+ "at": 1796282337376,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -846,13 +846,6 @@
    "of": "2026-11-27T23:59"
   },
   {
-   "id": "tg:Bitget_Announcements/18451",
-   "venue": "Bitget",
-   "title": "With Bitget Super Earn Festival, you can earn interest on your holdings while staying flexible!",
-   "url": "https://www.bitget.com/campaigns/super-earn-season",
-   "why": "news"
-  },
-  {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
    "venue": "Binance",
    "title": "Binance Pay: Spend, Deposit, and Share Up to $140,000 Worth of Rewards This Black Friday!",
@@ -1087,6 +1080,13 @@
    "why": "region"
   },
   {
+   "id": "gate:103123",
+   "venue": "Gate",
+   "title": "Flash Storage Futures Lucky Draw: Trade Three Leading Memory Stocks, Win Tokens & Vouchers Guarantee..",
+   "url": "https://www.gate.com/announcements/article/103123",
+   "why": "raffle"
+  },
+  {
    "id": "tg:HTXGlobalAnnouncementChannel/15960",
    "venue": "HTX",
    "title": "Share the rewards with friends",
@@ -1116,7 +1116,7 @@
    "title": "Trenches Surprise Scratch Card: Guaranteed Win, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103119",
    "why": "raffle",
-   "perUserUsd": 99.7442,
+   "perUserUsd": 99.6013,
    "netUsd": 2.83
   },
   {
@@ -1265,17 +1265,8 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2226,
+   "perUserUsd": 2230,
    "netUsd": 0.15
-  },
-  {
-   "id": "gate:103109",
-   "venue": "Gate",
-   "title": "Convert Rewards Round 5: 150,000 USDx in Rewards and Up to 237 USDT",
-   "url": "https://www.gate.com/announcements/article/103109",
-   "why": "small",
-   "perUserUsd": 237,
-   "netUsd": 4
   },
   {
    "id": "tg:coinstore_global/10429",
@@ -1285,15 +1276,6 @@
    "why": "small",
    "perUserUsd": 15000,
    "netUsd": 9
-  },
-  {
-   "id": "gate:103107",
-   "venue": "Gate",
-   "title": "TradFi Global Asset Carnival Week: Trade Popular Assets and Share 5,000 USDT in Rewards",
-   "url": "https://www.gate.com/announcements/article/103107",
-   "why": "small",
-   "perUserUsd": 110,
-   "netUsd": -0.41
   },
   {
    "id": "bitget:12560603902072",
@@ -1328,7 +1310,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2382,
+   "perUserUsd": 2367,
    "netUsd": 0.45
   },
   {
@@ -1353,7 +1335,7 @@
    "title": "Bitget PoolX is listing Raydium (RAY) : Lock BGSOL to get 23,000 RAY airdrop",
    "url": "https://www.bitget.com/support/articles/12560603900884",
    "why": "small",
-   "netUsd": 0.61
+   "netUsd": 0.6
   },
   {
    "id": "tg:Kucoin_News/37387",
@@ -1507,7 +1489,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5703.1900000000005,
+   "perUserUsd": 5647.34,
    "netUsd": 100
   },
   {
@@ -1632,7 +1614,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.441000000000001,
+   "perUserUsd": 5.394,
    "netUsd": 0.03
   },
   {
@@ -1709,8 +1691,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 833.4490866,
-   "netUsd": -0.08
+   "perUserUsd": 822.2828341000001,
+   "netUsd": -0.09
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1718,7 +1700,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.8
+   "netUsd": 3.76
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2616,7 +2598,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 25.755,
+   "perUserUsd": 25.505,
    "netUsd": -0.5
   }
  ]
