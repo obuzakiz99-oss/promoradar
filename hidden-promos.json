@@ -1,5 +1,5 @@
 {
- "at": 1796270931434,
+ "at": 1796271194879,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -1099,8 +1099,8 @@
    "title": "Cash-In Thursday: Invite Friends to Win Up to $2,000 in XRP Plus Up to 500 USDT in Cash",
    "url": "https://www.gate.com/announcements/article/103117",
    "why": "small",
-   "perUserUsd": 10,
-   "netUsd": 0.4
+   "perUserUsd": 500,
+   "netUsd": -0.17
   },
   {
    "id": "biconomy:64969060371097",
@@ -1296,7 +1296,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2503.5,
+   "perUserUsd": 2498.25,
    "netUsd": 0.5
   },
   {
@@ -1483,7 +1483,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5939.290000000001,
+   "perUserUsd": 5927.860000000001,
    "netUsd": 100
   },
   {
@@ -1608,7 +1608,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.631,
+   "perUserUsd": 5.621,
    "netUsd": 0.03
   },
   {
@@ -1694,7 +1694,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 874.0942457000001,
+   "perUserUsd": 871.4143451,
    "netUsd": -0.06
   },
   {
@@ -1703,7 +1703,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.96
+   "netUsd": 3.95
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2600,7 +2600,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 25.1,
+   "perUserUsd": 25.3,
    "netUsd": -0.5
   }
  ]
