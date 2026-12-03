@@ -26,9 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const t = getDict(lang);
   // SEO 03.12: the home description was 217 characters (Google cuts at ~155) and the title had no "bonus"
   const HOME = ({
-    uk: ["Бонуси та акції криптобірж сьогодні", "Бонуси, аірдропи, Launchpool і Earn з десятків криптобірж в одному місці: простими словами, скільки реально можна отримати й що для цього зробити."],
+    uk: ["Промоакції криптобірж: бонуси й аірдропи", "Бонуси, аірдропи, Launchpool і Earn з десятків криптобірж в одному місці: простими словами, скільки реально можна отримати й що для цього зробити."],
     en: ["Crypto exchange bonuses and promos today", "Bonuses, airdrops, Launchpools and Earn from dozens of crypto exchanges in one place: in plain words, what you can really get and what to do."],
-    ru: ["Бонусы и акции криптобирж сегодня", "Бонусы, аирдропы, Launchpool и Earn с десятков криптобирж в одном месте: простыми словами, сколько реально можно получить и что для этого сделать."],
+    ru: ["Промоакции криптобирж: бонусы и аирдропы", "Бонусы, аирдропы, Launchpool и Earn с десятков криптобирж в одном месте: простыми словами, сколько реально можно получить и что для этого сделать."],
   } as const)[lang];
   const title = `${HOME[0]} — ${SITE.name}`;
   return {
