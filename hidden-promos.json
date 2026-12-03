@@ -1,5 +1,5 @@
 {
- "at": 1796283271241,
+ "at": 1796284180418,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -696,6 +696,13 @@
    "of": "2026-11-26T10:00"
   },
   {
+   "id": "tg:HotsCoinAnnouncements/2806",
+   "venue": "Hibt",
+   "title": "The Hibt Event Contracts Challenge is live, with a 10,000 USDT futures bonus pool across trading and…",
+   "url": "https://t.me/HotsCoinAnnouncements/2806",
+   "why": "news"
+  },
+  {
    "id": "tg:BingXAnnouncement/5397",
    "venue": "BingX",
    "title": "ANTHROPIC just went public! — Trade ANTUS(ANTHROPIC) on BingX and compete for a share of the 500,000 USDT…",
@@ -836,14 +843,6 @@
    "title": "Read different perspectives, share your own, and join the Anthropic IPO Carnival",
    "url": "https://www.okx.com/campaigns/anthropic-ipo-campaign?channelid=ACE505900",
    "why": "news"
-  },
-  {
-   "id": "tg:HotsCoinAnnouncements/2805",
-   "venue": "Hibt",
-   "title": "The Hibt Event Contracts Challenge is coming!",
-   "url": "https://support.hibt.com/hc/en-us/articles/18401138213903",
-   "why": "ended",
-   "of": "2026-11-27T23:59"
   },
   {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
@@ -1130,7 +1129,7 @@
    "title": "Trenches Surprise Scratch Card: Guaranteed Win, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103119",
    "why": "raffle",
-   "perUserUsd": 98.7439,
+   "perUserUsd": 99.02969999999999,
    "netUsd": 2.83
   },
   {
@@ -1223,6 +1222,15 @@
    "perUserUsd": 1999
   },
   {
+   "id": "tg:HotsCoinAnnouncements/2840",
+   "venue": "Hibt",
+   "title": "The Hibt Event Contracts Trading Competition is LIVE! — Share in a 10,000 USDT prize pool!",
+   "url": "https://support.hibt.com/hc/en-us/articles/18610694666767",
+   "why": "small",
+   "perUserUsd": 1500,
+   "netUsd": 0.4
+  },
+  {
    "id": "bitget:12560603902194",
    "venue": "Bitget",
    "title": "CandyBomb x XAUT: Trade to share 20,000 USDT",
@@ -1279,8 +1287,8 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2216,
-   "netUsd": 0.15
+   "perUserUsd": 2246,
+   "netUsd": 0.16
   },
   {
    "id": "tg:coinstore_global/10429",
@@ -1310,22 +1318,13 @@
    "netUsd": 2
   },
   {
-   "id": "hibt:18610694666767",
-   "venue": "Hibt",
-   "title": "Hibt Event Contracts Trading Competition: Get 2 USDT on Your First Trade & Share 10,000 USDT Prize Pool",
-   "url": "https://support.hibt.com/hc/en-us/articles/18610694666767-Hibt-Event-Contracts-Trading-Competition-Get-2-USDT-on-Your-First-Trade-Share-10-000-USDT-Prize-Pool",
-   "why": "small",
-   "perUserUsd": 1500,
-   "netUsd": 0.35
-  },
-  {
    "id": "biconomy:64941865497753",
    "venue": "Biconomy.com",
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2360.625,
-   "netUsd": 0.44
+   "perUserUsd": 2371.5,
+   "netUsd": 0.45
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1349,7 +1348,7 @@
    "title": "Bitget PoolX is listing Raydium (RAY) : Lock BGSOL to get 23,000 RAY airdrop",
    "url": "https://www.bitget.com/support/articles/12560603900884",
    "why": "small",
-   "netUsd": 0.59
+   "netUsd": 0.6
   },
   {
    "id": "tg:Kucoin_News/37387",
@@ -1503,7 +1502,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5624.27,
+   "perUserUsd": 5635.780000000001,
    "netUsd": 100
   },
   {
@@ -1514,14 +1513,6 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 0.18
-  },
-  {
-   "id": "hotcoin:reward-wall-street-earnings-season",
-   "venue": "Hotcoin",
-   "title": "Trade TradFi & Earn Up to 1,060 USDT!]",
-   "url": "https://www.hotcoin.com/en_US/announcement/reward-wall-street-earnings-season/",
-   "why": "news",
-   "perUserUsd": 1060
   },
   {
    "id": "binance:99195de7c4424c39a2629b245aac6c07",
@@ -1628,7 +1619,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.367000000000001,
+   "perUserUsd": 5.372000000000001,
    "netUsd": 0.03
   },
   {
@@ -1705,7 +1696,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 820.9428838,
+   "perUserUsd": 816.9230329000001,
    "netUsd": -0.09
   },
   {
@@ -1714,7 +1705,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.75
+   "netUsd": 3.76
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2251,6 +2242,15 @@
    "of": "tg:coinstore_global/10432 (url)"
   },
   {
+   "id": "hibt:18610694666767",
+   "venue": "Hibt",
+   "title": "Hibt Event Contracts Trading Competition: Get 2 USDT on Your First Trade & Share 10,000 USDT Prize Pool",
+   "url": "https://support.hibt.com/hc/en-us/articles/18610694666767-Hibt-Event-Contracts-Trading-Competition-Get-2-USDT-on-Your-First-Trade-Share-10-000-USDT-Prize-Pool",
+   "why": "small",
+   "perUserUsd": 1500,
+   "netUsd": 0.35
+  },
+  {
    "id": "tg:coinwofficialchannel/8179",
    "venue": "CoinW",
    "title": "Community partners: earn up to 20,000 CWL in additional rewards!",
@@ -2612,7 +2612,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 24.47,
+   "perUserUsd": 24.445,
    "netUsd": -0.51
   }
  ]
