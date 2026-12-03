@@ -1,5 +1,5 @@
 {
- "at": 1796310414901,
+ "at": 1796310711814,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/apac-trading-challenge-vip-concert-tickets-10000-usdg",
@@ -1052,9 +1052,9 @@
    "venue": "KuCoin",
    "title": "The holiday decorations aren’t finished yet, and neither are the rewards!",
    "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "small",
+   "why": "raffle",
    "perUserUsd": 100,
-   "netUsd": -5.93
+   "netUsd": -5.67
   },
   {
    "id": "tg:Kucoin_News/37415",
@@ -1178,8 +1178,8 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 94.12140000000001,
-   "netUsd": 0.03
+   "perUserUsd": 99.68854999999999,
+   "netUsd": 0.05
   },
   {
    "id": "tg:HotsCoinAnnouncements/2842",
@@ -1419,7 +1419,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2378.25,
+   "perUserUsd": 2380.5,
    "netUsd": 0.45
   },
   {
@@ -1444,7 +1444,7 @@
    "title": "Bitget PoolX is listing Raydium (RAY) : Lock BGSOL to get 23,000 RAY airdrop",
    "url": "https://www.bitget.com/support/articles/12560603900884",
    "why": "small",
-   "netUsd": 0.63
+   "netUsd": 0.62
   },
   {
    "id": "tg:Kucoin_News/37387",
@@ -1598,7 +1598,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5280.34,
+   "perUserUsd": 5275.880000000001,
    "netUsd": 100
   },
   {
@@ -1767,7 +1767,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 794.5905279000001,
+   "perUserUsd": 792.8039275,
    "netUsd": -0.1
   },
   {
