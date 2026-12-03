@@ -1,5 +1,5 @@
 {
- "at": 1796286001368,
+ "at": 1796287835451,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -855,13 +855,6 @@
    "of": "2026-11-26T10:00"
   },
   {
-   "id": "tg:MEXCofficialNews/38840",
-   "venue": "MEXC",
-   "title": "Futures Earn APR Booster: +150%",
-   "url": "https://t.me/MEXCofficialNews/38840",
-   "why": "news"
-  },
-  {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
    "venue": "Binance",
    "title": "Binance Pay: Spend, Deposit, and Share Up to $140,000 Worth of Rewards This Black Friday!",
@@ -1104,6 +1097,15 @@
    "why": "region"
   },
   {
+   "id": "tg:HotsCoinAnnouncements/2842",
+   "venue": "Hibt",
+   "title": "Earn 3 USDT Profit Boost Voucher + 200 CLAUDIA",
+   "url": "https://support.hibt.com/hc/en-us/articles/18613929902351",
+   "why": "small",
+   "perUserUsd": 3,
+   "netUsd": 0.9
+  },
+  {
    "id": "kucoin:363539",
    "venue": "KuCoin",
    "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
@@ -1179,7 +1181,7 @@
    "title": "Trenches Surprise Scratch Card: Guaranteed Win, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103119",
    "why": "raffle",
-   "perUserUsd": 99.7442,
+   "perUserUsd": 99.4584,
    "netUsd": 2.83
   },
   {
@@ -1328,8 +1330,8 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2194,
-   "netUsd": 0.14
+   "perUserUsd": 2172,
+   "netUsd": 0.13
   },
   {
    "id": "tg:coinstore_global/10429",
@@ -1364,7 +1366,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2391,
+   "perUserUsd": 2392.5,
    "netUsd": 0.46
   },
   {
@@ -1543,7 +1545,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5644.490000000001,
+   "perUserUsd": 5605.400000000001,
    "netUsd": 100
   },
   {
@@ -1660,8 +1662,8 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.382000000000001,
-   "netUsd": 0.03
+   "perUserUsd": 5.352,
+   "netUsd": 0.02
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15924",
@@ -1730,8 +1732,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 813.7964822,
-   "netUsd": -0.09
+   "perUserUsd": 778.5111243000001,
+   "netUsd": -0.11
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1739,7 +1741,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.76
+   "netUsd": 3.74
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2241,14 +2243,6 @@
    "url": "https://www.toobit.com/en-US/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
    "why": "duplicate",
    "of": "tg:Toobit_announcements/6274 (bigpool)"
-  },
-  {
-   "id": "toobit:1006229",
-   "venue": "Toobit",
-   "title": "Turn friends into traders and earn up to 300 USDT (2026-12)",
-   "url": "https://www.toobit.com/en-US/announcement/detail/turn-friends-into-traders-and-earn-up-to-300-usdt-2026-12",
-   "why": "duplicate",
-   "of": "tg:Toobit_announcements/6272 (url)"
   },
   {
    "id": "tg:coinstore_global/10428",
