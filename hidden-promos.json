@@ -1,5 +1,5 @@
 {
- "at": 1796269058055,
+ "at": 1796269338766,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -416,6 +416,13 @@
    "url": "https://www.btse.com/en/events/fiesta_r2?utm_source=telegram&utm_medium=2&utm_campaign=00007471803",
    "why": "ended",
    "of": "2026-11-24T23:59"
+  },
+  {
+   "id": "zoomex:64612993255577",
+   "venue": "Zoomex",
+   "title": "Prediction Market Loss-Protection Voucher Rules",
+   "url": "https://zoomex.zendesk.com/hc/en-us/articles/64612993255577-Prediction-Market-Loss-Protection-Voucher-Rules",
+   "why": "news"
   },
   {
    "id": "tg:ourbitofficial/4246",
@@ -1080,6 +1087,15 @@
    "why": "region"
   },
   {
+   "id": "gate:103117",
+   "venue": "Gate",
+   "title": "Cash-In Thursday: Invite Friends to Win Up to $2,000 in XRP Plus Up to 500 USDT in Cash",
+   "url": "https://www.gate.com/announcements/article/103117",
+   "why": "small",
+   "perUserUsd": 10,
+   "netUsd": 0.4
+  },
+  {
    "id": "biconomy:64969060371097",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Simple Earn Subscription Agreement",
@@ -1201,7 +1217,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2312,
+   "perUserUsd": 2302,
    "netUsd": 0.17
   },
   {
@@ -1291,7 +1307,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2492.625,
+   "perUserUsd": 2497.5,
    "netUsd": 0.5
   },
   {
@@ -1478,7 +1494,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5936.330000000001,
+   "perUserUsd": 5940.16,
    "netUsd": 100
   },
   {
@@ -1603,7 +1619,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.62,
+   "perUserUsd": 5.627000000000001,
    "netUsd": 0.03
   },
   {
@@ -1689,7 +1705,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 841.9354385,
+   "perUserUsd": 838.8088878000001,
    "netUsd": -0.08
   },
   {
@@ -2012,13 +2028,6 @@
    "netUsd": 0.02
   },
   {
-   "id": "zoomex:64612993255577",
-   "venue": "Zoomex",
-   "title": "Prediction Market Loss-Protection Voucher Rules",
-   "url": "https://zoomex.zendesk.com/hc/en-us/articles/64612993255577-Prediction-Market-Loss-Protection-Voucher-Rules",
-   "why": "news"
-  },
-  {
    "id": "tg:coinstore_global/10397",
    "venue": "Coinstore",
    "title": "PIXA Lucky Spin Campaign is Kicking Off",
@@ -2240,6 +2249,14 @@
    "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
    "why": "duplicate",
    "of": "tg:coinstore_global/10432 (url)"
+  },
+  {
+   "id": "tg:coinwofficialchannel/8179",
+   "venue": "CoinW",
+   "title": "Community partners: earn up to 20,000 CWL in additional rewards!",
+   "url": "https://www.coinw.com/module/cwl-mining-season?preview=true&utm_source=community&utm_campaign=cwl&utm_content=announcement&utm_term=warmup",
+   "why": "duplicate",
+   "of": "tg:coinwofficialchannel/8181 (url)"
   },
   {
    "id": "tg:Kucoin_News/37378",
