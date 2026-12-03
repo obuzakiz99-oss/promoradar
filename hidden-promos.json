@@ -1,5 +1,5 @@
 {
- "at": 1796284180418,
+ "at": 1796285113027,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -21,6 +21,14 @@
    "title": "Our 8th anniversary campaign is coming!",
    "url": "https://t.me/Bybit_Announcements/10220",
    "why": "teaser"
+  },
+  {
+   "id": "tg:Bitrue_official/11327",
+   "venue": "Bitrue",
+   "title": "Black Friday Special! — Win AirPods Max & $60K in Rewards",
+   "url": "https://www.bitrue.com/zh-hant/black-friday-spot-futures?cn=399990",
+   "why": "ended",
+   "of": "2026-12-03T08:00"
   },
   {
    "id": "tg:Bitget_Announcements/18543",
@@ -624,6 +632,14 @@
    "why": "region"
   },
   {
+   "id": "tg:Bitrue_official/11274",
+   "venue": "Bitrue",
+   "title": "Black Friday: First Trade Covered — $60,000 in Rewards!",
+   "url": "https://www.bitrue.com/crypto-trading/spot261001?cn=666604",
+   "why": "ended",
+   "of": "2026-12-03T08:00"
+  },
+  {
    "id": "tg:HTXGlobalAnnouncementChannel/15875",
    "venue": "HTX",
    "title": "Free NVDA airdrop for eligible new users",
@@ -838,13 +854,6 @@
    "why": "news"
   },
   {
-   "id": "tg:OKXAnnouncements/7431",
-   "venue": "OKX",
-   "title": "Read different perspectives, share your own, and join the Anthropic IPO Carnival",
-   "url": "https://www.okx.com/campaigns/anthropic-ipo-campaign?channelid=ACE505900",
-   "why": "news"
-  },
-  {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
    "venue": "Binance",
    "title": "Binance Pay: Spend, Deposit, and Share Up to $140,000 Worth of Rewards This Black Friday!",
@@ -881,6 +890,14 @@
    "url": "https://www.binance.com/en/support/announcement/detail/81e5668f2453429593002ad515a06b4c",
    "why": "ended",
    "of": "2026-11-18T14:00"
+  },
+  {
+   "id": "kucoin:357101",
+   "venue": "KuCoin",
+   "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
+   "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
+   "why": "ended",
+   "of": "2026-12-03T08:00"
   },
   {
    "id": "binance:fb40667e3c714d7f8aa2f1bac2b82aa9",
@@ -1079,6 +1096,24 @@
    "why": "region"
   },
   {
+   "id": "gate:103130",
+   "venue": "Gate",
+   "title": "PLTR & BE Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
+   "url": "https://www.gate.com/announcements/article/103130",
+   "why": "small",
+   "perUserUsd": 240,
+   "netUsd": 2.5
+  },
+  {
+   "id": "gate:103129",
+   "venue": "Gate",
+   "title": "Lead Trading New User Gift Season 6: Receive 20 USDT Instantly",
+   "url": "https://www.gate.com/announcements/article/103129",
+   "why": "small",
+   "perUserUsd": 500,
+   "netUsd": 2
+  },
+  {
    "id": "gate:103124",
    "venue": "Gate",
    "title": "Futures Welcome-Back Lucky Try: Scratch Cards to Win, Rewards Automatically Credited",
@@ -1129,7 +1164,7 @@
    "title": "Trenches Surprise Scratch Card: Guaranteed Win, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103119",
    "why": "raffle",
-   "perUserUsd": 99.02969999999999,
+   "perUserUsd": 99.4584,
    "netUsd": 2.83
   },
   {
@@ -1222,15 +1257,6 @@
    "perUserUsd": 1999
   },
   {
-   "id": "tg:HotsCoinAnnouncements/2840",
-   "venue": "Hibt",
-   "title": "The Hibt Event Contracts Trading Competition is LIVE! — Share in a 10,000 USDT prize pool!",
-   "url": "https://support.hibt.com/hc/en-us/articles/18610694666767",
-   "why": "small",
-   "perUserUsd": 1500,
-   "netUsd": 0.4
-  },
-  {
    "id": "bitget:12560603902194",
    "venue": "Bitget",
    "title": "CandyBomb x XAUT: Trade to share 20,000 USDT",
@@ -1287,8 +1313,8 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2246,
-   "netUsd": 0.16
+   "perUserUsd": 2234,
+   "netUsd": 0.15
   },
   {
    "id": "tg:coinstore_global/10429",
@@ -1323,7 +1349,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2371.5,
+   "perUserUsd": 2380.5,
    "netUsd": 0.45
   },
   {
@@ -1502,7 +1528,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5635.780000000001,
+   "perUserUsd": 5629.950000000001,
    "netUsd": 100
   },
   {
@@ -1619,7 +1645,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.372000000000001,
+   "perUserUsd": 5.37,
    "netUsd": 0.03
   },
   {
@@ -1696,7 +1722,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 816.9230329000001,
+   "perUserUsd": 817.369683,
    "netUsd": -0.09
   },
   {
@@ -1705,7 +1731,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.76
+   "netUsd": 3.75
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2043,14 +2069,6 @@
    "netUsd": 3.33
   },
   {
-   "id": "tg:Bitrue_official/11274",
-   "venue": "Bitrue",
-   "title": "Black Friday: First Trade Covered — $60,000 in Rewards!",
-   "url": "https://www.bitrue.com/crypto-trading/spot261001?cn=666604",
-   "why": "small",
-   "netUsd": 5.9
-  },
-  {
    "id": "bydfi:17827791534773",
    "venue": "BYDFi",
    "title": "BYDFi Black Friday Carnival: Win Prizes from a 200,000 USDT Pool!",
@@ -2246,9 +2264,8 @@
    "venue": "Hibt",
    "title": "Hibt Event Contracts Trading Competition: Get 2 USDT on Your First Trade & Share 10,000 USDT Prize Pool",
    "url": "https://support.hibt.com/hc/en-us/articles/18610694666767-Hibt-Event-Contracts-Trading-Competition-Get-2-USDT-on-Your-First-Trade-Share-10-000-USDT-Prize-Pool",
-   "why": "small",
-   "perUserUsd": 1500,
-   "netUsd": 0.35
+   "why": "duplicate",
+   "of": "tg:HotsCoinAnnouncements/2840 (competition)"
   },
   {
    "id": "tg:coinwofficialchannel/8179",
@@ -2257,14 +2274,6 @@
    "url": "https://www.coinw.com/module/cwl-mining-season?preview=true&utm_source=community&utm_campaign=cwl&utm_content=announcement&utm_term=warmup",
    "why": "duplicate",
    "of": "tg:coinwofficialchannel/8181 (url)"
-  },
-  {
-   "id": "tg:Bitrue_official/11327",
-   "venue": "Bitrue",
-   "title": "Black Friday Special! — Win AirPods Max & $60K in Rewards",
-   "url": "https://www.bitrue.com/zh-hant/black-friday-spot-futures?cn=399990",
-   "why": "raffle",
-   "netUsd": 30
   },
   {
    "id": "tg:Kucoin_News/37378",
@@ -2605,15 +2614,6 @@
    "url": "https://www.ourbit.com/activity/staking",
    "why": "duplicate",
    "of": "tg:ourbitofficial/4295 (url)"
-  },
-  {
-   "id": "kucoin:357101",
-   "venue": "KuCoin",
-   "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
-   "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
-   "why": "small",
-   "perUserUsd": 24.445,
-   "netUsd": -0.51
   }
  ]
 }
