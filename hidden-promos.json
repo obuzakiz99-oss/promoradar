@@ -1,5 +1,5 @@
 {
- "at": 1796287835451,
+ "at": 1796288146922,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -1366,7 +1366,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2392.5,
+   "perUserUsd": 2389.5,
    "netUsd": 0.46
   },
   {
@@ -1545,7 +1545,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5605.400000000001,
+   "perUserUsd": 5606.66,
    "netUsd": 100
   },
   {
@@ -1662,7 +1662,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.352,
+   "perUserUsd": 5.354,
    "netUsd": 0.02
   },
   {
@@ -1732,7 +1732,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 778.5111243000001,
+   "perUserUsd": 782.5309752000001,
    "netUsd": -0.11
   },
   {
@@ -2243,6 +2243,14 @@
    "url": "https://www.toobit.com/en-US/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
    "why": "duplicate",
    "of": "tg:Toobit_announcements/6274 (bigpool)"
+  },
+  {
+   "id": "toobit:1006229",
+   "venue": "Toobit",
+   "title": "Turn friends into traders and earn up to 300 USDT (2026-12)",
+   "url": "https://www.toobit.com/en-US/announcement/detail/turn-friends-into-traders-and-earn-up-to-300-usdt-2026-12",
+   "why": "duplicate",
+   "of": "tg:Toobit_announcements/6272 (url)"
   },
   {
    "id": "tg:coinstore_global/10428",
