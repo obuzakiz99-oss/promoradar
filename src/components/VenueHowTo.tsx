@@ -1,3 +1,4 @@
+import { EXCHANGE_ARTICLES } from "@/lib/articles-exchanges";
 import { ldJson } from "@/lib/ldjson";
 import type { Locale } from "@/lib/i18n";
 
@@ -86,6 +87,9 @@ export function VenueHowTo({ lang, name, live, liveNew, id, easy = 1 }: { lang: 
         </div>
       )}
       <h2 className="font-display text-2xl font-semibold tracking-tight">{T.h(name)}</h2>
+      {EXCHANGE_ARTICLES[lang].filter((a) => a.cta[0] === `/v/${id}`).map((a) => (
+        <a key={a.id} href={`/${lang}/learn/a/${a.id}/`} className="mt-3 inline-flex min-h-11 items-center font-bold text-lime hover:underline">{a.title} →</a>
+      ))}
       <ol className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
         {T.steps(name).map(([h, b], i) => (
           <li key={h} className="card flex gap-3 p-5 hover:transform-none">

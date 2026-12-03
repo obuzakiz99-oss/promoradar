@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n";
+import { EXCHANGE_ARTICLES } from "./articles-exchanges";
 
 /**
  * Search-intent articles (owner 27.11: "сторінки-статті під пошукові запити"). Plain explanations for beginners, each
@@ -535,5 +536,7 @@ const ru: Article[] = [
   },
 ];
 
-export const ARTICLES: Record<Locale, Article[]> = { uk, en, ru };
-export const ARTICLE_IDS = uk.map((a) => a.id);
+export const ARTICLES: Record<Locale, Article[]> = { uk: [...uk, ...EXCHANGE_ARTICLES.uk], en: [...en, ...EXCHANGE_ARTICLES.en], ru: [...ru, ...EXCHANGE_ARTICLES.ru] };
+export const ARTICLE_IDS = ARTICLES.uk.map((a) => a.id);
+/** When the text was written (sitemap lastmod and Article dates). */
+export const articleDate = (id: string) => (EXCHANGE_ARTICLES.uk.some((a) => a.id === id) ? "2026-12-03T00:00:00Z" : "2026-11-27T00:00:00Z");

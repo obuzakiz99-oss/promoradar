@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDict, isLocale } from "@/lib/i18n";
 import { LEARN } from "@/lib/i18n-learn";
-import { ARTICLES, ARTICLE_IDS } from "@/lib/articles";
+import { ARTICLES, ARTICLE_IDS, articleDate } from "@/lib/articles";
 import { ldJson } from "@/lib/ldjson";
 import { SITE } from "@/config/site";
 import { Footer } from "@/components/Sections";
@@ -41,7 +41,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([
           { "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.sub, inLanguage: lang, url, mainEntityOfPage: url,
             // audit 28.11: Article had no dates/image/author — Search Console flags it as incomplete; date = sitemap lastmod for articles
-            datePublished: "2026-11-27T00:00:00Z", dateModified: "2026-11-27T00:00:00Z", image: `https://${SITE.domain}/og-home.png`,
+            datePublished: articleDate(id), dateModified: articleDate(id), image: `https://${SITE.domain}/og-home.png`,
             author: { "@type": "Organization", name: SITE.name, url: `https://${SITE.domain}/` },
             publisher: { "@type": "Organization", name: SITE.name, url: `https://${SITE.domain}/` } },
           { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
