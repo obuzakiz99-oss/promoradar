@@ -1,5 +1,5 @@
 {
- "at": 1796295157827,
+ "at": 1796296006900,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -1042,13 +1042,6 @@
    "of": "2026-11-07T16:00"
   },
   {
-   "id": "bitget:12560603899645",
-   "venue": "Bitget",
-   "title": "IPO Prime exclusive Earn benefit is now live: up to 10% APR for 15 days on USDT and USDGO",
-   "url": "https://www.bitget.com/support/articles/12560603899645",
-   "why": "news"
-  },
-  {
    "id": "kucoin:351781",
    "venue": "KuCoin",
    "title": "Kor Protocol (KOR) Listing Campaign — 1,800,000 KOR Giveaway",
@@ -1069,6 +1062,21 @@
    "title": "MENA Demo Arena: Test Strategies, Earn Rewards",
    "url": "https://announcements.bybit.com/en-US/article/mena-demo-arena-test-strategies-earn-rewards--art30d7f5cf1993/",
    "why": "region"
+  },
+  {
+   "id": "tg:Kucoin_News/37412",
+   "venue": "KuCoin",
+   "title": "Trade over 300 USDT in Futures to qualify for a chance to win",
+   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
+   "why": "raffle",
+   "netUsd": -6.5
+  },
+  {
+   "id": "tg:Toobit_announcements/6294",
+   "venue": "Toobit",
+   "title": "Share your crypto wish for 2027 and stand a chance to win a share of 1,000 USDT in bonus vouchers!",
+   "url": "https://t.me/Toobit_announcements/6294",
+   "why": "social"
   },
   {
    "id": "tg:Kucoin_News/37409",
@@ -1117,7 +1125,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 9250.199999999999,
+   "perUserUsd": 9223.199999999999,
    "netUsd": 0.7
   },
   {
@@ -1135,16 +1143,8 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 92.21589999999999,
-   "netUsd": 0.02
-  },
-  {
-   "id": "biconomy:64996443014553",
-   "venue": "Biconomy.com",
-   "title": "FIGHT Futures Carnival · Trade & Win Up to 2,130 USDT!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64996443014553--FIGHT-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
-   "why": "small",
-   "netUsd": -0.11
+   "perUserUsd": 89.62544999999999,
+   "netUsd": 0.01
   },
   {
    "id": "tg:HotsCoinAnnouncements/2842",
@@ -1384,8 +1384,8 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2315.25,
-   "netUsd": 0.43
+   "perUserUsd": 2299.875,
+   "netUsd": 0.42
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1563,17 +1563,8 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5315.66,
+   "perUserUsd": 5303.3,
    "netUsd": 100
-  },
-  {
-   "id": "tg:Kucoin_News/37375",
-   "venue": "KuCoin",
-   "title": "Trade Friday is on! — Complete over 300 USDT in Futures trading volume for a chance to share 20,000 USDT in…",
-   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.18
   },
   {
    "id": "binance:99195de7c4424c39a2629b245aac6c07",
@@ -1680,7 +1671,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.139,
+   "perUserUsd": 5.124,
    "netUsd": 0.02
   },
   {
@@ -1750,7 +1741,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 770.4714225000001,
+   "perUserUsd": 774.9379235000001,
    "netUsd": -0.11
   },
   {
@@ -2327,6 +2318,15 @@
    "why": "small",
    "perUserUsd": 3550,
    "netUsd": 0.3
+  },
+  {
+   "id": "tg:Kucoin_News/37375",
+   "venue": "KuCoin",
+   "title": "Trade Friday is on! — Complete over 300 USDT in Futures trading volume for a chance to share 20,000 USDT in…",
+   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 0.18
   },
   {
    "id": "tg:coinwofficialchannel/8178",
