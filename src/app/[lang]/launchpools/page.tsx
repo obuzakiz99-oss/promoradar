@@ -1,3 +1,4 @@
+import { SeoFaq } from "@/components/SeoFaq";
 import { alt, withOg } from "@/lib/seo";
 import { plural, dec, compactNum } from "@/lib/format";
 import type { Metadata } from "next";
@@ -270,6 +271,7 @@ export default async function Launchpools({ params }: { params: Params }) {
             ))}
           </div>
         </section>
+        <SeoFaq lang={lang} id="launchpools" />
       </main>
       <Footer t={t} fetchedAt={fetchedAt} lang={lang} />
       <SiteTour lang={lang} {...tourOf(LAUNCHPOOLS_TOUR, lang)} />

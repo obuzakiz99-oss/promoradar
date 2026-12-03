@@ -17,6 +17,7 @@ const TX: Record<Locale, { h: (v: string) => string; steps: (v: string) => Array
     ],
     faqH: "Часті питання",
     faq: (v, n, nNew) => [
+      [`Чи потрібен промокод ${v}?`, `Залежить від акції: деякі бонуси ${v} дають лише за посиланням або кодом з оголошення, інші без нього. Перевірте умови до реєстрації, бо після неї код зазвичай уже не додати.`],
       [`Які зараз є бонуси на ${v}?`, n ? `Активних акцій ${v} зараз: ${n}${nNew ? ` (для нових користувачів: ${nNew})` : ""}. Список вище оновлюється кожні 30 хвилин.` : `Зараз активних акцій ${v} немає. Нові з'являються на цій сторінці автоматично.`],
       [`Чи можна вивести бонус ${v}?`, "Лише якщо він нараховується в монетах (наприклад, USDT). Купони, ваучери на ф'ючерси й пробні кошти (trial fund) вивести не можна — тільки прибуток, зароблений з їхньою допомогою."],
       [`Чи потрібна верифікація на ${v}, щоб отримати бонус?`, "Так, майже завжди. Деякі акції також недоступні для окремих країн — це вказано в умовах."],
@@ -34,6 +35,7 @@ const TX: Record<Locale, { h: (v: string) => string; steps: (v: string) => Array
     ],
     faqH: "FAQ",
     faq: (v, n, nNew) => [
+      [`Do I need a ${v} promo code or referral code?`, `It depends on the promo: some ${v} bonuses are given only with a link or code from the announcement, others do not need one. Check the terms before you sign up, because a code usually cannot be added later.`],
       [`What bonuses does ${v} have right now?`, n ? `Live ${v} promos right now: ${n}${nNew ? ` (for new users: ${nNew})` : ""}. The list above updates every 30 minutes.` : `There are no live ${v} promos right now. New ones appear on this page automatically.`],
       [`Can I withdraw a ${v} bonus?`, "Only if it is paid in coins (e.g. USDT). Coupons, futures vouchers and trial funds cannot be withdrawn — only the profit made with them."],
       [`Do I need KYC on ${v} to get a bonus?`, "Yes, almost always. Some promos also exclude certain countries — the rules say which."],
@@ -51,6 +53,7 @@ const TX: Record<Locale, { h: (v: string) => string; steps: (v: string) => Array
     ],
     faqH: "Частые вопросы",
     faq: (v, n, nNew) => [
+      [`Нужен ли промокод ${v}?`, `Зависит от акции: некоторые бонусы ${v} дают только по ссылке или коду из объявления, другие без него. Проверьте условия до регистрации, потому что после неё код обычно уже не добавить.`],
       [`Какие сейчас есть бонусы на ${v}?`, n ? `Активных акций ${v} сейчас: ${n}${nNew ? ` (для новых пользователей: ${nNew})` : ""}. Список выше обновляется каждые 30 минут.` : `Сейчас активных акций ${v} нет. Новые появляются на этой странице автоматически.`],
       [`Можно ли вывести бонус ${v}?`, "Только если он начисляется в монетах (например, USDT). Купоны, ваучеры на фьючерсы и пробные средства (trial fund) вывести нельзя — только прибыль, заработанную с их помощью."],
       [`Нужна ли верификация на ${v}, чтобы получить бонус?`, "Да, почти всегда. Некоторые акции также недоступны для отдельных стран — это указано в условиях."],

@@ -1,3 +1,4 @@
+import { SeoFaq } from "@/components/SeoFaq";
 import { alt, withOg } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -92,6 +93,7 @@ export default async function Bonuses({ params }: { params: Params }) {
           </div>
         )}
         {/* beginner walkthrough 27.11: the disclaimer was printed twice — the footer already has it */}
+        <SeoFaq lang={lang} id="bonuses" />
       </main>
       <Footer t={t} fetchedAt={fetchedAt} lang={lang} />
     </>

@@ -100,7 +100,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // audit 2 (25.11): 243 titles ran past 60 characters with " · PromoRadar" (13) added by the layout template
   const title = p.venue.kind === "airdrop" ? `${cap(head, 38)} Airdrop` : cap(named, 47);
   // audit 23.11 (SEO): 9 Biconomy pages shared one description — the promo's own headline makes each unique
-  const desc = cap(`${tpl && tpl !== head ? `${head}${/[.!?…]$/.test(head) ? "" : "."} ` : ""}${bits}`, 155);   // Google shows ~155 (audit 2)
+  const desc = cap(`${(tpl && tpl !== head) || !(amount || till) ? `${head}${/[.!?…]$/.test(head) ? "" : "."} ` : ""}${bits}`, 155);   // Google shows ~155 (audit 2)
   // share card made by scripts/og-cards.mjs after the build (amount, deadline, exchange)
   const image = `https://${SITE.domain}/og/${slug}.png`;
   return withOg({

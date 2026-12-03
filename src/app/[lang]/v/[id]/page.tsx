@@ -37,9 +37,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const t = getDict(lang);
   const n = VENUES[id].name;
   const description = ({
-    uk: `Акції ${n} зараз: бонуси, Earn, змагання й аірдропи — умови українською, як ${n} платить і що забирати вручну.`,
-    en: `${n} promos right now: bonuses, Earn, competitions and airdrops — plain-language terms, how ${n} pays and what to claim by hand.`,
-    ru: `Акции ${n} сейчас: бонусы, Earn, соревнования и аирдропы — условия по-русски, как ${n} платит и что забирать вручную.`,
+    uk: `Бонуси ${n} зараз: бонус за реєстрацію, Earn, змагання й аірдропи. Умови українською, чи потрібен промокод і як забрати нагороду.`,
+    en: `${n} bonuses right now: sign-up bonus, Earn, contests and airdrops. Plain-language terms, whether you need a promo code and how to claim.`,
+    ru: `Бонусы ${n} сейчас: бонус за регистрацию, Earn, соревнования и аирдропы. Условия по-русски, нужен ли промокод и как забрать награду.`,
   } as const)[lang];
   // audit 24.11 (SEO): people search "бонус Bybit", "Bybit bonus November 2026", "акции Bybit" — the month keeps it fresh
   const month = new Date().toLocaleDateString(lang === "uk" ? "uk-UA" : lang === "ru" ? "ru-RU" : "en-US", { month: "long", year: "numeric", timeZone: "UTC" }).replace(/ р\.$| г\.$/, "");

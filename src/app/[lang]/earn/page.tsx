@@ -1,3 +1,4 @@
+import { SeoFaq } from "@/components/SeoFaq";
 import { alt, withOg } from "@/lib/seo";
 import type { Metadata } from "next";
 import { YieldTabs } from "@/components/SectionTabs";
@@ -61,6 +62,7 @@ export default async function EarnPage({ params }: { params: Params }) {
           <EarnBoard offers={offers.filter((o) => POPULAR.includes(o.coin))} allCoins={[...byCount.keys()]} src={withBase("/api/earn.json")} popular={POPULAR} exchanges={exchanges} t={t} lang={lang} hedge={hedge} prices={usedPx} />
         </div>
         <p className="mt-8 text-xs text-ink-3">{t.aprHub.note}</p>
+        <SeoFaq lang={lang} id="earn" />
       </main>
       <Footer t={t} fetchedAt={fetchedAt} lang={lang} />
       <SiteTour lang={lang} {...tourOf(EARN_TOUR, lang)} />

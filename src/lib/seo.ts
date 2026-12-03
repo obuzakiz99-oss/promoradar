@@ -1,3 +1,6 @@
+import type { Locale } from "./i18n";
+import { SEO_META } from "./seo-meta";
+
 /**
  * Canonical + language alternates for a page (audit 14.11: pages without their own canonical inherited the home
  * page's, so Google saw ~50 pages as duplicates of /uk/). `path` is the route after the language, e.g. "/dex".
@@ -14,7 +17,11 @@ type Meta = { title?: unknown; description?: unknown; openGraph?: Record<string,
  * Page metadata with the page's own share card text (audit 14.11: every page inherited the home page's og:title /
  * og:description, so Telegram previews all looked the same). The image stays the site card unless the page sets one.
  */
-export function withOg<T extends Meta>(m: T): T {
+export function withOg<T extends Meta>(m0: T): T {
+  // SEO 03.12: section pages get the title and description people search for (lib/seo-meta.ts)
+  const own = (m0.alternates as { canonical?: string } | undefined)?.canonical?.match(/^\/(uk|en|ru)\/(.+)\/$/);
+  const seo = own ? SEO_META[own[1] as Locale][own[2]] : undefined;
+  const m: T = seo ? { ...m0, title: seo[0], description: seo[1] } : m0;
   const title = typeof m.title === "string" ? m.title : undefined;
   const description = typeof m.description === "string" ? m.description : undefined;
   if (!title) return m;

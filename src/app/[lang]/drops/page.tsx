@@ -1,3 +1,4 @@
+import { SeoFaq } from "@/components/SeoFaq";
 import { alt, withOg } from "@/lib/seo";
 import type { Metadata } from "next";
 import { fmtLabel, noEmoji } from "@/lib/format";
@@ -114,6 +115,7 @@ export default async function DropsPage({ params }: { params: Params }) {
           );
         })}
 
+        <SeoFaq lang={lang} id="drops" />
       </main>
       <Footer t={t} fetchedAt={fetchedAt} lang={lang} />
       <SiteTour lang={lang} {...tourOf(DROPS_TOUR, lang)} />

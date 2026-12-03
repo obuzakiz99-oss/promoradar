@@ -120,7 +120,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // audit 23.11 (SEO): three Bitget pools were all "USDT (USDT) Launchpool — Bitget" — the staked coin tells them apart
   const title = p.name.toUpperCase() === p.token.toUpperCase() ? `${ex} Launchpool: ${stakes} → ${p.token}` : `${p.name} (${p.token}) Launchpool — ${ex}`;
   const description = [X[lang].title(stakes, p.token), best ? `APR ${fmtApr(best, lang)}` : "", `${shortDate(p.start, lang)} – ${shortDate(p.end, lang)}`].filter(Boolean).join(" · ");
-  return withOg({ title, description, alternates: alt(lang, `/lp/${slug}`) });
+  const tail = ({ uk: "Умови, ліміти й калькулятор доходу.", en: "Terms, limits and an earnings calculator.", ru: "Условия, лимиты и калькулятор дохода." } as const)[lang];   // SEO 03.12: these were ~55 characters long
+  return withOg({ title, description: `${description}. ${tail}`, alternates: alt(lang, `/lp/${slug}`) });
 }
 
 /** Earnings for `stakeUsd` until the end, capped by the per-person maximum; undefined if no APR/price. */

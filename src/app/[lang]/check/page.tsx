@@ -1,3 +1,4 @@
+import { SeoFaq } from "@/components/SeoFaq";
 import { alt, withOg } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -28,6 +29,7 @@ export default async function CheckPage({ params }: { params: Params }) {
         <PageHeader lang={lang} title={T.tools.check[0]} sub={T.tools.check[1]} nav={<a href={withBase(`/${lang}/learn/safety/`)} className="inline-flex min-h-11 items-center text-sm font-bold text-ink-3 hover:text-ink">← {({"uk":"Безпека","en":"Safety","ru":"Безопасность"} as Record<string, string>)[lang]}</a>} />
         <LearnSeen id="check" />
         <LinkCheck lang={lang} official={officialList()} />
+        <SeoFaq lang={lang} id="check" />
       </main>
       <Footer t={t} fetchedAt={Date.now()} lang={lang} />
     </>
