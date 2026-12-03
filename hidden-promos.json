@@ -1,5 +1,5 @@
 {
- "at": 1796291489937,
+ "at": 1796292002739,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -7,6 +7,14 @@
    "title": "Think you can predict where gold is heading? — Call XAUUSD UP or DOWN and earn a share of the prize pool",
    "url": "https://www.bitget.com/events/activities/new/5436f3c4af4055c0b0904a0987da0aa0?color=dark",
    "why": "region"
+  },
+  {
+   "id": "xt:64945334720537",
+   "venue": "XT.com",
+   "title": "XT Crazy Wednesday (Phase 102): Earn Up to 100% APR on 7-Day Fixed-Term Savings Products",
+   "url": "https://xtsupport.zendesk.com/hc/en-us/articles/64945334720537-XT-Crazy-Wednesday-Phase-102-Earn-Up-to-100-APR-on-7-Day-Fixed-Term-Savings-Products",
+   "why": "ended",
+   "of": "2026-12-03T10:00"
   },
   {
    "id": "bybit:south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16",
@@ -400,6 +408,13 @@
    "url": "https://www.bitget.com/support/articles/12560603901284",
    "why": "ended",
    "of": "2026-11-30T13:00"
+  },
+  {
+   "id": "tg:Bitget_Announcements/18472",
+   "venue": "Bitget",
+   "title": "Limited-Time Stock Rewards — AI Models",
+   "url": "https://www.bitget.com/launchhub/trading-club/234041",
+   "why": "news"
   },
   {
    "id": "tg:ourbitofficial/4251",
@@ -1088,20 +1103,12 @@
    "netUsd": 7
   },
   {
-   "id": "gate:103138",
-   "venue": "Gate",
-   "title": "Gate ETF Grid Trading Rewards: Stack First-Trade Rewards & Trade More to Share 20,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103138",
-   "why": "small",
-   "perUserUsd": 50,
-   "netUsd": 0.2
-  },
-  {
-   "id": "gate:103136",
-   "venue": "Gate",
-   "title": "Gate Live Mining Program Bonuses Distribution Announcement (November 23 - November 29)",
-   "url": "https://www.gate.com/announcements/article/103136",
-   "why": "social"
+   "id": "tg:LBanknews/21032",
+   "venue": "LBank",
+   "title": "Bitcoin ETF Mania is live on LBank with 50,000 USDT in rewards up for grabs",
+   "url": "https://www.lbank.com/event-new/10004105-bitcoinetfmania-luckydraw?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "raffle",
+   "netUsd": 25
   },
   {
    "id": "binance:e6d30217cb274e508ef3aa9a85ad5bc1",
@@ -1109,8 +1116,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 52.03,
-   "netUsd": 0.47
+   "perUserUsd": 9284.4,
+   "netUsd": 0.7
   },
   {
    "id": "hibt:18630227339151",
@@ -1118,7 +1125,8 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "netUsd": 0.02
+   "perUserUsd": 84.18705,
+   "netUsd": -0.01
   },
   {
    "id": "tg:HotsCoinAnnouncements/2842",
@@ -1137,24 +1145,6 @@
    "why": "raffle"
   },
   {
-   "id": "gate:103130",
-   "venue": "Gate",
-   "title": "PLTR & BE Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
-   "url": "https://www.gate.com/announcements/article/103130",
-   "why": "small",
-   "perUserUsd": 240,
-   "netUsd": 2.5
-  },
-  {
-   "id": "gate:103129",
-   "venue": "Gate",
-   "title": "Lead Trading New User Gift Season 6: Receive 20 USDT Instantly",
-   "url": "https://www.gate.com/announcements/article/103129",
-   "why": "small",
-   "perUserUsd": 500,
-   "netUsd": 2
-  },
-  {
    "id": "xt:64994709495193",
    "venue": "XT.com",
    "title": "Eul · pump · evaa · btw · trump: Trade to Unlock Up to 174 USDT in Rewards",
@@ -1162,20 +1152,6 @@
    "why": "small",
    "perUserUsd": 174,
    "netUsd": -0.12
-  },
-  {
-   "id": "gate:103124",
-   "venue": "Gate",
-   "title": "Futures Welcome-Back Lucky Try: Scratch Cards to Win, Rewards Automatically Credited",
-   "url": "https://www.gate.com/announcements/article/103124",
-   "why": "raffle"
-  },
-  {
-   "id": "gate:103123",
-   "venue": "Gate",
-   "title": "Flash Storage Futures Lucky Draw: Trade Three Leading Memory Stocks, Win Tokens & Vouchers Guarantee..",
-   "url": "https://www.gate.com/announcements/article/103123",
-   "why": "raffle"
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15961",
@@ -1342,6 +1318,15 @@
    "netUsd": 9
   },
   {
+   "id": "gate:103106",
+   "venue": "Gate",
+   "title": "FIGHT & WLFI Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
+   "url": "https://www.gate.com/announcements/article/103106",
+   "why": "small",
+   "perUserUsd": 240,
+   "netUsd": 2.5
+  },
+  {
    "id": "bitget:12560603902072",
    "venue": "Bitget",
    "title": "Onchain trending coin trading challenge round 1—trade to share 10,000 USDT",
@@ -1365,7 +1350,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2312.25,
+   "perUserUsd": 2310,
    "netUsd": 0.42
   },
   {
@@ -1440,6 +1425,15 @@
    "url": "https://www.toobit.com/activities/c/Predictionmarket6",
    "why": "small",
    "netUsd": 9.38
+  },
+  {
+   "id": "gate:103086",
+   "venue": "Gate",
+   "title": "Become a Lead Trader and Earn Up to 530 USDT",
+   "url": "https://www.gate.com/announcements/article/103086",
+   "why": "small",
+   "perUserUsd": 530,
+   "netUsd": 1.2
   },
   {
    "id": "tg:LBanknews/21003",
@@ -1544,7 +1538,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5375.6,
+   "perUserUsd": 5293.77,
    "netUsd": 100
   },
   {
@@ -1661,7 +1655,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.202999999999999,
+   "perUserUsd": 5.1579999999999995,
    "netUsd": 0.02
   },
   {
@@ -1731,8 +1725,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 792.3572773999999,
-   "netUsd": -0.1
+   "perUserUsd": 756.1786193,
+   "netUsd": -0.12
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1740,7 +1734,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.58
+   "netUsd": 3.53
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2582,13 +2576,6 @@
    "url": "https://www.bitrue.com/flexible-staking/btc-promotions/539?cn=399990",
    "why": "duplicate",
    "of": "tg:Bitrue_official/11338 (url)"
-  },
-  {
-   "id": "tg:Bitget_Announcements/18472",
-   "venue": "Bitget",
-   "title": "Limited-Time Stock Rewards — AI Models",
-   "url": "https://www.bitget.com/launchhub/trading-club/234041",
-   "why": "raffle"
   },
   {
    "id": "tg:Kucoin_News/37276",
