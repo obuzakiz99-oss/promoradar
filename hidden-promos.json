@@ -1,5 +1,5 @@
 {
- "at": 1796262030902,
+ "at": 1796263858190,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -255,14 +255,6 @@
    "of": "2026-11-29T23:59"
   },
   {
-   "id": "biconomy:64698696842777",
-   "venue": "Biconomy.com",
-   "title": "IRYS Trading Competition — Share 500,000 IRYS!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64698696842777--IRYS-Trading-Competition-Share-500-000-IRYS",
-   "why": "ended",
-   "of": "2026-12-02T23:59"
-  },
-  {
    "id": "hibt:18519418280591",
    "venue": "Hibt",
    "title": "Hibt Launches \"Trade PEARL – Share a 300 PEARL Reward Pool\" Campaign",
@@ -307,14 +299,6 @@
    "url": "https://t.me/MEXCofficialNews/38871",
    "why": "ended",
    "of": "2026-11-30T23:59"
-  },
-  {
-   "id": "biconomy:64664285362585",
-   "venue": "Biconomy.com",
-   "title": "MON Trading Competition — Share 700,000 MON!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64664285362585--MON-Trading-Competition-Share-700-000-MON",
-   "why": "ended",
-   "of": "2026-12-01T23:59"
   },
   {
    "id": "tg:Bybit_Announcements/10183",
@@ -1217,7 +1201,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2354,
+   "perUserUsd": 2378,
    "netUsd": 0.19
   },
   {
@@ -1316,7 +1300,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2495.25,
+   "perUserUsd": 2496,
    "netUsd": 0.5
   },
   {
@@ -1503,7 +1487,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5945.580000000001,
+   "perUserUsd": 5954.85,
    "netUsd": 100
   },
   {
@@ -1628,7 +1612,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.627000000000001,
+   "perUserUsd": 5.635,
    "netUsd": 0.03
   },
   {
@@ -1714,7 +1698,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 819.1562834,
+   "perUserUsd": 816.4763828000001,
    "netUsd": -0.09
   },
   {
@@ -1723,7 +1707,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.96
+   "netUsd": 3.97
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1874,15 +1858,6 @@
    "title": "MEXC Earn Thanksgiving Season: iPhone Duo Giveaway & 60,000 USDT Prize Pool",
    "url": "https://www.mexc.com/announcements/article/mexc-earn-thanksgiving-season-17827791539942",
    "why": "raffle"
-  },
-  {
-   "id": "biconomy:64703476640409",
-   "venue": "Biconomy.com",
-   "title": "Thanksgiving Fortune Frenzy — Trade, Spin & Win an iPhone 18 Pro Max, PS5 Pro + GTA VI & More!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64703476640409--Thanksgiving-Fortune-Frenzy-Trade-Spin-Win-an-iPhone-18-Pro-Max-PS5-Pro-GTA-VI-More",
-   "why": "raffle",
-   "perUserUsd": 5945.580000000001,
-   "netUsd": 118.41
   },
   {
    "id": "tg:Bitrue_official/11299",
@@ -2490,22 +2465,6 @@
    "netUsd": 1.98
   },
   {
-   "id": "biconomy:64710415983385",
-   "venue": "Biconomy.com",
-   "title": "Biconomy.com Earn – XLA Locked Products: Enjoy Up to 7.6% APR in Rewards!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64710415983385-Biconomy-com-Earn-XLA-Locked-Products-Enjoy-Up-to-7-6-APR-in-Rewards",
-   "why": "duplicate",
-   "of": "biconomy:64963346982297 (series)"
-  },
-  {
-   "id": "biconomy:64709842495513",
-   "venue": "Biconomy.com",
-   "title": "Biconomy.com Earn – AERO, PEAQ & PUMP Locked Products: Enjoy Up to 13.52% APR in Rewards!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64709842495513-Biconomy-com-Earn-AERO-PEAQ-PUMP-Locked-Products-Enjoy-Up-to-13-52-APR-in-Rewards",
-   "why": "duplicate",
-   "of": "biconomy:64963346982297 (series)"
-  },
-  {
    "id": "tg:Toobit_announcements/6187",
    "venue": "Toobit",
    "title": "Your First Move Could Bring Rewards!",
@@ -2561,14 +2520,6 @@
    "url": "https://www.kucoin.com/campaigns/World_Science_Day?utm_source=World_Science_Day&utm_medium=Community&utm_campaign=World_Science_Day",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37300 (url)"
-  },
-  {
-   "id": "biconomy:64662106557849",
-   "venue": "Biconomy.com",
-   "title": "Biconomy.com Earn – DHN, GBCK、ATS & MTC Locked Products: Enjoy Up to 19.47% APR in Rewards!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64662106557849-Biconomy-com-Earn-DHN-GBCK-ATS-MTC-Locked-Products-Enjoy-Up-to-19-47-APR-in-Rewards",
-   "why": "duplicate",
-   "of": "biconomy:64963346982297 (series)"
   },
   {
    "id": "tg:coinstore_global/10398",
@@ -2663,7 +2614,7 @@
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
    "why": "small",
-   "perUserUsd": 25.715,
+   "perUserUsd": 25.045,
    "netUsd": -0.5
   }
  ]
