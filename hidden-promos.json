@@ -1,5 +1,5 @@
 {
- "at": 1796285113027,
+ "at": 1796286001368,
  "items": [
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -426,6 +426,21 @@
    "of": "2026-11-29T23:59"
   },
   {
+   "id": "binance:25e018b13a394e609d25cf66a0db0faa",
+   "venue": "Binance",
+   "title": "Share Your Agentic Wallet Experience for Rewards",
+   "url": "https://www.binance.com/en/support/announcement/detail/25e018b13a394e609d25cf66a0db0faa",
+   "why": "ended",
+   "of": "2026-12-03T08:15"
+  },
+  {
+   "id": "tg:Toobit_announcements/6161",
+   "venue": "Toobit",
+   "title": "Make your first Futures bot trade count and unlock a chance to receive a 50 USDT Futures Position Voucher!",
+   "url": "https://t.me/Toobit_announcements/6161",
+   "why": "news"
+  },
+  {
    "id": "tg:Bybit_Announcements/10170",
    "venue": "Bybit",
    "title": "Trade with your AI Subaccount and compete for up to 1,000,000 USDT",
@@ -847,13 +862,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bitrue_official/11260",
-   "venue": "Bitrue",
-   "title": "Trade — Share — Get a chance to win up to 4,000 USDT in Futures Position Bonuses!",
-   "url": "https://t.me/Bitrue_official/11260",
-   "why": "news"
-  },
-  {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
    "venue": "Binance",
    "title": "Binance Pay: Spend, Deposit, and Share Up to $140,000 Worth of Rewards This Black Friday!",
@@ -1096,6 +1104,13 @@
    "why": "region"
   },
   {
+   "id": "kucoin:363539",
+   "venue": "KuCoin",
+   "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
+   "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US",
+   "why": "raffle"
+  },
+  {
    "id": "gate:103130",
    "venue": "Gate",
    "title": "PLTR & BE Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
@@ -1164,7 +1179,7 @@
    "title": "Trenches Surprise Scratch Card: Guaranteed Win, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103119",
    "why": "raffle",
-   "perUserUsd": 99.4584,
+   "perUserUsd": 99.7442,
    "netUsd": 2.83
   },
   {
@@ -1313,8 +1328,8 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6",
    "why": "small",
-   "perUserUsd": 2234,
-   "netUsd": 0.15
+   "perUserUsd": 2194,
+   "netUsd": 0.14
   },
   {
    "id": "tg:coinstore_global/10429",
@@ -1349,8 +1364,8 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2380.5,
-   "netUsd": 0.45
+   "perUserUsd": 2391,
+   "netUsd": 0.46
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1528,7 +1543,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5629.950000000001,
+   "perUserUsd": 5644.490000000001,
    "netUsd": 100
   },
   {
@@ -1645,7 +1660,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.37,
+   "perUserUsd": 5.382000000000001,
    "netUsd": 0.03
   },
   {
@@ -1672,13 +1687,6 @@
    "url": "https://t.me/Toobit_announcements/6220",
    "why": "social",
    "netUsd": 0.03
-  },
-  {
-   "id": "kucoin:361772",
-   "venue": "KuCoin",
-   "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
-   "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US",
-   "why": "raffle"
   },
   {
    "id": "tg:coinstore_global/10411",
@@ -1722,7 +1730,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 817.369683,
+   "perUserUsd": 813.7964822,
    "netUsd": -0.09
   },
   {
@@ -1731,7 +1739,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.75
+   "netUsd": 3.76
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2026,15 +2034,6 @@
    "why": "small",
    "perUserUsd": 25000,
    "netUsd": 1.98
-  },
-  {
-   "id": "binance:25e018b13a394e609d25cf66a0db0faa",
-   "venue": "Binance",
-   "title": "Share Your Agentic Wallet Experience for Rewards",
-   "url": "https://www.binance.com/en/support/announcement/detail/25e018b13a394e609d25cf66a0db0faa",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 1.5
   },
   {
    "id": "tg:Bitget_Announcements/18470",
@@ -2408,6 +2407,13 @@
    "of": "tg:Toobit_announcements/6247 (link)"
   },
   {
+   "id": "kucoin:361772",
+   "venue": "KuCoin",
+   "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
+   "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US",
+   "why": "raffle"
+  },
+  {
    "id": "kucoin:361749",
    "venue": "KuCoin",
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
@@ -2574,14 +2580,6 @@
    "title": "Limited-Time Stock Rewards — AI Models",
    "url": "https://www.bitget.com/launchhub/trading-club/234041",
    "why": "raffle"
-  },
-  {
-   "id": "tg:Toobit_announcements/6161",
-   "venue": "Toobit",
-   "title": "Make your first Futures bot trade count and unlock a chance to receive a 50 USDT Futures Position Voucher!",
-   "url": "https://t.me/Toobit_announcements/6161",
-   "why": "duplicate",
-   "of": "tg:Toobit_announcements/6216 (link)"
   },
   {
    "id": "tg:Kucoin_News/37276",
