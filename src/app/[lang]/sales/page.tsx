@@ -16,6 +16,19 @@ import { tourOf } from "@/lib/tours/types";
 import { coinMonogram } from "@/lib/coinlogo";
 import { VENUES, SITE, venueOf } from "@/config/site";
 
+// audit 03.12 (texts): ICO Drops rounds and categories were printed raw on uk/ru — "IDO on Kommunitas", "Public Sale",
+// "· Blockchain Service", "· Meme"; common words are localized at render time, project and platform names stay as they are
+const WHERE_L: Record<"uk" | "ru", Array<[RegExp, string]>> = {
+  uk: [[/\bpublic sale\b/i, "публічний продаж"], [/\btoken sale\b/i, "продаж токенів"], [/\b(I[DCKE]O|ICM) on\b/g, "$1 на"]],
+  ru: [[/\bpublic sale\b/i, "публичная продажа"], [/\btoken sale\b/i, "продажа токенов"], [/\b(I[DCKE]O|ICM) on\b/g, "$1 на"]],
+};
+const CAT_L: Record<"uk" | "ru", Record<string, string>> = {
+  uk: { "blockchain service": "блокчейн-сервіс", blockchain: "блокчейн", meme: "мемкоїн", lending: "кредитування", "ai agents": "AI-агенти", "artificial intelligence": "штучний інтелект", game: "гра", gaming: "ігри", stablecoin: "стейблкоїн", infrastructure: "інфраструктура", defi: "DeFi", exchange: "біржа", wallet: "гаманець", social: "соцмережа", payments: "платежі" },
+  ru: { "blockchain service": "блокчейн-сервис", blockchain: "блокчейн", meme: "мемкоин", lending: "кредитование", "ai agents": "AI-агенты", "artificial intelligence": "искусственный интеллект", game: "игра", gaming: "игры", stablecoin: "стейблкоин", infrastructure: "инфраструктура", defi: "DeFi", exchange: "биржа", wallet: "кошелёк", social: "соцсеть", payments: "платежи" },
+};
+const whereL = (s: string, lang: Locale) => (lang === "en" ? s : WHERE_L[lang].reduce((a, [re, to]) => a.replace(re, to), s));
+const catL = (s: string, lang: Locale) => (lang === "en" ? s : s.split(/\s*,\s*/).map((c) => CAT_L[lang][c.replace(/…$/, "").toLowerCase()] ?? c).join(", "));
+
 export const revalidate = 3600;
 type Params = Promise<{ lang: string }>;
 
@@ -82,7 +95,7 @@ export default async function SalesPage({ params }: { params: Params }) {
             <span className="break-words font-bold">{s.name}</span>
             <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${KIND_CLS[s.kind]}`}>{T.kind[s.kind]}</span>
           </div>
-          <div className="mt-0.5 text-sm text-ink-2">{s.where}{s.category ? <span className="text-ink-3"> · {s.category}</span> : null}</div>
+          <div className="mt-0.5 text-sm text-ink-2">{whereL(s.where, lang)}{s.category ? <span className="text-ink-3"> · {catL(s.category, lang)}</span> : null}</div>
         </div>
         <div data-tour="sales-time" className="min-w-32 text-sm">
           <div className={`font-mono font-bold ${at && at - now < 2 * 86400_000 ? "text-amber" : "text-ink"}`}>

@@ -165,7 +165,7 @@ export default async function UnlocksPage({ params }: { params: Params }) {
                             <VenueLogo v={logo(u)} alts={coinLogos(u.sym)} size={28} rounded="rounded-full" />
                             <div className="min-w-0">
                               {href ? <a href={href} className="font-bold hover:text-lime">{u.sym}</a> : <span className="font-bold">{u.sym}</span>}
-                              <div className="break-words text-xs text-ink-3">{u.name && u.name.toLowerCase() !== u.sym.toLowerCase() ? u.name : ""}{u.name && u.name.toLowerCase() !== u.sym.toLowerCase() && u.unlockedPct ? " · " : ""}{u.unlockedPct ? `${u.unlockedPct.toFixed(0)}% ${T.already}` : ""}</div>
+                              <div className="break-words text-xs text-ink-3">{/* audit 03.12 (texts): "Verona (prev. XION)" on uk/ru */}{u.name && u.name.toLowerCase() !== u.sym.toLowerCase() ? (lang === "en" ? u.name : u.name.replace(/\(prev\.\s*/i, lang === "uk" ? "(раніше " : "(ранее ")) : ""}{u.name && u.name.toLowerCase() !== u.sym.toLowerCase() && u.unlockedPct ? " · " : ""}{u.unlockedPct ? `${u.unlockedPct.toFixed(0)}% ${T.already}` : ""}</div>
                             </div>
                           </div>
                         </td>

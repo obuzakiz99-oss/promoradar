@@ -88,7 +88,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const pm = p.meta;
   const amount = pm?.perUser ? D.per(money(pm.perUser.amount, pm.perUser.unit, lang)) : p.reward ? D.pool(fmtLabel(p.reward.label, lang)) : pm?.apr ? aprLabel(p, pm.apr, lang) : "";
   const till = p.endsAt ? D.till(new Date(p.endsAt).toLocaleDateString(lang === "uk" ? "uk-UA" : lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", timeZone: "UTC" })) : "";
-  const bits = `${p.venue.name} · ${catLabel(p, lang, t.cat)}${amount ? `: ${amount}` : ""}${till ? `, ${till}` : ""}. ${D.tail}`;
+  // audit 03.12: "фонд $100 тис.. Умови українською" — no second full stop after an amount ending in "тис."/"тыс."
+  const lead = `${p.venue.name} · ${catLabel(p, lang, t.cat)}${amount ? `: ${amount}` : ""}${till ? `, ${till}` : ""}`;
+  const bits = `${lead}${lead.endsWith(".") ? "" : "."} ${D.tail}`;
   // browser tab / search / Telegram preview: no emoji, no SHOUTING, at most ~90 characters (audit 12.11)
   const head = sentenceCase(noEmoji(p.title)).replace(/\s{2,}/g, " ").trim();
   // audit 23.11 (SEO): titles ran 24–118 characters and Google cuts at ~60 — our structured title ("Earn: USDT → до 10% APR")

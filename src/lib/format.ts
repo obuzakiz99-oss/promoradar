@@ -171,6 +171,8 @@ const WORDING: Record<string, Array<[RegExp, string]>> = {
     // final audit 24.11: "Subscribe to Simple Earn" is a deposit, not a newsletter — only before product words (channels keep "підпишіться")
     [/(^|[^а-яіїєґ'])Підпишіться на (?=(гнучк|строков|фіксован|продукт))/g, "$1Вкладіть кошти в "],
     [/(^|[^а-яіїєґ'])підпишіться на (?=(гнучк|строков|фіксован|продукт))/g, "$1вкладіть кошти в "],
+    // audit 03.12 (texts): "ф'ючерсну airdrop-позицію на 100 USDT" — an English half inside a Ukrainian compound word
+    [/(^|[^A-Za-z])[Aa]irdrop-(?=[а-яіїєґ])/g, "$1аірдроп-"],
   ],
   ru: [
     [/(^|[^а-яё])Подпишите(?=[^а-яё])/g, "$1Внесите"], [/(^|[^а-яё])подпишите(?=[^а-яё])/g, "$1внесите"],
@@ -178,6 +180,7 @@ const WORDING: Record<string, Array<[RegExp, string]>> = {
     [/(^|\s)Season (\d+)/g, "$1Сезон $2"],
     [/(^|[^а-яё])Подпишитесь на (?=(гибк|срочн|фиксирован|продукт))/g, "$1Вложите средства в "],
     [/(^|[^а-яё])подпишитесь на (?=(гибк|срочн|фиксирован|продукт))/g, "$1вложите средства в "],
+    [/(^|[^A-Za-z])[Aa]irdrop-(?=[а-яё])/g, "$1аирдроп-"],   // audit 03.12 (texts): "airdrop-позицию"
   ],
 };
 export function fixWording(s: string, lang: string): string {
