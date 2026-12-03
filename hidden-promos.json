@@ -1,5 +1,5 @@
 {
- "at": 1796309801616,
+ "at": 1796310414901,
  "items": [
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/apac-trading-challenge-vip-concert-tickets-10000-usdg",
@@ -1048,21 +1048,13 @@
    "why": "region"
   },
   {
-   "id": "tg:LBanknews/21039",
-   "venue": "LBank",
-   "title": "LBank and @eCash have $70,000 in rewards for the $XEC Power Up Reward Fest",
-   "url": "https://www.lbank.com/event-new/10004108-LBankxXEC?qcode=9it2j&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "id": "tg:Kucoin_News/37419",
+   "venue": "KuCoin",
+   "title": "The holiday decorations aren’t finished yet, and neither are the rewards!",
+   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
    "why": "small",
-   "netUsd": 2.8
-  },
-  {
-   "id": "tg:LBanknews/21038",
-   "venue": "LBank",
-   "title": "Put your strategy to the test in LBank’s December Futures Grid Growth Challenge",
-   "url": "https://www.lbank.com/event-new/10004035-DecemberFuturesGridGrowthChallenge?qcode=9isgd&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=FuturesGrid-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "small",
-   "perUserUsd": 250,
-   "netUsd": 5
+   "perUserUsd": 100,
+   "netUsd": -5.93
   },
   {
    "id": "tg:Kucoin_News/37415",
@@ -1168,8 +1160,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 9313.199999999999,
-   "netUsd": 0.71
+   "perUserUsd": 9279,
+   "netUsd": 0.7
   },
   {
    "id": "gate:103134",
@@ -1186,8 +1178,8 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 97.5822,
-   "netUsd": 0.04
+   "perUserUsd": 94.12140000000001,
+   "netUsd": 0.03
   },
   {
    "id": "tg:HotsCoinAnnouncements/2842",
@@ -1427,8 +1419,8 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2407.5,
-   "netUsd": 0.46
+   "perUserUsd": 2378.25,
+   "netUsd": 0.45
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1606,7 +1598,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5295.32,
+   "perUserUsd": 5280.34,
    "netUsd": 100
   },
   {
@@ -1684,15 +1676,6 @@
    "netUsd": 1.95
   },
   {
-   "id": "tg:Kucoin_News/37366",
-   "venue": "KuCoin",
-   "title": "Ribbon untied — Rewards unlocked!",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 4
-  },
-  {
    "id": "tg:HTXGlobalAnnouncementChannel/15935",
    "venue": "HTX",
    "title": "49 winners — $12,800 prize pool",
@@ -1714,7 +1697,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.1739999999999995,
+   "perUserUsd": 5.155,
    "netUsd": 0.02
   },
   {
@@ -1784,7 +1767,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 797.7170786,
+   "perUserUsd": 794.5905279000001,
    "netUsd": -0.1
   },
   {
@@ -1793,7 +1776,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.53
+   "netUsd": 3.52
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2253,8 +2236,8 @@
    "venue": "LBank",
    "title": "Join LBank and @eCash for the $XEC Power Up Reward Fest",
    "url": "https://www.lbank.com/event-new/10004108-LBankxXEC?qcode=9it2j&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "small",
-   "netUsd": 7
+   "why": "duplicate",
+   "of": "tg:LBanknews/21039 (url)"
   },
   {
    "id": "tg:Bitget_Announcements/18600",
@@ -2401,6 +2384,15 @@
    "url": "https://www.bitget.com/campaigns/super-earn-season",
    "why": "duplicate",
    "of": "tg:Bitget_Announcements/18600 (event)"
+  },
+  {
+   "id": "tg:Kucoin_News/37366",
+   "venue": "KuCoin",
+   "title": "Ribbon untied — Rewards unlocked!",
+   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
+   "why": "small",
+   "perUserUsd": 100,
+   "netUsd": 4
   },
   {
    "id": "tg:Kucoin_News/37365",
