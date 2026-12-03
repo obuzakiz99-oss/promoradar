@@ -45,6 +45,7 @@ export interface Value {
   mech: Mech;
   basis: "stated" | "max" | "chance" | "apr" | "none";
   ai: boolean;           // facts read by Claude (vs regex only)
+  unsure?: boolean;      // kept for sorting, not printed as "you will really get" (audit 03.12)
 }
 
 const FILE = () => path.join(process.cwd(), "data", "value.json");
@@ -269,7 +270,10 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
     const gross = g0 === undefined ? undefined : g0 * fk;
     const conf: Conf = capConf(fk < 1 && c0 === "high" ? "mid" : c0);
     const c = Math.max(cost, kind.startsWith("trade") ? cost : cost + volCost);
-    return { gross: gross === undefined ? undefined : round(gross), cost: round(c), max: max === undefined ? undefined : round(max), net: gross === undefined ? undefined : round(gross - c), conf, mech, basis, ai };
+    // audit 03.12 (accuracy): the 25.11 cap (high → mid) still printed "Реально отримаєте ≈ $50" on Bitget 18490, a Telegram
+    // post whose own page says the rules are incomplete and the reward form is unknown — no payout read, no "really get"
+    const unsure = p.id.startsWith("tg:") && mech !== "apr" && !m.payout ? true : undefined;
+    return { gross: gross === undefined ? undefined : round(gross), cost: round(c), max: max === undefined ? undefined : round(max), net: gross === undefined ? undefined : round(gross - c), conf, mech, basis, ai, ...(unsure ? { unsure } : {}) };
   };
 
   // audit 25.11: VIP/VVIP-only perks (MEXC VVIP Futures Earn boosters read as "+$21 likely") and campaigns whose smallest

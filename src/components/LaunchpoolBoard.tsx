@@ -16,6 +16,15 @@ import { aprText, compactUsd, dec, duration, fmtLabel, money, parseAmount, AMOUN
 import { hedgeCalc, poolPC, type HedgeCalc } from "@/lib/proscons";
 import { Icon } from "./Icon";
 
+// audit 03.12: the "$100 → ≈ +$10 за місяць" hint ignored the time left (KOR pool ending in 1 day) and the minimum stake
+// ("Мін. 5 тис." USDT yet "$100 → +$0,08 за місяць") — the hint now counts the days left and is hidden below the minimum
+function hint100(r: Row, lang: Locale, now: number): string | null {
+  const { p, pool } = r;
+  if (pool.apr === undefined) return null;
+  if (r.price && pool.minStake && 100 / r.price < pool.minStake) return null;
+  const d = ((p.status === "live" ? p.end - now : p.end - p.start) / 86400_000);
+  return plainProfit(pool.apr, lang, 100, d > 0 && d < 30 ? Math.max(1, Math.round(d)) : undefined);
+}
 type Sort = "easy" | "profit" | "apr" | "hedged" | "end";
 const BELOW: Record<Locale, (min: string) => string> = { uk: (m) => `Сума менша за мінімум (від ${m})`, en: (m) => `Below the minimum (from ${m})`, ru: (m) => `Сумма меньше минимума (от ${m})` };
 const HEDGE_LOSS: Record<Locale, string> = { uk: "хедж коштує більше, ніж дає пул", en: "the hedge costs more than the pool pays", ru: "хедж стоит больше, чем даёт пул" };
@@ -346,7 +355,7 @@ export function LaunchpoolBoard({ projects, prices, changes = {}, hedge = {}, ex
               <div>
                 <div className="text-xs font-semibold text-ink-3"><Term k="apr" lang={lang}>{L.apr}</Term></div>
                 <div className={`font-mono text-2xl font-bold tracking-tight ${(pool.apr ?? 0) >= 50 ? "text-lime" : "text-ink"}`}>{pool.apr !== undefined ? aprText(pool.apr, lang, 2) : "—"}</div>
-                {pool.apr !== undefined && <div className="nov text-xs font-semibold text-lime">{plainProfit(pool.apr, lang)}</div>}
+                {hint100(r, lang, now) && <div className="nov text-xs font-semibold text-lime">{hint100(r, lang, now)}</div>}
                 {sparks[`${p.exchange}:${p.id}:${pool.stake}`] && <Spark points={sparks[`${p.exchange}:${p.id}:${pool.stake}`]} title={SPARK_T[lang]} />}
                 <div className="font-mono text-xs text-ink-3">
                   {pool.minStake ? `${L.min} ${fmtN(lang, pool.minStake)}` : ""}{pool.minStake && pool.maxStake ? " · " : ""}{pool.maxStake ? `${L.max} ${fmtN(lang, pool.maxStake)}` : ""}
@@ -503,7 +512,7 @@ export function LaunchpoolBoard({ projects, prices, changes = {}, hedge = {}, ex
                     <td className="px-4 py-3 text-right">
                       <div className={`font-mono text-base font-bold ${(pool.apr ?? 0) >= 50 ? "text-lime" : "text-ink"}`}>{pool.apr !== undefined ? aprText(pool.apr, lang, 2) : "—"}</div>
                       {r.hc.needed && r.hc.possible && r.hc.hedgedApr !== undefined && <div className={`adv text-xs font-semibold ${r.hc.hedgedApr > 0 ? "text-teal" : "text-amber"}`} title={L.hedgeNote}>{TH[lang].hedged} {fmtPct(r.hc.hedgedApr, lang)}</div>}
-                      {pool.apr !== undefined && <div className="nov text-xs font-semibold text-lime">{plainProfit(pool.apr, lang)}</div>}
+                      {hint100(r, lang, now) && <div className="nov text-xs font-semibold text-lime">{hint100(r, lang, now)}</div>}
                       {spark && <div className="flex justify-end"><Spark points={spark} title={SPARK_T[lang]} /></div>}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-right font-mono">

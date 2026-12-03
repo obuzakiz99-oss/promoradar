@@ -13,7 +13,8 @@ export function isPromo(title: string): boolean {
   return !has(title, NOISE) && (has(title, PROMO) || /\b\d[\d,.]*\s?(USDT|USDC)\b|\$\d[\d,.]*[KM]?\b[^.]{0,30}\b(fest|perks|rewards?|pool)\b|\b0% (maker|taker|trading )?fees?\b|\bfee perks\b/i.test(title));
 }
 
-const REFERRAL = /(referral|invite friends|affiliate|refer )/i;
+// audit 03.12 (accuracy): Toobit "More Friends, More Rewards" (inviting friends) and KuCoin "Calling all KuCoin Affiliates" were filed as Earn
+const REFERRAL = /(referral|invit(e|ing) (your )?friends|bring (your )?friends|affiliate|refer )/i;
 export const isReferral = (t: string) => REFERRAL.test(t);
 /**
  * audit 27.11 (evening): Ourbit "Create a Team and Earn Up to 130,000 USDT as Captain" (a futures team showdown) was filed
@@ -62,7 +63,8 @@ function kindOf(t: string): Category {
   if (has(t, /\btrade[- ]to[- ]earn\b/i) && has(t, /\brebates?\b/i) && !has(t, /\b(rank\w*|leaderboard|prize pool|top \d+)\b/i)) return "other";
   if (has(t, /(competition|tournament|challenge|showdown|arena|\bleague\b|prize pool|trade[- ]to[- ](earn|share)|trading (contest|campaign)|leaderboard|wsot|trade\b.*\b(share|win)|futures .*share)/i)) return "competition";
   if (has(t, /deposit/i)) return "bonus";
-  if (has(t, /(earn|staking|stake|savings|apr|apy|hold to|\bhold\b.*\bshare\b|yield|dual investment|loan|subscribe|subscription)/i)) return "earn";
+  // audit 03.12 (accuracy): "Boost your earnings with up to 2,000 USDT" (KuCoin affiliates) — "earnings" is not the Earn product
+  if (has(t, /(\bearn(?!ings\b)|staking|stake|savings|apr|apy|hold to|\bhold\b.*\bshare\b|yield|dual investment|loan|subscribe|subscription)/i)) return "earn";
   if (has(t, /(listing campaign|giveaway|listing|celebrat)/i)) return "listing";
   return "other";
 }

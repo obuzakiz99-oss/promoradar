@@ -41,6 +41,9 @@ function lev(a: string, b: string): number {
 const ALIKE = new Set(["il", "ij", "lj", "sz", "cs", "ck", "ks", "uv", "vw", "gq", "mn", "yi", "xk"]);
 function shortTypo(ob: string, b: string): boolean {
   if (b.length === ob.length + 1) return [...b].some((c, i) => i > 0 && c === b[i - 1] && b.slice(0, i) + b.slice(i + 1) === ob);
+  // audit 03.12 (sections): one letter dropped (binace, bybt, kucon, bitgt) was "unknown"; only inside a 5+ letter brand —
+  // dropping the first/last letter makes real words (bank.com for LBank, coin.com for CoinW)
+  if (b.length === ob.length - 1) return ob.length >= 5 && [...ob].some((_, i) => i > 0 && i < ob.length - 1 && ob.slice(0, i) + ob.slice(i + 1) === b);
   if (b.length !== ob.length) return false;
   const diff = [...ob].map((c, i) => [c, b[i]]).filter(([x, y]) => x !== y);
   // audit 28.11 (sections): two neighbouring letters swapped (kucion.com) was "unknown"; not the first letter (blank.com ≠ LBank)

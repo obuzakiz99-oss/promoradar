@@ -140,7 +140,9 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
         const shared = !m.value || (["pool_share", "top_n", "lucky_draw", "first_n", "unknown"] as string[]).includes(m.value.mech);
         lines.push({ text: T.upTo(amt(m.perUser.amount, m.perUser.unit), shared) });
         // audit 27.11 (night): BTSE "up to $218" (shared) printed "≈ $217 net after fees" — a ceiling is not a sure amount
-        rewardUsd = shared ? undefined : m.perUser.usd;
+        // audit 03.12: the 27.11 fix stopped working once the mechanism became "tiers"/"fixed" — BTSE "up to $218" at $500 again
+        // showed "Чистими ≈ $218", KuCoin "≈ $300" at $200 (the rest needs 5 invited friends). A "≤" ceiling is never the payout.
+        rewardUsd = undefined;
       } else {
         lines.push({ text: T.share, tone: "muted" });
       }

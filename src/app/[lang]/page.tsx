@@ -50,7 +50,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   // audit 25.11: "$23K for one person" was a Biconomy per-user ladder equal to its whole pool (≈$20 per participant really) —
   // the hero now shows the best REALISTIC estimate (value.ts, confident, not APR) of a promo open to everyone
   void perPersonOk;
-  const maxPerUser = Math.max(0, ...promos.filter((p) => !p.meta?.geo?.only && !p.meta?.geo?.noUA && !p.meta?.thin && !p.meta?.audience && p.meta?.value && p.meta.value.mech !== "apr" && p.meta.value.conf !== "low" && (p.meta.value.net ?? 0) > 0).map((p) => Math.round(p.meta!.value!.net!)));
+  const maxPerUser = Math.max(0, ...promos.filter((p) => !p.meta?.geo?.only && !p.meta?.geo?.noUA && !p.meta?.thin && !p.meta?.audience && p.meta?.value && p.meta.value.mech !== "apr" && p.meta.value.conf !== "low" && !p.meta.value.unsure && (p.meta.value.net ?? 0) > 0).map((p) => Math.round(p.meta!.value!.net!)));
   const newDay = promos.filter((p) => p.publishedAt > fetchedAt - 86400_000).length;
   const venueCount = new Set(promos.filter((p) => p.venue.kind !== "airdrop").map((p) => p.venue.id)).size;
 

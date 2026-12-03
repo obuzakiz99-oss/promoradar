@@ -30,7 +30,7 @@ export function ValueLine({ v, lang, big }: { v?: Value; lang: Locale; big?: boo
   if (!v || v.net === undefined || v.gross === undefined) return null;
   // weekly audit 26.11: "pool ÷ a guessed crowd" and "a quarter of the 'up to'" are guesses, not what the rules say — printed as
   // "you will really get ≈ $104" they read as fact (Aster, MEXC Futures League, BTSE). Kept for sorting / hiding, not shown.
-  if (v.basis === "chance" || v.basis === "max") return null;
+  if (v.basis === "chance" || v.basis === "max" || v.unsure) return null;
   const L = VAL[lang];
   const usd = (x: number) => (x >= 1000 ? compactUsd(x, lang) : `$${x >= 10 ? Math.round(x) : num(x, lang, x >= 1 ? 1 : 2)}`);
   const title = [L.why[v.basis], v.cost ? L.cost(usd(v.cost)) : ""].filter(Boolean).join("; ");

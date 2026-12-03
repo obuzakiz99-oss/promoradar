@@ -477,7 +477,7 @@ async function getPromosLive(): Promise<Collected> {
     // audit 18.11: Claude read the full rules, the regexes only guessed from a sentence — its per-person cap and pool win
     // (OKX "up to 350K USDC in DeFi incentives" was a pool printed as "max per person", a 400 USDT prize as the pool)
     // for APR products `max` is the stake cap, not a reward; "% COMMISSION" / POINTS / XP are not money
-    const coin = (x?: { amount: number; unit: string }) => !!x && x.amount > 0 && /^[A-Z][A-Z0-9]{0,9}$/i.test(x.unit) && !/^(POINTS?|XP|PTS)$/i.test(x.unit);
+    const coin = (x?: { amount: number; unit: string }) => !!x && x.amount > 0 && /^[A-Z][A-Z0-9]{0,9}$/i.test(x.unit) && !/^(POINTS?|XP|PTS|BONUS(ES)?|REWARDS?|CREDITS?|VOUCHERS?|COUPONS?|TICKETS?|PRIZES?)$/i.test(x.unit);   // audit 03.12: Coinstore "до 2 500 BONUS на людину"
     if (a && !handAdded && p.category !== "farming") {
       const m = { ...(p.meta ?? {}) };
       const same = (x: { amount: number; unit: string }, y: { amount: number; unit: string }) => x.unit.toUpperCase() === y.unit.toUpperCase() && Math.abs(x.amount - y.amount) <= 0.01 * y.amount;

@@ -348,7 +348,11 @@ export function termsOf(d: PromoDetails | undefined, title: string, publishedAt:
   const zones = new Set(lines.map((l) => l.match(/\b(?:UTC|GMT)\s*[+-]\s*\d{1,2}(?::?\d{2})?/i)?.[0].replace(/\s+/g, "").toUpperCase().replace("GMT", "UTC")).filter(Boolean));
   const docTz = zones.size === 1 ? [...zones][0] : undefined;
   const starts: number[] = [], ends: number[] = [], timed: number[] = [];
-  for (const l of lines) {
+  for (const l0 of lines) {
+    // audit 03.12 (accuracy): KuCoin "We recommend completing registration … by 13 Dec 16:00 (UTC). Your 15-day period must end
+    // no later than 30 Dec 10:00 (UTC)" was read as a 13–30 Dec period — a live offer showed "старт через 10д"; a recommended
+    // "do it by" date is neither the start nor the end, so that sentence is dropped
+    const l = l0.replace(/[^.]*\b(recommend\w*|advis(e|ed|able)|suggest\w*)\b[^.]*\b(by|before)\b[^.]*(\.(?!\d)|$)/gi, " ");
     if (/distribut|credited|airdropp?ed|snapshot|listing|trading (opening|opens|starts)|deposit (opening|opens)|withdrawal/i.test(l) && !periodRe.test(l)) continue;
     // audit 25.11 (deep): "Verification period: … – 18.05" (Bitbase) and Binance's payout date (08.01) were read as the campaign end
     if (/\b(verification|settlement|payout|pay-?out|reward (distribution|issuance)|distribution (period|date|time)|claim (period|window)|review period|redemption|rewards? will be (distributed|credited|sent))\b/i.test(l)) continue;
@@ -357,7 +361,7 @@ export function termsOf(d: PromoDetails | undefined, title: string, publishedAt:
       starts.push(ds[0].ms); if (ds[0].hasTime) timed.push(ds[0].ms);
       const e = ds[ds.length - 1];
       ends.push(e.hasTime ? e.ms : e.ms + 86400_000 - 60_000);             // a bare end date means the end of that day
-    } else if (ds.length === 1 && /\b(ends?|until|deadline|closes?|expires?)\b/i.test(l) && !/\bstart/i.test(l)) {
+    } else if (ds.length === 1 && /\b(ends?|until|deadline|closes?|expires?|no later than)\b/i.test(l) && !/\bstart/i.test(l)) {
       ends.push(ds[0].hasTime ? ds[0].ms : ds[0].ms + 86400_000 - 60_000);
     }
   }
