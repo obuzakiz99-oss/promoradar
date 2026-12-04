@@ -23,11 +23,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const newest = new Date(Math.max(0, ...promos.map((p) => p.publishedAt || 0)) || now.getTime());
   const byVenue = (id: string) => { const t = Math.max(0, ...promos.filter((p) => p.venue.id === id).map((p) => p.publishedAt || 0)); return t ? new Date(t) : TEXT_DATE; };
   const TEXT_DATE = new Date("2026-11-25T00:00:00Z");
-  const TEXT = new Set(["learn", "learn/start", "learn/how", "learn/safety", "learn/rewards", "check", "learn/quiz", "learn/glossary", "about", "privacy", "terms", "api", "hedge"]);
+  const TEXT = new Set(["learn", "learn/start", "learn/how", "learn/safety", "learn/rewards", "check", "learn/quiz", "learn/glossary", "about", "privacy", "terms", "api", "hedge", "calc"]);
   const out: MetadataRoute.Sitemap = [{ url: `${base}/`, lastModified: newest }];
   for (const l of LOCALES) {
     out.push({ url: `${base}/${l}`, lastModified: newest });
-    for (const s of ["launchpools", "earn", "dex", "calendar", "bonuses", "history", "hedge", "learn", "learn/start", "learn/how", "learn/safety", "learn/rewards", "check", "learn/quiz", "learn/glossary", "fixed", "drops", "zero-fees", "unlocks", "sales", "about", "privacy", "terms", "api"])
+    for (const s of ["calc", "launchpools", "earn", "dex", "calendar", "bonuses", "history", "hedge", "learn", "learn/start", "learn/how", "learn/safety", "learn/rewards", "check", "learn/quiz", "learn/glossary", "fixed", "drops", "zero-fees", "unlocks", "sales", "about", "privacy", "terms", "api"])
       out.push({ url: `${base}/${l}/${s}`, lastModified: TEXT.has(s) ? TEXT_DATE : newest });
     for (const id of Object.keys(VENUES)) out.push({ url: `${base}/${l}/v/${id}`, lastModified: byVenue(id) });
     out.push({ url: `${base}/${l}/t`, lastModified: newest });

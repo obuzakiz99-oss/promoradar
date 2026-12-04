@@ -8,6 +8,7 @@ import type { Locale } from "./i18n";
  */
 export const SEO_META: Record<Locale, Record<string, readonly [string, string]>> = {
   uk: {
+    calc: ["Калькулятор бонусу біржі: чи вигідно", "Порахуйте, скільки лишиться від бонусу криптобіржі після комісії: сума бонусу, потрібний обсяг торгівлі й ваша комісія. Безкоштовно."],
     bonuses: ["Бонуси за реєстрацію на криптобіржах", "Які біржі зараз дають бонус новим користувачам: умови простими словами, скільки реально можна отримати й чи це гроші, чи ваучер."],
     calendar: ["Календар акцій криптобірж: що стартує й коли", "Календар акцій криптобірж: які бонуси, змагання й Launchpool починаються найближчими днями і що скоро закінчується."],
     launchpools: ["Лаунчпули бірж: список Launchpool і APR", "Усі лаунчпули бірж на одній сторінці: поточний APR кожного пулу, ліміти, дати й калькулятор, скільки ви отримаєте на свою суму."],
@@ -26,6 +27,7 @@ export const SEO_META: Record<Locale, Record<string, readonly [string, string]>>
     hedge: ["Калькулятор хеджу: Launchpool плюс шорт", "Калькулятор для Launchpool: скільки лишиться, якщо застейкати монету й одночасно відкрити шорт на ф'ючерсах. Враховує фандинг і комісії."],
   },
   en: {
+    calc: ["Crypto bonus calculator: is it worth it?", "Work out what is left of a crypto exchange bonus after fees: the bonus, the required trading volume and your fee. Free, no sign-up."],
     bonuses: ["Crypto exchange sign-up bonuses right now", "Which crypto exchanges pay new users a sign-up bonus right now: plain-language terms, what you can really get, and cash vs voucher."],
     calendar: ["Crypto promo calendar: start and end dates", "Calendar of crypto exchange promos: which bonuses, contests and Launchpools start in the next few days and which ones end soon."],
     launchpools: ["Launchpool list: live APR on every exchange", "Every exchange Launchpool on one page: the current APR of each pool, limits, dates and a calculator for your own amount."],
@@ -44,6 +46,7 @@ export const SEO_META: Record<Locale, Record<string, readonly [string, string]>>
     hedge: ["Hedge calculator: Launchpool plus short", "Launchpool hedge calculator: what is left if you stake a coin and short it on futures at the same time. Includes funding and fees."],
   },
   ru: {
+    calc: ["Калькулятор бонуса биржи: выгодно ли", "Посчитайте, сколько останется от бонуса криптобиржи после комиссии: сумма бонуса, нужный объём торговли и ваша комиссия. Бесплатно."],
     bonuses: ["Бонусы за регистрацию на криптобиржах", "Какие биржи сейчас дают бонус новым пользователям: условия простыми словами, сколько реально можно получить и это деньги или ваучер."],
     calendar: ["Календарь акций криптобирж: что и когда", "Календарь акций криптобирж: какие бонусы, соревнования и Launchpool начинаются в ближайшие дни и что скоро заканчивается."],
     launchpools: ["Лаунчпулы бирж: список Launchpool и APR", "Все лаунчпулы бирж на одной странице: текущий APR каждого пула, лимиты, даты и калькулятор, сколько вы получите на свою сумму."],
