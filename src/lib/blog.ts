@@ -319,9 +319,9 @@ export function blogList(lang: Locale) {
 }
 
 export const BLOG_TX = {
-  uk: { name: "Блог", title: "Блог PromoRadar", sub: "Прості статті про акції криптобірж: як отримати бонус, що порахувати заздалегідь і як не втратити гроші.", back: "← Усі статті", faq: "Часті питання", more: "Читайте також", by: "Команда PromoRadar", note: "Це загальне пояснення, а не фінансова порада. Точні умови кожної акції — у правилах біржі.", all: "Усі статті блогу" },
-  en: { name: "Blog", title: "PromoRadar blog", sub: "Simple articles about crypto exchange promos: how to get a bonus, what to count first and how not to lose money.", back: "← All articles", faq: "FAQ", more: "Read next", by: "PromoRadar team", note: "This is a general explanation, not financial advice. The exact conditions of each promo are in the exchange's rules.", all: "All blog articles" },
-  ru: { name: "Блог", title: "Блог PromoRadar", sub: "Простые статьи об акциях криптобирж: как получить бонус, что посчитать заранее и как не потерять деньги.", back: "← Все статьи", faq: "Частые вопросы", more: "Читайте также", by: "Команда PromoRadar", note: "Это общее объяснение, а не финансовый совет. Точные условия каждой акции — в правилах биржи.", all: "Все статьи блога" },
+  uk: { name: "Блог", title: "Блог про акції криптобірж", sub: "Прості статті про акції криптобірж: як отримати бонус, що порахувати заздалегідь і як не втратити гроші.", back: "← Усі статті", faq: "Часті питання", more: "Читайте також", by: "Команда PromoRadar", note: "Це загальне пояснення, а не фінансова порада. Точні умови кожної акції — у правилах біржі.", all: "Усі статті блогу" },
+  en: { name: "Blog", title: "Crypto exchange promo blog", sub: "Simple articles about crypto exchange promos: how to get a bonus, what to count first and how not to lose money.", back: "← All articles", faq: "FAQ", more: "Read next", by: "PromoRadar team", note: "This is a general explanation, not financial advice. The exact conditions of each promo are in the exchange's rules.", all: "All blog articles" },
+  ru: { name: "Блог", title: "Блог об акциях криптобирж", sub: "Простые статьи об акциях криптобирж: как получить бонус, что посчитать заранее и как не потерять деньги.", back: "← Все статьи", faq: "Частые вопросы", more: "Читайте также", by: "Команда PromoRadar", note: "Это общее объяснение, а не финансовый совет. Точные условия каждой акции — в правилах биржи.", all: "Все статьи блога" },
 } as const;
 
 export const blogDay = (iso: string, lang: Locale) =>
