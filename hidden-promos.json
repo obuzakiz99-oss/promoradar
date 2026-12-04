@@ -1,5 +1,5 @@
 {
- "at": 1796360889830,
+ "at": 1796361166916,
  "items": [
   {
    "id": "tg:Bitrue_official/11334",
@@ -1075,20 +1075,13 @@
    "why": "region"
   },
   {
-   "id": "gate:103154",
-   "venue": "Gate",
-   "title": "Gate Prediction Markets × Event Contracts: 100 USDT Champion Challenge",
-   "url": "https://www.gate.com/announcements/article/103154",
-   "why": "small",
-   "netUsd": 0
-  },
-  {
    "id": "gate:103153",
    "venue": "Gate",
    "title": "Trenches 7-Day Check-in Sprint Phase 5: Check In Daily for Rewards, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103153",
    "why": "small",
-   "perUserUsd": 10
+   "perUserUsd": 74.8992,
+   "netUsd": 0.3
   },
   {
    "id": "gate:103150",
@@ -1212,29 +1205,13 @@
    "netUsd": 25
   },
   {
-   "id": "gate:103136",
-   "venue": "Gate",
-   "title": "Gate Live Mining Program Bonuses Distribution Announcement (November 23 - November 29)",
-   "url": "https://www.gate.com/announcements/article/103136",
-   "why": "social"
-  },
-  {
    "id": "binance:e6d30217cb274e508ef3aa9a85ad5bc1",
    "venue": "Binance",
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 9113.4,
+   "perUserUsd": 9104.4,
    "netUsd": 0.68
-  },
-  {
-   "id": "gate:103134",
-   "venue": "Gate",
-   "title": "New Convert User Airdrop: Sign Up for 20 USDT, Trade to Share 50,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103134",
-   "why": "small",
-   "perUserUsd": 90,
-   "netUsd": 2.7
   },
   {
    "id": "hibt:18630227339151",
@@ -1242,7 +1219,7 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 85.08315,
+   "perUserUsd": 84.88745,
    "netUsd": 0
   },
   {
@@ -1260,24 +1237,6 @@
    "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
    "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US",
    "why": "raffle"
-  },
-  {
-   "id": "gate:103130",
-   "venue": "Gate",
-   "title": "PLTR & BE Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
-   "url": "https://www.gate.com/announcements/article/103130",
-   "why": "small",
-   "perUserUsd": 240,
-   "netUsd": 2.5
-  },
-  {
-   "id": "gate:103129",
-   "venue": "Gate",
-   "title": "Lead Trading New User Gift Season 6: Receive 20 USDT Instantly",
-   "url": "https://www.gate.com/announcements/article/103129",
-   "why": "small",
-   "perUserUsd": 500,
-   "netUsd": 2
   },
   {
    "id": "xt:64994709495193",
@@ -1445,6 +1404,15 @@
    "netUsd": 9
   },
   {
+   "id": "gate:103106",
+   "venue": "Gate",
+   "title": "FIGHT & WLFI Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
+   "url": "https://www.gate.com/announcements/article/103106",
+   "why": "small",
+   "perUserUsd": 240,
+   "netUsd": 2.5
+  },
+  {
    "id": "bitget:12560603902072",
    "venue": "Bitget",
    "title": "Onchain trending coin trading challenge round 1—trade to share 10,000 USDT",
@@ -1477,7 +1445,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2412.375,
+   "perUserUsd": 2406.375,
    "netUsd": 0.46
   },
   {
@@ -1552,6 +1520,15 @@
    "url": "https://www.toobit.com/activities/c/Predictionmarket6",
    "why": "small",
    "netUsd": 9.38
+  },
+  {
+   "id": "gate:103086",
+   "venue": "Gate",
+   "title": "Become a Lead Trader and Earn Up to 530 USDT",
+   "url": "https://www.gate.com/announcements/article/103086",
+   "why": "small",
+   "perUserUsd": 530,
+   "netUsd": 1.2
   },
   {
    "id": "tg:LBanknews/21003",
@@ -1649,7 +1626,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5160.650000000001,
+   "perUserUsd": 5156.150000000001,
    "netUsd": 100
   },
   {
@@ -1748,7 +1725,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.063000000000001,
+   "perUserUsd": 5.058,
    "netUsd": 0.02
   },
   {
@@ -1808,7 +1785,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 734.2927644,
+   "perUserUsd": 734.7394145,
    "netUsd": -0.13
   },
   {
