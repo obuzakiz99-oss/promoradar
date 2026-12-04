@@ -5,8 +5,8 @@ import { createRequire } from "node:module";
 const sharp = createRequire(path.resolve("package.json"))("sharp");
 const CARD = {
   n: 1, venue: "Biconomy", promise: "до 2 130 USDT",
-  rows: [["Грошима на рахунок", "0 USDT", "усе — ф'ючерсні купони"], ["Обсяг торгівлі", "38 000 USDT", "за всі рівні нагороди"], ["Ще треба", "депозит і друг", "від 200 USDT + 1 запрошення"]],
-  note: "Вивести можна лише прибуток із купонів. За правилами біржі, 4–10 грудня 2026.",
+  rows: [["Грошима на рахунок", "0 USDT", "усю нагороду дають купонами"], ["Обсяг торгівлі", "38 000 USDT", "за всі рівні нагороди"], ["Ще треба", "депозит і друг", "від 200 USDT + 1 запрошення"]],
+  note: "Самі купони вивести не можна, лише прибуток від торгівлі. За правилами біржі, 4–10 грудня 2026.",
 };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const wrap = (s, n) => { const l = [""]; for (const x of s.split(" ")) { if ((l.at(-1) + " " + x).trim().length > n) l.push(x); else l[l.length - 1] = (l.at(-1) + " " + x).trim(); } return l; };
