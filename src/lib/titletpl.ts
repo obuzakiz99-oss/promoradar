@@ -34,7 +34,9 @@ const PRODUCTS: Array<[RegExp, Record<L, string>]> = [
   [/\boptions\b/i, { uk: "опціони", en: "options", ru: "опционы" }],
   [/\b(stocks?|equities|tradfi|xstocks?)\b/i, { uk: "токенізовані акції", en: "tokenized stocks", ru: "токенизированные акции" }],
   [/\bP2P\b/, { uk: "P2P", en: "P2P", ru: "P2P" }],
-  [/\b(launchpool|gempool|poolx|candybomb|launchpad|jumpstart)\b/i, { uk: "Launchpool", en: "Launchpool", ru: "Launchpool" }],
+  // audit 04.12 (texts): a Launchpad (buying the token) was titled "MEXC: Аірдроп: Launchpool, BTC" — it is not a staking pool
+  [/\b(launchpad|jumpstart)\b/i, { uk: "Launchpad", en: "Launchpad", ru: "Launchpad" }],
+  [/\b(launchpool|gempool|poolx|candybomb)\b/i, { uk: "Launchpool", en: "Launchpool", ru: "Launchpool" }],
   [/\bquiz\b/i, { uk: "вікторина", en: "quiz", ru: "викторина" }],
   [/\bcard\b/i, { uk: "картка", en: "card", ru: "карта" }],
   [/\bspot\b/i, { uk: "спот", en: "spot", ru: "спот" }],

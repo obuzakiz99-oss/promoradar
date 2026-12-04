@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { bonusCalc } from "@/lib/bonus-calc";
-import { nfLocale } from "@/lib/format";
+import { nfLocale, parseAmount } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 
 const TX: Record<Locale, {
@@ -41,7 +41,8 @@ const TX: Record<Locale, {
 };
 
 // people type "0,1" as well as "0.1"; spaces are allowed, anything else counts as 0
-const read = (s: string) => { const n = Number(s.replace(/\s/g, "").replace(",", ".")); return Number.isFinite(n) && n > 0 ? Math.min(n, 1e9) : 0; };
+// audit 04.12 (sections): "20,000" (en grouping) was read as 20 — fee $0,02 instead of $20; the shared parseAmount knows both styles
+const read = (s: string) => { const n = parseAmount(s); return Number.isFinite(n) && n > 0 ? Math.min(n, 1e9) : 0; };
 
 export function BonusCalc({ lang }: { lang: Locale }) {
   const T = TX[lang], lc = nfLocale(lang);

@@ -33,6 +33,11 @@ function polish(t: string, lang: string): string {
     .replace(/\b([A-Z]{2,10}),(?=[A-Z]{2,10}\b)/g, "$1, "), lang), lang);
 }
 
+// audit 04.12 (texts): a machine translation came back with Hebrew letters inside a Ukrainian word — "підпиולкуються"
+// (Bitget rNVDA Simple Earn). A translation with a script the source does not have is broken: not shown, translated again.
+const ODD_SCRIPT = /[\p{Script=Hebrew}\p{Script=Arabic}\p{Script=Thai}\p{Script=Devanagari}\p{Script=Armenian}\p{Script=Georgian}\p{Script=Greek}]/u;
+const badMt = (src: string, t: string | undefined) => !!t && ODD_SCRIPT.test(t) && !ODD_SCRIPT.test(src);
+
 export type TLang = "uk" | "ru";
 const LANGS: TLang[] = ["uk", "ru"];
 const DEEPL_TARGET: Record<TLang, string> = { uk: "UK", ru: "RU" };
@@ -132,7 +137,7 @@ export async function translateAll(lists: Record<TLang, string[]>): Promise<Reco
   if (providers.length) {
     // interleave: Ukrainian first (main audience), then Russian; each text goes to the first provider with budget left
     for (const lang of LANGS) {
-      let todo = want[lang].filter((s) => !store[lang][key(s)] && !MANUAL[lang]?.[key(s)] && !isCyr(s));
+      let todo = want[lang].filter((s) => (!store[lang][key(s)] || badMt(s, store[lang][key(s)].t)) && !MANUAL[lang]?.[key(s)] && !isCyr(s));
       for (const pr of providers) {
         let i = 0;
         const rest: string[] = [];
@@ -164,7 +169,7 @@ export async function translateAll(lists: Record<TLang, string[]>): Promise<Reco
   }
   const out = { uk: {}, ru: {} } as Record<TLang, Record<string, string>>;
   for (const lang of LANGS) for (const s of want[lang]) {
-    const k = key(s), t = MANUAL[lang]?.[k] ?? store[lang][k]?.t;
+    const k = key(s), t = MANUAL[lang]?.[k] ?? (badMt(s, store[lang][k]?.t) ? undefined : store[lang][k]?.t);
     if (t) out[lang][s] = polish(t, lang);
     else if (!isCyr(s)) TODO[lang].set(k, s);
   }

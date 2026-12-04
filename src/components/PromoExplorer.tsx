@@ -67,7 +67,9 @@ const SYN: Array<[RegExp, string[]]> = [
 // rules say the reward is withdrawable coins (fully or partly); APR / farming interest is paid in the coin itself
 const isCash = (p: Promo) => p.meta?.payout?.form === "cash" || p.meta?.payout?.form === "mixed";
 const entry = (p: Promo) => (p.meta?.noDeposit ? 0 : p.meta?.minEntry?.amount ?? Infinity);
-const value = (p: Promo) => p.reward?.usd ?? (p.meta?.apr !== undefined ? p.meta.apr * 100 : -1);
+// audit 04.12 (sections): an APR was compared with dollars — 88,7% APR ranked as "$8 870" above real pools; APR-only promos
+// now go after every dollar pool (sorted by APR among themselves)
+const value = (p: Promo) => p.reward?.usd ?? (p.meta?.apr !== undefined ? p.meta.apr / 1000 : -1);
 
 export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds = true, src, pinned = [] }: { promos: Promo[]; t: Dict; lang: Locale; serverNow: number; showKinds?: boolean; src?: string; pinned?: Array<{ id: string; tag: string; cls: string }> }) {
   // the home page ships only the first cards in its HTML; the full list (for filters and "show more") comes from the

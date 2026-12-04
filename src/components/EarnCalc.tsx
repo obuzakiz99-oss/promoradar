@@ -102,9 +102,12 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
     // showed "+$1 699 in total" on $100 000; income figures are now clipped to the cap with a note
     const cap = m.perUser?.usd && m.perUser.usd > 0 ? m.perUser.usd : undefined;
     const clip = (x: number) => (cap !== undefined ? Math.min(x, cap) : x);
-    const capped = cap !== undefined && day * Math.max(30, left ?? 0) > cap;
+    // audit 04.12 (sections): Bitget 8% rToken (ends in 4 days) showed "+$6,58 за 30 днів" next to "+$0,88 до кінця акції (4 дн.)",
+    // and the cap note fired on 30 days of income for a 7-day product — a promo shorter than 30 days counts only its own days
+    const span = left !== undefined && left < 30 ? left : 30;
+    const capped = cap !== undefined && day * (left ?? 30) > cap;
     // boosted promo rates (> 50 %) last days and apply to a capped amount — show per day, not "a month" (audit 14.11: +$205)
-    big = `${m.aprUpTo ? "≤ " : "+"}${m.aprPct > 50 ? `${usd(clip(day))} ${T.perDay}` : `${usd(clip(day * 30))} ${T.perMonth}`}`;
+    big = `${m.aprUpTo ? "≤ " : "+"}${m.aprPct > 50 ? `${usd(clip(day))} ${T.perDay}` : `${usd(clip(day * span))} ${span < 30 ? `${lang === "en" ? "for" : "за"} ${T.days(span)}` : T.perMonth}`}`;
     if (m.aprUpTo) lines.push({ text: ({ uk: "Це максимальна ставка («до»): базова зазвичай значно нижча, решта — за умови (обсяг, рівень, позиція).", en: "This is the maximum (“up to”) rate: the base is usually much lower, the rest depends on conditions.", ru: "Это максимальная ставка («до»): базовая обычно значительно ниже, остальное — при условиях." } as const)[lang], tone: "bad" });
     if (m.aprPct > 50) lines.push({ text: ({ uk: "Підвищена ставка зазвичай діє кілька днів і на обмежену суму — строк і ліміт дивіться в умовах.", en: "A boosted rate usually lasts a few days and covers a capped amount — check the term and limit in the rules.", ru: "Повышенная ставка обычно действует несколько дней и на ограниченную сумму — срок и лимит смотрите в условиях." } as const)[lang], tone: "bad" });
     lines.push({ text: m.aprPct > 50 ? `${num(m.aprPct, lang)}% APR` : `+${usd(day)} ${T.perDay} · ${num(m.aprPct, lang)}% APR` });

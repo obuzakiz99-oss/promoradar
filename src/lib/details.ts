@@ -148,7 +148,12 @@ export function factsOf(blocks: Block[]): Fact[] {
     // audit 04.12 (texts): Bitget lines broken mid-sentence became "Хто може брати участь: interest discounts for all users and" —
     // a line that ends on a joining word is a fragment, not a fact
     if (/\b(and|or|for|to|of|with|the|a|an|in|on|by|from|at|as|along)$/i.test(b.x.trim())) continue;
-    const text = b.x.replace(/^\s*\(?\d{1,2}[.)]\s+(?=\S)/, "");   // full line — never cut; raw source numbering dropped (audit 14.11)
+    // audit 04.12 (texts): facts kept emoji and bare links — "Як взяти участь👉 Приєднатися зараз: https://www.ourbit.com/activity/…";
+    // emoji and URLs are dropped, a line left with nothing but "Join Now:" is skipped
+    const text = b.x.replace(/^\s*\(?\d{1,2}[.)]\s+(?=\S)/, "")   // full line — never cut; raw source numbering dropped (audit 14.11)
+      .replace(/https?:\/\/\S+|\b(?:www\.|bit\.ly\/)\S+/gi, "").replace(/[\u{1F000}-\u{1FAFF}☀-➿⭐️‍]/gu, " ")
+      .replace(/\s+([:,.!])/g, "$1").replace(/\s{2,}/g, " ").replace(/[\s:–—-]+$/, "").trim();
+    if (text.length < 25) continue;
     for (const [k, re] of FACT_RE) {
       if ((count[k] ?? 0) >= 2 || !re.test(b.x)) continue;
       if (out.some((f) => f.text === text)) continue;

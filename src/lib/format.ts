@@ -75,8 +75,9 @@ export function poolMetaText(m: string, lang: string): string {
   let s = m.replace(/\s*\|\s*/g, " · ").replace(/\s+-\s+/g, " · ");
   if (lang !== "uk" && lang !== "ru") return s;
   for (const [re, to] of META_TX[lang]) s = s.replace(re, to);
-  s = s.replace(/\b(\d{1,2})(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(20\d\d)\b/g, (_, d: string, mo: string, y: string) => d.padStart(2, "0") + "." + String(MON3.indexOf(mo) + 1).padStart(2, "0") + "." + y);
-  return dec(s, lang);
+  // audit 04.12 (texts): the decimal comma ran after the date was built — /uk/dex/ showed "погашення 17,12,2026"
+  s = dec(s, lang);
+  return s.replace(/\b(\d{1,2})(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(20\d\d)\b/g, (_, d: string, mo: string, y: string) => d.padStart(2, "0") + "." + String(MON3.indexOf(mo) + 1).padStart(2, "0") + "." + y);
 }
 // audit 27.11 (texts): AI texts kept source dates — "з 2026-11-25 00:00", "Nov 13, 18:00 – Nov 30" — next to "24 листопада"
 const MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

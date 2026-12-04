@@ -319,6 +319,23 @@ async function getPromosLive(): Promise<Collected> {
       }
       p.meta = meta;
     }
+    // audit 04.12 (accuracy): the title alone also gives the end, with or without the rules — MEXC "Earn Plus 13% APR Promotion
+    // Extended Until Dec 31, 2026" had no date because mexc.com answered 403 (no rules → the 02.12 "Until" rule never ran), and
+    // MEXC "BTC Launchpad Round 2: 5 hours left!" (posted 03:00 UTC) stayed «Триває» all day — only "N days left" was read
+    if (!p.endsAt && !p.evergreen && p.publishedAt) {
+      const t0 = p.titleOrig ?? p.title;
+      const M = "[Jj]an|[Ff]eb|[Mm]ar|[Aa]pr|May|[Jj]un|[Jj]ul|[Aa]ug|[Ss]ept?|[Oo]ct|[Nn]ov|[Dd]ec";
+      const hrs = t0.match(/\b(\d{1,2}) ?(?:hours?|hrs?|h) (?:left|remaining|to go)\b|\b(?:last|final|only) (\d{1,2}) ?(?:hours?|hrs?)\b/i);
+      const until = t0.match(new RegExp(String.raw`\b(?:[Uu]ntil|[Tt]ill|[Tt]hrough|[Ee]nds?(?: on)?)\s+(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`));
+      if (hrs) p.endsAt = p.publishedAt + +(hrs[1] ?? hrs[2]) * 3600_000;
+      else if (until) {
+        const mo = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(until[1].slice(0, 3).toLowerCase());
+        let end = Date.UTC(+(until[3] || new Date(p.publishedAt).getUTCFullYear()), mo, +until[2], 23, 59);
+        if (!until[3] && end < p.publishedAt - 30 * 86400_000) end = Date.UTC(new Date(end).getUTCFullYear() + 1, mo, +until[2], 23, 59);   // "until Jan 5" posted in December
+        if (mo >= 0 && Number.isFinite(end)) p.endsAt = end;
+      }
+      if (p.endsAt) p.meta = { ...(p.meta ?? {}), datesFromRules: true };
+    }
     if (p.endsAt && p.endsAt < now) { hidden.push({ id: p.id, venue: p.venue.name, title: p.title, url: p.url, why: "ended", of: p.endsAt ? new Date(p.endsAt).toISOString().slice(0, 16) : undefined }); continue; }          // the rules say it has already ended
     // closed early: exchanges put an "UPDATE: this campaign has ended early" line at the top of the rules
     const ENDED = /\b(has ended( early)?|ended early|campaign (is )?(now )?(closed|over|concluded)|has (been )?(concluded|terminated|suspended))\b/i;
@@ -369,7 +386,7 @@ async function getPromosLive(): Promise<Collected> {
       // audit 25.11 (deep): "only for users who have never used XT Earn", "new futures users only" sat in the rules, not the title
       // audit 04.12 (accuracy): KuCoin "Dual Investment for VIP users" got "Лише нові" from a "New users only" badge on another
       // product in the linked Earn grid — rules text does not override a title that names another audience
-      || !/\bV?VIP\b|\bmerchants?\b|\baffiliates?\b|\bbrokers?\b|\binstitution(al|s)?\b/i.test(p.meta?.rawTitle ?? p.titleOrig ?? p.title) && (d?.blocks ?? []).slice(0, 25).some((b) => /\bnew (futures |spot |earn )?users? only\b|\bonly (for |available to |open to )?new (futures |spot )?(users|traders|customers)\b|\bexclusive(ly)? (for|to) new (users|traders)\b|\b(users|those) who have never (used|traded|deposited|registered)\b/i.test(b.x)
+      || !/\bV?VIP\b|\bmerchants?\b|\baffiliates?\b|\bbrokers?\b|\binstitution(al|s)?\b/i.test(p.meta?.rawTitle ?? p.titleOrig ?? p.title) && (d?.blocks ?? []).slice(0, 25).some((b) => /\bnew (futures |spot |earn )?users? only\b|\bonly (for |available to |open to )?new (futures |spot )?(users|traders|customers)\b|\bexclusive(ly)? (for|to) new (users|traders)\b|\b(users|those) who have never (used|traded|deposited|registered)\b|\bnew[- ]users?[- ]exclusive\b|\bnew users? can (unlock|claim|get|receive|enjoy|earn)\b|\bregister (for )?a new [A-Z]\w*(\.com)? account\b/i.test(b.x)   // audit 04.12 (accuracy): Bitrue "Our new user exclusive earn", KuCoin "New users can unlock a 100 USDT Futures Airdrop" showed «Усі користувачі»
         // weekly audit 26.11: HTX MAPO — "Events 1–2: new users only" is one part of a campaign open to everyone
         && !/\b(event|task|part|activity|section|phase|bonus|reward) ?(\d|[ivx]+\b|one|two|three)/i.test(b.x))) meta.forNew = true;
     // audit 23.11 (round 5): "Хто може: усі користувачі" for Kenyan P2P merchants, new VIPs, Anthropic IPO subscribers
@@ -386,9 +403,9 @@ async function getPromosLive(): Promise<Collected> {
     const costs = /\b(trading volume|trade (at least|over|more than|a minimum)|volume of|cumulative (trading|futures)|net deposit|deposit (at least|of|a minimum)|minimum deposit|VIP\s?\d?|hold (at least|a minimum)|stake (at least|a minimum)|subscribe)\b/i;
     // audit 23.11 (beginner persona): HTX NVDA "free airdrop" needs a stock-token trade, a referral needs the friend to act —
     // both were tagged "Без вкладень"
-    const mustAct = /\b(must|need to|required to|have to) (trade|deposit|buy|stake|subscribe|hold)\b|\b(complete|make) (a|any|one|your first|at least one) (trade|deposit|purchase|swap)\b|\bfirst (trade|deposit|purchase)\b|\b(trade|buy|swap) (any|eligible|designated|selected)\b/i;
+    const mustAct = /\b(must|need to|required to|have to) (trade|deposit|buy|stake|subscribe|hold)\b|\b(complete|make) (a|any|one|your first|at least one) (trade|deposit|purchase|swap)\b|\bfirst (trade|deposit|purchase)\b|\b(trade|buy|swap) (any|eligible|designated|selected)\b|\b(trade|buy|swap) #?[A-Z][A-Za-z0-9]{1,11} (and|to) (get|earn|win|receive|share|grab)\b/i;   // audit 04.12 (accuracy): Bitrue "Trade #XRP and get up to 300 USDT" was «Без вкладень»
     if (!meta.minEntry && p.category !== "referral" && /\b(quiz|learn|word of the day|register to (claim|get|win)|check[- ]?in|giveaway|lucky draw|free|no deposit|feedback|survey)\b/i.test(p.title)
-      && !costs.test(p.title) && !/\b(trade|trading|swap|deposit|stake|buy)\b/i.test(p.titleOrig ?? p.title) && !(d?.blocks ?? []).slice(0, 80).some((b) => costs.test(b.x) || mustAct.test(b.x))) meta.noDeposit = true;
+      && !costs.test(p.title) && !/\b(trade|trading|tradfi|swap|deposit|stake|buy|futures)\b/i.test(p.titleOrig ?? p.title) && !(d?.blocks ?? []).slice(0, 80).some((b) => costs.test(b.x) || mustAct.test(b.x))) meta.noDeposit = true;
     const thin = !p.reward && !p.endsAt && !meta.perUser && !meta.minEntry && !(d && d.facts.length) && meta.apr === undefined && !p.evergreen;
     // pure teasers ("T-minus 24 hours until…", "coming soon") carry nothing to act on yet
     // audit 2 (25.11): teasers with numbers were shown live with estimates (Ourbit "XP Arena Is Coming" — starts Dec 2,
