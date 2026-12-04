@@ -57,13 +57,19 @@ export const LEVEL_CLS: Record<Level, string> = {
 
 /** "$100 → +$0.83 a month" — profit in plain dollars. */
 // audit 27.11 (texts): a 2-day 600% product read "$100 → ≈ +$50 за місяць" — a term under a month shows income for the term
-export function plainProfit(apr: number, lang: Locale, amount = 100, days?: number): string {
+// audit 04.12: Gate KOR pool (7 h left, max 500 тис. KOR ≈ $50) read "$100 → ≈ +$0,35 за 1 дн." while its own calculator gave $0,05 —
+// `earning` = the part of `amount` that actually earns (per-user cap), and under a day the hint counts hours, not a rounded-up day
+export function plainProfit(apr: number, lang: Locale, amount = 100, days?: number, earning = amount): string {
   // a pool that has just opened (almost nothing staked yet) shows an APR that collapses within hours
   if (apr >= 1000) return { uk: "Пул щойно відкрився — APR швидко впаде", en: "Pool just opened — the APR will drop fast", ru: "Пул только открылся — APR быстро упадёт" }[lang];
   const short = days !== undefined && days > 0 && days < 30;
-  const m = short ? (amount * apr) / 100 * days! / 365 : (amount * apr) / 100 / 12;
+  const m = short ? (earning * apr) / 100 * days! / 365 : (earning * apr) / 100 / 12;
   const v = m >= 10 ? m.toFixed(0) : m >= 1 ? m.toFixed(1) : m.toFixed(2);
   const vl = lang === "en" ? v : v.replace(".", ",");   // decimal comma in uk/ru (audit 2)
-  if (short) return { uk: `$${amount} → ≈ +$${vl} за ${days} дн.`, en: `$${amount} → ≈ +$${v} in ${days} days`, ru: `$${amount} → ≈ +$${vl} за ${days} дн.` }[lang];
+  if (short && days! < 1) {
+    const h = Math.max(1, Math.round(days! * 24));
+    return { uk: `$${amount} → ≈ +$${vl} за ${h} год.`, en: `$${amount} → ≈ +$${v} in ${h} h`, ru: `$${amount} → ≈ +$${vl} за ${h} ч` }[lang];
+  }
+  if (short) { const n = Math.round(days!); return { uk: `$${amount} → ≈ +$${vl} за ${n} дн.`, en: `$${amount} → ≈ +$${v} in ${n} ${n === 1 ? "day" : "days"}`, ru: `$${amount} → ≈ +$${vl} за ${n} дн.` }[lang]; }
   return { uk: `$${amount} → ≈ +$${vl} за місяць`, en: `$${amount} → ≈ +$${v} a month`, ru: `$${amount} → ≈ +$${vl} в месяц` }[lang];
 }

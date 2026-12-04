@@ -23,7 +23,8 @@ function hint100(r: Row, lang: Locale, now: number): string | null {
   if (pool.apr === undefined) return null;
   if (r.price && pool.minStake && 100 / r.price < pool.minStake) return null;
   const d = ((p.status === "live" ? p.end - now : p.end - p.start) / 86400_000);
-  return plainProfit(pool.apr, lang, 100, d > 0 && d < 30 ? Math.max(1, Math.round(d)) : undefined);
+  const earning = r.price && pool.maxStake ? Math.min(100, pool.maxStake * r.price) : 100;   // audit 04.12: per-user cap
+  return plainProfit(pool.apr, lang, 100, d > 0 && d < 30 ? d : undefined, earning);
 }
 type Sort = "easy" | "profit" | "apr" | "hedged" | "end";
 const BELOW: Record<Locale, (min: string) => string> = { uk: (m) => `Сума менша за мінімум (від ${m})`, en: (m) => `Below the minimum (from ${m})`, ru: (m) => `Сумма меньше минимума (от ${m})` };

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getDict, isLocale } from "@/lib/i18n";
 import { TOOLS } from "@/lib/i18n-tools";
 import { getPromos } from "@/lib/promos";
+import { geoAllowed } from "@/lib/geo";
 import { getPools } from "@/lib/pools";
 import { venueOf } from "@/config/site";
 import { slugOf } from "@/lib/slug";
@@ -32,6 +33,8 @@ export default async function Calendar({ params }: { params: Params }) {
   const now = fetchedAt, horizon = now + 45 * 86400_000;
   const events: CalEvent[] = [];
   for (const p of promos) {
+    // audit 04.12: an EU-only OKX promo was in the uk calendar while the home page and the list hide it for Ukraine
+    if (lang === "uk" && !geoAllowed(p, "ua")) continue;
     const href = withBase(`/${lang}/p/${slugOf(p)}/`);
     if (p.startsAt && p.startsAt > now && p.startsAt < horizon) events.push({ id: p.id, at: p.startsAt, kind: "start", venue: p.venue, title: p.title, href, source: p.url });
     if (p.endsAt && p.endsAt > now && p.endsAt < horizon) events.push({ id: p.id, at: p.endsAt, kind: "end", venue: p.venue, title: p.title, href, source: p.url });
