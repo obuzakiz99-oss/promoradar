@@ -1,5 +1,5 @@
 {
- "at": 1796355779527,
+ "at": 1796357296746,
  "items": [
   {
    "id": "tg:Bitrue_official/11334",
@@ -833,21 +833,6 @@
    "why": "news"
   },
   {
-   "id": "tg:MEXCofficialNews/38845",
-   "venue": "MEXC",
-   "title": "New users who sign up through the link below can earn up to 150 USDT in rewards",
-   "url": "https://www.mexc.com/campaigns/CookieExclusiveExperience?inviteCode=mexc-cookie307",
-   "why": "news"
-  },
-  {
-   "id": "tg:Bitget_Announcements/18460",
-   "venue": "Bitget",
-   "title": "Futures Gold Rush — Thanksgiving Special, Share a 100,000 USDT Super Prize Pool!",
-   "url": "https://www.bitget.com/events/activities/new/51f5b2f2c8a0580f9213aab79921a455?color=dark&languageType=0",
-   "why": "ended",
-   "of": "2026-12-03T15:59"
-  },
-  {
    "id": "kraken:https://blog.kraken.com/product/promotions/antx-trading-challenge",
    "venue": "Kraken",
    "title": "Trade ANTx on Kraken Pro, with $5,000 in prizes",
@@ -1102,7 +1087,7 @@
    "title": "BTC Launchpad Round 2: 5 hours left!",
    "url": "https://mexc.com/launchpad/bitcoin/94?utm_source=community&utm_medium=tg&utm_campaign=better_launchpad2_btc",
    "why": "small",
-   "netUsd": 3.5
+   "netUsd": 3.46
   },
   {
    "id": "tg:Bitget_Announcements/18615",
@@ -1225,8 +1210,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 9288,
-   "netUsd": 0.7
+   "perUserUsd": 9210.6,
+   "netUsd": 0.69
   },
   {
    "id": "gate:103134",
@@ -1243,7 +1228,7 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 91.9996,
+   "perUserUsd": 91.77815,
    "netUsd": 0.02
   },
   {
@@ -1478,8 +1463,8 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2454.75,
-   "netUsd": 0.48
+   "perUserUsd": 2426.625,
+   "netUsd": 0.47
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1503,7 +1488,7 @@
    "title": "Bitget PoolX is listing Raydium (RAY) : Lock BGSOL to get 23,000 RAY airdrop",
    "url": "https://www.bitget.com/support/articles/12560603900884",
    "why": "small",
-   "netUsd": 0.62
+   "netUsd": 0.61
   },
   {
    "id": "tg:Kucoin_News/37387",
@@ -1650,7 +1635,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5254.68,
+   "perUserUsd": 5197.150000000001,
    "netUsd": 100
   },
   {
@@ -1749,7 +1734,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.16,
+   "perUserUsd": 5.117,
    "netUsd": 0.02
   },
   {
@@ -1809,7 +1794,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 740.9925159000001,
+   "perUserUsd": 739.6525656,
    "netUsd": -0.13
   },
   {
@@ -1818,7 +1803,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.5
+   "netUsd": 3.46
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -1843,15 +1828,6 @@
    "why": "raffle",
    "perUserUsd": 88.88,
    "netUsd": 4.44
-  },
-  {
-   "id": "tg:Bitget_Announcements/18518",
-   "venue": "Bitget",
-   "title": "Futures Trading Carnival Is LIVE — 100,000 USDT Prize Pool!",
-   "url": "https://www.bitget.com/events/super-pairs/task/234053",
-   "why": "raffle",
-   "perUserUsd": 5000,
-   "netUsd": 8.33
   },
   {
    "id": "tg:Bitrue_official/11307",
@@ -2224,15 +2200,6 @@
    "why": "news"
   },
   {
-   "id": "binance:4506f63bdfed49c2bac60cbe4e1e8eff",
-   "venue": "Binance",
-   "title": "Binance Button Game: Play to Win $30,000 in Anthropic bStocks or USDC!",
-   "url": "https://www.binance.com/en/support/announcement/detail/4506f63bdfed49c2bac60cbe4e1e8eff",
-   "why": "small",
-   "perUserUsd": 30000,
-   "netUsd": 0.14
-  },
-  {
    "id": "kraken:https://blog.kraken.com/product/promotions/the-anthropic-pre-ipo-challenge-nov-2026",
    "venue": "Kraken",
    "title": "The Anthropic Pre-IPO Challenge: compete for $20,000 in ANTHROPICX on Kraken Pro",
@@ -2312,14 +2279,6 @@
    "url": "https://www.bitrue.com/flexible-staking/usdt-new-user-Exclusive?cn=399990",
    "why": "duplicate",
    "of": "tg:Bitrue_official/11339 (url)"
-  },
-  {
-   "id": "toobit:1006229",
-   "venue": "Toobit",
-   "title": "Turn friends into traders and earn up to 300 USDT (2026-12)",
-   "url": "https://www.toobit.com/en-US/announcement/detail/turn-friends-into-traders-and-earn-up-to-300-usdt-2026-12",
-   "why": "duplicate",
-   "of": "tg:Toobit_announcements/6272 (url)"
   },
   {
    "id": "tg:coinstore_global/10428",
