@@ -1,5 +1,5 @@
 {
- "at": 1796371232979,
+ "at": 1796372545523,
  "items": [
   {
    "id": "tg:Bitrue_official/11334",
@@ -385,6 +385,13 @@
    "url": "https://www.kucoin.com/campaigns/World_Science_Day?utm_source=World_Science_Day&utm_medium=Community&utm_campaign=World_Science_Day",
    "why": "ended",
    "of": "2026-12-03T23:59"
+  },
+  {
+   "id": "tg:Bitrue_official/11295",
+   "venue": "Bitrue",
+   "title": "AI is moving beyond pure hype — Bitrue Flexible Earn now supports related AI assets with 7% APR!",
+   "url": "https://www.bitrue.com/flexible-staking?cn=399990",
+   "why": "news"
   },
   {
    "id": "tg:Bitget_Announcements/18486",
@@ -823,20 +830,11 @@
    "why": "region"
   },
   {
-   "id": "tg:HTXGlobalAnnouncementChannel/15877",
-   "venue": "HTX",
-   "title": "Want to unlock a higher APY? — A yield boost of up to 12% is ready for you!",
-   "url": "https://t.me/HTXGlobalAnnouncementChannel/15877",
-   "why": "ended",
-   "of": "2026-12-03T23:59"
-  },
-  {
-   "id": "tg:Bitrue_official/11274",
-   "venue": "Bitrue",
-   "title": "Black Friday: First Trade Covered — $60,000 in Rewards!",
-   "url": "https://www.bitrue.com/crypto-trading/spot261001?cn=666604",
-   "why": "ended",
-   "of": "2026-12-03T08:00"
+   "id": "mexc:17827791539878",
+   "venue": "MEXC",
+   "title": "$200,000 Futures League: Choose Your Team and Compete to Win a Share",
+   "url": "https://www.mexc.com/announcements/article/200-000-futures-league-17827791539878",
+   "why": "news"
   },
   {
    "id": "hibt:18458866523663",
@@ -1074,13 +1072,21 @@
    "why": "region"
   },
   {
+   "id": "tg:Bitrue_official/11346",
+   "venue": "Bitrue",
+   "title": "Win $30,000! — Flash Champion Challenge Is LIVE!",
+   "url": "https://www.bitrue.com/Futures-Fortune-airdrop/Flash-Champion?cn=555504",
+   "why": "small",
+   "netUsd": 3.75
+  },
+  {
    "id": "hibt:18643806205199",
    "venue": "Hibt",
    "title": "Hibt Launches \"Trade RITUAL – Share a 3,500 RITUAL Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18643806205199-Hibt-Launches-Trade-RITUAL-Share-a-3-500-RITUAL-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 61.464999999999996,
-   "netUsd": -0.08
+   "perUserUsd": 62.9155,
+   "netUsd": -0.07
   },
   {
    "id": "tg:Kucoin_News/37429",
@@ -1274,8 +1280,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 9064.800000000001,
-   "netUsd": 0.68
+   "perUserUsd": 9030.6,
+   "netUsd": 0.67
   },
   {
    "id": "gate:103134",
@@ -1292,8 +1298,8 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 76.98219999999999,
-   "netUsd": -0.03
+   "perUserUsd": 72.03305,
+   "netUsd": -0.05
   },
   {
    "id": "tg:HotsCoinAnnouncements/2842",
@@ -1582,14 +1588,6 @@
    "netUsd": 8.28
   },
   {
-   "id": "mexc:17827791540037",
-   "venue": "MEXC",
-   "title": "BTC Launchpad Round 2: Share 100,000 USDT in BTC at Up to 50% Off",
-   "url": "https://www.mexc.com/announcements/article/btc-launchpad-round-2-17827791540037",
-   "why": "small",
-   "netUsd": 4.17
-  },
-  {
    "id": "tg:Bitget_Announcements/18568",
    "venue": "Bitget",
    "title": "Trading Competition Kicks Off at 16:00, GMT8",
@@ -1661,7 +1659,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5063.860000000001,
+   "perUserUsd": 5041.66,
    "netUsd": 100
   },
   {
@@ -1760,7 +1758,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.0360000000000005,
+   "perUserUsd": 5.017,
    "netUsd": 0.02
   },
   {
@@ -1820,8 +1818,8 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 696.774156,
-   "netUsd": -0.15
+   "perUserUsd": 681.1414025,
+   "netUsd": -0.16
   },
   {
    "id": "tg:MEXCofficialNews/38892",
@@ -1829,7 +1827,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.38
+   "netUsd": 3.36
   },
   {
    "id": "tg:coinstore_global/10409",
