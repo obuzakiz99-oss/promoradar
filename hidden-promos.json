@@ -1,6 +1,14 @@
 {
- "at": 1796340966064,
+ "at": 1796342793978,
  "items": [
+  {
+   "id": "tg:Bitrue_official/11334",
+   "venue": "Bitrue",
+   "title": "$40K in leaderboard prizes",
+   "url": "https://www.bitrue.com/zh-hant/black-friday-spot-futures?cn=399990",
+   "why": "ended",
+   "of": "2026-12-03T23:59"
+  },
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/apac-trading-challenge-vip-concert-tickets-10000-usdg",
    "venue": "Kraken",
@@ -44,6 +52,14 @@
    "url": "https://www.bitrue.com/zh-hant/black-friday-spot-futures?cn=399990",
    "why": "ended",
    "of": "2026-12-03T08:00"
+  },
+  {
+   "id": "tg:Bitget_Announcements/18555",
+   "venue": "Bitget",
+   "title": "1,000 USDT prize pool — 55 winning spots",
+   "url": "https://www.bitget.com/en/campaigns/0a2717c1f8294aa09eecb05731e14e7a",
+   "why": "ended",
+   "of": "2026-12-03T23:59"
   },
   {
    "id": "tg:Bitget_Announcements/18543",
@@ -129,6 +145,14 @@
    "url": "https://t.me/MEXCofficialNews/38898",
    "why": "ended",
    "of": "2026-11-30T23:59"
+  },
+  {
+   "id": "tg:KCEX_announcements/5797",
+   "venue": "KCEX",
+   "title": "Kcex knowledge hunt 2 — Find & win",
+   "url": "https://t.me/KCEX_announcements/5797",
+   "why": "ended",
+   "of": "2026-12-03T23:59"
   },
   {
    "id": "tg:HotsCoinAnnouncements/2822",
@@ -246,6 +270,14 @@
    "of": "2026-11-27T08:00"
   },
   {
+   "id": "tg:Kucoin_News/37298",
+   "venue": "KuCoin",
+   "title": "Celebrate World Science Day with KuCoin and grab your chance to claim a 100 USDT Futures Bonus from a…",
+   "url": "https://www.kucoin.com/campaigns/World_Science_Day?utm_source=World_Science_Day&utm_medium=Community&utm_campaign=World_Science_Day",
+   "why": "ended",
+   "of": "2026-12-03T23:59"
+  },
+  {
    "id": "tg:HotsCoinAnnouncements/2819",
    "venue": "Hibt",
    "title": "Referral Leaderboard: Invite eligible new users to trade and earn points",
@@ -337,6 +369,14 @@
    "title": "Bybit is running a limited-time rewards event exclusively for new P2P users in Southeast Asia",
    "url": "https://t.me/Bybit_Announcements/10183",
    "why": "region"
+  },
+  {
+   "id": "tg:Kucoin_News/37287",
+   "venue": "KuCoin",
+   "title": "You’re not alone! — Claim your 100 USDT futures bonus!",
+   "url": "https://www.kucoin.com/campaigns/World_Science_Day?utm_source=World_Science_Day&utm_medium=Community&utm_campaign=World_Science_Day",
+   "why": "ended",
+   "of": "2026-12-03T23:59"
   },
   {
    "id": "tg:Bitget_Announcements/18486",
@@ -556,6 +596,14 @@
    "why": "news"
   },
   {
+   "id": "tg:Kucoin_News/37276",
+   "venue": "KuCoin",
+   "title": "Affiliate Rewards for You & Your Users!",
+   "url": "https://www.kucoin.com/campaigns/all_existing_affiliate_event?appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "ended",
+   "of": "2026-12-03T23:59"
+  },
+  {
    "id": "tg:Toobit_announcements/6156",
    "venue": "Toobit",
    "title": "Let your trading bots unlock more rewards!",
@@ -702,6 +750,14 @@
    "title": "Introducing Binance P2P Academy Latam Program",
    "url": "https://www.binance.com/en/support/announcement/detail/04e8c0f1c4f04121a27b34e55a346dfb",
    "why": "region"
+  },
+  {
+   "id": "tg:HTXGlobalAnnouncementChannel/15877",
+   "venue": "HTX",
+   "title": "Want to unlock a higher APY? — A yield boost of up to 12% is ready for you!",
+   "url": "https://t.me/HTXGlobalAnnouncementChannel/15877",
+   "why": "ended",
+   "of": "2026-12-03T23:59"
   },
   {
    "id": "tg:Bitrue_official/11274",
@@ -1168,7 +1224,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 9372.6,
+   "perUserUsd": 9356.4,
    "netUsd": 0.71
   },
   {
@@ -1186,8 +1242,8 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 90.25375,
-   "netUsd": 0.02
+   "perUserUsd": 88.38945000000001,
+   "netUsd": 0.01
   },
   {
    "id": "tg:HotsCoinAnnouncements/2842",
@@ -1254,14 +1310,6 @@
    "why": "small",
    "perUserUsd": 70,
    "netUsd": 5
-  },
-  {
-   "id": "tg:Bitrue_official/11334",
-   "venue": "Bitrue",
-   "title": "$40K in leaderboard prizes",
-   "url": "https://www.bitrue.com/zh-hant/black-friday-spot-futures?cn=399990",
-   "why": "small",
-   "netUsd": 4
   },
   {
    "id": "tg:BingXAnnouncement/5436",
@@ -1427,7 +1475,7 @@
    "title": "SUI Trading Competition — Share 15,000 SUI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64941865497753--SUI-Trading-Competition-Share-15-000-SUI",
    "why": "small",
-   "perUserUsd": 2441.625,
+   "perUserUsd": 2455.125,
    "netUsd": 0.48
   },
   {
@@ -1452,7 +1500,7 @@
    "title": "Bitget PoolX is listing Raydium (RAY) : Lock BGSOL to get 23,000 RAY airdrop",
    "url": "https://www.bitget.com/support/articles/12560603900884",
    "why": "small",
-   "netUsd": 0.62
+   "netUsd": 0.63
   },
   {
    "id": "tg:Kucoin_News/37387",
@@ -1586,13 +1634,6 @@
    "why": "raffle"
   },
   {
-   "id": "tg:Bitget_Announcements/18555",
-   "venue": "Bitget",
-   "title": "1,000 USDT prize pool — 55 winning spots",
-   "url": "https://www.bitget.com/en/campaigns/0a2717c1f8294aa09eecb05731e14e7a",
-   "why": "social"
-  },
-  {
    "id": "tg:LBanknews/20996",
    "venue": "LBank",
    "title": "25,000 USDT in rewards — $EVAA traders, you’re up",
@@ -1606,7 +1647,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5309.39,
+   "perUserUsd": 5297.31,
    "netUsd": 100
   },
   {
@@ -1705,7 +1746,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.207000000000001,
+   "perUserUsd": 5.1979999999999995,
    "netUsd": 0.02
   },
   {
@@ -1769,21 +1810,12 @@
    "netUsd": 3.9
   },
   {
-   "id": "tg:KCEX_announcements/5797",
-   "venue": "KCEX",
-   "title": "Kcex knowledge hunt 2 — Find & win",
-   "url": "https://t.me/KCEX_announcements/5797",
-   "why": "small",
-   "perUserUsd": 10,
-   "netUsd": 0.01
-  },
-  {
    "id": "biconomy:64773258141977",
    "venue": "Biconomy.com",
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 736.9726650000001,
+   "perUserUsd": 738.7592654,
    "netUsd": -0.13
   },
   {
@@ -1792,7 +1824,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.54
+   "netUsd": 3.53
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2582,14 +2614,6 @@
    "netUsd": -1.5
   },
   {
-   "id": "tg:Kucoin_News/37298",
-   "venue": "KuCoin",
-   "title": "Celebrate World Science Day with KuCoin and grab your chance to claim a 100 USDT Futures Bonus from a…",
-   "url": "https://www.kucoin.com/campaigns/World_Science_Day?utm_source=World_Science_Day&utm_medium=Community&utm_campaign=World_Science_Day",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37300 (url)"
-  },
-  {
    "id": "tg:Bitget_Announcements/18494",
    "venue": "Bitget",
    "title": "Bitget Super Earn Festival – Only 2 Weeks Left!",
@@ -2606,14 +2630,6 @@
    "of": "tg:ourbitofficial/4290 (url)"
   },
   {
-   "id": "tg:Kucoin_News/37287",
-   "venue": "KuCoin",
-   "title": "You’re not alone! — Claim your 100 USDT futures bonus!",
-   "url": "https://www.kucoin.com/campaigns/World_Science_Day?utm_source=World_Science_Day&utm_medium=Community&utm_campaign=World_Science_Day",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37300 (url)"
-  },
-  {
    "id": "tg:coinstore_global/10398",
    "venue": "Coinstore",
    "title": "Trade eligible spot pairs in the 0 Fee Zone and compete for up to 100,000 USDT in rewards!",
@@ -2628,14 +2644,6 @@
    "url": "https://www.bitrue.com/land/Bitrue-Thanksgiving-Month?cn=399990",
    "why": "duplicate",
    "of": "tg:Bitrue_official/11288 (url)"
-  },
-  {
-   "id": "tg:Kucoin_News/37276",
-   "venue": "KuCoin",
-   "title": "Affiliate Rewards for You & Your Users!",
-   "url": "https://www.kucoin.com/campaigns/all_existing_affiliate_event?appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37371 (url)"
   },
   {
    "id": "tg:ourbitofficial/4242",
