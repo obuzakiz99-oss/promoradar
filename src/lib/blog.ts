@@ -309,7 +309,9 @@ const ru: Article[] = [
 
 /** Queued posts (blog-queue.ts) count as published once their date has passed at build time. */
 const due = (l: Locale) => QUEUE[l].filter((a) => Date.parse(QUEUE_DATE[a.id]) <= Date.now());
-export const POSTS: Record<Locale, Article[]> = { uk: [...uk, ...due("uk")], en: [...en, ...due("en")], ru: [...ru, ...due("ru")] };
+// audit 04.12: the inline posts went live before their POST_DATE (page and sitemap said 09:00 UTC while it was 07:20) — same date gate as the queue
+const live = (list: Article[]) => list.filter((a) => !POST_DATE[a.id] || Date.parse(POST_DATE[a.id]) <= Date.now());
+export const POSTS: Record<Locale, Article[]> = { uk: [...live(uk), ...due("uk")], en: [...live(en), ...due("en")], ru: [...live(ru), ...due("ru")] };
 export const POST_IDS = POSTS.uk.map((p) => p.id);
 export const postDate = (id: string) => POST_DATE[id] ?? QUEUE_DATE[id];
 

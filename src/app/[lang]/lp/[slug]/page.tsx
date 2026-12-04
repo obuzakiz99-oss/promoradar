@@ -121,7 +121,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const title = p.name.toUpperCase() === p.token.toUpperCase() ? `${ex} Launchpool: ${stakes} → ${p.token}` : `${p.name} (${p.token}) Launchpool — ${ex}`;
   const description = [X[lang].title(stakes, p.token), best ? `APR ${fmtApr(best, lang)}` : "", `${shortDate(p.start, lang)} – ${shortDate(p.end, lang)}`].filter(Boolean).join(" · ");
   const tail = ({ uk: "Умови, ліміти й калькулятор доходу.", en: "Terms, limits and an earnings calculator.", ru: "Условия, лимиты и калькулятор дохода." } as const)[lang];   // SEO 03.12: these were ~55 characters long
-  return withOg({ title, description: `${description}. ${tail}`, alternates: alt(lang, `/lp/${slug}`) });
+  // audit 04.12: uk/ru short dates end in "." ("6 груд.") — the description got "6 груд.. Умови"
+  return withOg({ title, description: `${description.replace(/\.$/, "")}. ${tail}`, alternates: alt(lang, `/lp/${slug}`) });
 }
 
 /** Earnings for `stakeUsd` until the end, capped by the per-person maximum; undefined if no APR/price. */
