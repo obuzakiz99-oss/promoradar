@@ -1,5 +1,5 @@
 {
- "at": 1796379876093,
+ "at": 1796381031220,
  "items": [
   {
    "id": "tg:Bitrue_official/11334",
@@ -1083,7 +1083,7 @@
    "title": "Weekend Power Station: Register to Claim 0.15 TSLAG, Trade to Earn Another 0.3 TSLAG",
    "url": "https://www.gate.com/announcements/article/103163",
    "why": "raffle",
-   "perUserUsd": 125.304,
+   "perUserUsd": 125.23499999999999,
    "netUsd": -0.22
   },
   {
@@ -1127,7 +1127,7 @@
    "title": "Hibt Launches \"Trade RITUAL – Share a 3,500 RITUAL Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18643806205199-Hibt-Launches-Trade-RITUAL-Share-a-3-500-RITUAL-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 63.904500000000006,
+   "perUserUsd": 63.870999999999995,
    "netUsd": -0.07
   },
   {
@@ -1193,7 +1193,7 @@
    "title": "Trenches 7-Day Check-in Sprint Phase 5: Check In Daily for Rewards, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103153",
    "why": "small",
-   "perUserUsd": 75.1248,
+   "perUserUsd": 75.012,
    "netUsd": 0.3
   },
   {
@@ -1209,8 +1209,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 889.2150989930001,
-   "netUsd": -0.06
+   "perUserUsd": 895.4164171485002,
+   "netUsd": -0.05
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1315,7 +1315,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 9052.199999999999,
+   "perUserUsd": 9016.199999999999,
    "netUsd": 0.67
   },
   {
@@ -1324,8 +1324,8 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 75.3033,
-   "netUsd": -0.04
+   "perUserUsd": 80.11855,
+   "netUsd": -0.02
   },
   {
    "id": "tg:HotsCoinAnnouncements/2842",
@@ -1685,7 +1685,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5139.32,
+   "perUserUsd": 5157.02,
    "netUsd": 100
   },
   {
@@ -1784,7 +1784,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.029,
+   "perUserUsd": 5.0089999999999995,
    "netUsd": 0.02
   },
   {
@@ -1844,7 +1844,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 675.7816013,
+   "perUserUsd": 677.1215516,
    "netUsd": -0.16
   },
   {
@@ -1853,7 +1853,7 @@
    "title": "Last 5 Hours: BTC Launchpad Is Filling Fast!",
    "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
    "why": "small",
-   "netUsd": 3.43
+   "netUsd": 3.44
   },
   {
    "id": "tg:coinstore_global/10409",
@@ -2592,14 +2592,6 @@
    "url": "https://www.ourbit.com/activity/kol?id=5cd33c00d38d4b69a6057a0559f1ae78",
    "why": "duplicate",
    "of": "tg:ourbitofficial/4290 (url)"
-  },
-  {
-   "id": "tg:Bitrue_official/11278",
-   "venue": "Bitrue",
-   "title": "New Listing Fest Phase 6 — 200,000 USDT Prize Pool",
-   "url": "https://www.bitrue.com/land/Futures-Trading-NewListing6-EVENT-Sep?CN=550010",
-   "why": "duplicate",
-   "of": "tg:Bitrue_official/11322 (url)"
   }
  ]
 }
