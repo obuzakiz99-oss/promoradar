@@ -1,5 +1,5 @@
 {
- "at": 1796355473474,
+ "at": 1796355779527,
  "items": [
   {
    "id": "tg:Bitrue_official/11334",
@@ -1090,6 +1090,21 @@
    "why": "region"
   },
   {
+   "id": "tg:KCEX_announcements/5844",
+   "venue": "KCEX",
+   "title": "5% APY? — Check",
+   "url": "https://t.me/KCEX_announcements/5844",
+   "why": "news"
+  },
+  {
+   "id": "tg:MEXCofficialNews/38946",
+   "venue": "MEXC",
+   "title": "BTC Launchpad Round 2: 5 hours left!",
+   "url": "https://mexc.com/launchpad/bitcoin/94?utm_source=community&utm_medium=tg&utm_campaign=better_launchpad2_btc",
+   "why": "small",
+   "netUsd": 3.5
+  },
+  {
    "id": "tg:Bitget_Announcements/18615",
    "venue": "Bitget",
    "title": "Bitget Top Fans Challenge",
@@ -1210,8 +1225,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 9297,
-   "netUsd": 0.71
+   "perUserUsd": 9288,
+   "netUsd": 0.7
   },
   {
    "id": "gate:103134",
@@ -1228,7 +1243,7 @@
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 90.9799,
+   "perUserUsd": 91.9996,
    "netUsd": 0.02
   },
   {
@@ -1273,13 +1288,6 @@
    "why": "small",
    "perUserUsd": 174,
    "netUsd": -0.12
-  },
-  {
-   "id": "gate:103124",
-   "venue": "Gate",
-   "title": "Futures Welcome-Back Lucky Try: Scratch Cards to Win, Rewards Automatically Credited",
-   "url": "https://www.gate.com/announcements/article/103124",
-   "why": "raffle"
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15961",
@@ -1642,7 +1650,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5256.7300000000005,
+   "perUserUsd": 5254.68,
    "netUsd": 100
   },
   {
@@ -1741,7 +1749,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286",
    "why": "small",
-   "perUserUsd": 5.165,
+   "perUserUsd": 5.16,
    "netUsd": 0.02
   },
   {
@@ -1801,7 +1809,7 @@
    "title": "TokenSpark — Biconomy × Clearpool: Share 400,000 CLEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64773258141977--TokenSpark-Biconomy-Clearpool-Share-400-000-CLEAR",
    "why": "small",
-   "perUserUsd": 736.9726650000001,
+   "perUserUsd": 740.9925159000001,
    "netUsd": -0.13
   },
   {
