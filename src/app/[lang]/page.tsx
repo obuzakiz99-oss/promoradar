@@ -50,7 +50,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   // audit 25.11: "$23K for one person" was a Biconomy per-user ladder equal to its whole pool (≈$20 per participant really) —
   // the hero now shows the best REALISTIC estimate (value.ts, confident, not APR) of a promo open to everyone
   void perPersonOk;
-  const maxPerUser = Math.max(0, ...promos.filter((p) => !p.meta?.geo?.only && !p.meta?.geo?.noUA && !p.meta?.thin && !p.meta?.audience && p.meta?.value && p.meta.value.mech !== "apr" && p.meta.value.conf !== "low" && !p.meta.value.unsure && (p.meta.value.net ?? 0) > 0).map((p) => Math.round(p.meta!.value!.net!)));
+  const maxPerUser = Math.max(0, ...promos.filter((p) => !/stock transfer/i.test(`${p.titleOrig ?? p.title} ${p.meta?.rawTitle ?? ""}`) /* 04.12: $114 was for moving company shares, not for everyone */ && !p.meta?.geo?.only && !p.meta?.geo?.noUA && !p.meta?.thin && !p.meta?.audience && p.meta?.value && p.meta.value.mech !== "apr" && p.meta.value.conf !== "low" && !p.meta.value.unsure && (p.meta.value.net ?? 0) > 0).map((p) => Math.round(p.meta!.value!.net!)));
   const newDay = promos.filter((p) => p.publishedAt > fetchedAt - 86400_000).length;
   const venueCount = new Set(promos.filter((p) => p.venue.kind !== "airdrop").map((p) => p.venue.id)).size;
 
@@ -66,7 +66,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             { "@type": "WebSite", name: "PromoRadar", url: `https://${SITE.domain}/${lang}/`, inLanguage: lang, publisher: { "@id": `https://${SITE.domain}/#org` } },
           ],
         }).replace(/</g, "\\u003c") }} />
-        <Hero t={t} active={promos.filter((p) => (lang !== "uk" || geoAllowed(p, "ua")) && !(p.startsAt && p.startsAt > Date.now())).length /* audit 27.11 (evening): not-started promos were counted as active */} poolsUsd={maxPerUser} poolsLabel={({ uk: "реально отримаєте в найкращій акції", en: "you can really get in the best promo", ru: "реально получите в лучшей акции" } as const)[lang]} sources={venueCount} radar={radar} radarVenues={radarVenues} venueBase={withBase(`/${lang}/v/`)}
+        <Hero t={t} active={promos.filter((p) => (lang !== "uk" || geoAllowed(p, "ua")) && !(p.startsAt && p.startsAt > Date.now())).length /* audit 27.11 (evening): not-started promos were counted as active */} poolsUsd={maxPerUser} poolsLabel={({ uk: "може дати одна акція, наша оцінка", en: "one promo can give, our estimate", ru: "может дать одна акция, наша оценка" } as const)[lang]} sources={venueCount} radar={radar} radarVenues={radarVenues} venueBase={withBase(`/${lang}/v/`)}
           live={{ at: fetchedAt, newDay, lang }}
           learn={{ href: withBase(`/${lang}/learn/start/`), label: { uk: "Вперше в крипті? Почніть тут →", en: "New to crypto? Start here →", ru: "Впервые в крипте? Начните здесь →" }[lang] }}
           tour={{ href: tourHref(withBase(""), lang), label: TOUR_LABEL[lang] }} />
