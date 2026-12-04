@@ -328,6 +328,9 @@ async function getPromosLive(): Promise<Collected> {
     if (d && d.blocks.slice(0, 8).some((b) => /has been upgraded/i.test(b.x) && /\brefer to the (most recent|latest|new)\b/i.test(b.x))) { hidden.push({ id: p.id, venue: p.venue.name, title: p.title, url: p.url, why: "upgraded", of: p.endsAt ? new Date(p.endsAt).toISOString().slice(0, 16) : undefined }); continue; }
     // region / audience / effort flags for the filters
     const meta = { ...(p.meta ?? {}) };
+    // audit 04.12 (accuracy): a stored post kept forNew from an older build (KuCoin "Dual Investment for VIP users" stayed
+    // "Лише нові" after the rule below was fixed) — the flag is recomputed on every build, nothing else sets it
+    delete meta.forNew;
     // audit 26.11: Binance "Community 3rd Appreciation Campaign" says nothing in its title — the rules open with
     // "hold USD1 … enjoy up to 15% APR": a holding / APR offer is Earn
     if (p.category === "other" && d && d.blocks.slice(0, 6).some((b) => /\b(enjoy|earn|get) up to [\d.]+\s?% (apr|apy)\b/i.test(b.x)) && d.blocks.slice(0, 8).some((b) => /\b(hold|holding|subscribe|stake)\b/i.test(b.x))

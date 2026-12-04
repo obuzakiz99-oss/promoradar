@@ -770,7 +770,7 @@ export default async function PromoPage({ params }: { params: Params }) {
               <h2 className="inline font-display text-xl font-semibold tracking-tight"><Icon name="pin" className="size-5 text-lime" /> {R.keyTitle}</h2>
               {ex && <span className="ml-2 text-sm font-semibold text-ink-3 group-open:hidden">{({ uk: "показати", en: "show", ru: "показать" } as const)[lang]} ▾</span>}
             </summary>
-            <p className="mt-1 text-xs text-ink-3">{(det.translated ?? 0) > 0 ? R.keySubTr : R.keySub}</p>
+            <p className="mt-1 text-xs text-ink-3">{(det.translated ?? 0) > 0 && det.facts.some((f) => /[Ѐ-ӿ]/.test(f.text)) /* audit 04.12: English facts were labelled "машинний переклад" */ ? R.keySubTr : R.keySub}</p>
             <dl className="mt-4 divide-y divide-line">
               {factGroups(det.facts).map(([k, lines]) => (
                 <div key={k} className="grid grid-cols-1 gap-1 py-3 text-sm sm:grid-cols-[11rem_1fr] sm:gap-4">
