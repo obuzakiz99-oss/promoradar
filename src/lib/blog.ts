@@ -1,5 +1,6 @@
 import type { Locale } from "./i18n";
 import { ARTICLES, articleDate, type Article } from "./articles";
+import { QUEUE, QUEUE_DATE } from "./blog-queue";
 
 /**
  * Blog (owner 04.12: "зроби блог для сайту"). New post = one entry in each language below + its date in POST_DATE.
@@ -306,9 +307,11 @@ const ru: Article[] = [
   },
 ];
 
-export const POSTS: Record<Locale, Article[]> = { uk, en, ru };
-export const POST_IDS = uk.map((p) => p.id);
-export const postDate = (id: string) => POST_DATE[id];
+/** Queued posts (blog-queue.ts) count as published once their date has passed at build time. */
+const due = (l: Locale) => QUEUE[l].filter((a) => Date.parse(QUEUE_DATE[a.id]) <= Date.now());
+export const POSTS: Record<Locale, Article[]> = { uk: [...uk, ...due("uk")], en: [...en, ...due("en")], ru: [...ru, ...due("ru")] };
+export const POST_IDS = POSTS.uk.map((p) => p.id);
+export const postDate = (id: string) => POST_DATE[id] ?? QUEUE_DATE[id];
 
 /** Everything for the blog list, newest first: posts + the articles of /learn/a/. */
 export function blogList(lang: Locale) {
