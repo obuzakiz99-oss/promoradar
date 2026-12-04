@@ -134,7 +134,7 @@ const RULES_TX: Record<Locale, {
     partial: "Біржа публікує тут лише короткий опис — повні правила за посиланням «Оригінал».",
     none: (v) => `Повний текст умов цієї акції опубліковано лише на сторінці ${v} — натисніть «Оригінал» або «Google-переклад оригіналу» вище.`,
     more: "Показати всі умови", signup: (v) => `Реєстрація на ${v}`,
-    fact: { period: "Період", who: "Хто може брати участь", min: "Мінімальні вимоги", how: "Як взяти участь", payout: "Коли видадуть нагороди", kyc: "Верифікація (KYC)", region: "Обмеження по країнах" },
+    fact: { period: "Період", who: "Хто може брати участь", min: "Мінімальні вимоги", how: "Як взяти участь", payout: "Коли видадуть нагороди", kyc: "Верифікація (KYC)", region: "Обмеження за країнами" },
   },
   en: {
     coinMore: "all promos & staking", calTitle: "Promo deadline", calIcs: "iPhone / Outlook", calNote: "reminder a day before the end",
@@ -190,9 +190,13 @@ const CTA_LINE = /^[\s\p{Extended_Pictographic}\u{FE0F}\u{200D}→➡]*[\p{Exten
 function Rules({ blocks: all, more, lang }: { blocks: Block[]; more: string; lang: string }) {
   // audit 02.12 (texts): en rules (and untranslated uk/ru lines) kept "NOW LIVE on #BitrueFutures!", "with #MEXC Earn Plus" —
   // fixWording strips the sigil only from translations; here every shown line loses it (a "#4" campaign number stays)
-  const L = (x: string) => localNums(x.replace(/(^|[\s(«"])#(?=[A-Za-z][\w]{2,30}\b)/g, "$1"), lang);
-  const blocks = all.filter((b) => b.t === "tr" || !CTA_LINE.test(b.x.trim()) || /[:：]$/.test(b.x.trim()))
-    .map((b) => ({ ...b, x: L(b.x), cells: b.cells?.map(L) }));
+  // audit 04.12 (texts): untranslated English rules on uk/ru read "Promotion period: 4 грудня 2026, 10:00 AM" — a line that is
+  // still English keeps its own dates and numbers; Phemex heading "Community Sprint | Вікторина 1" kept the source's pipe
+  const english = (x: string) => (x.match(/[A-Za-z]/g)?.length ?? 0) > 10 + 3 * (x.match(/[Ѐ-ӿ]/g)?.length ?? 0);
+  const L = (x: string) => { const y = x.replace(/(^|[\s(«"])#(?=[A-Za-z][\w]{2,30}\b)/g, "$1"); return english(y) ? y : localNums(y, lang); };
+  // audit 04.12 (texts): a Binance post showed a bare "**********" separator line
+  const blocks = all.filter((b) => b.t === "tr" || ((!CTA_LINE.test(b.x.trim()) || /[:：]$/.test(b.x.trim())) && !/^[\s*\-=_~•·.]{3,}$/.test(b.x)))
+    .map((b) => ({ ...b, x: b.t === "h" ? L(b.x).replace(/\s+\|\s+/g, " — ") : L(b.x), cells: b.cells?.map(L) }));
   const groups: Array<Block | Block[]> = [];
   for (const b of blocks) {
     const last = groups[groups.length - 1];

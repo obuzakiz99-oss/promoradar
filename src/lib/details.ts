@@ -112,7 +112,14 @@ function htmlFromPage(page: string): string {
       if (typeof v === "string") { if (v.length > best.length && score(v) > 2 && !looksLikeCode(v)) best = v; }
       // audit 24.11: BYDFi pages embed the longer bodies of "related articles" — every BYDFi promo got the Autumn
       // Challenge rules. Sidebars / related / recommended lists are never the article itself.
-      else if (v && typeof v === "object" && depth < 14) for (const [k, x] of Object.entries(v)) { if (!/^_?(related|recommend|hot|latest|other|more|allSections)/i.test(k)) walk(x, depth + 1); }
+      // audit 04.12 (accuracy): the Ourbit staking page embeds the site's whole translation bundle (pageProps.__namespaces,
+      // "ob_arena_*" keys) — an Ourbit 7-day Earn card got XP Arena / Loot Card rules (pool 150 тис. USDT, trade 50 000 USDT).
+      // Translation bundles (by key name, or an object of 50+ snake_case keys) are never the article.
+      else if (v && typeof v === "object" && depth < 14) {
+        const e = Object.entries(v);
+        if (!Array.isArray(v) && e.length >= 50 && e.filter(([k]) => /^[a-z0-9]+([_.][a-z0-9]+)+$/i.test(k)).length > e.length * 0.8) return;
+        for (const [k, x] of e) { if (!/^_*(related|recommend|hot|latest|other|more|allSections|namespaces|i18n|locales?|translations?|messages|intl)/i.test(k)) walk(x, depth + 1); }
+      }
     };
     walk(j, 0);
   }
@@ -138,6 +145,9 @@ export function factsOf(blocks: Block[]): Fact[] {
   for (const b of blocks) {
     if (b.x.length < 25 || b.t === "tr") continue;                       // "Join Now" buttons, table rows
     if (b.t === "h" && !FACT_RE[0][1].test(b.x)) continue;                // headings only count as a period line
+    // audit 04.12 (texts): Bitget lines broken mid-sentence became "Хто може брати участь: interest discounts for all users and" —
+    // a line that ends on a joining word is a fragment, not a fact
+    if (/\b(and|or|for|to|of|with|the|a|an|in|on|by|from|at|as|along)$/i.test(b.x.trim())) continue;
     const text = b.x.replace(/^\s*\(?\d{1,2}[.)]\s+(?=\S)/, "");   // full line — never cut; raw source numbering dropped (audit 14.11)
     for (const [k, re] of FACT_RE) {
       if ((count[k] ?? 0) >= 2 || !re.test(b.x)) continue;

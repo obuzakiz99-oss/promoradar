@@ -5,6 +5,11 @@ import type { Locale } from "@/lib/i18n";
 import type { Promo } from "@/lib/types";
 
 type M = NonNullable<Promo["meta"]>;
+/** "10% cashback on eligible price losses", "refund 20% of your loss" → 10 / 20 (a refund that scales with the amount). */
+const cashPct = (m: M) => {
+  const x = /\b(\d{1,2}(?:\.\d+)?)\s?% (cashback|refund|compensation)?\s*(on|of) (your |the |eligible |net )*(price |trading |realized )?loss(es)?\b/i.exec(`${m.rawTitle ?? ""} ${m.perUser?.text ?? ""}`);
+  return x ? +x[1] : undefined;
+};
 const STABLE = /^(USD|USDT|USDC|FDUSD|USD1|DAI)$/;
 
 const TX: Record<Locale, {
@@ -134,6 +139,13 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
         big = amt(e, "USDT");
         lines.push({ text: ({ uk: `На мінімальному порозі за правилами — ${amt(e, "USDT")}; до ${amt(m.perUser.amount, m.perUser.unit)} — лише за значно більший обсяг.`, en: `At the minimum the rules pay ${amt(e, "USDT")}; up to ${amt(m.perUser.amount, m.perUser.unit)} only for a much bigger volume.`, ru: `На минимальном пороге по правилам — ${amt(e, "USDT")}; до ${amt(m.perUser.amount, m.perUser.unit)} — только за значительно больший объём.` } as const)[lang] });
         rewardUsd = e;
+      } else if (m.perUser && cashPct(m) !== undefined) {
+        // audit 04.12 (accuracy): Coinstore "Buy the dip — 10% cashback on eligible price losses, max 50,000 USDT" showed
+        // "≤ $50 000 … залежить від інших учасників" for a $100 buy — a percentage refund is capped by the amount itself
+        const pct = cashPct(m)!, cap = Math.min(v * pct / 100, m.perUser.amount);
+        big = `≤ ${usd(cap)}`;
+        lines.push({ text: ({ uk: `Повертають ${num(pct, lang)}% від збитку: з ${usd(v)} — не більше ${usd(cap)} (ліміт на людину — ${amt(m.perUser.amount, m.perUser.unit)}). Якщо ціна не впаде — повертати нічого.`, en: `${num(pct, lang)}% of the loss is refunded: on ${usd(v)} at most ${usd(cap)} (per-person cap ${amt(m.perUser.amount, m.perUser.unit)}). If the price doesn't fall, there is nothing to refund.`, ru: `Возвращают ${num(pct, lang)}% от убытка: с ${usd(v)} — не больше ${usd(cap)} (лимит на человека — ${amt(m.perUser.amount, m.perUser.unit)}). Если цена не упадёт — возвращать нечего.` } as const)[lang] });
+        rewardUsd = undefined;
       } else if (m.perUser) {
         big = `≤ ${amt(m.perUser.amount, m.perUser.unit)}`;
         // audit 18.11: a fixed tier ladder (Bitget 50 / 400 / 6,000) was explained as "depends on other participants"

@@ -63,6 +63,8 @@ function kindOf(t: string): Category {
   if (has(t, /\btrade[- ]to[- ]earn\b/i) && has(t, /\brebates?\b/i) && !has(t, /\b(rank\w*|leaderboard|prize pool|top \d+)\b/i)) return "other";
   if (has(t, /(competition|tournament|challenge|showdown|arena|\bleague\b|prize pool|trade[- ]to[- ](earn|share)|trading (contest|campaign)|leaderboard|wsot|trade\b.*\b(share|win)|futures .*share)/i)) return "competition";
   if (has(t, /deposit/i)) return "bonus";
+  // audit 04.12 (accuracy): Bitget "Crypto Loans Carnival … 40% off interest" (a borrowing promo) was filed as Earn via "loan"
+  if (has(t, /\b(crypto |flexible |fixed )?loans?\b|\bborrow(ing|ers?)?\b/i) && !has(t, /\b(lend(ing)?|savings|staking|simple earn|apr|apy)\b|\bearn(?!ings\b)/i)) return "other";
   // audit 03.12 (accuracy): "Boost your earnings with up to 2,000 USDT" (KuCoin affiliates) — "earnings" is not the Earn product
   if (has(t, /(\bearn(?!ings\b)|staking|stake|savings|apr|apy|hold to|\bhold\b.*\bshare\b|yield|dual investment|loan|subscribe|subscription)/i)) return "earn";
   if (has(t, /(listing campaign|giveaway|listing|celebrat)/i)) return "listing";

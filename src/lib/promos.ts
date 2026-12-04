@@ -87,7 +87,9 @@ function localize(c: Collected, lang: "uk" | "ru"): Collected {
     const blocks = d.blocks.map((b) => {
       const x0 = dict[b.x.trim()];
       const x = x0 && fix(x0);
-      if (x || b.t === "tr") done++;
+      // audit 04.12 (texts): table rows counted as translated even in English — an untranslated Bitget promo (rules with a table)
+      // got the "машинний переклад" label; a row counts only if every cell with words is in the dictionary
+      if (x || (b.t === "tr" && (b.cells ?? []).every((c) => !/[A-Za-z]{3}/.test(c) || dict[c.trim()]))) done++;
       return b.t === "tr" ? { ...b, cells: b.cells?.map(tr) } : x ? { ...b, x } : b;
     });
     details[id] = { ...d, blocks, facts: d.facts.map((f) => ({ ...f, text: tr(f.text) })), translated: blocks.length ? done / blocks.length : 0 };
@@ -362,7 +364,9 @@ async function getPromosLive(): Promise<Collected> {
     if (/\b(new ?users?|newcomers?|new traders?|first[- ]time|welcome (offer|bonus|rewards?|gift)|sign[- ]?up bonus|newbies?|new to [A-Z]\w*)\b/i.test(p.meta?.rawTitle ?? p.titleOrig ?? p.title)
       || d?.facts.some((f) => f.k === "who" && /\bonly\b[^.]{0,40}\bnew\b|\bnew users? only\b/i.test(f.text) && !/\bonly the first [\d,.]+\s*(k|m)?\s*(new|[A-Z])/i.test(f.text))   // "only the first 50,000 new USDT per user" is a cap (26.11)
       // audit 25.11 (deep): "only for users who have never used XT Earn", "new futures users only" sat in the rules, not the title
-      || (d?.blocks ?? []).slice(0, 25).some((b) => /\bnew (futures |spot |earn )?users? only\b|\bonly (for |available to |open to )?new (futures |spot )?(users|traders|customers)\b|\bexclusive(ly)? (for|to) new (users|traders)\b|\b(users|those) who have never (used|traded|deposited|registered)\b/i.test(b.x)
+      // audit 04.12 (accuracy): KuCoin "Dual Investment for VIP users" got "Лише нові" from a "New users only" badge on another
+      // product in the linked Earn grid — rules text does not override a title that names another audience
+      || !/\bV?VIP\b|\bmerchants?\b|\baffiliates?\b|\bbrokers?\b|\binstitution(al|s)?\b/i.test(p.meta?.rawTitle ?? p.titleOrig ?? p.title) && (d?.blocks ?? []).slice(0, 25).some((b) => /\bnew (futures |spot |earn )?users? only\b|\bonly (for |available to |open to )?new (futures |spot )?(users|traders|customers)\b|\bexclusive(ly)? (for|to) new (users|traders)\b|\b(users|those) who have never (used|traded|deposited|registered)\b/i.test(b.x)
         // weekly audit 26.11: HTX MAPO — "Events 1–2: new users only" is one part of a campaign open to everyone
         && !/\b(event|task|part|activity|section|phase|bonus|reward) ?(\d|[ivx]+\b|one|two|three)/i.test(b.x))) meta.forNew = true;
     // audit 23.11 (round 5): "Хто може: усі користувачі" for Kenyan P2P merchants, new VIPs, Anthropic IPO subscribers
