@@ -36,7 +36,7 @@ export function MobileTabBar({ lang, base }: { lang: L; base: string }) {
     { href: `${base}/${lang}/launchpools/`, label: { uk: "Дохідність", en: "Yield", ru: "Доходность" }[lang], icon: I.yield, on: ["launchpools", "earn", "dex", "lp", "fixed", "history", "insights", "hedge"].includes(seg) },
     // owner 17.11: token unlocks on the bar; the promo calendar and token sales are tabs on that page
     { href: `${base}/${lang}/unlocks/`, label: { uk: "Розлоки", en: "Unlocks", ru: "Разлоки" }[lang], icon: I.unlock, on: ["calendar", "unlocks", "sales"].includes(seg) },
-    { href: `${base}/${lang}/learn/`, label: { uk: "Новачкам", en: "Beginners", ru: "Новичкам" }[lang], icon: I.learn, on: ["learn", "best", "check"].includes(seg) },
+    { href: `${base}/${lang}/learn/`, label: { uk: "Новачкам", en: "Beginners", ru: "Новичкам" }[lang], icon: I.learn, on: ["learn", "best", "check", "blog"].includes(seg) },
     { href: `${base}/${lang}/my/`, label: { uk: "Мої", en: "Saved", ru: "Мои" }[lang], icon: I.star, on: seg === "my", badge: saved },
   ];
   return (

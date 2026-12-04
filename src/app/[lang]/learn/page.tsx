@@ -11,7 +11,7 @@ import { SiteTour, TourButton } from "@/components/SiteTour";
 import { LEARN_TOUR } from "@/lib/tours/learn";
 import { tourOf } from "@/lib/tours/types";
 import Link from "next/link";
-import { ARTICLES } from "@/lib/articles";
+import { BLOG_TX, blogList } from "@/lib/blog";
 import { getPromos } from "@/lib/promos";
 import { getEarn } from "@/lib/earn";
 import { EasyStart } from "@/components/EasyStart";
@@ -46,13 +46,14 @@ export default async function LearnHub({ params }: { params: Params }) {
         {/* search articles (owner 27.11): plain answers to what beginners google */}
         <h2 className="mt-12 font-display text-2xl font-semibold tracking-tight">{({ uk: "Статті", en: "Articles", ru: "Статьи" } as const)[lang]}</h2>
         <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-          {ARTICLES[lang].map((a) => (
-            <Link key={a.id} href={`/${lang}/learn/a/${a.id}`} className="card block p-5">
+          {blogList(lang).map((a) => (
+            <Link key={a.href} href={a.href} className="card block p-5">
               <div className="font-bold leading-snug text-ink">{a.title}</div>
               <p className="mt-1 text-sm text-ink-2">{a.sub}</p>
             </Link>
           ))}
         </div>
+        <Link href={`/${lang}/blog`} className="mt-4 inline-flex min-h-11 items-center font-bold text-lime hover:underline">{BLOG_TX[lang].all} →</Link>
       </main>
       <Footer t={t} fetchedAt={Date.now()} lang={lang} />
       <SiteTour lang={lang} {...tourOf(LEARN_TOUR, lang)} />

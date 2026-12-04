@@ -25,7 +25,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
     { href: withBase(`/${lang}/calendar/`), label: { uk: "Календар", en: "Calendar", ru: "Календарь" }[lang], wide: "lg:block", match: ["calendar", "sales"] },
     // owner 17.11: token unlocks get their own menu entry (the page used to hide behind a Calendar tab)
     { href: withBase(`/${lang}/unlocks/`), label: { uk: "Розблокування", en: "Unlocks", ru: "Разблокировки" }[lang], match: ["unlocks"] },
-    { href: withBase(`/${lang}/learn/`), label: LEARN[lang].nav, match: ["learn", "best", "check"] },
+    { href: withBase(`/${lang}/learn/`), label: LEARN[lang].nav, match: ["learn", "best", "check", "blog"] },
     ...(HAS_PRO ? [{ href: withBase(`/${lang}/#pro`), label: t.nav.pro, wide: "lg:block", match: ["pro"] }] : []),
   ];
   return (

@@ -137,6 +137,7 @@ const FOOT_SECTIONS: Array<[string, Record<"uk" | "en" | "ru", string>]> = [
   ["calendar", { uk: "Календар", en: "Calendar", ru: "Календарь" }],
   ["unlocks", { uk: "Розблокування токенів", en: "Token unlocks", ru: "Разлоки токенов" }],
   ["learn", { uk: "Навчання", en: "Learn", ru: "Обучение" }],
+  ["blog", { uk: "Блог", en: "Blog", ru: "Блог" }],
   ["tools", { uk: "Інструменти", en: "Tools", ru: "Инструменты" }],
 ];
 const FOOT_VENUES = ["binance", "bybit", "okx", "bitget", "kucoin", "gate", "mexc", "htx", "bingx", "bitrue", "lbank", "toobit", "whitebit", "kraken", "biconomy", "phemex", "xt", "coinstore", "btse", "hyperliquid", "lighter", "aster", "paradex"];

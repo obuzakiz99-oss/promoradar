@@ -8,6 +8,7 @@ import { tokenRich, getTokens } from "@/lib/tokens";
 import { getPools, lpPaged, lpSlug } from "@/lib/pools";
 import { GUIDE_IDS } from "@/lib/guides";
 import { ARTICLE_IDS, articleDate } from "@/lib/articles";
+import { POST_IDS, blogList, postDate } from "@/lib/blog";
 
 export const revalidate = 3600;
 
@@ -33,6 +34,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     out.push({ url: `${base}/${l}/t`, lastModified: newest });
     for (const id of GUIDE_IDS) out.push({ url: `${base}/${l}/learn/guide/${id}`, lastModified: TEXT_DATE });
     for (const id of ARTICLE_IDS) out.push({ url: `${base}/${l}/learn/a/${id}`, lastModified: new Date(articleDate(id)) });   // search articles (27.11)
+    out.push({ url: `${base}/${l}/blog`, lastModified: new Date(blogList(l)[0].date) });   // blog (04.12)
+    for (const id of POST_IDS) out.push({ url: `${base}/${l}/blog/${id}`, lastModified: new Date(postDate(id)) });
     // exchange rating hidden for now (owner, 12.11): page kept, not linked or listed
     // out.push({ url: `${base}/${l}/exchanges`, lastModified: now });
     for (const [sym, tk] of tokens) if (tokenRich(tk)) out.push({ url: `${base}/${l}/t/${sym}`, lastModified: newest });
