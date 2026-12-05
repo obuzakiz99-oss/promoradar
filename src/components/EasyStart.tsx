@@ -5,6 +5,7 @@ import { promoLevel } from "@/lib/level";
 import { geoAllowed } from "@/lib/geo";
 import { slugOf } from "@/lib/slug";
 import { compactUsd, noEmoji } from "@/lib/format";
+import { titleOf } from "@/lib/titletpl";
 import { VenueLogo } from "./VenueLogo";
 
 /**
@@ -41,7 +42,9 @@ export function EasyStart({ promos, lang, now }: { promos: Promo[]; lang: Locale
           {list.map((p) => (
             <Link key={p.id} href={`/${lang}/p/${slugOf(p)}`} className="card flex flex-col gap-2 p-4">
               <div className="flex items-center gap-2 text-sm font-bold text-ink"><VenueLogo v={p.venue} size={24} rounded="rounded-md" />{p.venue.name}</div>
-              <div className="line-clamp-3 text-sm leading-snug text-ink-2">{noEmoji(p.title)}</div>
+              <div className="line-clamp-3 text-sm leading-snug text-ink-2">{/* audit 05.12: an untranslated KuCoin headline ("Class is in session — And holiday rewards are on the menu!") showed on
+                  /uk/ and /ru/ — without a translation the structured title in the reader's language is used */}
+              {noEmoji(lang !== "en" && !p.titleOrig ? titleOf(p, lang) ?? p.title : p.title)}</div>
               <div className="mt-auto flex items-end justify-between gap-2 pt-1">
                 <span className="font-mono text-sm font-bold text-lime">{T.get(compactUsd(net(p), lang))}</span>
                 <span className="text-xs font-bold text-ink-3">{T.how}</span>

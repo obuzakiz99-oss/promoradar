@@ -184,7 +184,7 @@ async function getPromosLive(): Promise<Collected> {
         // audit 02.12 (accuracy): MEXC "Earn Plus 13% APR Promotion Extended Until Dec 31, 2026" had no end — "Until" is capitalised in titles ("Canton Carnival: final week — Ends Nov 30, 18:00 (UTC+8)")
         const txt = [p.titleOrig ?? p.title, ...d.blocks.slice(0, 40).map((b) => b.x)].join(" ");
         const y0 = new Date(p.publishedAt || now).getUTCFullYear();
-        const range = txt.match(new RegExp(String.raw`\b(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?(?:,? \d{1,2}:\d{2})?\s*(?:[-–—~～]|to|until|through)\s*(?:(${M})[a-z]*\.? )?(\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`))
+        const range = txt.match(new RegExp(String.raw`\b(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?(?:,? \d{1,2}(?::\d{2}\s?(?:[AaPp][Mm])?|\s?[AaPp][Mm]))?(?:\s*\(?(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\)?)?\s*(?:[-–—~～]|to|until|through)\s*(?:(${M})[a-z]*\.? )?(\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`))
           ?? txt.match(new RegExp(String.raw`\b(?:[Uu]ntil|[Tt]ill|[Tt]hrough|[Ee]nds?(?: on)?|[Ee]nding(?: on)?)\s+()()()(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`));
         // weekly audit 26.11: the end time and the offset count ("Dec 8, 14:00 (UTC+8)" showed 08:00 UTC instead of 06:00),
         // and a verification / payout period is not the campaign end (Bitbase "May 5 to May 18" verification)
@@ -193,10 +193,13 @@ async function getPromosLive(): Promise<Collected> {
         if (range && !/\b(verification|verify|distribut\w*|payout|settlement|credited|claim period|review)\b[^.]{0,60}$/i.test(nearBefore)) {
           const mEnd = mon(range[4] || range[1]), dEnd = +range[5], yEnd = +(range[6] || range[3] || y0);
           const after = txt.slice(at + range[0].length, at + range[0].length + 60);
-          const tm = after.match(/^,?\s*(?:at\s*)?(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?/i);
+          // audit 05.12 (accuracy): Bybit "Dec 3, 2026, 10AM UTC – Jan 6, 2027, 11:59PM UTC" did not match — a start time without
+          // minutes ("10AM") and a zone between the dates broke the range; an end time "11PM" without minutes counts too
+          const tm = after.match(/^,?\s*(?:at\s*)?(\d{1,2})(?::(\d{2})(?::\d{2})?\s*(AM|PM)?|\s*(AM|PM))/i);
           const off = (after + " " + txt.slice(Math.max(0, at - 40), at)).match(/(?:UTC|GMT)\s*([+-]\d{1,2})/i);
-          let h = tm ? +tm[1] : 23; const mi = tm ? +tm[2] : 59;
-          if (tm?.[3]) h = (h % 12) + (/pm/i.test(tm[3]) ? 12 : 0);
+          let h = tm ? +tm[1] : 23; const mi = tm ? +(tm[2] ?? 0) : 59;
+          const ampm = tm?.[3] ?? tm?.[4];
+          if (ampm) h = (h % 12) + (/pm/i.test(ampm) ? 12 : 0);
           const end = Date.UTC(yEnd, mEnd, dEnd, h, mi) - (off ? +off[1] * 3600_000 : 0);
           if (mEnd >= 0 && dEnd >= 1 && dEnd <= 31 && Number.isFinite(end) && (!p.endsAt || end > p.endsAt)) { p.endsAt = end; meta.datesFromRules = true; }
         }

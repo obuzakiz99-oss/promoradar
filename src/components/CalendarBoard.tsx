@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { Venue } from "@/lib/types";
 import { TOOLS } from "@/lib/i18n-tools";
@@ -61,9 +61,14 @@ const dayTitle = (d: string | number, lang: Locale) => {
   return `${wd.charAt(0).toUpperCase()}${wd.slice(1)}, ${t.toLocaleDateString(locTag(lang), { ...o, day: "numeric", month: "long" })}`;
 };
 
-export function CalendarBoard({ events, lang, now }: { events: CalEvent[]; lang: Locale; now: number }) {
+export function CalendarBoard({ events: built, lang, now: serverNow }: { events: CalEvent[]; lang: Locale; now: number }) {
   const T = TOOLS[lang], L = X[lang];
   const [days, setDays] = useState(7);
+  // audit 05.12: "today" and the list were fixed at build time — on 05.12 the "Сьогодні" heading sat over 04.12 events that had
+  // already passed (Gate KOR end 14:00); the reader's clock now decides which day is today and drops past events
+  const [now, setNow] = useState(serverNow);
+  useEffect(() => { setNow(Date.now()); const i = setInterval(() => setNow(Date.now()), 60_000); return () => clearInterval(i); }, []);
+  const events = built.filter((e) => e.at >= now);
   const day = (ts: number) => new Date(ts).toISOString().slice(0, 10);
   const today = day(now), tomorrow = day(now + 86400_000);
   const groups = new Map<string, CalEvent[]>();

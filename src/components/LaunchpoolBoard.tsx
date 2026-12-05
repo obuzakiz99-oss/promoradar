@@ -107,7 +107,7 @@ const fmtChg = (c: number, lang = "en") => dec(`${c > 0 ? "+" : ""}${Math.abs(c)
 /** Launchpool-type campaigns known only from an exchange's official announcement (OKX, HTX, Bybit…): no API numbers. */
 export interface AnnPool { id: string; href: string; venue: Venue; title: string; date?: number; reward?: string; endsAt?: number }
 
-export function LaunchpoolBoard({ projects, prices, changes = {}, hedge = {}, exchanges, t, lang, serverNow, sparks = {}, extra = [] }: {
+export function LaunchpoolBoard({ projects: built, prices, changes = {}, hedge = {}, exchanges, t, lang, serverNow, sparks = {}, extra = [] }: {
   projects: PoolProject[]; prices: Record<string, number>; changes?: Record<string, number>; hedge?: Record<string, Hedge>;
   exchanges: Record<string, Venue>; t: Dict; lang: Locale; serverNow: number; sparks?: Record<string, number[]>; extra?: AnnPool[];
 }) {
@@ -139,6 +139,11 @@ export function LaunchpoolBoard({ projects, prices, changes = {}, hedge = {}, ex
   const [sort, setSort] = useState<Sort>("easy");   // owner 27.11 (beginners): simple pools first by default
   const novice = useNovice();
   useEffect(() => { setNow(Date.now()); const i = setInterval(() => setNow(Date.now()), 30_000); return () => clearInterval(i); }, []);
+  // audit 05.12: the status was fixed at build time — Gate KOR (ended 04.12 14:00) kept "Триває · До кінця 0хв" and a
+  // "$100 → … за місяць" hint; re-check start/end against the reader's clock, drop ended pools, let upcoming ones go live
+  const projects = useMemo(() => built
+    .map((p) => (p.status === "ended" || now > p.end ? { ...p, status: "ended" as const } : now >= p.start && p.status === "upcoming" ? { ...p, status: "live" as const } : p))
+    .filter((p) => p.status !== "ended"), [built, now]);
 
   const coins = useMemo(() => [...new Set(projects.flatMap((p) => p.pools.map((x) => x.stake)))].sort(), [projects]);
 
@@ -430,7 +435,7 @@ export function LaunchpoolBoard({ projects, prices, changes = {}, hedge = {}, ex
           );
         })}
         {/* the same list continues with exchanges that publish Launchpools only as announcements (OKX, HTX, Bybit…) */}
-        {coin === "all" && extra.map((a) => (
+        {coin === "all" && extra.filter((a) => !a.endsAt || a.endsAt > now).map((a) => (
           <a key={a.id} href={a.href} className="card grid gap-3 p-4 sm:p-5 lg:grid-cols-[1.4fr_1fr_auto] lg:items-center">
             <span className="flex min-w-0 items-center gap-3">
               <VenueLogo v={a.venue} size={40} rounded="rounded-xl" />
@@ -569,7 +574,7 @@ export function LaunchpoolBoard({ projects, prices, changes = {}, hedge = {}, ex
               );
             })}
             {/* exchanges that publish Launchpools only as announcements (OKX, HTX, Bybit…) */}
-            {coin === "all" && extra.map((a) => (
+            {coin === "all" && extra.filter((a) => !a.endsAt || a.endsAt > now).map((a) => (
               <tr key={a.id} className="hover:bg-white/[0.025]">
                 <td className="px-4 py-3" colSpan={3}>
                   <div className="flex items-center gap-3">

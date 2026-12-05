@@ -764,9 +764,30 @@ function chromeLabel(b: Block): boolean {
   if (x.length > 90 || /[.!?。:：]$/.test(x)) return false;
   return !/\d/.test(x) || /[a-z][A-Z][a-z]/.test(x);                           // label, or label glued to its text
 }
+/**
+ * audit 05.12 (texts): link labels and call-to-action lines stayed in the rules — "👉 Участвуйте в соревновании прямо сейчас:
+ * https://bit.ly/4l6y5OY" (Toobit), "Нажмите здесь, чтобы получить реферальную ссылку" / "Ссылка на приложение" (Biconomy,
+ * 101 promos), the help-centre breadcrumb glued to the title "BingXЦентр підтримкиFAQVIPЕксклюзив для VIP | …" (BingX).
+ * A line that is only a short number-free invitation plus a link, a bare link label, or a breadcrumb is not a rule.
+ */
+const LINK_LABEL = /^(?:click here to (?:get|copy|view) (?:the |your )?(?:referral|invite|invitation) link|app(?:lication)? (?:download )?link|download link|(?:learn|read|see) more|more details|subscribe now|link)[\s:.!]*$/i;
+const BREADCRUMB = /^[\p{L}.]{0,20}(?:support center|help center|centre d'aide)(?:faq|announcements?)?\S/iu;
+function ctaLine(b: Block): boolean {
+  if (b.t === "tr") return false;
+  const x = b.x.trim();
+  if (BREADCRUMB.test(x)) return true;
+  const words = x.replace(/(?:https?:\/\/|\b(?:bit\.ly|go\.[a-z]+\.[a-z]+|t\.me)\/)\S+/gi, " ").replace(/[^\p{L}\p{N}\s.,:!?'’-]/gu, " ").replace(/\s+/g, " ").trim();
+  if (LINK_LABEL.test(words)) return true;
+  const link = /(?:https?:\/\/|\b(?:bit\.ly|go\.[a-z]+\.[a-z]+)\/)\S+\s*$/i.test(x);
+  // only an invitation: starts with an emoji / arrow or a call-to-action verb ("Your friend must sign up via https://…" stays)
+  const invite = /^[^\p{L}\p{N}]/u.test(x) || /^(?:join|register|enter|play|check|explore|sign up|start|claim|participate|learn|read|see|get|keep|details|more|click|tap)\b/i.test(words);
+  // a sign-up form or docs link is a step of the rules, not an invitation ("💫Register- https://forms.gle/…")
+  const step = /forms\.gle|docs\.google|typeform|\bdocs\./i.test(x);
+  return link && invite && !step && words.length <= 90 && !/\d/.test(words);
+}
 function dropChrome(blocks: Block[]): Block[] {
   // audit 28.11 (texts): Bitrue's "𝕏 | Announcements | Telegram" footer stayed — 𝕏 is a letter to \p{L}, so it is read as "x"
-  const keep = blocks.map((b) => !SOCIAL.test(b.x.trim().replace(/\u{1D54F}/gu, "x")));
+  const keep = blocks.map((b) => !SOCIAL.test(b.x.trim().replace(/\u{1D54F}/gu, "x")) && !ctaLine(b));
   const f = blocks.map(chromeLabel);
   for (let i = 0; i < blocks.length;) {
     if (!f[i]) { i++; continue; }

@@ -74,7 +74,11 @@ const value = (p: Promo) => p.reward?.usd ?? (p.meta?.apr !== undefined ? p.meta
 export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds = true, src, pinned = [] }: { promos: Promo[]; t: Dict; lang: Locale; serverNow: number; showKinds?: boolean; src?: string; pinned?: Array<{ id: string; tag: string; cls: string }> }) {
   // the home page ships only the first cards in its HTML; the full list (for filters and "show more") comes from the
   // cached JSON feed right after the page appears — the page is several times lighter on phones
-  const [promos, setPromos] = useState(initial);
+  const [loaded, setPromos] = useState(initial);
+  const [now, setNow] = useState(serverNow);
+  // audit 05.12: a promo that ended after the build stayed in the feed as "Завершується · 0хв" (Hibt CLAUDIA, ended 04.12 16:00)
+  // — the page re-checks the clock every 30 s, so ended promos drop out of the cards and the counts on the reader's side
+  const promos = useMemo(() => loaded.filter((p) => !p.endsAt || p.endsAt > now), [loaded, now]);
   useEffect(() => {
     if (!src) return;
     let alive = true;
@@ -85,7 +89,6 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
     }).catch(() => { /* keep the first cards */ });
     return () => { alive = false; };
   }, [src, lang]);
-  const [now, setNow] = useState(serverNow);
   const saved = useSaved();
   const [kind, setKind] = useState<Kind>("all");
   const [status, setStatus] = useState<Status | "all">("all");

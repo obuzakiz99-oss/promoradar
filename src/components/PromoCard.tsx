@@ -166,7 +166,7 @@ export function PromoCard({ p, t, lang, now, index, fresh, pin, combos }: { p: P
         <>
           {/* our own short title from the parsed facts; the exchange's headline stays below in small type (audit 08.11) */}
           <h3 className="mt-4 line-clamp-2 break-words text-base font-bold leading-snug text-ink">
-            <a href={href} title={own ? calm(p.title) : undefined} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">
+            <a href={href} title={own && (lang === "en" || p.titleOrig) ? calm(p.title) : undefined} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">
               {own ?? calm(isDrop ? `${p.title} — Airdrop` : p.title)}
             </a>
           </h3>

@@ -102,7 +102,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // audit 2 (25.11): 243 titles ran past 60 characters with " · PromoRadar" (13) added by the layout template
   const title = p.venue.kind === "airdrop" ? `${cap(head, 38)} Airdrop` : cap(named, 47);
   // audit 23.11 (SEO): 9 Biconomy pages shared one description — the promo's own headline makes each unique
-  const desc = cap(`${(tpl && tpl !== head) || !(amount || till) ? `${head}${/[.!?…]$/.test(head) ? "" : "."} ` : ""}${bits}`, 155);   // Google shows ~155 (audit 2)
+  // audit 05.12: an untranslated headline opened the uk/ru description in English ("SUI Trading Competition — Share 15,000 SUI!
+  // Biconomy.com · Соревнование…") — without a translation it is left out whenever the amount / deadline make the text unique
+  const foreign = lang !== "en" && !p.titleOrig;
+  const desc = cap(`${(!foreign && tpl && tpl !== head) || !(amount || till) ? `${head}${/[.!?…]$/.test(head) ? "" : "."} ` : ""}${bits}`, 155);   // Google shows ~155 (audit 2)
   // share card made by scripts/og-cards.mjs after the build (amount, deadline, exchange)
   const image = `https://${SITE.domain}/og/${slug}.png`;
   return withOg({
@@ -123,7 +126,8 @@ const RULES_TX: Record<Locale, {
   uk: {
     coinMore: "усі акції та стейкінг", calTitle: "Дедлайн акції", calIcs: "iPhone / Outlook", calNote: "нагадування за день до кінця",
     geoTitle: "Для кого", geoOnly: (r) => (r === "region" ? "Лише для окремих регіонів — перевірте свою країну в умовах" : `Лише для регіону: ${regionName(r, "uk")}`), geoNoUA: "В умовах Україна серед обмежених країн", geoNoEU: "В умовах ЄС/ЄЕЗ серед обмежених регіонів", geoAll: "У списку обмежених країн України немає", geoVague: "Є обмеження за країнами, але список не наведено — перевірте свою країну на сайті біржі", geoOcc: "крім окупованих територій", geoNone: "Країни в умовах не згадано — перевірте на сайті біржі", forNew: "Лише для нових користувачів",
-    noteTr: (v) => `Машинний переклад (DeepL) офіційних умов ${v}. Якщо щось незрозуміло або розходиться — діє оригінал на сайті біржі.`,
+    // audit 05.12: the label always named DeepL, though Azure / Gemini / hand translations fill in too — provider dropped
+    noteTr: (v) => `Машинний переклад офіційних умов ${v}. Якщо щось незрозуміло або розходиться — діє оригінал на сайті біржі.`,
     keySubTr: "Ключові рядки з офіційних правил біржі (машинний переклад). Повний текст — нижче.",
     minTitle: "Щоб отримати хоч щось", from: "від", kind: { trade: "Торгівля", deposit: "Депозит", stake: "Стейк", hold: "Тримати", buy: "Купівля" },
     published: "опубліковано", noEnd: "Біржа не вказала дату завершення", left: "залишилось", poolShared: "Максимум на людину не вказано · спільний фонд", noCapShort: "Максимум на одну людину біржа не вказала — дивіться умови нижче",
@@ -155,7 +159,7 @@ const RULES_TX: Record<Locale, {
   ru: {
     coinMore: "все акции и стейкинг", calTitle: "Дедлайн акции", calIcs: "iPhone / Outlook", calNote: "напоминание за день до конца",
     geoTitle: "Для кого", geoOnly: (r) => (r === "region" ? "Только для отдельных регионов — проверьте свою страну в условиях" : `Только для региона: ${regionName(r, "ru")}`), geoNoUA: "В условиях Украина среди ограниченных стран", geoNoEU: "В условиях ЕС/ЕЭЗ среди ограниченных регионов", geoAll: "Украины нет в списке ограниченных стран", geoVague: "Есть ограничения по странам, но список не приведён — проверьте свою страну на сайте биржи", geoOcc: "кроме оккупированных территорий", geoNone: "Страны в условиях не упомянуты — проверьте на сайте биржи", forNew: "Только для новых пользователей",
-    noteTr: (v) => `Машинный перевод (DeepL) официальных условий ${v}. Если что-то непонятно или расходится — действует оригинал на сайте биржи.`,
+    noteTr: (v) => `Машинный перевод официальных условий ${v}. Если что-то непонятно или расходится — действует оригинал на сайте биржи.`,
     keySubTr: "Ключевые строки из официальных правил биржи (машинный перевод). Полный текст — ниже.",
     minTitle: "Чтобы получить хоть что-то", from: "от", kind: { trade: "Торговля", deposit: "Депозит", stake: "Стейк", hold: "Держать", buy: "Покупка" },
     published: "опубликовано", noEnd: "Биржа не указала дату окончания", left: "осталось", poolShared: "Максимум на человека не указан · общий фонд", noCapShort: "Максимум на одного человека биржа не указала — смотрите условия ниже",

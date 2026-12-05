@@ -1,4 +1,5 @@
 import type { Unlock } from "./unlocks";
+import { num } from "./format";
 
 /**
  * Rough, explainable estimate of how much an unlock can weigh on the price — not a forecast.
@@ -67,7 +68,8 @@ const WHO_TXT: Record<L, Record<Who, string>> = {
 /** One short sentence: size → who → schedule. */
 export function impactText(u: Unlock, lang: L): string {
   const { who } = impactOf(u);
-  const pct = u.pctCap >= 0.1 ? u.pctCap.toFixed(1) : "<0.1";
+  // audit 05.12: toFixed gave "19.0%" in uk/ru tooltips next to the "18,99%" badge — locale number format
+  const pct = u.pctCap >= 0.1 ? num(u.pctCap, lang, 1) : `<${num(0.1, lang, 1)}`;
   // one scale only (audit 14.11): the badge grades the impact; the sentence just states the size
   const size = { uk: `Розмір: ${pct}% капіталізації`, en: `Size: ${pct}% of market cap`, ru: `Размер: ${pct}% капитализации` }[lang];
   const sched = u.type === "linear"

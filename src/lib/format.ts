@@ -1,7 +1,9 @@
 import type { Dict } from "./i18n";
 
 export function compactUsd(n: number, lang = "en"): string {
-  const s = n >= 1e9 ? `$${+(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${+(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `$${Math.round(n / 1e3)}K` : n >= 1e3 ? `$${+(n / 1e3).toFixed(2)}K` : `$${Math.round(n)}`;
+  // audit 05.12: 999 600 rounded to "$1000K" / "$1000 тис." — a value that rounds up to 1000 of a unit moves to the next unit
+  const up = (v: number, d: number) => +v.toFixed(d) >= 1000;
+  const s = n >= 1e9 || up(n / 1e6, 1) ? `$${+(n / 1e9).toFixed(1)}B` : n >= 1e6 || up(n / 1e3, 0) ? `$${+(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `$${Math.round(n / 1e3)}K` : n >= 1e3 || Math.round(n) >= 1000 ? `$${+(n / 1e3).toFixed(2)}K` : `$${Math.round(n)}`;
   if (lang === "en") return s;
   // audit 23.11 (uk/ru editors): "$1,4 млн", "$60 тис." instead of the English K/M
   const W = lang === "ru" ? { K: " тыс.", M: " млн", B: " млрд" } : { K: " тис.", M: " млн", B: " млрд" };
@@ -151,7 +153,8 @@ export const fmtLabel = (s: string, lang: string) => (lang === "en" ? s : s
  * coin-amount format for the whole site: "30K" en, "30 тис." uk, "1,8 тис." / "2,5 млн" uk/ru. fmtLabel also takes "21.5 M".
  */
 export function compactNum(n: number, lang: string): string {
-  const s = n >= 1e9 ? `${+(n / 1e9).toFixed(2)}B` : n >= 1e6 ? `${+(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `${+(n / 1e3).toFixed(1)}K` : `${+n.toFixed(2)}`;
+  const up = (v: number, d: number) => +v.toFixed(d) >= 1000;   // audit 05.12: 999 960 → "1000K"
+  const s = n >= 1e9 || up(n / 1e6, 2) ? `${+(n / 1e9).toFixed(2)}B` : n >= 1e6 || up(n / 1e3, 1) ? `${+(n / 1e6).toFixed(2)}M` : n >= 1e3 || up(n, 2) ? `${+(n / 1e3).toFixed(1)}K` : `${+n.toFixed(2)}`;
   return dec(fmtLabel(s, lang), lang);
 }
 

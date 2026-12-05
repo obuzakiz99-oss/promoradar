@@ -95,8 +95,11 @@ export function EarnBoard({ offers: initial, popular, exchanges, t, lang, hedge 
   // regular offers ranked by base APR; new-user promos listed after them (they're capped and not for everyone)
   const coinExchanges = useMemo(() => [...new Set((byCoin.get(coin) ?? []).map((o) => o.exchange))].filter((id) => exchanges[id]), [byCoin, coin, exchanges]);
   const ex: string = (coinExchanges as string[]).includes(exPick) ? exPick : "all";
+  const yrOf = (o: EarnOffer) => (o.apr > 0 && qty > 0 && !(o.minAmount && qty < o.minAmount) ? earnYear(o, o.maxAmount ? Math.min(qty, o.maxAmount) : qty) : 0);
   const list = useMemo(() => (byCoin.get(coin) ?? []).filter((o) => (type === "all" || o.type === type) && (ex === "all" || o.exchange === ex))
-    .sort((a, b) => Number(!!a.newUsers) - Number(!!b.newUsers) || b.apr - a.apr || (b.aprMax ?? 0) - (a.aprMax ?? 0)), [byCoin, coin, type, ex]);
+    // audit 05.12: ranked by base APR while the income column uses the boosted tier — "Bitget 5,00% → +4,17/міс" sat above
+    // "Bitget 3,50% до 5,50% → +4,58/міс" for 1 000 USDT; rank by what the typed amount actually earns (same maths as the column)
+    .sort((a, b) => Number(!!a.newUsers) - Number(!!b.newUsers) || yrOf(b) - yrOf(a) || b.apr - a.apr || (b.aprMax ?? 0) - (a.aprMax ?? 0)), [byCoin, coin, type, ex, qty]);
 
   const avg = useMemo(() => {
     const regular = (byCoin.get(coin) ?? []).filter((o) => !o.newUsers);
