@@ -1,5 +1,5 @@
 "use client";
-import { langOf, plural } from "@/lib/format";
+import { langOf, num, plural } from "@/lib/format";
 import { useState } from "react";
 import { VenueLogo } from "./VenueLogo";
 import { coinLogos, coinMonogram } from "@/lib/coinlogo";
@@ -19,13 +19,14 @@ export function TokenIndex({ rows, labels }: { rows: TokenRow[]; labels: { searc
     [labels.gEarn, rows.filter((r) => !r.promos && !r.lp)],
   ];
   const [all, setAll] = useState<Record<string, boolean>>({});
+  // audit 06.12: "Earn до 53.3%" on /uk/t/ — English decimal point; num() gives "53,3" on uk/ru
   const tile = (r: TokenRow) => (
     <a key={r.sym} href={r.href} data-tour="tokens-tile" className="card flex items-center gap-3 p-3">
       <VenueLogo v={{ name: r.sym, logo: r.logo, color: "#2a3140", ink: "#e8ecf1", monogram: coinMonogram(r.sym) }} alts={coinLogos(r.sym)} size={34} rounded="rounded-full" />
       <div className="min-w-0">
         <div className="break-all font-bold">{r.sym}</div>
         <div className="text-xs font-semibold text-ink-3">
-          {[r.promos ? `${r.promos} ${plural(r.promos, langOf(labels.promos), "promo")}` : "", r.lp ? `${r.lp} ${labels.lp}` : "", r.earnMax ? `${labels.earn} ${r.earnMax.toFixed(1)}%` : ""].filter(Boolean).join(" · ")}
+          {[r.promos ? `${r.promos} ${plural(r.promos, langOf(labels.promos), "promo")}` : "", r.lp ? `${r.lp} ${labels.lp}` : "", r.earnMax ? `${labels.earn} ${num(r.earnMax, langOf(labels.promos), 1)}%` : ""].filter(Boolean).join(" · ")}
         </div>
       </div>
     </a>

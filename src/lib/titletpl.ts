@@ -124,3 +124,12 @@ export function titleOf(p: Promo, lang: L): string | undefined {
 
 /** Show the headline under our title only in the reader's language (a translation, or English on /en). */
 export const showHeadline = (p: Promo, lang: L) => lang === "en" || cyr(p.title);
+
+/** Title for lists (home "easy start", calendar, drops): never an untranslated English headline on uk/ru.
+ *  audit 06.12: "Class is in session — And holiday rewards are on the menu!" (KuCoin) on /uk/ and /ru/, "New on XT On-Chain
+ *  Earn: Stake ENA…" in the uk/ru calendar, "Crypto Loans Carnival round 29…" on /ru/drops/ — titleOf() returns undefined
+ *  when it has nothing specific, so the English headline came back; now the kind of promo in the reader's language does. */
+export function listTitle(p: Promo, lang: L): string {
+  if (showHeadline(p, lang)) return p.title;
+  return titleOf(p, lang) ?? KIND[lang][p.category];
+}

@@ -69,9 +69,12 @@ export const dec = (s: string, lang: string) => (lang === "en" ? s : s.replace(/
 const MON3 = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const META_TX: Record<"uk" | "ru", Array<[RegExp, string]>> = {
   uk: [[/\bFor LP\b/gi, "для LP"], [/\bFor buying (PT)-\S+/gi, "купівля $1"], [/\bMaturity\b/gi, "погашення"], [/\bExpert Mode\b/gi, "експертний режим"], [/\bConcentrated\b/gi, "концентрована ліквідність"], [/\bStable\b/g, "стабільний"], [/\bVolatile\b/g, "волатильний"],
-    [/\bCL range\b/gi, "діапазон CL"], [/(\d%) fee\b/gi, "$1 комісія"], [/\bfee (\d)/gi, "комісія $1"], [/\b(\d+)-epoch withdrawal\b/gi, "виведення: $1 еп."], [/\bJunior\b/g, "молодший транш"], [/\bSenior\b/g, "старший транш"], [/\bMezzanine\b/g, "мезонін"]],
+    [/\bCL range\b/gi, "діапазон CL"], [/(\d%) fee\b/gi, "$1 комісія"], [/\bfee (\d)/gi, "комісія $1"], [/\b(\d+)-epoch withdrawal\b/gi, "виведення: $1 еп."], [/\bJunior\b/g, "молодший транш"], [/\bSenior\b/g, "старший транш"], [/\bMezzanine\b/g, "мезонін"],
+    // audit 06.12 (texts): /uk/p/…-sky-… <title> "SKY Staking Engine (USDS rewards)" (the product name stays)
+    [/\(([A-Z0-9]{2,10}) rewards\)/g, "(нагороди в $1)"]],
   ru: [[/\bFor LP\b/gi, "для LP"], [/\bFor buying (PT)-\S+/gi, "покупка $1"], [/\bMaturity\b/gi, "погашение"], [/\bExpert Mode\b/gi, "экспертный режим"], [/\bConcentrated\b/gi, "концентрированная ликвидность"], [/\bStable\b/g, "стабильный"], [/\bVolatile\b/g, "волатильный"],
-    [/\bCL range\b/gi, "диапазон CL"], [/(\d%) fee\b/gi, "$1 комиссия"], [/\bfee (\d)/gi, "комиссия $1"], [/\b(\d+)-epoch withdrawal\b/gi, "вывод: $1 эп."], [/\bJunior\b/g, "младший транш"], [/\bSenior\b/g, "старший транш"], [/\bMezzanine\b/g, "мезонин"]],
+    [/\bCL range\b/gi, "диапазон CL"], [/(\d%) fee\b/gi, "$1 комиссия"], [/\bfee (\d)/gi, "комиссия $1"], [/\b(\d+)-epoch withdrawal\b/gi, "вывод: $1 эп."], [/\bJunior\b/g, "младший транш"], [/\bSenior\b/g, "старший транш"], [/\bMezzanine\b/g, "мезонин"],
+    [/\(([A-Z0-9]{2,10}) rewards\)/g, "(награды в $1)"]],
 };
 export function poolMetaText(m: string, lang: string): string {
   let s = m.replace(/\s*\|\s*/g, " · ").replace(/\s+-\s+/g, " · ");
@@ -99,6 +102,8 @@ export const localNums = (s: string, lang: string) => (lang === "en" ? s : isoDa
   .replace(/\b([1-9]\d{0,2})((?:,\d{3})+)(?!\d|,\d|\s?%)/g, (_, a: string, b: string) => a + b.replace(/,/g, "\u00a0"))
   // audit 28.11 (texts): translated titles kept "Розділіть $10M" — dollar K/M/B become тис./млн/млрд like fmtLabel
   .replace(/\$(\d+(?:\.\d+)?)([KMB])(?![A-Za-z\d])/g, (_, n: string, u: string) => `$${n} ${KMB[lang]?.[u] ?? u}`)
+  // audit 06.12 (texts): bare amounts stayed English in HTX SmartEarn steps — "Net 10K + Daily 200K", "Daily 1M"
+  .replace(/(?<![\w$.,])(\d+(?:\.\d+)?)([KM])(?![A-Za-z\d])/g, (_, n: string, u: string) => `${n}\u00a0${KMB[lang]?.[u] ?? u}`)
   // audit 2: a day.month date (19.11, 05.12) not followed by a unit stays a date ("коригування 19,11 і 29.11")
   .replace(/(?<![.\d])(\d+)\.(\d+)(?![.\d])/g, (m: string, a: string, b: string, i: number, all: string) =>
     +a >= 1 && +a <= 31 && /^(0[1-9]|1[0-2])$/.test(b) && !/^\s?(%|[A-Z$€]|x\b|тис|млн)/.test(all.slice(i + m.length)) ? m : `${a},${b}`));

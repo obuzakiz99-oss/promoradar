@@ -10,6 +10,7 @@ import { CLAIM_RE, DROP_ICON, DROP_LEVEL, DROP_TEXT, DROP_TYPES, EXTRA_TEXT, dro
 import type { Level } from "@/lib/level";
 import { LEVEL_CLS, LEVEL_TXT } from "@/lib/level";
 import { slugOf } from "@/lib/slug";
+import { listTitle } from "@/lib/titletpl";
 import { withBase } from "@/lib/base";
 import { VenueLogo } from "@/components/VenueLogo";
 import { Updated } from "@/components/Updated";
@@ -93,7 +94,7 @@ export default async function DropsPage({ params }: { params: Params }) {
                             <VenueLogo v={p.venue} size={32} rounded="rounded-lg" />
                             <span className="min-w-0 flex-1">
                               <span className="block text-xs font-bold text-ink-3">{p.venue.name}</span>
-                              <span className="block break-words text-sm font-semibold">{noEmoji(p.title)}</span>
+                              <span className="block break-words text-sm font-semibold">{noEmoji(listTitle(p, lang))}</span>{/* audit 06.12: English headline on /ru/drops/ */}
                             </span>
                             {p.reward?.label && <span className="shrink-0 font-mono text-xs font-bold text-lime">{fmtLabel(p.reward.label, lang)}</span>}
                           </a>

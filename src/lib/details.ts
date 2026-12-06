@@ -368,6 +368,9 @@ export function termsOf(d: PromoDetails | undefined, title: string, publishedAt:
     // no later than 30 Dec 10:00 (UTC)" was read as a 13–30 Dec period — a live offer showed "старт через 10д"; a recommended
     // "do it by" date is neither the start nor the end, so that sentence is dropped
     const l = l0.replace(/[^.]*\b(recommend\w*|advis(e|ed|able)|suggest\w*)\b[^.]*\b(by|before)\b[^.]*(\.(?!\d)|$)/gi, " ");
+    // audit 06.12 (accuracy): Binance incremental USDC — "Baseline period: 2026-11-24 – 2026-12-02" became the start (campaign from
+    // 03.12); a baseline / reference window is what you held before, not when the promo runs
+    if (/\b(baseline|reference (period|window)|prior period|previous period)\b/i.test(l)) continue;
     if (/distribut|credited|airdropp?ed|snapshot|listing|trading (opening|opens|starts)|deposit (opening|opens)|withdrawal/i.test(l) && !periodRe.test(l)) continue;
     // audit 25.11 (deep): "Verification period: … – 18.05" (Bitbase) and Binance's payout date (08.01) were read as the campaign end
     if (/\b(verification|settlement|payout|pay-?out|reward (distribution|issuance)|distribution (period|date|time)|claim (period|window)|review period|redemption|rewards? will be (distributed|credited|sent))\b/i.test(l)) continue;
@@ -451,7 +454,7 @@ export function aprOf(title: string, lines: string[]): number | undefined {
 export interface Geo { only?: string; noUA?: boolean; noEU?: boolean; text?: string; checked?: boolean; vague?: boolean; occupied?: boolean }
 const REGION = "MENA|SEA|LATAM|CIS(?:\\s*(?:&|and)\\s*CEE)?|CEE|APAC|South Asia|Southeast Asia|Middle East|Africa|Türkiye|Turkey|India|Indonesia|Vietnam|Philippines|Nigeria|Kenya|Brazil|Pakistan|Bangladesh|Korea|Japan|Thailand|Argentina|Mexico|Europe|EEA|Ukraine|Kazakhstan|Uzbekistan|Russia";
 const REGION_TITLE = new RegExp(`(?:^|[\\[(\\s])(${REGION})\\b`, "i");
-const RESTRICT = /\b(not (be )?(available|eligible|open|permitted)|excluded|prohibited|restricted|ineligible|cannot participate|may not participate)\b/i;
+const RESTRICT = /\b(not (be )?(available|eligible|open|permitted)|excluded|prohibited|restricted|ineligible|cannot participate|may not participate|(?:will )?not be able to (?:participate|join)|unable to participate)\b/i;   // audit 06.12: Binance "will not be able to participate"
 
 /** Region-exclusive promos (from the title) and country restrictions (from the rules). */
 export function geoOf(title: string, d?: PromoDetails): Geo {
@@ -469,7 +472,11 @@ export function geoOf(title: string, d?: PromoDetails): Geo {
     const list = bl.slice(allow, allow + 4).map((b) => b.x).join(" ");
     if (!/\bUkraine\b/i.test(list) && (list.match(/,/g)?.length ?? 0) >= 2) { g.only = "region"; g.text ??= bl[allow].x; }
   }
-  for (const b of bl) {
+  for (let bi = 0; bi < bl.length; bi++) {
+    // audit 06.12 (accuracy): Binance HODLer USD1 — "users residing in the following countries … will not be able to participate"
+    // and the ~50 countries in the next paragraph; each block alone said nothing, the page read "список не наведено"
+    const b0 = bl[bi], nx = bl[bi + 1];
+    const b = nx && /\b(following|these|below) (countries|regions|jurisdictions)\b|[:：]\s*$/i.test(b0.x) ? { ...b0, x: `${b0.x} ${nx.x}` } : b0;
     // audit 23.11: "Only available to users in France, Italy, Spain…" (OKX), "for users in South Asia" (Binance) left no mark
     const only = !g.only && b.x.match(/\b(?:only (?:available|open|eligible) (?:to|for)|exclusively (?:available )?for|open only to) (?:users|residents|customers|participants) (?:in|from|of|located in|residing in) (?:the )?([A-Z][^.;:!?]{2,70})/);
     // the card says "Лише для окремих регіонів"; the exact list is the quoted line (g.text), translated on the promo page
@@ -846,6 +853,14 @@ function dropTail(blocks: Block[], head: string): Block[] {
     if (b.t !== "tr" && x.length <= 90 && /(👇|⬇️?|👉)\s*$|^🔗[^.]{0,60}[:：]\s*$/u.test(x)) { linkTail = true; continue; }
     if (b.t !== "tr" && x.length <= 100 && /^([\p{L}\d.]+\s+)?(official (channels|links|community)|офіційні (канали|посилання)|официальные (каналы|ссылки))(\s+[\p{L}\d.]+)?\s*([:：]?\s*$|[^.]{0,40}https?:\/\/\S+$)/iu.test(x)) { linkTail = true; continue; }
     if (linkTail && b.t !== "tr" && x.length <= 120 && /^([\p{L}\s.()]{0,40}[:：]\s*)?https?:\/\/\S+$/iu.test(x)) continue;
+    // audit 06.12 (texts): a link alone on its line stayed in the rules (CoinW "…/cwl-mining-season?preview=true&utm_source=…",
+    // LBank "…/DecemberFuturesGridGrowthChallenge?qcode=…", Bitget "…/activity/invitational-tournament"), and so did the pointer
+    // before it ("👉 Ознайомтеся з реферальними правилами та запросіть друзів:") — a bare URL is not a rule (a form / docs link
+    // can be a task step and stays); a short "👉/➡️ …:" line goes only when the next block is such a link ("👉 How to join:"
+    // followed by steps stays)
+    const isLink = (s: string) => /^https?:\/\/\S+$/i.test(s) && !/forms\.gle|docs\.google|typeform|\bdocs\./i.test(s);
+    if (b.t !== "tr" && isLink(x)) continue;
+    if (b.t !== "tr" && x.length <= 120 && /^(👉|➡️?|🔗)[^.]{0,110}[:：]\s*$/u.test(x) && isLink(blocks[blocks.indexOf(b0) + 1]?.x.trim() ?? "")) continue;
     linkTail = false;
     // Bitget's "About Bitget🔹" company blurb (a token's "About SXT" in a Launchpool post is real content — no emoji there)
     if (out.length >= 3 && x.length <= 30 && /^(about|про|о)\s+[\p{L}\d.]+\s*[\u{1F539}\u{1F538}\u{1F537}\u{1F536}]\s*$/iu.test(x)) { cut = true; continue; }

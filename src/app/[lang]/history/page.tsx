@@ -10,7 +10,7 @@ import { getInsights } from "@/lib/insights";
 import { InsightsSections } from "@/components/InsightsSections";
 import { decayCurve, lpStats } from "@/lib/lpstats";
 import { venueOf } from "@/config/site";
-import { compactUsd, shortDate, dec, aprText } from "@/lib/format";
+import { compactUsd, shortDate, dec, aprText, plural } from "@/lib/format";
 import { LineChart, seriesColor, thinPoints, type Series } from "@/components/LineChart";
 import { ChartPicker } from "@/components/ChartPicker";
 import { VenueLogo } from "@/components/VenueLogo";
@@ -141,7 +141,7 @@ export default async function HistoryPage({ params }: { params: Params }) {
               <div key={c.h} className="rounded-2xl border border-line bg-white/[0.02] px-4 py-3.5">
                 <div className={`font-display text-2xl font-semibold ${c.ratio === undefined ? "text-ink-3" : c.ratio < 0.7 ? "text-rose" : c.ratio < 0.95 ? "text-amber" : "text-lime"}`}>{c.ratio === undefined ? "…" : dec(`×${c.ratio.toFixed(2)}`, lang)}</div>
                 <div className="mt-1 text-xs font-semibold text-ink-2">{X.after(c.h)}</div>
-                <div className="mt-0.5 font-mono text-xs text-ink-3">{c.ratio === undefined ? X.collecting : `${c.n} ${X.pools}`}</div>
+                <div className="mt-0.5 font-mono text-xs text-ink-3">{c.ratio === undefined ? X.collecting : `${c.n} ${plural(c.n, lang, "pool")}`}</div>{/* audit 06.12: "3 пулів" / "3 пулов" — fixed genitive label */}
               </div>
             ))}
           </div>

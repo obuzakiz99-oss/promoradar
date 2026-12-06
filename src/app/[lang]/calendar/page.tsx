@@ -9,6 +9,7 @@ import { geoAllowed } from "@/lib/geo";
 import { getPools } from "@/lib/pools";
 import { venueOf } from "@/config/site";
 import { slugOf } from "@/lib/slug";
+import { listTitle } from "@/lib/titletpl";
 import { withBase } from "@/lib/base";
 import { CalendarBoard, type CalEvent } from "@/components/CalendarBoard";
 import { Footer } from "@/components/Sections";
@@ -36,8 +37,9 @@ export default async function Calendar({ params }: { params: Params }) {
     // audit 04.12: an EU-only OKX promo was in the uk calendar while the home page and the list hide it for Ukraine
     if (lang === "uk" && !geoAllowed(p, "ua")) continue;
     const href = withBase(`/${lang}/p/${slugOf(p)}/`);
-    if (p.startsAt && p.startsAt > now && p.startsAt < horizon) events.push({ id: p.id, at: p.startsAt, kind: "start", venue: p.venue, title: p.title, href, source: p.url });
-    if (p.endsAt && p.endsAt > now && p.endsAt < horizon) events.push({ id: p.id, at: p.endsAt, kind: "end", venue: p.venue, title: p.title, href, source: p.url });
+    const title = listTitle(p, lang);   // audit 06.12: English headlines in the uk/ru calendar
+    if (p.startsAt && p.startsAt > now && p.startsAt < horizon) events.push({ id: p.id, at: p.startsAt, kind: "start", venue: p.venue, title, href, source: p.url });
+    if (p.endsAt && p.endsAt > now && p.endsAt < horizon) events.push({ id: p.id, at: p.endsAt, kind: "end", venue: p.venue, title, href, source: p.url });
   }
   for (const p of pools.projects) {
     if (p.status === "ended") continue;

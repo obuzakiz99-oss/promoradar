@@ -335,7 +335,7 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
       const ruleLines = (d?.blocks ?? []).map((b) => b.x).filter((x) => /\b(apr|apy|interest|first|cap|maximum|days?)\b/i.test(x)).slice(0, 40);
       const txt = [m.minEntry?.text, m.perUser?.text, p.titleOrig ?? p.title, ...ruleLines].filter(Boolean).join(" ");
       const capM = txt.match(/\b(?:first|up to|maximum of|max(?:imum)?|capped at|cap of|limit of)\s+([\d,]+(?:\.\d+)?)\s?(USDT|USDC|USD|FDUSD)\b/i);
-      const daysM = txt.match(/\b(?:for|within|lasts?|effective for|valid for)\s+(\d{1,3})\s+days?\b|\b(\d{1,3})[- ]day\b/i);
+      const daysM = txt.match(/\b(?:for|within|lasts?|effective for|valid for)\s+(\d{1,3})\s+days?\b|\b(\d{1,3})[- ]day\b(?![- ](?:average|avg|snapshot|window|rolling|mean))/i);   // audit 06.12: Binance RLUSD "7-day average of the Qualifying Balance" became a 7-day term (the page said $0,09 on $1 000 for a 4-week promo)
       // audit 25.11: Dual Investment is a non-principal-protected option product; its "rate-up" coupons cover a few USDT
       // for 3 days (KuCoin: 50 % on max 10 USDT principal read as "+$78 on $1,000")
       if (/dual investment/i.test(rules)) return out(undefined, "low", "none");
