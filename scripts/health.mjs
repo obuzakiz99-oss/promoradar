@@ -65,11 +65,18 @@ try {
 
 // 4) the last deploys succeeded
 try {
-  const out = execFileSync(GH, ["run", "list", "-R", "obuzakiz99-oss/promoradar", "-w", "pages.yml", "-L", "6", "--json", "status,conclusion,createdAt"], { encoding: "utf8", timeout: 60_000, windowsHide: true });
-  const runs = JSON.parse(out).filter((r) => r.status === "completed");
+  // audit 06.12: one run hung in "waiting" for the github-pages environment from 04.12 10:42 and every new run
+  // (every 30 min) was cancelled behind it — 45 h without a deploy, but this check counted "cancelled" as fine and
+  // looked at createdAt of the newest completed run. Now: time of the last SUCCESSFUL run + runs stuck waiting/queued.
+  const out = execFileSync(GH, ["run", "list", "-R", "obuzakiz99-oss/promoradar", "-w", "pages.yml", "-L", "40", "--json", "databaseId,status,conclusion,createdAt"], { encoding: "utf8", timeout: 60_000, windowsHide: true });
+  const all = JSON.parse(out);
+  const runs = all.filter((r) => r.status === "completed");
   const fails = runs.slice(0, 2).filter((r) => r.conclusion !== "success" && r.conclusion !== "cancelled");
   if (fails.length === 2) bad(`збірка сайту падає (останні ${fails.length} запуски: ${fails.map((r) => r.conclusion).join(", ")})`);
-  if (runs[0] && age(Date.parse(runs[0].createdAt)) > 3) bad(`сайт не перезбирався ${age(Date.parse(runs[0].createdAt)).toFixed(1)} год`);
+  const ok = all.find((r) => r.conclusion === "success");
+  if (!ok || age(Date.parse(ok.createdAt)) > 3) bad(`сайт не розгортався ${ok ? age(Date.parse(ok.createdAt)).toFixed(1) + " год" : "у 40 останніх запусках"}`);
+  for (const r of all) if (["waiting", "queued", "pending", "in_progress"].includes(r.status) && age(Date.parse(r.createdAt)) > 1)
+    bad(`запуск ${r.databaseId} завис у стані «${r.status}» ${age(Date.parse(r.createdAt)).toFixed(1)} год — скасуйте його в Actions`);
 } catch (e) { notes.push(`gh недоступний: ${String(e.message ?? e).slice(0, 60)}`); }
 
 // 5) the laptop relay (OKX / Bybit / Binance data + exchange pages) is alive
