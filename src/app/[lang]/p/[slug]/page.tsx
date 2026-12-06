@@ -105,7 +105,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // audit 05.12: an untranslated headline opened the uk/ru description in English ("SUI Trading Competition — Share 15,000 SUI!
   // Biconomy.com · Соревнование…") — without a translation it is left out whenever the amount / deadline make the text unique
   const foreign = lang !== "en" && !p.titleOrig;
-  const desc = cap(`${(!foreign && tpl && tpl !== head) || !(amount || till) ? `${head}${/[.!?…]$/.test(head) ? "" : "."} ` : ""}${bits}`, 155);   // Google shows ~155 (audit 2)
+  // audit 06.12 (texts): Toobit "Tuesday exclusive: Earn up to 60% APR on SOL. Toobit · Earn / Стейкінг…" — with no amount and no
+  // deadline the English headline still opened the uk/ru text; an untranslated page leads with our own localized title instead
+  const opener = foreign ? (tpl && tpl !== head ? tpl : "") : head;
+  const desc = cap(`${opener && ((tpl && tpl !== head) || !(amount || till)) ? `${opener}${/[.!?…]$/.test(opener) ? "" : "."} ` : ""}${bits}`, 155);   // Google shows ~155 (audit 2)
   // share card made by scripts/og-cards.mjs after the build (amount, deadline, exchange)
   const image = `https://${SITE.domain}/og/${slug}.png`;
   return withOg({
@@ -412,12 +415,16 @@ export default async function PromoPage({ params }: { params: Params }) {
       {puUsd !== undefined && pu.unit !== "USD" && !/^USD/.test(pu.unit) && <span className="text-ink-3"> (≈{compactUsd(puUsd, lang)})</span>}
       {pu.text.trim() && <span className="mt-1 block text-xs font-normal text-ink-3">“{pu.text}”</span>}
     </span>
-  ) : <span className="font-normal text-ink-2">{(p.category === "earn" || m.aprPct !== undefined || m.apr !== undefined) && p.reward
+  ) : <span className="font-normal text-ink-2">{(p.category === "earn" || m.aprPct !== undefined || m.apr !== undefined || /\b(APR|APY)\b/.test(p.titleOrig ?? p.title)) && p.reward
     // audit 04.12 (accuracy): Binance "share rewards from a grand prize pool of 600,000 XRP", OKX "100,000 USDT reward pool" said
     // «нічого не ділиться між учасниками» — an Earn promo with a reward pool splits it
     ? ({ uk: "Бонус ділиться з призового фонду між учасниками пропорційно вашій частці — що більше учасників, то менша ставка; ліміт суми дивіться в умовах.", en: "The bonus is shared from the prize pool among participants in proportion to your share — the more participants, the lower the rate; see the rules for the amount limit.", ru: "Бонус делится из призового фонда между участниками пропорционально вашей доле — чем больше участников, тем ниже ставка; лимит суммы смотрите в условиях." } as const)[lang]
-    : p.category === "earn" || m.aprPct !== undefined || m.apr !== undefined ? ({ uk: "Дохід залежить від суми й ставки (APR) — нічого не ділиться між учасниками; ліміт суми дивіться в умовах.", en: "Income depends on the amount and the rate (APR) — nothing is split between participants; see the rules for the amount limit.", ru: "Доход зависит от суммы и ставки (APR) — ничего не делится между участниками; лимит суммы смотрите в условиях." } as const)[lang]
-    : p.category === "referral" ? ({ uk: "Нагорода — за кожного друга, який виконав умову.", en: "The reward is per friend who meets the condition.", ru: "Награда — за каждого друга, выполнившего условие." } as const)[lang] : R.noCap}</span>;
+    // audit 06.12 (accuracy): Binance "New Users Exclusive … 35% Bonus APR" (bonus, ≤ 200 USDT each, no pool) said «нагорода
+    // ділиться між учасниками» — an APR headline is an interest rate on your own amount
+    : p.category === "earn" || m.aprPct !== undefined || m.apr !== undefined || /\b(APR|APY)\b/.test(p.titleOrig ?? p.title) ? ({ uk: "Дохід залежить від суми й ставки (APR) — нічого не ділиться між учасниками; ліміт суми дивіться в умовах.", en: "Income depends on the amount and the rate (APR) — nothing is split between participants; see the rules for the amount limit.", ru: "Доход зависит от суммы и ставки (APR) — ничего не делится между участниками; лимит суммы смотрите в условиях." } as const)[lang]
+    : p.category === "referral" ? ({ uk: "Нагорода — за кожного друга, який виконав умову.", en: "The reward is per friend who meets the condition.", ru: "Награда — за каждого друга, выполнившего условие." } as const)[lang]
+    // …and "split between participants" is only true when there is a pool (audit 06.12)
+    : p.reward ? R.noCap : R.noCapShort}</span>;
   const facts: Array<[string, React.ReactNode]> = [
     [t.detail.reward, m.apr !== undefined ? <span className="text-success">{aprLabel(p, m.apr, lang)}</span> : p.reward ? <>{fmtLabel(p.reward.label, lang)}{rewardUsd ? <span className="text-ink-3"> ≈ {compactUsd(rewardUsd, lang)}</span> : null}</> : t.detail.noData],
       ...(p.category !== "farming" ? [[R.perUser, perUserCell] as [string, React.ReactNode]] : []),

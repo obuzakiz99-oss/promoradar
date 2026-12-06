@@ -47,7 +47,7 @@ function localize(c: Collected, lang: "uk" | "ru"): Collected {
   if (!dict || !Object.keys(dict).length) return c;
   // recurring machine-translation slips in exchange texts (audit 14.11), fixed after translation for every line
   // (no \b around Cyrillic: JS word boundaries only know Latin letters)
-  const FIX: Array<[RegExp, string]> = lang === "uk" ? [
+  const FIX: Array<[RegExp, string | ((m: string, t: string) => string)]> = lang === "uk" ? [
     [/Дорогі співробітники Binance/g, "Шановні користувачі Binance"], [/Приймайте участь/g, "Беріть участь"], [/приймайте участь/g, "беріть участь"],
     [/Слідкуйте/g, "Стежте"], [/слідкуйте/g, "стежте"], [/стейблкоін/g, "стейблкоїн"], [/Наторгуйте/g, "Торгуйте"], [/наторгуйте/g, "торгуйте"],
     [/^Товар$/, "Продукт"], [/самоуправством/g, "угодами із самим собою"],
@@ -57,7 +57,15 @@ function localize(c: Collected, lang: "uk" | "ru"): Collected {
     [/\bReal-Time APR\b/g, "APR у реальному часі"], [/\bFast Exit\b/g, "швидкий вихід"], [/\bStandard Exit\b/g, "звичайний вихід"],
     [/ваш вихід/g, "ваш хід"], [/ВАШ ВИХІД/g, "ВАШ ХІД"], [/Добавка вітається/g, "Повторні друзі теж рахуються"], [/&amp;/g, "&"],
   ] : [[/Дорогие сотрудники Binance/g, "Уважаемые пользователи Binance"], [/\bJoin [Nn]ow\b/g, "Присоединиться"], [/\bLucky Draw\b/g, "розыгрыш"], [/&amp;/g, "&"]];
-  const fix = (x: string) => FIX.reduce((a, [re, to]) => a.replace(re, to), x);
+  // audit 06.12 (texts): leftovers the translators keep in both languages — Coinstore "ТОРГОВИЙ ТУРНІР … | РОЗІГРУЄТЬСЯ $25 000!",
+  // "Призовий фонд 1 000 000 USDT | до 50 000 USDT на користувача" (a "|" inside a sentence is a separator, tables are cells),
+  // Bitrue "🔸 xdce-crowd-sale:native. 2,8% APY" (a raw asset id), MEXC "… на 500 USDT 👉 Долучитися тут" (the link was stripped)
+  FIX.push(
+    [/\s+\|\s+/g, " · "],
+    [/\b([a-z][a-z0-9]{1,11})(?:-[a-z0-9]+)*:native\b\.?/g, (_m: string, t: string) => t.toUpperCase()],
+    [/\s*👉\s*[\p{L}\s]{0,30}(тут|здесь|here)[.!]?\s*$/u, ""],
+  );
+  const fix = (x: string) => FIX.reduce((a, [re, to]) => (typeof to === "string" ? a.replace(re, to) : a.replace(re, to)), x);
   const tr = (s: string) => { const x = dict[s.trim()]; return x ? fix(x) : s; };
   const promos = c.promos.map((p) => {
     // DeFi pool names ("USDS · GROVE Farming Pool", "USDE · Plus") are names, not sentences (audit 14.11: «Сільськогосподарський пул»)
@@ -86,13 +94,13 @@ function localize(c: Collected, lang: "uk" | "ru"): Collected {
     let done = 0;
     const blocks = d.blocks.map((b) => {
       const x0 = dict[b.x.trim()];
-      const x = x0 && fix(x0);
+      const x = x0 ? fix(x0) : undefined;
       // audit 04.12 (texts): table rows counted as translated even in English — an untranslated Bitget promo (rules with a table)
       // got the "машинний переклад" label; a row counts only if every cell with words is in the dictionary
-      if (x || (b.t === "tr" && (b.cells ?? []).every((c) => !/[A-Za-z]{3}/.test(c) || dict[c.trim()]))) done++;
-      return b.t === "tr" ? { ...b, cells: b.cells?.map(tr) } : x ? { ...b, x } : b;
-    });
-    details[id] = { ...d, blocks, facts: d.facts.map((f) => ({ ...f, text: tr(f.text) })), translated: blocks.length ? done / blocks.length : 0 };
+      if (x !== undefined || (b.t === "tr" && (b.cells ?? []).every((c) => !/[A-Za-z]{3}/.test(c) || dict[c.trim()]))) done++;
+      return b.t === "tr" ? { ...b, cells: b.cells?.map(tr) } : x !== undefined ? { ...b, x } : b;
+    }).filter((b) => b.t === "tr" || b.x.trim());   // a line that was only a stripped call-to-action ("👉 Join here") goes
+    details[id] = { ...d, blocks, facts: d.facts.map((f) => ({ ...f, text: tr(f.text) })), translated: blocks.length ? Math.min(1, done / blocks.length) : 0 };
   }
   return { ...c, promos, details };
 }
@@ -430,6 +438,18 @@ async function getPromosLive(): Promise<Collected> {
   // audit 25.11 (deep): every hidden duplicate records its twin and the rule (data/hidden-promos.json) — 3 promos vanished
   // with no visible twin because the twin was later hidden as junk; such a duplicate now stands in for its twin
   const dupOf = (id: string, k: string, other?: string) => { dups.add(id); twin.set(id, { id: other ?? seenUrl.get(k) ?? "?", rule: k.split("|")[1] ?? "url" }); };
+  // audit 06.12 (accuracy): BTSE's weekly digest ("This week on BTSE in four lines: … • $220K Thanksgiving & Black Friday reward
+  // season live") became a second, dateless "competition" next to the campaign post itself (same $220K, 24.11–15.12, "bonus") —
+  // a Telegram card with no dates whose pool another dated card of the venue already has (±3 weeks) is a recap of it
+  {
+    const dated = promos.filter((q) => q.reward && q.reward.amount >= 10_000 && (q.endsAt || q.startsAt));
+    const same = (a: Promo, b: Promo) => Math.round(a.reward!.amount) === Math.round(b.reward!.amount) && a.reward!.unit.toUpperCase() === b.reward!.unit.toUpperCase();
+    for (const p of promos) {
+      if (!p.id.startsWith("tg:") || !p.reward || p.reward.amount < 10_000 || p.endsAt || p.startsAt || p.sponsored || p.evergreen) continue;
+      const o = dated.find((q) => q.id !== p.id && q.venue.id === p.venue.id && same(p, q) && Math.abs(q.publishedAt - p.publishedAt) < 21 * 86400_000);
+      if (o) dupOf(p.id, `${p.venue.id}|recap|${Math.round(p.reward.amount)}`, o.id);
+    }
+  }
   const linkUse = new Map<string, number>();
   for (const p of promos) if (p.meta?.linkKey) { const k = `${p.venue.id}|${p.meta.linkKey}`; linkUse.set(k, (linkUse.get(k) ?? 0) + 1); }
   for (const p of [...promos].sort((a, b) => b.publishedAt - a.publishedAt)) {
@@ -439,7 +459,7 @@ async function getPromosLive(): Promise<Collected> {
     // a general section page (one path segment, no id: Bitrue /flexible-staking, LBank /futures-earn) is shared by many
     // different promos — never a duplicate key; a campaign page (/flexible-staking/xrp, /pointmall/10003934-…) is
     try { const pn = new URL(p.url).pathname; if (/^\/[a-z-]+\/?$/i.test(pn) || /\/rewards\/mobile|\/download|channel-verification/i.test(pn)) u = ""; } catch { /* */ }
-    if (u && !p.sponsored && !p.evergreen) { if (seenUrl.has(u)) dupOf(p.id, u); else seenUrl.set(u, p.id); }
+    if (u && !p.sponsored && !p.evergreen && !dups.has(p.id)) { if (seenUrl.has(u)) dupOf(p.id, u); else seenUrl.set(u, p.id); }
     // audit 25.11 (deep): Toobit 6188 + 6156 (same bit.ly), CoinW TradFi phase 4 twice — the campaign link inside the post.
     // Only a campaign-like link counts, and never one most posts of the channel carry (Bitrue puts /rewards/mobile in
     // every post — the first version merged 8 different Bitrue promos)
