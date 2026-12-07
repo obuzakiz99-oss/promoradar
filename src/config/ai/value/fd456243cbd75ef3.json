@@ -1,1 +1,1 @@
-{"id":"biconomy:64901832093977","h":"qNjg0fU2UHJOg6Jk","v":1,"at":1796099072131,"data":{"isPromo":true,"socialOnly":false,"mech":"tiers","act":{"kind":"trade_futures","usd":3000},"typical":{"amount":50,"unit":"USDT"},"max":{"amount":2130,"unit":"USDT"},"days":7}}
+{"id":"biconomy:64901832093977","h":"_NaUtmPfuEoxi0lh","v":1,"at":1796669211797,"data":{"isPromo":true,"socialOnly":false,"mech":"tiers","act":{"kind":"trade_futures"},"typical":{"amount":50,"unit":"USDT"},"max":{"amount":2130,"unit":"USDT"},"days":7}}
