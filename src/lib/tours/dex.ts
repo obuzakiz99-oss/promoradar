@@ -7,7 +7,7 @@ export const DEX_TOUR: Tour = {
   steps: {
     uk: [
       { title: "Навіщо ця сторінка", text: "DeFi-пули — це дохід поза біржами: ви вносите монети зі свого гаманця в протокол (обмінник, кредитування, фарм) і отримуєте частку комісій та нагород. Тут тисячі пулів з усіх мереж за відкритими даними DefiLlama — з фільтрами і калькулятором." },
-      { sel: "dex-tabs", title: "Розділи дохідності", text: "«Launchpool» і «Earn бірж» — дохід на біржі, «DeFi-пули» — у протоколах з власного гаманця (ця сторінка), «Фіксована» — дохідність, відома наперед. Справа — коли дані оновились." },
+      { sel: "dex-tabs", title: "Вкладки розділу «Дохід»", text: "«Відсотки на біржі (Earn)» і «Launchpool» — дохід на біржі, «DeFi-пули» — у протоколах з власного гаманця (ця сторінка). Фіксована дохідність (Pendle) — у меню «Ще → Для досвідчених». Справа — коли дані оновились." },
       { sel: "dex-stats", title: "Масштаб", text: "Скільки пулів, протоколів і мереж у списку і скільки грошей (TVL) у них разом." },
       { sel: "dex-cats", title: "Тип протоколу", text: "«Біржі (DEX)» — пули ліквідності для обміну, «Кредитування» — даєте монети в борг під відсоток, «Ліквідний стейкінг», «Агрегатори дохідності», «Фарм» та інші. «Усі» — без відбору." },
       { sel: "dex-filters", title: "Фільтри", text: "Звужують список до того, що вам підходить.", points: ["Токен або протокол… — пошук, напр. «USDC» чи «Aave»", "Мережа — Ethereum, Arbitrum, Base…", "Мін. TVL — ховає малі пули (за замовчуванням від $1M: там менше ризику)", "Лише стейблкоїни — пули без ризику ціни", "Без ризику IL — без непостійної втрати"] },
@@ -19,7 +19,7 @@ export const DEX_TOUR: Tour = {
     ],
     en: [
       { title: "What this page is for", text: "DeFi pools are income outside exchanges: you deposit coins from your own wallet into a protocol (a swap, lending, a farm) and earn a share of fees and rewards. Here are thousands of pools across all chains from DefiLlama open data, with filters and a calculator." },
-      { sel: "dex-tabs", title: "Yield sections", text: "“Launchpool” and “Exchange Earn” — income on an exchange, “DeFi pools” — in protocols from your own wallet (this page), “Fixed” — yield known in advance. On the right: when the data was updated." },
+      { sel: "dex-tabs", title: "Tabs of the Earn section", text: "“Exchange interest (Earn)” and “Launchpool” — income on an exchange, “DeFi pools” — in protocols from your own wallet (this page). Fixed yield (Pendle) is under “More → For experienced users”. On the right: when the data was updated." },
       { sel: "dex-stats", title: "Scale", text: "How many pools, protocols and chains are listed and how much money (TVL) they hold together." },
       { sel: "dex-cats", title: "Protocol type", text: "“DEX” — liquidity pools for swaps, “Lending” — you lend coins for interest, “Liquid Staking”, “Yield Aggregator”, “Farm” and more. “All” — no filter." },
       { sel: "dex-filters", title: "Filters", text: "Narrow the list to what suits you.", points: ["Token or protocol… — search, e.g. “USDC” or “Aave”", "Chain — Ethereum, Arbitrum, Base…", "Min TVL — hides small pools (from $1M by default: less risk there)", "Stables only — pools with no price risk", "No IL risk — no impermanent loss"] },
@@ -31,7 +31,7 @@ export const DEX_TOUR: Tour = {
     ],
     ru: [
       { title: "Зачем эта страница", text: "DeFi-пулы — это доход вне бирж: вы вносите монеты со своего кошелька в протокол (обменник, кредитование, фарм) и получаете долю комиссий и наград. Здесь тысячи пулов во всех сетях по открытым данным DefiLlama — с фильтрами и калькулятором." },
-      { sel: "dex-tabs", title: "Разделы доходности", text: "«Launchpool» и «Earn бирж» — доход на бирже, «DeFi-пулы» — в протоколах со своего кошелька (эта страница), «Фиксированная» — доходность, известная заранее. Справа — когда данные обновились." },
+      { sel: "dex-tabs", title: "Вкладки раздела «Доход»", text: "«Проценты на бирже (Earn)» и «Launchpool» — доход на бирже, «DeFi-пулы» — в протоколах со своего кошелька (эта страница). Фиксированная доходность (Pendle) — в меню «Ещё → Для опытных». Справа — когда данные обновились." },
       { sel: "dex-stats", title: "Масштаб", text: "Сколько пулов, протоколов и сетей в списке и сколько денег (TVL) в них вместе." },
       { sel: "dex-cats", title: "Тип протокола", text: "«Биржи (DEX)» — пулы ликвидности для обмена, «Кредитование» — даёте монеты в долг под процент, «Ликвидный стейкинг», «Агрегаторы доходности», «Фарм» и другие. «Все» — без отбора." },
       { sel: "dex-filters", title: "Фильтры", text: "Сужают список до того, что вам подходит.", points: ["Токен или протокол… — поиск, напр. «USDC» или «Aave»", "Сеть — Ethereum, Arbitrum, Base…", "Мин. TVL — скрывает мелкие пулы (по умолчанию от $1M: там меньше риска)", "Только стейблы — пулы без ценового риска", "Без IL-риска — без непостоянной потери"] },

@@ -18,15 +18,20 @@ const TX: Record<Locale, { h: string; sub: string; per: (x: string) => string; a
   ru: { h: "Самый простой способ: USDT в гибкий Earn", sub: "Как депозит в банке: кладёте USDT (≈ $1 за монету), проценты капают каждый день, забрать можно в любой момент. Ставка может меняться.", per: (x) => `$1 000 → ≈ +$${x} в месяц`, all: "Все ставки Earn →" },
 };
 
+// audit 07.12: the card showed the base rate ("Bitget · 3,5 %") next to income from the boosted tier (5,5 % on the first
+// 300K USDT → "+$4,6", while 3,5 % gives $2,9). Rate, income and the pick per exchange now all come from what $1 000 earns.
+const SUM = 1000;
+const rateOn = (o: EarnOffer) => (earnYear(o, SUM) / SUM) * 100;
+
 export function EasyEarn({ offers, lang }: { offers: EarnOffer[]; lang: Locale }) {
   const best = new Map<string, EarnOffer>();
   for (const o of offers) {
     if (o.coin !== "USDT" || o.type !== "flexible" || !BIG.has(o.exchange) || !VENUES[o.exchange] || o.newUsers || !(o.apr > 0) || o.apr > 30) continue;
     if (o.minAmount && o.minAmount > 1000) continue;
     const prev = best.get(o.exchange);
-    if (!prev || o.apr > prev.apr) best.set(o.exchange, o);
+    if (!prev || rateOn(o) > rateOn(prev)) best.set(o.exchange, o);
   }
-  const top = [...best.values()].sort((a, b) => b.apr - a.apr).slice(0, 3);
+  const top = [...best.values()].sort((a, b) => rateOn(b) - rateOn(a)).slice(0, 3);
   if (!top.length) return null;
   const T = TX[lang];
   return (
@@ -38,8 +43,8 @@ export function EasyEarn({ offers, lang }: { offers: EarnOffer[]; lang: Locale }
           <Link key={o.exchange} href={`/${lang}/earn/?ex=${o.exchange}`} className="card flex items-center gap-3 p-4">
             <VenueLogo v={venueOf(o.exchange)} size={32} rounded="rounded-lg" />
             <div className="min-w-0">
-              <div className="font-bold text-ink">{VENUES[o.exchange].name} · <span className="text-lime">{num(o.apr, lang)}%</span></div>
-              <div className="text-xs text-ink-3">{T.per(num(Math.round(earnYear(o, 1000) / 12 * 10) / 10, lang, 1)) /* audit 28.11: boosted tier counts */}</div>
+              <div className="font-bold text-ink">{VENUES[o.exchange].name} · <span className="text-lime">{num(rateOn(o), lang)}%</span></div>
+              <div className="text-xs text-ink-3">{T.per(num(Math.round(earnYear(o, SUM) / 12 * 10) / 10, lang, 1)) /* audit 28.11: boosted tier counts */}</div>
             </div>
           </Link>
         ))}

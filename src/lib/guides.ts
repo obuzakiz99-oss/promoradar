@@ -38,7 +38,7 @@ const bitget: Record<Locale, Guide> = {
       { h: "Buy the pool's coin", b: "In the pool on the screenshot you lock ETH to get BGB. Buy ETH via 'Buy crypto' or swap from USDT with Convert. Remember: ETH's price moves." },
       { h: "Press 'Lock' and enter an amount", b: "The button is on the right of the pool. The window shows the per-account cap — nothing is paid above it.", img: "/guides/bitget-poolx-2.jpg", alt: "Pool card with the Lock button" },
       { h: "Get rewards every hour", b: "If you lock during hour H, your amount is counted at H+1 and rewards arrive at H+2." },
-      { h: "Unlock whenever you want", b: "Per Bitget's FAQ you can unlock at any time. Sell the received tokens for USDT — new tokens often drop." },
+      { h: "Unlock whenever you want", b: "Per Bitget's FAQ you can unlock at any time. You can sell the received tokens for USDT — new tokens often drop." },
     ],
     facts: [
       "Long-term holding boost: Bitget takes your lowest daily balance of the coin over the last 15 days and adds it (× multiplier) to your locked amount — up to double the reward.",

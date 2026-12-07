@@ -11,7 +11,7 @@ const uk = {
   nav: { promos: "Акції", how: "Як це працює", sources: "Джерела", pro: "Pro", telegram: "Telegram" },
   hero: {
     kicker: `Оновлюється кожні ${REFRESH_MIN} хвилин`,
-    radar: { all: "Усі", hint: "Натисніть на біржу на радарі — покажемо її найкращі акції", promos: "акцій", open: "Відкрити", allOf: "Усі акції біржі", cats: { airdrop: "Airdrop", competition: "Змагання", bonus: "Бонуси", earn: "Earn", listing: "Лістинги" } },
+    radar: { all: "Усі", hint: "Натисніть на біржу на радарі — покажемо її найкращі акції", promos: "акцій", open: "Відкрити", allOf: "Усі акції біржі", cats: { airdrop: "Роздачі токенів", competition: "Треба торгувати", bonus: "Бонуси", earn: "Earn", listing: "Лістинги" } },
     title1: "Промоакції бірж і DeFi",
     title2: "в одному місці",
     // owner 27.11 (beginners): the first line listed six terms nobody new to crypto knows
@@ -22,10 +22,10 @@ const uk = {
     statPools: "у призових фондах",
     statSources: "майданчиків",
   },
-  kinds: { all: "Усе", cex: "Біржі", dex: "DEX", defi: "DeFi", airdrop: "Airdrop-и" } as Record<VenueKind | "all", string>,
+  kinds: { all: "Усе", cex: "Біржі", dex: "DEX", defi: "DeFi", airdrop: "Аірдропи" } as Record<VenueKind | "all", string>,
   feat: { ticker: "Щойно додано", top: "Найбільші фонди зараз", topSub: "Акції з найбільшим призовим фондом у доларах і стейблкоїнах", all: "Усі акції" },
   status: { all: "Будь-який статус", live: "Триває", upcoming: "Скоро старт", ending: "Закінчується", ongoing: "Постійна" },
-  saved: { tab: "Вибрані", add: "Зберегти", remove: "Прибрати зі збережених", empty: "Тут з’являться акції, які ви збережете зірочкою ★" },
+  saved: { tab: "Збережені", add: "Зберегти", remove: "Прибрати зі збережених", empty: "Тут з’являться акції, які ви збережете зірочкою ★" },
   detail: {
     back: "Усі акції", facts: "Ключові факти", reward: "Винагорода", start: "Старт", end: "Завершення", published: "Опубліковано", chain: "Мережа",
     source: "Джерело", official: "Офіційне джерело", officialNote: "Дані взяті з офіційного оголошення організатора. Завжди звіряйте умови в оригіналі.",
@@ -45,7 +45,7 @@ const uk = {
   },
   rss: "RSS-стрічка",
   aprHub: {
-    nav: "APR Radar", tabLp: "Launchpool", tabEarn: "Earn бірж", tabDex: "DEX і DeFi",
+    nav: "APR Radar", tabLp: "Launchpool", tabEarn: "Відсотки на біржі (Earn)", tabDex: "DeFi-пули",
     earnTitle: "Де найвищий відсоток на вашу монету", earnSub: "Ставки Earn/Savings бірж в одному місці: гнучкі й фіксовані продукти, стейкінг. Оберіть монету — і бачите, де вигідніше.",
     coin: "Монета", search: "Інша монета…", best: "Найкраща ставка", type: { flexible: "Гнучкий", fixed: "Фіксований", onchain: "Ончейн-стейкінг" } as Record<string, string>,
     base: "Базова", upTo: "до", days: "дн.", min: "Мін.", max: "Макс.", newUsers: "Для нових користувачів", open: "Відкрити", none: "Для цієї монети немає пропозицій.",
@@ -88,7 +88,8 @@ const uk = {
     disclaimer: "APR — оцінка біржі на момент оновлення; фактичний дохід залежить від ціни токена і кількості учасників.",
   },
   filters: { all: "Усі", search: "Пошук: токен, біржа, протокол…", sort: "Сортувати", newest: "Нові", ending: "Скоро завершуються", biggest: "Найбільша винагорода", venues: "Майданчики", more: "Ще", less: "Згорнути", reset: "Скинути", empty: "Нічого не знайдено. Спробуйте інші фільтри.", results: "результатів" },
-  cat: { airdrop: "Роздачі токенів", competition: "Змагання", bonus: "Бонуси", earn: "Earn / Стейкінг", farming: "Фарм ліквідності", listing: "Лістинг-кампанія", referral: "Реферальна", other: "Інше" } as Record<Category, string>,
+  // audit 07.12: plain words (a beginner reads "Змагання" / "Фарм ліквідності" as nothing); one name per idea, as in NAMES
+  cat: { airdrop: "Роздачі токенів", competition: "Треба торгувати", bonus: "Бонуси", earn: "Відсотки (Earn)", farming: "DeFi-пули (складно)", listing: "Нова монета на біржі", referral: "Запросити друзів", other: "Інше" } as Record<Category, string>,
   card: {
     join: "Взяти участь", details: "Умови", pool: "Загальний фонд на всіх", endsIn: "Завершиться через", started: "Опубліковано", new: "Нове", sponsored: "Реклама", soon: "Старт",
     apr: "APR винагород", base: "базовий", tvl: "TVL", ongoing: "Постійна програма", actions: "Що зробити", via: "джерело", confirmed: "Підтверджено", hot: "Гаряче", open: "Відкрити", requires: "Потрібно",
@@ -125,7 +126,7 @@ const en: Dict = {
   nav: { promos: "Promos", how: "How it works", sources: "Sources", pro: "Pro", telegram: "Telegram" },
   hero: {
     kicker: `Refreshed every ${REFRESH_MIN} minutes`,
-    radar: { all: "All", hint: "Tap an exchange on the radar to see its best promos", promos: "promos", open: "Open", allOf: "All promos", cats: { airdrop: "Airdrop", competition: "Contests", bonus: "Bonuses", earn: "Earn", listing: "Listings" } },
+    radar: { all: "All", hint: "Tap an exchange on the radar to see its best promos", promos: "promos", open: "Open", allOf: "All promos", cats: { airdrop: "Airdrops", competition: "Trading required", bonus: "Bonuses", earn: "Earn", listing: "Listings" } },
     title1: "Exchange & DeFi promos",
     title2: "in one place",
     sub: "Exchanges pay people for signing up, depositing, trading or simply holding coins. Every half hour we collect all such offers from dozens of exchanges and say in plain words how much you can really get and what to do for it.",
@@ -155,7 +156,7 @@ const en: Dict = {
   },
   rss: "RSS feed",
   aprHub: {
-    nav: "APR Radar", tabLp: "Launchpool", tabEarn: "Exchange Earn", tabDex: "DEX & DeFi",
+    nav: "APR Radar", tabLp: "Launchpool", tabEarn: "Exchange interest (Earn)", tabDex: "DeFi pools",
     earnTitle: "Where your coin earns the most", earnSub: "Exchange Earn/Savings rates in one place: flexible and fixed products, staking. Pick a coin and see where it pays more.",
     coin: "Coin", search: "Other coin…", best: "Best rate", type: { flexible: "Flexible", fixed: "Fixed", onchain: "On-chain staking" } as Record<string, string>,
     base: "Base", upTo: "up to", days: "d", min: "Min", max: "Max", newUsers: "New users only", open: "Open", none: "No offers for this coin.",
@@ -198,7 +199,7 @@ const en: Dict = {
     disclaimer: "APR is the exchange’s estimate at refresh time; actual income depends on token price and the number of participants.",
   },
   filters: { all: "All", search: "Search: token, exchange, protocol…", sort: "Sort", newest: "Newest", ending: "Ending soon", biggest: "Biggest reward", venues: "Venues", more: "More", less: "Less", reset: "Reset", empty: "Nothing found. Try other filters.", results: "results" },
-  cat: { airdrop: "Airdrop / Launchpool", competition: "Competition", bonus: "Bonuses", earn: "Earn / Staking", farming: "Liquidity farming", listing: "Listing campaign", referral: "Referral", other: "Other" },
+  cat: { airdrop: "Airdrops", competition: "Trading required", bonus: "Bonuses", earn: "Interest (Earn)", farming: "DeFi pools (advanced)", listing: "New coin listing", referral: "Invite friends", other: "Other" },
   card: {
     join: "Join", details: "Rules", pool: "Total pool for everyone", endsIn: "Ends in", started: "Published", new: "New", sponsored: "Sponsored", soon: "Starts",
     apr: "Reward APR", base: "base", tvl: "TVL", ongoing: "Ongoing programme", actions: "What to do", via: "source", confirmed: "Confirmed", hot: "Hot", open: "Open", requires: "Requires",
@@ -233,17 +234,17 @@ const ru: Dict = {
   nav: { promos: "Акции", how: "Как это работает", sources: "Источники", pro: "Pro", telegram: "Telegram" },
   hero: {
     kicker: `Обновляется каждые ${REFRESH_MIN} минут`,
-    radar: { all: "Все", hint: "Нажмите на биржу на радаре — покажем её лучшие акции", promos: "акций", open: "Открыть", allOf: "Все акции биржи", cats: { airdrop: "Airdrop", competition: "Конкурсы", bonus: "Бонусы", earn: "Earn", listing: "Листинги" } },
+    radar: { all: "Все", hint: "Нажмите на биржу на радаре — покажем её лучшие акции", promos: "акций", open: "Открыть", allOf: "Все акции биржи", cats: { airdrop: "Раздачи токенов", competition: "Нужно торговать", bonus: "Бонусы", earn: "Earn", listing: "Листинги" } },
     title1: "Промоакции бирж и DeFi",
     title2: "в одном месте",
     sub: "Биржи платят людям за регистрацию, депозит, торговлю или просто хранение монет. Каждые полчаса мы собираем все такие акции с десятков бирж и простыми словами пишем, сколько реально можно получить и что для этого сделать.",
     cta: "Смотреть акции", ctaPro: "Уведомления в Telegram",
     statActive: "активных акций", statPools: "в призовых фондах", statSources: "площадок",
   },
-  kinds: { all: "Всё", cex: "Биржи", dex: "DEX", defi: "DeFi", airdrop: "Airdrop-ы" },
+  kinds: { all: "Всё", cex: "Биржи", dex: "DEX", defi: "DeFi", airdrop: "Аирдропы" },
   feat: { ticker: "Только что добавлено", top: "Крупнейшие фонды сейчас", topSub: "Акции с самым большим призовым фондом в долларах и стейблкоинах", all: "Все акции" },
   status: { all: "Любой статус", live: "Идёт", upcoming: "Скоро старт", ending: "Заканчивается", ongoing: "Постоянная" },
-  saved: { tab: "Избранные", add: "Сохранить", remove: "Убрать из сохранённых", empty: "Здесь появятся акции, которые вы сохраните звёздочкой ★" },
+  saved: { tab: "Сохранённые", add: "Сохранить", remove: "Убрать из сохранённых", empty: "Здесь появятся акции, которые вы сохраните звёздочкой ★" },
   detail: {
     back: "Все акции", facts: "Ключевые факты", reward: "Награда", start: "Старт", end: "Завершение", published: "Опубликовано", chain: "Сеть",
     source: "Источник", official: "Официальный источник", officialNote: "Данные взяты из официального объявления организатора. Всегда сверяйте условия в оригинале.",
@@ -263,7 +264,7 @@ const ru: Dict = {
   },
   rss: "RSS-лента",
   aprHub: {
-    nav: "APR Radar", tabLp: "Launchpool", tabEarn: "Earn бирж", tabDex: "DEX и DeFi",
+    nav: "APR Radar", tabLp: "Launchpool", tabEarn: "Проценты на бирже (Earn)", tabDex: "DeFi-пулы",
     earnTitle: "Где самый высокий процент на вашу монету", earnSub: "Ставки Earn/Savings бирж в одном месте: гибкие и фиксированные продукты, стейкинг. Выберите монету — и увидите, где выгоднее.",
     coin: "Монета", search: "Другая монета…", best: "Лучшая ставка", type: { flexible: "Гибкий", fixed: "Фиксированный", onchain: "Ончейн-стейкинг" } as Record<string, string>,
     base: "Базовая", upTo: "до", days: "дн.", min: "Мин.", max: "Макс.", newUsers: "Для новых пользователей", open: "Открыть", none: "Для этой монеты нет предложений.",
@@ -306,7 +307,7 @@ const ru: Dict = {
     disclaimer: "APR — оценка биржи на момент обновления; фактический доход зависит от цены токена и количества участников.",
   },
   filters: { all: "Все", search: "Поиск: токен, биржа, протокол…", sort: "Сортировать", newest: "Новые", ending: "Скоро завершатся", biggest: "Крупнейшая награда", venues: "Площадки", more: "Ещё", less: "Свернуть", reset: "Сбросить", empty: "Ничего не найдено. Попробуйте другие фильтры.", results: "результатов" },
-  cat: { airdrop: "Раздачи токенов", competition: "Соревнование", bonus: "Бонусы", earn: "Earn / Стейкинг", farming: "Фарм ликвидности", listing: "Листинг-кампания", referral: "Реферальная", other: "Другое" },
+  cat: { airdrop: "Раздачи токенов", competition: "Нужно торговать", bonus: "Бонусы", earn: "Проценты (Earn)", farming: "DeFi-пулы (сложно)", listing: "Новая монета на бирже", referral: "Пригласить друзей", other: "Другое" },
   card: {
     join: "Участвовать", details: "Условия", pool: "Общий фонд на всех", endsIn: "Закончится через", started: "Опубликовано", new: "Новое", sponsored: "Реклама", soon: "Старт",
     apr: "APR наград", base: "базовый", tvl: "TVL", ongoing: "Постоянная программа", actions: "Что сделать", via: "источник", confirmed: "Подтверждено", hot: "Горячее", open: "Открыть", requires: "Нужно",
@@ -339,3 +340,106 @@ const ru: Dict = {
 export const DICTS: Record<Locale, Dict> = { uk, en, ru };
 export type { Dict };
 export const getDict = (l: Locale) => DICTS[l];
+
+/**
+ * One name per idea, the same in every menu, tab, footer and heading (audit 07.12, table 3.1 of the structure audit).
+ * Menus, tab bars, the footer and /more/ read their labels from here — change a name in one place.
+ *  earnSection — the yield section (menu "Дохід"); earnTab — its first tab, the exchange Earn page (earnTabShort on phones)
+ *  unlocks — headings and tabs; unlocksNav — desktop menu; unlocksBar — the narrow phone tab bar (with `unlocksAria`)
+ */
+export const NAMES = {
+  uk: {
+    promos: "Акції", allPromos: "Усі акції", airdrops: "Роздачі токенів", byCoin: "За монетою", zeroFees: "0% комісії", bonuses: "Бонуси новачкам",
+    earnSection: "Дохід", earnTab: "Відсотки на біржі (Earn)", earnTabShort: "Відсотки (Earn)", launchpool: "Launchpool", dex: "DeFi-пули", fixed: "Фіксована дохідність (Pendle)",
+    history: "Історія Launchpool", hedge: "Калькулятор хеджу",
+    unlocks: "Розблокування токенів", unlocksNav: "Розблокування", unlocksBar: "Розлоки", unlocksAria: "Розлоки: розблокування токенів",
+    sales: "Токен-сейли", calendar: "Календар акцій", calendarNav: "Календар",
+    learn: "Новачкам", saved: "Збережені", more: "Ще", advanced: "Для досвідчених",
+    calc: "Чи вигідний бонус", check: "Це справжня біржа?", blog: "Блог",
+    footNav: "Усі розділи сайту",
+  },
+  en: {
+    promos: "Promos", allPromos: "All promos", airdrops: "Airdrops", byCoin: "By coin", zeroFees: "0% fees", bonuses: "New-user bonuses",
+    earnSection: "Earn", earnTab: "Exchange interest (Earn)", earnTabShort: "Interest (Earn)", launchpool: "Launchpool", dex: "DeFi pools", fixed: "Fixed yield (Pendle)",
+    history: "Launchpool history", hedge: "Hedge calculator",
+    unlocks: "Token unlocks", unlocksNav: "Unlocks", unlocksBar: "Unlocks", unlocksAria: "Unlocks: token unlocks",
+    sales: "Token sales", calendar: "Promo calendar", calendarNav: "Calendar",
+    learn: "Beginners", saved: "Saved", more: "More", advanced: "For experienced users",
+    calc: "Is the bonus worth it", check: "Is this exchange real?", blog: "Blog",
+    footNav: "All site sections",
+  },
+  ru: {
+    promos: "Акции", allPromos: "Все акции", airdrops: "Раздачи токенов", byCoin: "По монете", zeroFees: "0% комиссии", bonuses: "Бонусы новичкам",
+    earnSection: "Доход", earnTab: "Проценты на бирже (Earn)", earnTabShort: "Проценты (Earn)", launchpool: "Launchpool", dex: "DeFi-пулы", fixed: "Фиксированная доходность (Pendle)",
+    history: "История Launchpool", hedge: "Калькулятор хеджа",
+    unlocks: "Разблокировки токенов", unlocksNav: "Разблокировки", unlocksBar: "Разлоки", unlocksAria: "Разлоки: разблокировки токенов",
+    sales: "Токен-сейлы", calendar: "Календарь акций", calendarNav: "Календарь",
+    learn: "Новичкам", saved: "Сохранённые", more: "Ещё", advanced: "Для опытных",
+    calc: "Выгоден ли бонус", check: "Это настоящая биржа?", blog: "Блог",
+    footNav: "Все разделы сайта",
+  },
+} as const satisfies Record<Locale, Record<string, string>>;
+
+/** The /more/ page ("Ще"): one plain line per section, from the page tours (lib/tours/*.ts). */
+export const MORE: Record<Locale, { title: string; sub: string; advSub: string; useful: string; d: Record<"saved" | "launchpool" | "history" | "hedge" | "dex" | "fixed" | "sales" | "byCoin" | "calendar" | "bonuses" | "calc" | "check" | "blog" | "telegram", string> }> = {
+  uk: {
+    title: "Ще", sub: "Збережені акції, розділи для досвідчених і корисні інструменти.",
+    advSub: "Тут більше ризику і більше термінів. Якщо ви вперше, почніть із розділу «Новачкам».", useful: "Корисне",
+    d: {
+      saved: "Акції, які ви позначили зірочкою ★: статус, заробіток, нагадування. Дані лише в цьому браузері.",
+      launchpool: "Біржа роздає новий токен тим, хто тримає (стейкає) у неї монети. Ціна нового токена часто падає.",
+      history: "Як падає APR пулів і що було з токенами після Launchpool: продавати одразу чи тримати.",
+      hedge: "Стейк + шорт на ф'ючерсах: APR майже без ризику ціни, але шорт можуть ліквідувати.",
+      dex: "Дохід поза біржами: вносите монети зі свого гаманця в протокол. Тисячі пулів з усіх мереж.",
+      fixed: "PT-токени Pendle на стейблкоїнах: дохідність відома наперед, до дати погашення.",
+      sales: "Продаж нового токена до початку торгів: Launchpad бірж, IDO. Тут ви купуєте токен за свої гроші.",
+      byCoin: "Усе про одну монету: акції, Launchpool і де на неї найвищий відсоток Earn.",
+      calendar: "Що стартує і що закінчується найближчі 45 днів, з кнопкою «в календар».",
+      bonuses: "Що біржі дають за реєстрацію і перший депозит.",
+      calc: "Бонус мінус комісії: скільки лишиться саме вам.",
+      check: "Вставте посилання з чату чи реклами: перевіримо, чи це офіційний сайт біржі.",
+      blog: "Статті простими словами: як працюють бонуси, Earn і безпека.",
+      telegram: "Нові акції щодня в нашому каналі.",
+    },
+  },
+  en: {
+    title: "More", sub: "Saved promos, sections for experienced users and useful tools.",
+    advSub: "More risk and more jargon here. If you're new, start with “Beginners”.", useful: "Useful",
+    d: {
+      saved: "Promos you marked with the ★: status, earnings, reminders. Stored in this browser only.",
+      launchpool: "The exchange gives a new token to people who hold (stake) coins with it. New tokens often drop in price.",
+      history: "How pool APR falls and what happened to tokens after a Launchpool: sell right away or hold.",
+      hedge: "Stake + a futures short: APR with little price risk, but the short can be liquidated.",
+      dex: "Income outside exchanges: you put coins from your own wallet into a protocol. Thousands of pools on every chain.",
+      fixed: "Pendle PT tokens on stablecoins: the yield is known upfront, until maturity.",
+      sales: "A new token sold before trading starts: exchange Launchpads, IDOs. You buy the token with your own money.",
+      byCoin: "Everything about one coin: promos, Launchpools and where its Earn rate is highest.",
+      calendar: "What starts and what ends in the next 45 days, with an “add to calendar” button.",
+      bonuses: "What exchanges give for signing up and the first deposit.",
+      calc: "The bonus minus fees: what is really left for you.",
+      check: "Paste a link from a chat or an ad: we check whether it's the exchange's official site.",
+      blog: "Plain-language articles: how bonuses, Earn and safety work.",
+      telegram: "New promos every day in our channel.",
+    },
+  },
+  ru: {
+    title: "Ещё", sub: "Сохранённые акции, разделы для опытных и полезные инструменты.",
+    advSub: "Здесь больше риска и больше терминов. Если вы впервые, начните с раздела «Новичкам».", useful: "Полезное",
+    d: {
+      saved: "Акции, которые вы отметили звёздочкой ★: статус, заработок, напоминания. Данные только в этом браузере.",
+      launchpool: "Биржа раздаёт новый токен тем, кто держит (стейкает) у неё монеты. Цена нового токена часто падает.",
+      history: "Как падает APR пулов и что было с токенами после Launchpool: продавать сразу или держать.",
+      hedge: "Стейк + шорт на фьючерсах: APR почти без риска цены, но шорт могут ликвидировать.",
+      dex: "Доход вне бирж: вносите монеты со своего кошелька в протокол. Тысячи пулов во всех сетях.",
+      fixed: "PT-токены Pendle на стейблкоинах: доходность известна заранее, до даты погашения.",
+      sales: "Продажа нового токена до начала торгов: Launchpad бирж, IDO. Здесь вы покупаете токен за свои деньги.",
+      byCoin: "Всё об одной монете: акции, Launchpool и где на неё самый высокий процент Earn.",
+      calendar: "Что стартует и что заканчивается в ближайшие 45 дней, с кнопкой «в календарь».",
+      bonuses: "Что биржи дают за регистрацию и первый депозит.",
+      calc: "Бонус минус комиссии: сколько останется именно вам.",
+      check: "Вставьте ссылку из чата или рекламы: проверим, официальный ли это сайт биржи.",
+      blog: "Статьи простыми словами: как работают бонусы, Earn и безопасность.",
+      telegram: "Новые акции каждый день в нашем канале.",
+    },
+  },
+};

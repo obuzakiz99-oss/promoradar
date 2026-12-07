@@ -18,7 +18,7 @@ const HEDGED: Record<Locale, { title: string; how: (earn: string, f: string, ex:
   ru: { title: "APR с хеджем", how: (e, f, ex) => `Earn ${e} + фандинг шорта ${f} на ${ex} · в долларах, цена почти не влияет (комиссии входа/выхода ~0,2% отдельно; резкий рост может ликвидировать шорт)` },
 };
 import { ProsCons } from "./ProsCons";
-import { earnPC } from "@/lib/proscons";
+import { earnPC, pcWords } from "@/lib/proscons";
 
 const EXPLAIN: Record<Locale, string> = { uk: "Умови й ризики", en: "Terms & risks", ru: "Условия и риски" };
 const COLS: Record<Locale, { ex: string; income: string; limits: string }> = {
@@ -258,7 +258,7 @@ export function EarnBoard({ offers: initial, popular, exchanges, t, lang, hedge 
           return (
             <button type="button" onClick={() => setOpenId(open ? null : key)} aria-expanded={open} className={`btn btn-ghost h-10 gap-2 px-3 text-xs ${open ? "border-lime/50 text-ink" : ""} ${cls}`}>
               {EXPLAIN[lang]}
-              <span aria-hidden="true" className="font-mono">{pc.pros.length ? <span className="text-lime">✓{pc.pros.length} </span> : null}{pc.cons.length ? <span className="text-rose">✕{pc.cons.length}</span> : null}</span>
+              <span>{pc.pros.length ? <span className="text-lime">{pcWords(lang, pc.pros.length, pc.cons.length).pros}</span> : null}{pc.pros.length && pc.cons.length ? " · " : null}{pc.cons.length ? <span className="text-rose">{pcWords(lang, pc.pros.length, pc.cons.length).cons}</span> : null}</span>
             </button>
           );
         };

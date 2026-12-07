@@ -3,11 +3,11 @@ import type { Tour } from "./types";
 /** /unlocks/: token unlock calendar (app/[lang]/unlocks/page.tsx, components/TableTools.tsx, CalAdd.tsx). */
 export const UNLOCKS_TOUR: Tour = {
   id: "unlocks",
-  name: { uk: "Розлоки токенів", en: "Token unlocks", ru: "Разлоки токенов" },
+  name: { uk: "Розблокування токенів", en: "Token unlocks", ru: "Разблокировки токенов" },
   steps: {
     uk: [
-      { title: "Що таке розлок", text: "Частина монет проєкту заблокована: її отримують команда, інвестори чи фонд лише в певну дату. Розлок — це день, коли ці монети виходять на ринок. Багато нових монет = ризик продажів, тому ціна часто слабшає ще до дати. Дивіться сюди, якщо тримаєте токен, хочете його купити або берете акцію з нагородою в ньому." },
-      { sel: "unlocks-tabs", title: "Розділи календаря", text: "«Акції» — старти й завершення акцій, «Розлоки токенів» — ця сторінка, «Токен-сейли» — продажі нових токенів. Позначка поруч показує, коли оновились дані." },
+      { title: "Що таке розблокування", text: "Частина монет проєкту заблокована: її отримують команда, інвестори чи фонд лише в певну дату. Розблокування (розлок) — це день, коли ці монети виходять на ринок. Багато нових монет = ризик продажів, тому ціна часто слабшає ще до дати. Дивіться сюди, якщо тримаєте токен, хочете його купити або берете акцію з нагородою в ньому." },
+      { sel: "unlocks-tabs", title: "Розділи календаря", text: "«Календар акцій» — старти й завершення акцій, «Розблокування токенів» — ця сторінка, «Токен-сейли» — продажі нових токенів. Позначка поруч показує, коли оновились дані." },
       { sel: "unlocks-how", title: "Як читати таблицю", text: "Натисніть, щоб розгорнути коротке пояснення: як розуміти «Тиск» і звідки береться оцінка «Як вплине на ціну»." },
       { sel: "unlocks-big", title: "Великі розлоки", text: "До 9 найсильніших розлоків — від 1% капіталізації або від $10M. Кожна картка: тікер, частка від капіталізації (червоним — від 5%, жовтим — від 1%), дата і скільки лишилось, сума в доларах, кому й тип розлоку, оцінка впливу. Натисніть, щоб відкрити сторінку монети." },
       { sel: "table-tools", title: "Пошук, фільтри, сортування", text: "Інструменти над повною таблицею. Вибір запам'ятовується.", points: ["Пошук — за тікером чи назвою монети", "Вплив, Тип, Кому — лишити лише потрібні розлоки", "«N з M» — скільки рядків показано зараз", "Сортування — «Найближчі», «Більша сума», «Сильніший тиск»"] },
@@ -18,7 +18,7 @@ export const UNLOCKS_TOUR: Tour = {
     ],
     en: [
       { title: "What an unlock is", text: "Part of a project’s coins is locked: the team, investors or the foundation only get them on a set date. An unlock is the day these coins reach the market. Lots of new coins = a risk of selling, so the price often weakens before the date. Check here if you hold a token, want to buy it or join a promo paid in it." },
-      { sel: "unlocks-tabs", title: "Calendar sections", text: "“Promos” — promo starts and ends, “Token unlocks” — this page, “Token sales” — sales of new tokens. The tag next to them shows when the data was updated." },
+      { sel: "unlocks-tabs", title: "Calendar sections", text: "“Promo calendar” — promo starts and ends, “Token unlocks” — this page, “Token sales” — sales of new tokens. The tag next to them shows when the data was updated." },
       { sel: "unlocks-how", title: "How to read the table", text: "Tap to open a short explanation: how to read “Pressure” and where the “Likely price impact” estimate comes from." },
       { sel: "unlocks-big", title: "Big unlocks", text: "Up to 9 of the heaviest unlocks — from 1% of market cap or from $10M. Each card: ticker, share of market cap (red from 5%, amber from 1%), date and time left, USD amount, recipient and unlock type, the impact estimate. Tap to open the coin’s page." },
       { sel: "table-tools", title: "Search, filters, sort", text: "Tools for the full table. Your choice is remembered.", points: ["Search — by ticker or coin name", "Impact, Type, Recipient — keep only the unlocks you need", "“N of M” — how many rows are shown now", "Sort — “Soonest”, “Largest amount”, “Strongest pressure”"] },
@@ -28,8 +28,8 @@ export const UNLOCKS_TOUR: Tour = {
       { sel: "unlocks-src", title: "Where the data comes from", text: "Unlocks come from DropsTab (the link goes to the source), USD amounts at the current price. This is reference, not financial advice: markets often price an unlock in ahead of time." },
     ],
     ru: [
-      { title: "Что такое разлок", text: "Часть монет проекта заблокирована: её получают команда, инвесторы или фонд только в определённую дату. Разлок — день, когда эти монеты выходят на рынок. Много новых монет = риск продаж, поэтому цена часто слабеет ещё до даты. Смотрите сюда, если держите токен, хотите его купить или берёте акцию с наградой в нём." },
-      { sel: "unlocks-tabs", title: "Разделы календаря", text: "«Акции» — старты и завершения акций, «Разлоки токенов» — эта страница, «Токен-сейлы» — продажи новых токенов. Пометка рядом показывает, когда обновились данные." },
+      { title: "Что такое разблокировка", text: "Часть монет проекта заблокирована: её получают команда, инвесторы или фонд только в определённую дату. Разблокировка (разлок) — день, когда эти монеты выходят на рынок. Много новых монет = риск продаж, поэтому цена часто слабеет ещё до даты. Смотрите сюда, если держите токен, хотите его купить или берёте акцию с наградой в нём." },
+      { sel: "unlocks-tabs", title: "Разделы календаря", text: "«Календарь акций» — старты и завершения акций, «Разблокировки токенов» — эта страница, «Токен-сейлы» — продажи новых токенов. Пометка рядом показывает, когда обновились данные." },
       { sel: "unlocks-how", title: "Как читать таблицу", text: "Нажмите, чтобы развернуть короткое объяснение: как понимать «Давление» и откуда берётся оценка «Как повлияет на цену»." },
       { sel: "unlocks-big", title: "Большие разлоки", text: "До 9 самых сильных разлоков — от 1% капитализации или от $10M. Каждая карточка: тикер, доля от капитализации (красным — от 5%, жёлтым — от 1%), дата и сколько осталось, сумма в долларах, кому и тип разлока, оценка влияния. Нажмите, чтобы открыть страницу монеты." },
       { sel: "table-tools", title: "Поиск, фильтры, сортировка", text: "Инструменты над полной таблицей. Выбор запоминается.", points: ["Поиск — по тикеру или названию монеты", "Влияние, Тип, Кому — оставить только нужные разлоки", "«N из M» — сколько строк показано сейчас", "Сортировка — «Ближайшие», «Больше сумма», «Сильнее давление»"] },

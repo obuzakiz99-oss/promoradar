@@ -7,6 +7,17 @@ import type { DexPool } from "./dexpools";
 /** Auto-generated pros & cons for every APR on the site (data-driven, no opinions). */
 export interface PC { pros: string[]; cons: string[] }
 
+/** audit 07.12: "✓3 ✕1" on the explain buttons read as a code — counts in words ("3 плюси · 1 мінус") */
+const plural = (n: number, one: string, few: string, many: string) => {
+  const d = n % 10, h = n % 100;
+  return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
+};
+export function pcWords(lang: Locale, pros: number, cons: number): { pros: string; cons: string } {
+  if (lang === "en") return { pros: `${pros} ${pros === 1 ? "pro" : "pros"}`, cons: `${cons} ${cons === 1 ? "con" : "cons"}` };
+  if (lang === "ru") return { pros: `${pros} ${plural(pros, "плюс", "плюса", "плюсов")}`, cons: `${cons} ${plural(cons, "минус", "минуса", "минусов")}` };
+  return { pros: `${pros} ${plural(pros, "плюс", "плюси", "плюсів")}`, cons: `${cons} ${plural(cons, "мінус", "мінуси", "мінусів")}` };
+}
+
 const D = {
   uk: {
     stableStake: "Стейк у стейблкоїні — без цінового ризику",

@@ -7,7 +7,9 @@ import { SITE } from "@/config/site";
 import { PageHeader } from "@/components/PageHeader";
 import { Footer } from "@/components/Sections";
 
-/** Landing page for people who come from short videos (owner 03.12): three steps and Telegram instead of the long promo list. Not for search. */
+/** Landing page for people who come from short videos (owner 03.12): three steps and Telegram instead of the long promo list. Not for search.
+ *  audit 07.12: the note said "some links are affiliate" while the footer says there are none (config/refs.json is empty) —
+ *  it now says the same as the footer; if referral links are ever added, change both. */
 type Params = Promise<{ lang: string }>;
 
 const GO = {
@@ -18,7 +20,7 @@ const GO = {
       ["Прочитай умови", "Гроші чи ваучер? Який депозит і скільки торгувати? Порахуй комісії.", "Як читати умови бонусу", "/learn/a/exchange-signup-bonus"],
       ["Порівняй бонуси", "Подивися, що діє зараз і скільки отримують найімовірніше.", "Дивитися бонуси", "/bonuses"],
     ],
-    tg: "Нові акції — у Telegram", note: "Це не фінансова порада. На біржах можна втратити гроші. Частина посилань на сайті партнерські.",
+    tg: "Нові акції — у Telegram", note: "Це не фінансова порада. На біржах можна втратити гроші. Ми не використовуємо реферальних посилань і не отримуємо комісій від бірж.",
   },
   en: {
     title: "Exchange bonus: worth taking?", sub: "Three simple steps before you do anything on an exchange.",
@@ -27,7 +29,7 @@ const GO = {
       ["Read the terms", "Cash or voucher? What deposit and how much trading? Count the fees.", "How to read bonus terms", "/learn/a/exchange-signup-bonus"],
       ["Compare bonuses", "See what is live now and what people most likely get.", "See bonuses", "/bonuses"],
     ],
-    tg: "New promos on Telegram", note: "Not financial advice. You can lose money on exchanges. Some links on the site are affiliate links.",
+    tg: "New promos on Telegram", note: "Not financial advice. You can lose money on exchanges. We use no referral links and take no commissions from exchanges.",
   },
   ru: {
     title: "Бонус биржи: брать или нет?", sub: "Три простых шага перед тем, как что-то делать на бирже.",
@@ -36,7 +38,7 @@ const GO = {
       ["Прочитай условия", "Деньги или ваучер? Какой депозит и сколько торговать? Посчитай комиссии.", "Как читать условия бонуса", "/learn/a/exchange-signup-bonus"],
       ["Сравни бонусы", "Посмотри, что действует сейчас и сколько получают вероятнее всего.", "Смотреть бонусы", "/bonuses"],
     ],
-    tg: "Новые акции — в Telegram", note: "Это не финансовый совет. На биржах можно потерять деньги. Часть ссылок на сайте партнёрские.",
+    tg: "Новые акции — в Telegram", note: "Это не финансовый совет. На биржах можно потерять деньги. Мы не используем реферальных ссылок и не получаем комиссий от бирж.",
   },
 } as const;
 

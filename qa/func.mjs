@@ -229,7 +229,7 @@ S.header = async () => {
     const p = await newPage(c);
     await go(p, "/uk/unlocks/");
     const nav = await p.$$eval("header a", (els) => els.filter((e) => e.getBoundingClientRect().width > 0).map((e) => [e.innerText.trim(), e.getAttribute("href")]));
-    const want = [["Акції", `${BP}/uk/#promos`], ["Дохідність", `${BP}/uk/launchpools/`], ["Календар", `${BP}/uk/calendar/`], ["Новачкам", `${BP}/uk/learn/`]];
+    const want = [["Акції", `${BP}/uk/#promos`], ["Дохід", `${BP}/uk/earn/`], ["Календар", `${BP}/uk/calendar/`], ["Новачкам", `${BP}/uk/learn/`], ["Ще", `${BP}/uk/more/`]];   // audit 07.12: «Дохід» opens Earn, «Ще» = /more/
     for (const [t, h] of want) check(p, `desktop nav "${t}" → ${h.replace(BP, "")}`, nav.some(([a, b]) => a === t && b === h), JSON.stringify(nav.filter(([a]) => a === t)));
     check(p, "desktop nav ★ → /uk/my/", nav.some(([, b]) => b === `${BP}/uk/my/`));
     for (const [t, h] of want) {
@@ -266,12 +266,12 @@ S.header = async () => {
   await withCtx("phone", async (c) => {
     const p = await newPage(c);
     await go(p, "/uk/fixed/");
-    const deskNav = await p.$$eval("header a", (els) => els.filter((e) => e.getBoundingClientRect().width > 0 && /^(Акції|Дохідність|Календар|Новачкам)$/.test(e.innerText.trim())).length);
+    const deskNav = await p.$$eval("header a", (els) => els.filter((e) => e.getBoundingClientRect().width > 0 && /^(Акції|Дохід|Календар|Новачкам|Ще)$/.test(e.innerText.trim())).length);
     check(p, "phone: desktop nav links hidden in header", deskNav === 0, `${deskNav} visible`);
     const tabs = await p.$$eval('nav.fixed[aria-label="Розділи"] a', (els) => els.map((e) => ({ t: e.innerText.trim().replace(/\s+/g, " "), h: e.getAttribute("href"), cur: e.getAttribute("aria-current"), vis: e.getBoundingClientRect().height > 0 })));
     check(p, "phone: bottom tab bar has 5 visible tabs", tabs.length === 5 && tabs.every((x) => x.vis), JSON.stringify(tabs.map((x) => x.t)));
-    check(p, "phone: tab 'Дохідність' is current on /uk/fixed/", tabs.find((x) => x.cur === "page")?.t?.startsWith("Дохідність"), JSON.stringify(tabs.find((x) => x.cur)));
-    const wantTabs = { "Акції": "/uk/", "Дохідність": "/uk/launchpools/", "Розлоки": "/uk/unlocks/", "Новачкам": "/uk/learn/", "Мої": "/uk/my/" };   // owner 17.11: unlocks replaced the calendar tab
+    check(p, "phone: tab 'Дохід' is current on /uk/fixed/", tabs.find((x) => x.cur === "page")?.t?.startsWith("Дохід"), JSON.stringify(tabs.find((x) => x.cur)));
+    const wantTabs = { "Акції": "/uk/", "Дохід": "/uk/earn/", "Розлоки": "/uk/unlocks/", "Новачкам": "/uk/learn/", "Ще": "/uk/more/" };   // owner 17.11: unlocks replaced the calendar tab; audit 07.12: «Дохід» → Earn, «Мої» → «Ще» (/more/)
     for (const [t, h] of Object.entries(wantTabs)) {
       await go(p, "/uk/fixed/");
       await p.locator('nav.fixed[aria-label="Розділи"] a', { hasText: t }).first().tap();
@@ -535,7 +535,7 @@ S.home = async () => {
     const p = await newPage(c);
     await go(p, "/uk/"); await feedReady(p);
     await p.fill(SEARCH, "usdt"); await p.waitForTimeout(150);
-    await chips(p).filter({ hasText: "Earn / Стейкінг" }).first().click();
+    await chips(p).filter({ hasText: "Відсотки (Earn)" }).first().click();
     await selPick(p, p.locator(SORT), "Скоро завершуються");
     await openFilters(p);
     // the active category chip must stay visible even when another filter takes its count to 0
@@ -572,10 +572,10 @@ S.home = async () => {
     check(p, "«Ви приховали: 1 · показати · повернути всі» line appears", hidLine === 1);
     await openFilters(p);
     const kt = await p.$$eval('[role=group][aria-label="Тип"] button', (els) => els.map((e) => e.innerText.replace(/\s+/g, " ").trim()));
-    check(p, "«★ Вибрані 1» and «Приховані 1» type tabs appear", kt.some((x) => /Вибрані\s*1$/.test(x)) && kt.some((x) => /Приховані\s*1$/.test(x)), JSON.stringify(kt));
-    await p.locator('[role=group][aria-label="Тип"] button').filter({ hasText: "Вибрані" }).click(); await p.waitForTimeout(150);
+    check(p, "«★ Збережені 1» and «Приховані 1» type tabs appear", kt.some((x) => /Збережені\s*1$/.test(x)) && kt.some((x) => /Приховані\s*1$/.test(x)), JSON.stringify(kt));
+    await p.locator('[role=group][aria-label="Тип"] button').filter({ hasText: "Збережені" }).click(); await p.waitForTimeout(150);
     let l = await cards(p);
-    check(p, "«Вибрані» tab lists the saved card", l.length === 1 && l[0].href === c0.href, `${l.length}`);
+    check(p, "«Збережені» tab lists the saved card", l.length === 1 && l[0].href === c0.href, `${l.length}`);
     await p.locator('[role=group][aria-label="Тип"] button').filter({ hasText: "Приховані" }).click(); await p.waitForTimeout(150);
     l = await cards(p);
     check(p, "«Приховані» tab lists the hidden card", l.length === 1 && l[0].href === c1.href, `${l.length}`);
@@ -1537,7 +1537,7 @@ const LX = {
 };
 // Ukrainian UI words that must not show on /en/ or /ru/ pages (titles of promos are excluded from the scan)
 const UK_UI = ["Взяти участь", "Умови та як взяти участь", "Завершиться через", "Оцінка", "Максимум на 1 людину", "поріг від", "Опубліковано", "Показати ще", "Скинути", "Фільтри",
-  "Нічого не знайдено", "Зберегти", "Приховати", "Країна", "Без вкладень", "Для нових", "Реферальна", "Змагання", "Розіграші та інше", "Що зробити", "Ключові факти", "Умови та правила", "Поділитися"];
+  "Нічого не знайдено", "Зберегти", "Приховати", "Країна", "Без вкладень", "Для нових", "Запросити друзів", "Треба торгувати", "Розіграші та інше", "Що зробити", "Ключові факти", "Умови та правила", "Поділитися"];
 // whole word: «Реферальна» must not match ru «Реферальная»
 const ukWord = (w) => new RegExp(`(^|[^а-яА-ЯіїєґІЇЄҐёЁ'’])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![а-яА-ЯіїєґІЇЄҐёЁ'’])`);
 const sortSelL = (L) => `button[aria-haspopup="listbox"][aria-label="${L.sort}"]`;
@@ -1909,7 +1909,7 @@ S.edge = async () => {
     await go(p, "/uk/my/");
     const rows = p.locator("main ul > li.card");
     check(p, "edge: 60 saved → /my/ lists 60 rows and «Усі 60»", (await rows.count()) === 60 && (await p.locator("main [role=tab]").filter({ hasText: /^Усі\s*60$/ }).count()) === 1, `${await rows.count()} rows`);
-    const star = txt(await p.locator('header a[aria-label="Мої акції"]').first().innerText());
+    const star = txt(await p.locator('header a[aria-label="Збережені"]').first().innerText());
     check(p, "edge: header ★ shows 60 saved", /60|99\+/.test(star), star);
     const now = Date.now();
     const withEnd = many.map((id) => FEED.promos.find((x) => x.id === id)).filter((x) => x?.endsAt && x.endsAt > now).length;
@@ -1936,7 +1936,7 @@ S.edge = async () => {
       await go(p, u); if (u === "/uk/") await feedReady(p); else await p.waitForTimeout(800);
       const mtx = await p.locator("main").innerText();
       // a broken pr:saved is read as "nothing saved" → /my/ shows its empty note; the feed shows its first 9 cards (page errors are checked per page)
-      check(p, `edge: corrupted localStorage values don't break ${u}`, u === "/uk/" ? (await p.locator("article.card").count()) === 9 : /Мої акції/.test(mtx) && mtx.includes("Поки нічого не збережено"), u === "/uk/" ? `${await p.locator("article.card").count()} cards` : mtx.slice(0, 120).replace(/\s+/g, " "));
+      check(p, `edge: corrupted localStorage values don't break ${u}`, u === "/uk/" ? (await p.locator("article.card").count()) === 9 : /Збережені акції/.test(mtx) && mtx.includes("Поки нічого не збережено"), u === "/uk/" ? `${await p.locator("article.card").count()} cards` : mtx.slice(0, 120).replace(/\s+/g, " "));
     }
     await p.evaluate(() => localStorage.clear());
     // 4. many hidden (100), then all hidden
@@ -1959,7 +1959,7 @@ S.edge = async () => {
     await p.locator("main p button").filter({ hasText: /^повернути всі$/ }).click(); await p.waitForTimeout(200);
     // 5. filter combo → 0, then reset
     await go(p, "/uk/"); await feedReady(p);
-    await p.fill(SEARCH, "usdt"); await chips(p).filter({ hasText: "Earn / Стейкінг" }).first().click(); await openFilters(p);
+    await p.fill(SEARCH, "usdt"); await chips(p).filter({ hasText: "Відсотки (Earn)" }).first().click(); await openFilters(p);
     await quickBtn(p, "Для нових").click(); await quickBtn(p, "Без вкладень").click(); await p.waitForTimeout(250);
     ci = await chipInfo(p);
     const zero = { cards: await p.locator("article.card").count(), empty: (await p.locator("main").innerText()).includes("Нічого не знайдено"), active: ci.find((x) => x.on === "true")?.t, badge: txt(await filtersBtn(p).innerText()) };
@@ -2003,7 +2003,7 @@ S.edge = async () => {
       && `${tr[x.id] ?? ""} ${x.title} ${x.venue.name} змагання competition ${x.reward?.unit ?? ""} ${x.meta?.chain ?? ""} ${x.meta?.actions ?? ""}`.toLowerCase().includes("usdt");
     const want7 = FEED.promos.filter(okP);
     const ui7 = { q: await p.inputValue(SEARCH), sort: txt(await p.locator(SORT).innerText()), chip: (await chipInfo(p)).find((x) => x.on === "true")?.t, badge: txt(await filtersBtn(p).innerText()) };
-    check(p, "edge: deep link with 7 filters → UI shows them all (badge 4 = kind+status+venues+quick)", ui7.q === "usdt" && ui7.sort === "Скоро завершуються" && /^Змагання/.test(ui7.chip ?? "") && /Фільтри\s*4/.test(ui7.badge) && u7.get("venue") === DLV.join(","), JSON.stringify(ui7));
+    check(p, "edge: deep link with 7 filters → UI shows them all (badge 4 = kind+status+venues+quick)", ui7.q === "usdt" && ui7.sort === "Скоро завершуються" && /^Треба торгувати/.test(ui7.chip ?? "") && /Фільтри\s*4/.test(ui7.badge) && u7.get("venue") === DLV.join(","), JSON.stringify(ui7));
     check(p, "edge: deep link with 7 filters → exactly the matching promos", l.length === want7.length && l.every((x) => okP(x.p)), `${l.length} cards vs model ${want7.length}: ${l.map((x) => x.p?.id).join(",").slice(0, 200)}`);
     const before7 = l.map((x) => x.href);
     await p.reload({ waitUntil: "domcontentloaded" }); await settle(p); await feedReady(p);
@@ -2382,7 +2382,7 @@ S.counters = async () => {
       await vb.nth(0).click(); await p.waitForTimeout(150); await p.locator("h1").first().click(); await p.waitForTimeout(100);
     };
     await venueCheck("search «usdt»");
-    await p.fill(SEARCH, ""); await chips(p).filter({ hasText: "Earn / Стейкінг" }).first().click(); await p.waitForTimeout(200);
+    await p.fill(SEARCH, ""); await chips(p).filter({ hasText: "Відсотки (Earn)" }).first().click(); await p.waitForTimeout(200);
     await venueCheck("category «Earn»");
     await resetFeed(p);
     // /sales/

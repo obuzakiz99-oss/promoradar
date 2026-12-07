@@ -6,7 +6,7 @@ const uk = {
   tools: {
     best: ["Кращий вибір зараз", "Куди покласти гроші сьогодні — від найбезпечнішого до найдохіднішого"],
     calendar: ["Календар", "Старти й дедлайни акцій і Launchpool з кнопкою «в Google Calendar»"],
-    my: ["Мої акції", "Ваш трекер: у чому берете участь, дедлайни і скільки заробили"],
+    my: ["Збережені акції", "Ваш трекер: у чому берете участь, дедлайни і скільки заробили"],
     hedge: ["Калькулятор хеджу", "Покроковий план дельта-нейтральної стратегії під Launchpool"],
     bonuses: ["Бонуси новачкам", "Що дають біржі за реєстрацію і перший депозит — зараз"],
     history: ["Історія APR", "Як змінюються ставки Earn і APR пулів з часом"],
@@ -24,7 +24,7 @@ const uk = {
   starts: "Старт", ends: "Кінець", today: "Сьогодні", tomorrow: "Завтра", addGoogle: "Google Calendar", addIcs: "iPhone / Outlook (.ics)",
   noEvents: "Найближчим часом подій немає",
   // tracker
-  myTitle: "Мої акції", mySub: "Збережені акції (★) з вашим статусом і заробітком. Дані лише у вашому браузері.",
+  myTitle: "Збережені акції", mySub: "Збережені акції (★) з вашим статусом і заробітком. Дані лише у вашому браузері.",
   status: { saved: "Збережено", joined: "Беру участь", done: "Завершено", skipped: "Пропустив" } as Record<string, string>,
   earned: "Заробив, $", note: "Нотатка", totalEarned: "Усього заробили", active: "активних", deadlineSoon: "дедлайн скоро",
   emptyMy: "Поки нічого не збережено. Натисніть ★ на будь-якій акції.", export: "Експорт CSV", gone: "Акція вже не активна",
@@ -41,7 +41,7 @@ const uk = {
   bonusTitle: "Бонуси для нових користувачів", bonusSub: "Актуальні вітальні акції бірж, зібрані з їхніх офіційних оголошень.",
   colEx: "Біржа", colBest: "Максимальний бонус", colOffers: "Акцій", colJoin: "На сайт біржі", noBonus: "Зараз немає активних акцій для новачків",
   // history
-  histTitle: "Історія й аналітика Launchpool", histSub: "Як падає APR пулів і що відбувається з токеном після пулу. Знімки кожні ~30 хвилин, історія накопичується з моменту запуску.",
+  histTitle: "Історія Launchpool", histSub: "Як падає APR пулів і що відбувається з токеном після пулу. Знімки кожні ~30 хвилин, історія накопичується з моменту запуску.",
   histEarn: "Найкраща ставка Earn по монеті", histPools: "APR активних Launchpool", noHistory: "Історія ще збирається — з'явиться після кількох оновлень.",
 };
 type T = typeof uk;
@@ -52,7 +52,7 @@ const en: T = {
   tools: {
     best: ["Best picks now", "Where to put money today — from safest to highest yield"],
     calendar: ["Calendar", "Starts and deadlines of promos and Launchpools, one click to Google Calendar"],
-    my: ["My promos", "Your tracker: what you joined, deadlines and how much you earned"],
+    my: ["Saved promos", "Your tracker: what you joined, deadlines and how much you earned"],
     hedge: ["Hedge calculator", "Step-by-step delta-neutral plan for a Launchpool"],
     bonuses: ["New-user bonuses", "What exchanges give for sign-up and first deposit — right now"],
     history: ["APR history", "How Earn rates and pool APRs change over time"],
@@ -67,7 +67,7 @@ const en: T = {
   calTitle: "Promo calendar", calSub: "What starts and ends soon.",
   starts: "Starts", ends: "Ends", today: "Today", tomorrow: "Tomorrow", addGoogle: "Google Calendar", addIcs: "iPhone / Outlook (.ics)",
   noEvents: "No upcoming events",
-  myTitle: "My promos", mySub: "Saved promos (★) with your status and earnings. Stored only in your browser.",
+  myTitle: "Saved promos", mySub: "Saved promos (★) with your status and earnings. Stored only in your browser.",
   status: { saved: "Saved", joined: "Joined", done: "Done", skipped: "Skipped" },
   earned: "Earned, $", note: "Note", totalEarned: "Total earned", active: "active", deadlineSoon: "deadline soon",
   emptyMy: "Nothing saved yet. Tap ★ on any promo.", export: "Export CSV", gone: "No longer live",
@@ -81,7 +81,7 @@ const en: T = {
   hedgeWarn: "Risks: a sharp pump can liquidate the short, funding can turn negative, APR drops as the pool grows. Keep spare margin.",
   bonusTitle: "New-user bonuses", bonusSub: "Live welcome campaigns, collected from the exchanges' official announcements.",
   colEx: "Exchange", colBest: "Biggest bonus", colOffers: "Offers", colJoin: "Go to the exchange", noBonus: "No new-user campaigns right now",
-  histTitle: "Launchpool history & insights", histSub: "How pool APR decays and what happens to the token after the pool. Snapshots every ~30 minutes; history grows from launch.",
+  histTitle: "Launchpool history", histSub: "How pool APR decays and what happens to the token after the pool. Snapshots every ~30 minutes; history grows from launch.",
   histEarn: "Best Earn rate per coin", histPools: "APR of live Launchpools", noHistory: "History is still collecting — it appears after a few refreshes.",
 };
 
@@ -91,7 +91,7 @@ const ru: T = {
   tools: {
     best: ["Лучший выбор сейчас", "Куда положить деньги сегодня — от самого безопасного до самого доходного"],
     calendar: ["Календарь", "Старты и дедлайны акций и Launchpool с кнопкой «в Google Calendar»"],
-    my: ["Мои акции", "Ваш трекер: в чём участвуете, дедлайны и сколько заработали"],
+    my: ["Сохранённые акции", "Ваш трекер: в чём участвуете, дедлайны и сколько заработали"],
     hedge: ["Калькулятор хеджа", "Пошаговый план дельта-нейтральной стратегии под Launchpool"],
     bonuses: ["Бонусы новичкам", "Что дают биржи за регистрацию и первый депозит — сейчас"],
     history: ["История APR", "Как меняются ставки Earn и APR пулов со временем"],
@@ -106,7 +106,7 @@ const ru: T = {
   calTitle: "Календарь акций", calSub: "Что стартует и что заканчивается в ближайшее время.",
   starts: "Старт", ends: "Конец", today: "Сегодня", tomorrow: "Завтра", addGoogle: "Google Calendar", addIcs: "iPhone / Outlook (.ics)",
   noEvents: "Ближайших событий нет",
-  myTitle: "Мои акции", mySub: "Сохранённые акции (★) с вашим статусом и заработком. Данные только в вашем браузере.",
+  myTitle: "Сохранённые акции", mySub: "Сохранённые акции (★) с вашим статусом и заработком. Данные только в вашем браузере.",
   status: { saved: "Сохранено", joined: "Участвую", done: "Завершено", skipped: "Пропустил" },
   earned: "Заработал, $", note: "Заметка", totalEarned: "Всего заработали", active: "активных", deadlineSoon: "дедлайн скоро",
   emptyMy: "Пока ничего не сохранено. Нажмите ★ на любой акции.", export: "Экспорт CSV", gone: "Акция уже не активна",
@@ -120,7 +120,7 @@ const ru: T = {
   hedgeWarn: "Риски: резкий рост цены может ликвидировать шорт, фандинг может стать отрицательным, APR падает с ростом пула. Держите запас маржи.",
   bonusTitle: "Бонусы для новых пользователей", bonusSub: "Актуальные приветственные акции бирж, собранные из их официальных объявлений.",
   colEx: "Биржа", colBest: "Максимальный бонус", colOffers: "Акций", colJoin: "На сайт биржи", noBonus: "Сейчас нет активных акций для новичков",
-  histTitle: "История и аналитика Launchpool", histSub: "Как падает APR пулов и что происходит с токеном после пула. Снимки каждые ~30 минут, история накапливается с момента запуска.",
+  histTitle: "История Launchpool", histSub: "Как падает APR пулов и что происходит с токеном после пула. Снимки каждые ~30 минут, история накапливается с момента запуска.",
   histEarn: "Лучшая ставка Earn по монете", histPools: "APR активных Launchpool", noHistory: "История ещё собирается — появится после нескольких обновлений.",
 };
 

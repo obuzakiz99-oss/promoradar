@@ -17,6 +17,14 @@ const WORDS: Array<[RegExp, string]> = [
   [/а[іи]рдроп\p{L}*|\bairdrops?\b/iu, "airdrop"],
   [/реферал\p{L}*|\breferral\b/iu, "referral"],
   [/гаман\p{L}*|кошел\p{L}*|\bwallet\b/iu, "wallet"],
+  // audit 07.12: section words from the menus and page headings
+  [/\bDeFi\b/, "defi"], [/\bP2P\b/, "p2p"],
+  [/хедж\p{L}*|\bhedg(?:e|ed|ing)\b/iu, "hedge"],
+  [/(?<!\p{L})шорт\p{L}*/iu, "short"],
+  [/фандинг\p{L}*/iu, "funding"],
+  [/(?<!\p{L})(?:розблокуванн\p{L}*|розлок\p{L}*|разблокировк\p{L}*|разлок\p{L}*)|\btoken unlocks?\b/iu, "unlock"],
+  [/токен-сейл\p{L}*|\btoken sales?\b/iu, "tokenSale"],
+  [/\bPT\b/, "pt"],
 ];
 
 export function AutoTerms({ text, lang }: { text: string; lang: Locale }) {

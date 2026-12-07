@@ -46,6 +46,12 @@ export interface Value {
   basis: "stated" | "max" | "chance" | "apr" | "none";
   ai: boolean;           // facts read by Claude (vs regex only)
   unsure?: boolean;      // kept for sorting, not printed as "you will really get" (audit 03.12)
+  // audit 07.12 (wave 0, truth): what the page and the card need to say it plainly
+  need?: number;         // $ the smallest qualifying action takes (deposit / volume / transfer) — the card's "від $X"
+  act?: ActKind | "trade" | "deposit" | "stake" | "hold" | "buy" | "other";   // that action
+  apr?: number;          // apr: the rate counted (the stablecoin's one when the headline rate is another coin's)
+  base?: number;         // apr: the amount it is paid on ($1,000 example, or the rules' cap such as "first 200 USDT")
+  days?: number;         // apr: the days counted (the term, at most 30 and never past the promo's end)
 }
 
 const FILE = () => path.join(process.cwd(), "data", "value.json");
@@ -251,6 +257,7 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
   // + the trading volume the rules require on top of a deposit (Bitget: deposit 1,000 + 300,000 futures volume ≈ $150 in fees)
   const volCost = (m.needVol?.futures ?? 0) * FEE.futures + (m.needVol?.spot ?? 0) * FEE.spot;
   const ai = !!a;
+  const entry: Pick<Value, "need" | "act"> = { ...(need > 0 ? { need: round(need) } : {}), ...(kind !== "other" || need > 0 ? { act: kind } : {}) };
   // audit 23.11: position vouchers, interest-free coupons and futures bonuses were counted as cash ("$500, sure" for a
   // BingX voucher) — they can only be used for trading and most expire unused; points are worth even less
   const title = p.titleOrig ?? p.title;
@@ -273,7 +280,7 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
     // audit 03.12 (accuracy): the 25.11 cap (high → mid) still printed "Реально отримаєте ≈ $50" on Bitget 18490, a Telegram
     // post whose own page says the rules are incomplete and the reward form is unknown — no payout read, no "really get"
     const unsure = p.id.startsWith("tg:") && mech !== "apr" && !m.payout ? true : undefined;
-    return { gross: gross === undefined ? undefined : round(gross), cost: round(c), max: max === undefined ? undefined : round(max), net: gross === undefined ? undefined : round(gross - c), conf, mech, basis, ai, ...(unsure ? { unsure } : {}) };
+    return { gross: gross === undefined ? undefined : round(gross), cost: round(c), max: max === undefined ? undefined : round(max), net: gross === undefined ? undefined : round(gross - c), conf, mech, basis, ai, ...(unsure ? { unsure } : {}), ...entry };
   };
 
   // audit 25.11: VIP/VVIP-only perks (MEXC VVIP Futures Earn boosters read as "+$21 likely") and campaigns whose smallest
@@ -357,7 +364,7 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
       const g = round(Math.min(g0, poolCap));
       // "up to" rates and interest paid in a volatile token (GBCK, PEARL, stock tokens…) are not what one likely gets
       const stable = /\b(USDT|USDC|USD1|FDUSD|USDE|USDG|PYUSD|RLUSD|DAI|KCUSD|BXUSD|USDF|stablecoins?)\b|(?<![\w.])U(?![\w.])/i.test(rules);
-      return { gross: g, cost: 0, net: g, conf: m.aprUpTo || !stable || fk < 1 ? "low" : "mid", mech, basis: "apr", ai };
+      return { gross: g, cost: 0, net: g, conf: m.aprUpTo || !stable || fk < 1 ? "low" : "mid", mech, basis: "apr", ai, ...entry, apr, base, days: Math.min(30, days ?? 30) };
     }
     default:
       return out(typical ?? undefined, typical !== undefined ? "mid" : "low", typical !== undefined ? "stated" : "none");

@@ -8,7 +8,7 @@ export const TRADER_NAV: Record<Locale, string> = { uk: "Трейдерам", en
 const L: Record<Locale, Record<TraderTab, string>> = {
   uk: { fixed: "Фікс. дохідність", insights: "Аналітика Launchpool", unlocks: "Розблокування токенів" },
   en: { fixed: "Fixed yield", insights: "Launchpool insights", unlocks: "Token unlocks" },
-  ru: { fixed: "Фикс. доходность", insights: "Аналитика Launchpool", unlocks: "Разлоки токенов" },
+  ru: { fixed: "Фикс. доходность", insights: "Аналитика Launchpool", unlocks: "Разблокировки токенов" },
 };
 const ICON: Record<TraderTab, IconName> = { fixed: "pin", insights: "chart", unlocks: "unlock" };
 

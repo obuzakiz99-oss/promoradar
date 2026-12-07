@@ -29,7 +29,7 @@ const X: Record<Locale, {
   type: Record<Unlock["type"], string>; ofCap: string; ofSupply: string; already: string; src: string; note: string; down: string;
 }> = {
   uk: {
-    title: "Календар розлоків токенів",
+    title: "Розблокування токенів",
     sub: "Коли команда, інвестори чи фонд отримують доступ до заблокованих токенів. Великий розлок = багато нових монет на ринку, і ціна часто слабшає ще до дати.",
     how: "Головна колонка — «Тиск»: вартість розлоку у відсотках від капіталізації. Від 1% — помітно, від 5% — дуже багато. «Лінійний» розлок розтягнутий у часі й тисне менше, ніж разовий.",
     big: "Великі розлоки", bigSub: "≥ 1% капіталізації або ≥ $10 млн", all: "Усі найближчі", none: "Немає даних про розлоки — джерело не відповіло. Спробуйте пізніше.",
@@ -39,7 +39,7 @@ const X: Record<Locale, {
     src: "Дані: DropsTab", note: "Показуємо ~50 найближчих розлоків. Суми в доларах — за поточною ціною. Не є фінансовою порадою.", down: "через",
   },
   en: {
-    title: "Token unlock calendar",
+    title: "Token unlocks",
     sub: "When the team, investors or the foundation get access to locked tokens. A big unlock = lots of new coins on the market, and the price often weakens before the date.",
     how: "The key column is “Pressure”: the unlock's value as a % of market cap. From 1% it's noticeable, from 5% it's a lot. A “linear” unlock is spread over time and weighs less than a one-off.",
     big: "Big unlocks", bigSub: "≥ 1% of market cap or ≥ $10M", all: "All upcoming", none: "No unlock data — the source didn't respond. Try again later.",
@@ -49,7 +49,7 @@ const X: Record<Locale, {
     src: "Data: DropsTab", note: "We show the ~50 nearest unlocks. USD amounts at the current price. Not financial advice.", down: "in",
   },
   ru: {
-    title: "Календарь разлоков токенов",
+    title: "Разблокировки токенов",
     sub: "Когда команда, инвесторы или фонд получают доступ к заблокированным токенам. Большой разлок = много новых монет на рынке, и цена часто слабеет ещё до даты.",
     how: "Главная колонка — «Давление»: стоимость разлока в процентах от капитализации. От 1% — заметно, от 5% — очень много. «Линейный» разлок растянут во времени и давит меньше, чем разовый.",
     big: "Большие разлоки", bigSub: "≥ 1% капитализации или ≥ $10 млн", all: "Все ближайшие", none: "Нет данных о разлоках — источник не ответил. Попробуйте позже.",

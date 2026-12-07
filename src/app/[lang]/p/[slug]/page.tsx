@@ -14,7 +14,8 @@ import { findBySlug, slugOf, statusOf } from "@/lib/slug";
 import { compactUsd, duration, fixWording, fmtLabel, localNums, money, nfLocale, noEmoji, num, sentenceCase } from "@/lib/format";
 import { SITE, VENUES, HAS_TG } from "@/config/site";
 import { VenueLogo } from "@/components/VenueLogo";
-import { PromoTldr } from "@/components/PromoTldr";
+import { PromoTldr, headlineOf } from "@/components/PromoTldr";
+import { promoTraits } from "@/lib/level";
 import { AutoTerms } from "@/components/AutoTerms";
 import { Icon, type IconName } from "@/components/Icon";
 // fact labels get an SVG icon instead of the emoji that used to be part of the text
@@ -37,9 +38,8 @@ function factGroups(facts: Array<{ k: FactKey; text: string }>): Array<[FactKey,
 const FACT_ICON: Record<FactKey, IconName> = { period: "clock", who: "user", min: "cash", how: "checkCircle", payout: "gift", kyc: "id", region: "globe" };
 import { SaveButton } from "@/components/SaveButton";
 import { HideButton } from "@/components/HideButton";
-import { SummaryTiles } from "@/components/SummaryTiles";
 import { Share } from "@/components/Share";
-import { PromoCard, CAT_STYLE, ValueLine } from "@/components/PromoCard";
+import { PromoCard, CAT_STYLE, honestLabel, honestTitle } from "@/components/PromoCard";
 import { Footer } from "@/components/Sections";
 import type { Block, FactKey } from "@/lib/details";
 import { deadlineReminder, googleCalUrl, icsHref, type CalEvent } from "@/lib/ics";
@@ -363,15 +363,20 @@ export default async function PromoPage({ params }: { params: Params }) {
   const joinUrl = p.category === "farming" ? p.joinUrl || p.url : p.url;
   const refUrl = p.category !== "farming" && venueCfg?.refUrl ? venueCfg.refUrl : undefined;
   const R = RULES_TX[lang];
-  const own = titleOf(p, lang);
   const det = details?.[p.id];
+  // audit 07.12 (wave 0, truth): what the steps really ask for — a broker stock transfer is not titled "airdrop", a lucky draw
+  // not "up to X per person" (the same rules as on the cards)
+  const ex0 = faqs?.[p.id];
+  const trait = promoTraits(p, [...(ex0?.en?.steps ?? []), ...(ex0?.[lang]?.steps ?? [])]);
+  const own = honestTitle(titleOf(p, lang), trait, lang);
   // locked / fixed-term products and Dual Investment carry more than price risk (audit 14.11: "the only risk is the price")
   const ruleText = `${p.titleOrig ?? p.title} ${(det?.blocks ?? []).slice(0, 60).map((b) => b.x).join(" ")}`;
   const flexible = /\b(no|without|zero)[- ]lock(ed)?(-?up| period)?\b|\bflexible\b|без (блокування|періоду блокування|блокировки)/i.test(`${p.titleOrig ?? p.title} ${p.title}`);
   const lock: "lock" | "dual" | "futures" | undefined = m.futures || /\b(futures|perps?|perpetual|leverage)\b/i.test(p.titleOrig ?? p.title) ? "futures"
     : /\bdual (investment|asset|currency)|двовалют|двухвалют/i.test(ruleText) ? "dual"
     : !flexible && /\b(locked|fixed[- ]term|lock[- ]?up|lock period|\d+[- ]day (fixed|locked|term)|early redemption|redeem(ed)? early|достроков|заблоков)/i.test(ruleText) ? "lock" : undefined;
-  const ex = faqs?.[p.id]?.[lang];
+  const ex = ex0?.[lang];
+  const kycNeeded = !!m.requires?.includes("kyc") || !!det?.facts.some((f) => f.k === "kyc");
   const faq = ex?.faq ?? [];
   const FQ = FAQ_TX[lang];
   // token pages this promo appears on (its reward coin and tickers in the headline)
@@ -426,7 +431,10 @@ export default async function PromoPage({ params }: { params: Params }) {
     // …and "split between participants" is only true when there is a pool (audit 06.12)
     : p.reward ? R.noCap : R.noCapShort}</span>;
   const facts: Array<[string, React.ReactNode]> = [
-    [t.detail.reward, m.apr !== undefined ? <span className="text-success">{aprLabel(p, m.apr, lang)}</span> : p.reward ? <>{fmtLabel(p.reward.label, lang)}{rewardUsd ? <span className="text-ink-3"> ≈ {compactUsd(rewardUsd, lang)}</span> : null}</> : t.detail.noData],
+    // audit 07.12: Binance Earn showed four different figures on one page ("≈ $1", "+$1,2 на $1 000", "не вказано", "1,34 USDT") —
+    // this row repeats the one figure of "Коротко", the pool stays as a detail
+    [t.detail.reward, p.category === "farming" ? (m.apr !== undefined ? <span className="text-success">{aprLabel(p, m.apr, lang)}</span> : t.detail.noData)
+      : <>{(() => { const h = headlineOf(p, m, lang, trait); return h.charAt(0).toUpperCase() + h.slice(1); })()}{p.reward && !m.perUser ? null : p.reward ? <span className="block text-xs font-normal text-ink-3">{({ uk: "фонд на всіх", en: "pool for everyone", ru: "фонд на всех" } as const)[lang]}: {fmtLabel(p.reward.label, lang)}{rewardUsd ? ` ≈ ${compactUsd(rewardUsd, lang)}` : ""}</span> : null}</>],
       ...(p.category !== "farming" ? [[R.perUser, perUserCell] as [string, React.ReactNode]] : []),
     [t.detail.start, p.startsAt ? dateFull(p.startsAt, lang) : t.detail.noData],
     [t.detail.end, p.endsAt ? <>{dateFull(p.endsAt, lang)} <span className="text-ink-3">· {duration(p.endsAt - now, t.time)}</span></> : p.evergreen ? t.card.ongoing : t.detail.noData],
@@ -435,6 +443,17 @@ export default async function PromoPage({ params }: { params: Params }) {
   if (m.chain) facts.push([t.detail.chain, m.chain]);
   if (m.tvlUsd) facts.push([t.card.tvl, compactUsd(m.tvlUsd, lang)]);
   facts.push([t.detail.source, m.source ?? `${p.venue.name} · ${new URL(p.url).hostname}`]);
+
+  // join / ref / rules / save / hide — after the steps (audit 07.12: on a phone the button came before the steps and catches)
+  const actions = (
+        <div data-tour="promo-actions" className="mt-6 flex flex-wrap items-center gap-3">
+          <a href={joinUrl} target="_blank" rel="noopener" className="btn btn-primary h-12 px-6 text-base">{p.category === "farming" ? t.card.open : t.card.join} ↗</a>
+          {refUrl && <a href={refUrl} target="_blank" rel="sponsored noopener" className="btn btn-ghost h-12 px-6 text-base">{R.signup(p.venue.name)} ↗<span className="ml-1.5 rounded bg-white/10 px-1 py-0.5 text-xs font-bold uppercase tracking-wide text-ink-3" title={({ uk: "Реферальне посилання: ми можемо отримати комісію від біржі. Для вас умови ті самі.", en: "Referral link: we may earn a commission from the exchange. Your terms are the same.", ru: "Реферальная ссылка: мы можем получить комиссию от биржи. Для вас условия те же." } as const)[lang]}>{({ uk: "реф.", en: "ref", ru: "реф." } as const)[lang]}</span></a>}
+          {p.category !== "farming" && <a href="#rules" className="btn btn-ghost h-12 px-6 text-base">{R.title} ↓</a>}
+          <SaveButton id={p.id} labelAdd={t.saved.add} labelRemove={t.saved.remove} size="lg" />
+          <HideButton id={p.id} lang={lang} size="lg" />
+        </div>
+  );
 
   return (
     <>
@@ -459,7 +478,7 @@ export default async function PromoPage({ params }: { params: Params }) {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
               <span className={`inline-flex items-center gap-1.5 rounded-md bg-white/5 px-2 py-1 ${CAT_STYLE[p.category].text}`}>
-                <span className="size-1.5 rounded-full" style={{ background: CAT_STYLE[p.category].dot }} /> {p.meta?.zeroFee && p.category === "other" ? ({ uk: "0% комісії", en: "0% fees", ru: "0% комиссии" } as const)[lang] : catLabel(p, lang, t.cat)}
+                <span className="size-1.5 rounded-full" style={{ background: CAT_STYLE[p.category].dot }} /> {p.meta?.zeroFee && p.category === "other" ? ({ uk: "0% комісії", en: "0% fees", ru: "0% комиссии" } as const)[lang] : honestLabel(catLabel(p, lang, t.cat), trait, lang)}
               </span>
               <span className={`rounded-md px-2 py-1 ${st === "ending" ? "bg-rose/10 text-rose" : st === "upcoming" ? "bg-sky/10 text-sky" : "bg-lime/10 text-lime"}`}>{t.status[st]}</span>
               {m.confirmed && <span className="rounded-md bg-teal/10 px-2 py-1 text-teal">✓ {t.card.confirmed}</span>}
@@ -483,16 +502,17 @@ export default async function PromoPage({ params }: { params: Params }) {
           </div>
         </header>
 
-        {/* owner 27.11 (beginners): what you get / what to do / how risky, in three plain lines before everything else */}
-        {p.category !== "farming" && <PromoTldr p={p} m={m} lang={lang} futures={lock === "futures"} />}
+        {/* owner 27.11 (beginners): how much / what to do / how risky / until when, in four plain lines before everything else
+            audit 07.12: the lines come from the AI steps; the tiles and "Реально отримаєте" that repeated them are gone */}
+        {p.category !== "farming" && <PromoTldr p={p} m={m} lang={lang} now={now} lock={lock} steps={ex?.steps} stepsEn={lang === "en" ? undefined : ex0?.en?.steps}
+          facts={(det?.facts ?? []).filter((f) => f.k === "how" || f.k === "min").map((f) => f.text)}
+          rules={det && det.blocks.length > 0 && !det.partial ? "full" : det?.blocks.length ? "partial" : "none"}
+          calendar={cal ? <>
+            <a href={googleCalUrl(cal)} target="_blank" rel="noopener" className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-sky hover:underline"><Icon name="calendar" /> Google</a>
+            <a href={icsHref([cal])} download={`promo-${slug.split("-")[0]}.ics`} className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-sky hover:underline"><Icon name="calendar" /> {R.calIcs}</a>
+          </> : undefined} />}
 
-        <div data-tour="promo-actions" className="mt-8 flex flex-wrap items-center gap-3">
-          <a href={joinUrl} target="_blank" rel="noopener" className="btn btn-primary h-12 px-6 text-base">{p.category === "farming" ? t.card.open : t.card.join} ↗</a>
-          {refUrl && <a href={refUrl} target="_blank" rel="sponsored noopener" className="btn btn-ghost h-12 px-6 text-base">{R.signup(p.venue.name)} ↗<span className="ml-1.5 rounded bg-white/10 px-1 py-0.5 text-xs font-bold uppercase tracking-wide text-ink-3" title={({ uk: "Реферальне посилання: ми можемо отримати комісію від біржі. Для вас умови ті самі.", en: "Referral link: we may earn a commission from the exchange. Your terms are the same.", ru: "Реферальная ссылка: мы можем получить комиссию от биржи. Для вас условия те же." } as const)[lang]}>{({ uk: "реф.", en: "ref", ru: "реф." } as const)[lang]}</span></a>}
-          {p.category !== "farming" && <a href="#rules" className="btn btn-ghost h-12 px-6 text-base">{R.title} ↓</a>}
-          <SaveButton id={p.id} labelAdd={t.saved.add} labelRemove={t.saved.remove} size="lg" />
-          <HideButton id={p.id} lang={lang} size="lg" />
-        </div>
+        {p.category === "farming" && actions}
 
         {/* DeFi pool pages had only "Open ↗" (audit 14.11): what it is, what can go wrong, how to join */}
         {p.category === "farming" && (() => {
@@ -520,81 +540,6 @@ export default async function PromoPage({ params }: { params: Params }) {
           );
         })()}
 
-        {/* the four answers people look for, 2–4 words each; one click opens all four (audit 12.11) */}
-        {p.category !== "farming" && (() => {
-          const U = UI_TX[lang];
-          const po = m.payout;
-          const kyc = !!m.requires?.includes("kyc") || !!det?.facts.some((f) => f.k === "kyc");
-          const amt = m.minEntry ? money(m.minEntry.amount, m.minEntry.unit === "USD" ? "USD" : m.minEntry.unit, lang) : "";
-          const actIcon: Record<string, IconName> = { trade: "trend", deposit: "cash", stake: "bank", hold: "wallet", buy: "cash" };
-          // no threshold in the rules → say what kind of thing it is instead of "see the rules"
-          const byCat: Partial<Record<string, [IconName, string]>> = { competition: ["trend", U.cat.competition], referral: ["user", U.cat.referral], airdrop: ["checkCircle", U.cat.airdrop], listing: ["trend", U.cat.listing], bonus: ["cash", U.cat.bonus], earn: ["bank", U.cat.earn] };
-          const notTradingC = p.category === "competition" && /\b(creator|prediction|predict|pick|demo|guess|quiz|meme contest|post|chat)\b/i.test(p.titleOrig ?? p.title);
-          const act: [IconName, string, string] = notTradingC ? ["trend", ({ uk: "Змагання — рейтинг", en: "Contest — leaderboard", ru: "Соревнование — рейтинг" } as const)[lang], "text-ink"]
-            : m.zeroFee && !m.minEntry && !m.perUser && !p.reward ? ["trend", ({ uk: "Просто торгувати", en: "Just trade", ru: "Просто торговать" } as const)[lang], "text-teal"]
-            : p.category === "referral" ? ["user", ({ uk: "Запросити друга", en: "Invite a friend", ru: "Пригласить друга" } as const)[lang], "text-ink"]
-            : m.noDeposit ? ["checkCircle", U.noDeposit, "text-teal"]
-            : m.minEntry ? [actIcon[m.minEntry.kind], `${R.kind[m.minEntry.kind]} ${R.from} ${amt}`, "text-amber"]
-            : [...(byCat[p.category] ?? (["checkCircle", U.cat.other] as [IconName, string])), "text-ink"];
-          const ending = !m.standing && p.endsAt && p.endsAt - now < 3 * 86400_000;
-          const whoParts: Array<[string, string]> = [];
-          if (m.geo?.noUA) whoParts.push([U.notUA, "text-rose"]);
-          else if (m.geo?.only) whoParts.push([U.region(m.geo.only), "text-amber"]);
-          // weekly audit 26.11: "Україна · Усі користувачі" was shown even when the rules say nothing about who may join
-          // weekly audit 26.11 (2): "Україна" only when the rules list the restricted countries and Ukraine is not on it
-          else if (m.geo?.checked) whoParts.push([U.uaOk, "text-ink"]);
-          else if (m.geo?.vague) whoParts.push([({ uk: "Є обмеження за країнами", en: "Country limits apply", ru: "Есть ограничения по странам" } as const)[lang], "text-amber"]);
-          else if (det) whoParts.push([({ uk: "Регіон у правилах не вказано", en: "Region not stated in the rules", ru: "Регион в правилах не указан" } as const)[lang], "text-ink-2"]);
-          whoParts.push(m.forNew ? [U.onlyNew, "text-sky"] : m.audience ? [({ uk: "Лише окремі користувачі", en: "Only some users", ru: "Только отдельные пользователи" } as const)[lang], "text-amber"] : [U.allUsers, "text-ink"]);
-          if (kyc) whoParts.push([U.kyc, "text-ink"]);
-          const clean = (x: string) => noEmoji(x).replace(/^\s*[-–•]\s*/, "");
-          const whoLines = m.geo?.text ? [m.geo.text] : (det?.facts ?? []).filter((f) => f.k === "who" || f.k === "region" || f.k === "kyc").map((f) => f.text).slice(0, 3);
-          return (
-            <div data-tour="promo-summary">
-            {/* weekly audit 26.11: the estimate was only on list cards — the promo page itself had no "Реально отримаєте" */}
-            {m.value && <div className="card mt-6 px-6 pt-5 pb-3 hover:transform-none"><ValueLine v={m.value} lang={lang} big /></div>}
-            <SummaryTiles lang={lang} tiles={[
-              {
-                icon: "coins", label: U.reward, tone: "text-lime",
-                value: <>{pu && refBoth ? REF[lang].both(`${R.upTo} ${money(pu.amount, pu.unit, lang)}`) : pu ? `${R.upTo} ${money(pu.amount, pu.unit, lang)}` : p.reward ? `${U.fund} ${fmtLabel(p.reward.label, lang)}` : m.aprPct !== undefined ? `+${num(m.aprPct, lang)}% APR` : m.zeroFee ? ({ uk: "0% комісії за торгівлю", en: "0% trading fees", ru: "0% комиссии за торговлю" } as const)[lang] : U.noAmount}
-                  {(pu ? puUsd : rewardUsd) ? <span className="text-sm font-normal text-ink-3"> ≈ {compactUsd((pu ? puUsd : rewardUsd)!, lang)}</span> : null}
-                  {/* the maximum is the top tier, not what the minimum entry gets (audit 14.11: "до 500 USDT" next to "від 50 USDT") */}
-                  {pu && (m.tiers?.length ?? 0) > 1 && <span className="block text-sm font-normal text-ink-3">{({ uk: "за найвищий рівень; поріг входу дає менше", en: "for the top tier; the entry threshold pays less", ru: "за высший уровень; порог входа даёт меньше" } as const)[lang]}</span>}</>,
-                body: <>
-                  {pu?.text && <p>“{clean(pu.text)}”</p>}
-                  {!pu && p.reward && <p>{R.poolShared} {fmtLabel(p.reward.label, lang)}</p>}
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {po?.form ? <span className={`rounded-md px-2 py-0.5 font-bold ${FORM_CLS[po.form]}`}>{FORM_BADGE[lang][po.form]}</span> : null}
-                    {po ? timingChips(po, lang).map((c) => <span key={c} className="rounded-md bg-white/5 px-2 py-0.5 font-semibold">{c}</span>) : null}
-                  </div>
-                  <p className="mt-2 text-ink-3">{FORM_TEXT[lang][po?.form ?? "unknown"]}</p>
-                </>,
-              },
-              { icon: act[0], label: U.action, tone: act[2], value: act[1], body: m.minEntry?.text ? <p>“{clean(m.minEntry.text)}”</p> : undefined },
-              {
-                icon: "hourglass", label: U.time, tone: ending ? "text-rose" : "text-ink",
-                value: m.standing ? ({ uk: "Постійно, без дати завершення", en: "Ongoing, no end date", ru: "Постоянно, без даты окончания" } as const)[lang] : p.startsAt && p.startsAt > now ? `${U.startsIn} ${duration(p.startsAt - now, t.time)}` : p.endsAt ? `${U.left} ${duration(p.endsAt - now, t.time)}` : U.noEnd,
-                body: <>
-                  <p>{t.detail.start}: {p.startsAt ? dateFull(p.startsAt, lang) : p.publishedAt ? `${R.published} ${dateFull(p.publishedAt, lang)}` : "—"}</p>
-                  <p>{t.detail.end}: {p.endsAt && !m.standing ? dateFull(p.endsAt, lang) : R.noEnd}</p>
-                  {cal && (
-                    <div className="mt-2 flex flex-wrap gap-x-3 font-bold">
-                      <a href={googleCalUrl(cal)} target="_blank" rel="noopener" className="inline-flex min-h-8 items-center gap-1 text-sky hover:underline"><Icon name="calendar" /> Google</a>
-                      <a href={icsHref([cal])} download={`promo-${slug.split("-")[0]}.ics`} className="inline-flex min-h-8 items-center gap-1 text-sky hover:underline"><Icon name="calendar" /> {R.calIcs}</a>
-                    </div>
-                  )}
-                </>,
-              },
-              {
-                icon: m.geo?.noUA ? "alert" : "user", label: U.who, tone: whoParts[0]?.[1] ?? "text-ink",
-                value: whoParts.map((x) => x[0]).join(" · "),
-                body: whoLines.length ? <>{whoLines.map((x) => <p key={x}>{clean(x)}</p>)}</> : undefined,
-              },
-            ]} />
-            </div>
-          );
-        })()}
-
         {/* what to do — steps, plus the exchange's own task list when its page has one (audit 12.11) */}
         {p.category !== "farming" && (() => {
           const U = UI_TX[lang];
@@ -616,7 +561,10 @@ export default async function PromoPage({ params }: { params: Params }) {
             // join before trading: volume before the "Join" press does not count (audit 14.11)
             ...(needsJoin ? [["target", U.s.join] as [IconName, string]] : []),
             ...(m.noDeposit ? [["checkCircle", U.s.free] as [IconName, string]] : m.minEntry ? [[m.minEntry.kind === "trade" ? "trend" : "cash", U.s.act[m.minEntry.kind](amt, !!m.futures)] as [IconName, string]] : p.category === "earn" && !/\b(loan|borrow|perp|futures|bot|grid|leverage|margin|copy)/i.test(p.titleOrig ?? p.title) ? [["bank", ({ uk: "Підпишіться на продукт у розділі Earn біржі (Subscribe) і вкажіть суму", en: "Subscribe to the product in the exchange's Earn section and enter the amount", ru: "Подпишитесь на продукт в разделе Earn биржи (Subscribe) и укажите сумму" } as const)[lang]] as [IconName, string]]
-              : p.category === "airdrop" || p.category === "bonus" || p.category === "other" || p.category === "listing" ? [["checkCircle", ({ uk: "Виконайте умови акції — вони нижче, у розділі «Умови»", en: "Meet the promo's conditions — listed below under “Rules”", ru: "Выполните условия акции — они ниже, в разделе «Условия»" } as const)[lang]] as [IconName, string]]
+              // audit 07.12: "meet the conditions — they are below" sent people in a circle; say where the task list really is
+              : p.category === "airdrop" || p.category === "bonus" || p.category === "other" || p.category === "listing" ? [["checkCircle", det && det.blocks.length > 0 && !det.partial
+                ? ({ uk: "Виконайте завдання з правил біржі — повний текст у «Показати умови повністю» нижче", en: "Do the tasks from the exchange's rules — full text under “Show the full conditions” below", ru: "Выполните задания из правил биржи — полный текст в «Показать условия полностью» ниже" } as const)[lang]
+                : ({ uk: `Виконайте завдання на сторінці акції ${p.venue.name} — список завдань біржа дає лише там`, en: `Do the tasks on ${p.venue.name}'s promo page — the exchange lists them only there`, ru: `Выполните задания на странице акции ${p.venue.name} — список заданий биржа даёт только там` } as const)[lang]] as [IconName, string]]
               : p.category === "competition" ? [["trend", notTrading ? ({ uk: "Виконуйте умови змагання — переможців визначає рейтинг", en: "Meet the contest's conditions — the ranking decides the winners", ru: "Выполняйте условия соревнования — победителей определяет рейтинг" } as const)[lang] : U.s.rank] as [IconName, string]] : []),
             ["gift", m.payout?.manual ? U.s.manual : m.payout?.auto ? U.s.auto : U.s.unknown],
           ];
@@ -654,6 +602,28 @@ export default async function PromoPage({ params }: { params: Params }) {
           );
         })()}
 
+        {/* who can join: region-exclusive / restricted countries / new users only — visible, not folded (audit 07.12: it replaced
+            the "Хто може" tile) */}
+        {p.category !== "farming" && (m.geo || m.forNew || m.audience || kycNeeded || det) && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white/[0.02] px-4 py-3 text-sm">
+            <span className="text-xs font-bold uppercase tracking-wider text-ink-3">{R.geoTitle}:</span>
+            {m.geo?.only && <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber"><Icon name="globe" /> {R.geoOnly(m.geo.only)}</span>}
+            {m.geo?.noUA && <span className="rounded-md bg-rose/10 px-2 py-0.5 font-bold text-rose"><Icon name="alert" /> {R.geoNoUA}</span>}
+            {m.geo?.noEU && <span className="rounded-md bg-rose/10 px-2 py-0.5 font-bold text-rose"><Icon name="alert" /> {R.geoNoEU}</span>}
+            {m.forNew && <span className="rounded-md bg-sky/10 px-2 py-0.5 font-bold text-sky">{R.forNew}</span>}
+            {/* (from the removed "Хто може" tile, audit 07.12) */}
+            {m.audience && <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber">{({ uk: "Лише окремі користувачі", en: "Only some users", ru: "Только отдельные пользователи" } as const)[lang]}</span>}
+            {kycNeeded && <span className="rounded-md bg-white/5 px-2 py-0.5 font-bold text-ink-2"><AutoTerms text="KYC" lang={lang} /></span>}
+            {!m.geo?.only && !m.geo?.noUA && det && (m.geo?.checked ? <span className="font-semibold text-ink-2">✓ {R.geoAll}{m.geo.occupied ? ` (${R.geoOcc})` : ""}</span>
+              : m.geo?.vague ? <span className="rounded-md bg-amber/10 px-2 py-0.5 font-semibold text-amber"><Icon name="alert" /> {R.geoVague}</span>
+              : <span className="text-ink-3">{R.geoNone}</span>)}
+            {m.geo?.text && <span className="block w-full text-xs text-ink-3">“{m.geo.text}”</span>}
+          </div>
+        )}
+
+
+        {p.category !== "farming" && actions}
+
         {/* mix promos (audit 12.11): same exchange, same time, the same action counts in each */}
         {combos.length > 0 && (
           <section id="combo" data-tour="promo-combo" className="card mt-6 scroll-mt-24 p-5 hover:transform-none sm:p-6">
@@ -662,7 +632,7 @@ export default async function PromoPage({ params }: { params: Params }) {
             <ul className="mt-4 divide-y divide-line">
               {combos.map(({ p: q, why }) => (
                 <li key={q.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3">
-                  <Link href={`/${lang}/p/${slugOf(q)}/`} className="min-w-0 flex-1 font-semibold hover:text-lime">{titleOf(q, lang) ?? q.title}</Link>
+                  <Link href={`/${lang}/p/${slugOf(q)}/`} className="min-w-0 basis-full font-semibold hover:text-lime sm:flex-1 sm:basis-0">{/* audit 07.12: on a phone the title was squeezed to one letter per line */}{titleOf(q, lang) ?? q.title}</Link>
                   <span className="rounded-md border border-line px-2 py-0.5 text-xs font-semibold text-ink-2">{C.why[why]}</span>
                   {q.meta?.perUser?.usd ? <span className="font-mono text-sm font-bold text-lime">{C.upTo} {compactUsd(q.meta.perUser.usd, lang)}</span> : null}
                   {q.endsAt ? <span className="font-mono text-xs text-ink-3">{duration(q.endsAt - now, t.time)}</span> : null}
@@ -730,21 +700,6 @@ export default async function PromoPage({ params }: { params: Params }) {
             </section>
           );
         })()}
-
-        {/* who can join: region-exclusive / restricted countries / new users only */}
-        {p.category !== "farming" && (m.geo || m.forNew || det) && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white/[0.02] px-4 py-3 text-sm">
-            <span className="text-xs font-bold uppercase tracking-wider text-ink-3">{R.geoTitle}:</span>
-            {m.geo?.only && <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber"><Icon name="globe" /> {R.geoOnly(m.geo.only)}</span>}
-            {m.geo?.noUA && <span className="rounded-md bg-rose/10 px-2 py-0.5 font-bold text-rose"><Icon name="alert" /> {R.geoNoUA}</span>}
-            {m.geo?.noEU && <span className="rounded-md bg-rose/10 px-2 py-0.5 font-bold text-rose"><Icon name="alert" /> {R.geoNoEU}</span>}
-            {m.forNew && <span className="rounded-md bg-sky/10 px-2 py-0.5 font-bold text-sky">{R.forNew}</span>}
-            {!m.geo?.only && !m.geo?.noUA && det && (m.geo?.checked ? <span className="font-semibold text-ink-2">✓ {R.geoAll}{m.geo.occupied ? ` (${R.geoOcc})` : ""}</span>
-              : m.geo?.vague ? <span className="rounded-md bg-amber/10 px-2 py-0.5 font-semibold text-amber"><Icon name="alert" /> {R.geoVague}</span>
-              : <span className="text-ink-3">{R.geoNone}</span>)}
-            {m.geo?.text && <span className="block w-full text-xs text-ink-3">“{m.geo.text}”</span>}
-          </div>
-        )}
 
         {/* plain-language explainer — written by AI strictly from the official rules (src/lib/faq.ts) */}
         {ex && (

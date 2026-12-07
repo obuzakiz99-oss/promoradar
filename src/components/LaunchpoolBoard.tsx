@@ -13,7 +13,7 @@ import { lpSlug } from "@/lib/lpslug";
 import { HedgeVenues } from "./HedgeVenues";
 import { ProsCons } from "./ProsCons";
 import { aprText, compactUsd, dec, duration, fmtLabel, money, parseAmount, AMOUNT_CHARS } from "@/lib/format";
-import { hedgeCalc, poolPC, type HedgeCalc } from "@/lib/proscons";
+import { hedgeCalc, poolPC, pcWords, type HedgeCalc } from "@/lib/proscons";
 import { Icon } from "./Icon";
 
 // audit 03.12: the "$100 → ≈ +$10 за місяць" hint ignored the time left (KOR pool ending in 1 day) and the minimum stake
@@ -283,11 +283,14 @@ export function LaunchpoolBoard({ projects: built, prices, changes = {}, hedge =
       </div>
 
       {/* sort */}
-      <div data-tour="launchpools-sort" className="mt-6 flex items-center justify-between gap-3">
+      {/* audit 07.12: on a 390px phone the five sort buttons ran 20px past the screen — the count wraps above and the
+          switch scrolls sideways inside its own box (min-w-0), never the page; no fixed height, so 40px touch
+          buttons don't make it scroll up and down */}
+      <div data-tour="launchpools-sort" className="mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="font-mono text-xs text-ink-3">{rows.length} {L.statLive}</div>
-        <div className="flex h-10 items-center rounded-xl border border-line bg-white/[0.02] p-1" role="group">
+        <div className="scroll-x flex min-w-0 max-w-full items-center rounded-xl border border-line bg-white/[0.02] p-1" role="group">
           {(["easy", "profit", "hedged", "apr", "end"] as Sort[]).map((s) => (
-            <button key={s} onClick={() => setSort(s)} aria-pressed={sort === s} className={`${s === "hedged" ? "adv " : ""}h-full rounded-lg px-2.5 text-xs font-bold sm:px-3 ${sort === s ? "bg-white/10 text-ink" : "text-ink-3 hover:text-ink"}`}>
+            <button key={s} onClick={() => setSort(s)} aria-pressed={sort === s} className={`${s === "hedged" ? "adv " : ""}h-8 shrink-0 whitespace-nowrap rounded-lg px-2.5 text-xs font-bold sm:px-3 ${sort === s ? "bg-white/10 text-ink" : "text-ink-3 hover:text-ink"}`}>
               {s === "easy" ? ({ uk: "Для новачків", en: "Beginner-first", ru: "Для новичков" } as const)[lang] : s === "profit" ? L.sortProfit : s === "apr" ? L.sortApr : s === "hedged" ? L.hedgeApr : L.sortEnd}
             </button>
           ))}
@@ -538,7 +541,7 @@ export function LaunchpoolBoard({ projects: built, prices, changes = {}, hedge =
                       <div className="flex justify-end gap-2">
                         <button type="button" onClick={() => setOpenRow(open ? null : k)} aria-expanded={open} className={`btn btn-ghost h-10 gap-2 whitespace-nowrap px-3 text-xs ${open ? "border-lime/50 text-ink" : ""}`}>
                           {TH[lang].more}
-                          <span aria-hidden="true" className="font-mono">{pc.pros.length ? <span className="text-lime">✓{pc.pros.length} </span> : null}{pc.cons.length ? <span className="text-rose">✕{pc.cons.length}</span> : null}</span>
+                          <span>{pc.pros.length ? <span className="text-lime">{pcWords(lang, pc.pros.length, pc.cons.length).pros}</span> : null}{pc.pros.length && pc.cons.length ? " · " : null}{pc.cons.length ? <span className="text-rose">{pcWords(lang, pc.pros.length, pc.cons.length).cons}</span> : null}</span>
                         </button>
                         <a href={href} className={`btn h-9 whitespace-nowrap px-3 text-xs ${isBest || isPicked ? "btn-primary" : "btn-ghost"}`}>{TH[lang].rules}</a>
                       </div>

@@ -5,7 +5,7 @@ import type { Tour } from "./types";
  *  history-after / history-decay tables (no data → only their heading shows). */
 export const HISTORY_TOUR: Tour = {
   id: "history",
-  name: { uk: "Історія й аналітика Launchpool", en: "Launchpool history & insights", ru: "История и аналитика Launchpool" },
+  name: { uk: "Історія Launchpool", en: "Launchpool history", ru: "История Launchpool" },
   steps: {
     uk: [
       { title: "Навіщо ця сторінка", text: "Відповідає на два питання: як швидко падає APR пулу після старту і що буває з токеном після Launchpool — продавати одразу чи тримати. Дані — наші знімки кожні ~30 хвилин і архіви самих бірж." },

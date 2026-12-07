@@ -38,6 +38,12 @@ const uk: G = {
   referral: ["Реферальна програма", "Бонус за запрошених друзів: частина їхніх комісій або фіксована сума."],
   newUser: ["Для нових користувачів", "Підвищена ставка чи бонус лише для нових акаунтів і зазвичай на невелику суму."],
   priceRisk: ["Ризик ціни", "Якщо ви стейкаєте не стейблкоїн, його ціна може впасти сильніше, ніж принесе винагорода."],
+  // audit 07.12: words from the menus and section headings that had no explanation
+  defi: ["DeFi", "Фінансові сервіси без біржі: працюють через ваш гаманець і смарт-контракти. Дохід буває вищим, але є ризик зламу протоколу чи помилки з адресою."],
+  unlock: ["Розблокування токенів", "День, коли команда, інвестори чи фонд отримують заблоковані монети. Багато нових монет на ринку — ціна часто слабшає."],
+  tokenSale: ["Токен-сейл", "Продаж нового токена до початку торгів (Launchpad, IDO). Ви купуєте його за свої гроші, і після лістингу ціна може впасти."],
+  farming: ["Фарм ліквідності", "Вносите монети в пул DeFi і отримуєте частку комісій та нагород. Складно і ризиковано: непостійні втрати, злам протоколу."],
+  pt: ["PT-токен (Pendle)", "Токен, який купуєте зі знижкою, а в дату погашення обмінюєте на повну вартість. Так дохідність відома наперед."],
 };
 
 const en: G = {
@@ -75,6 +81,12 @@ const en: G = {
   referral: ["Referral program", "A bonus for invited friends: part of their fees or a fixed amount."],
   newUser: ["New users only", "A boosted rate or bonus only for new accounts, usually on a small amount."],
   priceRisk: ["Price risk", "If you stake something other than a stablecoin, its price can fall more than the reward pays."],
+  // audit 07.12
+  defi: ["DeFi", "Financial services without an exchange: they work through your wallet and smart contracts. Yields can be higher, but a protocol can be hacked or a wrong address costs you the money."],
+  unlock: ["Token unlock", "The day the team, investors or a fund receive locked coins. Many new coins on the market — the price often weakens."],
+  tokenSale: ["Token sale", "A new token sold before trading starts (Launchpad, IDO). You pay with your own money, and the price can drop after listing."],
+  farming: ["Liquidity farming", "You put coins into a DeFi pool and get a share of fees and rewards. Complex and risky: impermanent loss, protocol hacks."],
+  pt: ["PT token (Pendle)", "A token you buy at a discount and swap for the full value at maturity. That is why the yield is known upfront."],
 };
 
 const ru: G = {
@@ -112,6 +124,12 @@ const ru: G = {
   referral: ["Реферальная программа", "Бонус за приглашённых друзей: часть их комиссий или фиксированная сумма."],
   newUser: ["Для новых пользователей", "Повышенная ставка или бонус только для новых аккаунтов и обычно на небольшую сумму."],
   priceRisk: ["Риск цены", "Если вы стейкаете не стейблкоин, его цена может упасть сильнее, чем принесёт награда."],
+  // audit 07.12
+  defi: ["DeFi", "Финансовые сервисы без биржи: работают через ваш кошелёк и смарт-контракты. Доход бывает выше, но есть риск взлома протокола или ошибки с адресом."],
+  unlock: ["Разблокировка токенов", "День, когда команда, инвесторы или фонд получают заблокированные монеты. Много новых монет на рынке — цена часто слабеет."],
+  tokenSale: ["Токен-сейл", "Продажа нового токена до начала торгов (Launchpad, IDO). Вы покупаете его за свои деньги, и после листинга цена может упасть."],
+  farming: ["Фарм ликвидности", "Вносите монеты в пул DeFi и получаете долю комиссий и наград. Сложно и рискованно: непостоянные потери, взлом протокола."],
+  pt: ["PT-токен (Pendle)", "Токен, который покупаете со скидкой, а в дату погашения обмениваете на полную стоимость. Поэтому доходность известна заранее."],
 };
 
 export const GLOSSARY: Record<Locale, G> = { uk, en, ru };

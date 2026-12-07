@@ -13,6 +13,7 @@ import { LearnHeader, Steps } from "@/components/LearnNav";
 import { VenueLogo } from "@/components/VenueLogo";
 
 type Params = Promise<{ lang: string }>;
+const ORDER = ["earn", "bonus", "launchpool", "competition"];
 
 /** Official Launchpool / Earn pages, simplest exchanges first. */
 const PAGES: Record<string, string> = {
@@ -30,6 +31,9 @@ export default async function LearnHow({ params }: { params: Params }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDict(lang), H = LEARN[lang].how;
+  // audit 07.12: Launchpool came first and was badged "easy", while Start from zero says "Launchpool later" — the beginner
+  // order is Earn → bonuses → Launchpool → competitions
+  const sections = [...H.sections].sort((x, y) => ORDER.indexOf(x.id) - ORDER.indexOf(y.id));
   return (
     <>
       <main className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6">
@@ -53,9 +57,9 @@ export default async function LearnHow({ params }: { params: Params }) {
           })}
         </div>
         <nav aria-label={({ uk: "Інструкції", en: "Guides", ru: "Инструкции" } as const)[lang]} className="mt-6 flex flex-wrap gap-2 text-sm font-bold">
-          {H.sections.map((s) => <a key={s.id} href={`#${s.id}`} className="text-lime hover:underline">#{s.title.split(" /")[0].split(" (")[0]}</a>)}
+          {sections.map((s) => <a key={s.id} href={`#${s.id}`} className="text-lime hover:underline">#{s.title.split(" /")[0].split(" (")[0]}</a>)}
         </nav>
-        {H.sections.map((s) => {
+        {sections.map((s) => {
           const lvl = s.level as Level;
           return (
             <section key={s.id} id={s.id} className="mt-12 scroll-mt-20">

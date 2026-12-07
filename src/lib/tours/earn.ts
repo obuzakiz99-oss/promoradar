@@ -3,11 +3,11 @@ import type { Tour } from "./types";
 /** /earn/: exchange Earn / Savings rates per coin (components/EarnBoard.tsx). */
 export const EARN_TOUR: Tour = {
   id: "earn",
-  name: { uk: "Earn бірж", en: "Exchange Earn", ru: "Earn бирж" },
+  name: { uk: "Відсотки на біржі (Earn)", en: "Exchange interest (Earn)", ru: "Проценты на бирже (Earn)" },
   steps: {
     uk: [
       { title: "Навіщо ця сторінка", text: "Earn — це відсотки, які біржа платить за те, що ваші монети лежать у неї. Тут ставки шести великих бірж зведено в одну таблицю: оберіть монету — і побачите, де на неї платять найбільше і скільки це у грошах." },
-      { sel: "earn-tabs", title: "Розділи дохідності", text: "«Launchpool» — нові токени за стейк, «Earn бірж» — відсотки на біржі (ця сторінка), «DeFi-пули» — дохід у протоколах з власного гаманця, «Фіксована» — дохідність, відома наперед. Справа — коли дані оновились." },
+      { sel: "earn-tabs", title: "Вкладки розділу «Дохід»", text: "«Відсотки на біржі (Earn)» — ця сторінка, «Launchpool» — нові токени за стейк, «DeFi-пули» — дохід у протоколах з власного гаманця. Справа — коли дані оновились." },
       { sel: "earn-venues", title: "Звідки ставки", text: "Біржі, які ми опитуємо, і скільки продуктів Earn у кожної. Зелена крапка — дані свіжі, червона — біржа зараз не відповіла, її ставок може бракувати." },
       { sel: "earn-coin", title: "Оберіть монету", text: "Кнопки — популярні монети, за замовчуванням USDT. Іншу монету знайдіть у полі «Інша монета…»: почніть вводити тікер і виберіть зі списку." },
       { sel: "earn-type", title: "Тип продукту", text: "Зліва — монета і скільки для неї пропозицій.", points: ["Гнучкий — забрати можна будь-коли, ставка змінюється", "Фіксований — гроші заблоковані на N днів, ставка зазвичай вища", "Ончейн-стейкінг — біржа стейкає монету в її мережі", "Усі — без відбору"] },
@@ -19,7 +19,7 @@ export const EARN_TOUR: Tour = {
     ],
     en: [
       { title: "What this page is for", text: "Earn is the interest an exchange pays for keeping your coins with it. Here the rates of six big exchanges are in one table: pick a coin and see where it pays most and how much that is in money." },
-      { sel: "earn-tabs", title: "Yield sections", text: "“Launchpool” — new tokens for staking, “Exchange Earn” — interest on an exchange (this page), “DeFi pools” — income in protocols from your own wallet, “Fixed” — yield known in advance. On the right: when the data was updated." },
+      { sel: "earn-tabs", title: "Tabs of the Earn section", text: "“Exchange interest (Earn)” — this page, “Launchpool” — new tokens for staking, “DeFi pools” — income in protocols from your own wallet. On the right: when the data was updated." },
       { sel: "earn-venues", title: "Where the rates come from", text: "The exchanges we query and how many Earn products each has. A green dot means fresh data, red — the exchange did not answer and some of its rates may be missing." },
       { sel: "earn-coin", title: "Pick a coin", text: "The buttons are popular coins, USDT by default. Find any other coin in the “Other coin…” box: start typing the ticker and pick it from the list." },
       { sel: "earn-type", title: "Product type", text: "On the left: the coin and how many offers it has.", points: ["Flexible — withdraw any time, the rate floats", "Fixed — locked for N days, usually a higher rate", "On-chain staking — the exchange stakes the coin on its network", "All — no filter"] },
@@ -31,7 +31,7 @@ export const EARN_TOUR: Tour = {
     ],
     ru: [
       { title: "Зачем эта страница", text: "Earn — это проценты, которые биржа платит за то, что ваши монеты лежат у неё. Здесь ставки шести крупных бирж сведены в одну таблицу: выберите монету — и увидите, где на неё платят больше всего и сколько это в деньгах." },
-      { sel: "earn-tabs", title: "Разделы доходности", text: "«Launchpool» — новые токены за стейк, «Earn бирж» — проценты на бирже (эта страница), «DeFi-пулы» — доход в протоколах со своего кошелька, «Фиксированная» — доходность, известная заранее. Справа — когда данные обновились." },
+      { sel: "earn-tabs", title: "Вкладки раздела «Доход»", text: "«Проценты на бирже (Earn)» — эта страница, «Launchpool» — новые токены за стейк, «DeFi-пулы» — доход в протоколах со своего кошелька. Справа — когда данные обновились." },
       { sel: "earn-venues", title: "Откуда ставки", text: "Биржи, которые мы опрашиваем, и сколько продуктов Earn у каждой. Зелёная точка — данные свежие, красная — биржа сейчас не ответила, её ставок может не хватать." },
       { sel: "earn-coin", title: "Выберите монету", text: "Кнопки — популярные монеты, по умолчанию USDT. Другую монету найдите в поле «Другая монета…»: начните вводить тикер и выберите из списка." },
       { sel: "earn-type", title: "Тип продукта", text: "Слева — монета и сколько для неё предложений.", points: ["Гибкий — забрать можно в любой момент, ставка меняется", "Фиксированный — деньги заблокированы на N дней, ставка обычно выше", "Ончейн-стейкинг — биржа стейкает монету в её сети", "Все — без отбора"] },

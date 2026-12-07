@@ -7,12 +7,12 @@ export interface LearnDict {
   hubTitle: string; hubSub: string;
   cards: Record<"start" | "how" | "rewards" | "safety" | "quiz" | "glossary", [string, string]>;
   open: string; back: string;
-  start: { title: string; sub: string; steps: Steps; tip: string; next: string };
+  start: { title: string; sub: string; steps: Steps; tip: string; next: string; listLink: string };
   how: { title: string; sub: string; sections: Array<{ id: string; title: string; level: string; steps: Steps; watch: string }>; links: string };
   safety: { title: string; sub: string; rules: Steps };
   quiz: {
     title: string; sub: string; q: Array<{ id: string; text: string; opts: Array<[string, string]> }>;
-    result: string; again: string; perMonth: string; perDays: string; noAccount: string; why: Record<string, string>; empty: string;
+    result: string; again: string; perMonth: string; perDays: string; noAccount: string; why: Record<string, string>; fallback: [string, string];
   };
   glossary: { title: string; sub: string; search: string };
 }
@@ -24,7 +24,7 @@ const uk: LearnDict = {
   hubTitle: "Новачкам", hubSub: "Усе, щоб заробити на акціях бірж, навіть якщо ви ніколи не купували криптовалюту.",
   cards: {
     start: ["Старт з нуля", "Від гривні до першого доходу — покроково, за один вечір"],
-    how: ["Як взяти участь", "Launchpool, Earn, бонуси і змагання — покроково"],
+    how: ["Як взяти участь", "Earn, бонуси, Launchpool і змагання — покроково"],
     safety: ["Безпека", "10 правил, щоб не втратити гроші через шахраїв"],
     quiz: ["Підібрати мені", "Сума й досвід → 3 конкретні варіанти саме для вас"],
     glossary: ["Словник", "APR, стейк, KYC та інші слова простою мовою"],
@@ -43,11 +43,12 @@ const uk: LearnDict = {
     ],
     tip: "Порада: не вкладайте гроші, які можуть знадобитися найближчим часом, і не купуйте «монети, що точно виростуть» з Telegram-каналів.",
     next: "Що далі: пройдіть тест «Що мені підходить?» — підберемо варіанти з поточних акцій.",
+    listLink: "Перевірити адресу біржі за нашим списком →",
   },
   how: {
     title: "Як взяти участь", sub: "Покрокові інструкції для кожного типу акцій. Назви кнопок на біржах схожі — шукайте їх у меню «Earn», «Заробіток» або «Події».",
     sections: [
-      { id: "launchpool", title: "Launchpool / GemPool / PoolX", level: "easy",
+      { id: "launchpool", title: "Launchpool / GemPool / PoolX", level: "medium",
         steps: [["Відкрийте сторінку Launchpool біржі", "Кнопка «Стейкати» на нашому сайті веде одразу туди."], ["Оберіть пул зі стейком USDT", "Це найпростіше: ціна USDT не змінюється. Пули зі стейком нового токена — для досвідчених."], ["Натисніть «Stake» і введіть суму", "Не більше «Макс.» — понад ліміт винагорода не нараховується."], ["Забирайте нагороду", "Токени нараховуються щогодини або щодня. Наприкінці пулу заберіть стейк назад (Redeem/Unstake)."]],
         watch: "Зверніть увагу: APR падає, коли приходить більше учасників, а новий токен може подешевшати." },
       { id: "earn", title: "Earn (депозит на біржі)", level: "easy",
@@ -86,8 +87,8 @@ const uk: LearnDict = {
       { id: "account", text: "У вас уже є акаунт на біржі?", opts: [["no", "Ні, ще немає"], ["yes", "Так, є"]] },
     ],
     result: "Вам підходить", again: "Пройти ще раз", perMonth: "за місяць", perDays: "за {d} дн.", noAccount: "Спершу: Старт з нуля →",
-    why: { earn: "Earn на стейблкоїні: ціна не змінюється, забрати можна будь-коли", lp: "Launchpool зі стейком USDT: отримуєте нові токени, USDT не дешевшає", lpMajor: "Launchpool зі стейком великої монети: дохід вищий, але ціна монети коливається", bonus: "Бонус для нових користувачів цієї біржі", fixed: "Фіксований Earn: ставка вища, гроші заблоковані на строк" },
-    empty: "Зараз немає відповідних варіантів — загляньте завтра.",
+    why: { earn: "Earn на стейблкоїні: ціна не змінюється, забрати можна будь-коли", lp: "Launchpool зі стейком USDT: отримуєте нові токени, USDT не дешевшає", lpMajor: "Launchpool зі стейком великої монети: дохід вищий, але ціна монети коливається", bonus: "Бонус для нових користувачів цієї біржі", newEarn: "Підвищена ставка для нових користувачів: лише на невелику суму", fixed: "Фіксований Earn: ставка вища, гроші заблоковані на строк" },
+    fallback: ["USDT у гнучкий Earn на великій біржі", "Під ваші відповіді зараз немає окремої акції. Найпростіше й найбезпечніше: ціна USDT не стрибає, відсотки щодня, забрати можна будь-коли. Порівняти ставки →"],
   },
   glossary: { title: "Словник", sub: "Криптослова простою мовою. Ці ж пояснення з'являються, коли наводите на підкреслені слова на сайті.", search: "Пошук слова…" },
 };
@@ -99,7 +100,7 @@ const en: LearnDict = {
   hubTitle: "Beginners", hubSub: "Everything you need to earn from exchange promos, even if you've never bought crypto.",
   cards: {
     start: ["Start from zero", "From your bank card to your first yield — step by step, in one evening"],
-    how: ["How to join", "Launchpool, Earn, bonuses and competitions — step by step"],
+    how: ["How to join", "Earn, bonuses, Launchpool and competitions — step by step"],
     safety: ["Safety", "10 rules so scammers don't get your money"],
     quiz: ["Pick for me", "Amount and experience → 3 concrete options just for you"],
     glossary: ["Glossary", "APR, stake, KYC and other words in plain language"],
@@ -109,20 +110,21 @@ const en: LearnDict = {
   start: {
     title: "Start from zero", sub: "From regular money to your first income on an exchange. The simplest and safest option is stablecoins.",
     steps: [
-      ["Pick one big exchange", "Binance, Bybit, OKX, Bitget or Gate have the most promos. Open the exchange only from our list or by typing the address yourself."],
-      ["Sign up and pass KYC", "Email or phone + passport and selfie. Takes 5–15 minutes. Most promos need KYC."],
-      ["Turn on 2FA", "Google Authenticator in the security settings. Your main protection against account theft."],
-      ["Buy USDT", "'Buy crypto' → P2P (you pay another person by card, the exchange guarantees the deal) or 'Card'. Start small: $20–100."],
-      ["Put USDT into Earn or a Launchpool", "Earn → flexible USDT: daily interest, withdraw any time. Or a Launchpool with USDT stake — you receive new tokens."],
-      ["Collect rewards", "Every few days sell the Launchpool tokens for USDT — new tokens often fall after listing."],
+      ["Pick one big exchange", "Binance, Bybit, OKX, Bitget or Gate run the most promos. Open the exchange's site only from our list or by typing the address yourself."],
+      ["Sign up and verify your identity (KYC)", "Email or phone, then a photo of your passport and a selfie — a standard check, like at a bank. Takes 5–15 minutes. Without it most promos aren't available."],
+      ["Turn on 2FA (a second code at login)", "The Google Authenticator app, in the security settings: when you log in, the exchange also asks for a code from your phone. This is your main protection against account theft."],
+      ["Buy USDT (a digital dollar)", "USDT is always worth ≈ $1, so its price doesn't jump. 'Buy crypto' → P2P (you pay another person by card; the exchange holds the seller's coins until you've paid) or 'Card'. Start with a small amount: $20–100."],
+      ["Put USDT into Earn (like a deposit)", "Earn → flexible USDT: interest is added every day, and you can take the money out any time. For a first time, that's enough."],
+      ["Take simple bonuses", "Once you're comfortable, look at the 'Easiest for beginners' block on the home page: bonuses for signing up or depositing. Futures and Launchpool come later, once you're used to it."],
     ],
     tip: "Tip: don't invest money you may need soon, and don't buy 'coins that will surely pump' from Telegram channels.",
     next: "Next: take the 'What suits me?' quiz — we'll pick options from today's promos.",
+    listLink: "Check an exchange address against our list →",
   },
   how: {
     title: "How to join", sub: "Step-by-step for each promo type. Button names differ a little — look in the 'Earn', 'Rewards' or 'Events' menu.",
     sections: [
-      { id: "launchpool", title: "Launchpool / GemPool / PoolX", level: "easy",
+      { id: "launchpool", title: "Launchpool / GemPool / PoolX", level: "medium",
         steps: [["Open the exchange's Launchpool page", "The 'Stake' button on our site goes straight there."], ["Pick a pool with USDT stake", "Simplest: USDT doesn't change price. Pools staking the new token are for advanced users."], ["Press 'Stake' and enter an amount", "No more than 'Max' — nothing is paid above the cap."], ["Collect rewards", "Tokens accrue hourly or daily. When the pool ends, take your stake back (Redeem/Unstake)."]],
         watch: "Note: APR falls as more people join, and the new token can drop in price." },
       { id: "earn", title: "Earn (exchange deposit)", level: "easy",
@@ -161,8 +163,8 @@ const en: LearnDict = {
       { id: "account", text: "Do you already have an exchange account?", opts: [["no", "Not yet"], ["yes", "Yes"]] },
     ],
     result: "Good fit for you", again: "Retake", perMonth: "a month", perDays: "in {d} days", noAccount: "First: Start from zero →",
-    why: { earn: "Stablecoin Earn: price doesn't move, withdraw any time", lp: "Launchpool with USDT stake: earn new tokens, USDT doesn't fall", lpMajor: "Launchpool staking a big coin: higher income, but the coin's price moves", bonus: "New-user bonus on this exchange", fixed: "Fixed Earn: higher rate, money locked for a term" },
-    empty: "No suitable options right now — check back tomorrow.",
+    why: { earn: "Stablecoin Earn: price doesn't move, withdraw any time", lp: "Launchpool with USDT stake: earn new tokens, USDT doesn't fall", lpMajor: "Launchpool staking a big coin: higher income, but the coin's price moves", bonus: "New-user bonus on this exchange", newEarn: "Boosted rate for new users: on a small amount only", fixed: "Fixed Earn: higher rate, money locked for a term" },
+    fallback: ["USDT in flexible Earn on a big exchange", "No single promo fits your answers right now. The simplest and safest option: USDT doesn't jump in price, interest comes daily, and you can take your money out any time. Compare rates →"],
   },
   glossary: { title: "Glossary", sub: "Crypto words in plain language. The same explanations pop up when you hover underlined words on the site.", search: "Search a word…" },
 };
@@ -174,7 +176,7 @@ const ru: LearnDict = {
   hubTitle: "Новичкам", hubSub: "Всё, чтобы заработать на акциях бирж, даже если вы никогда не покупали криптовалюту.",
   cards: {
     start: ["Старт с нуля", "От обычных денег до первого дохода — пошагово, за один вечер"],
-    how: ["Как участвовать", "Launchpool, Earn, бонусы и соревнования — пошагово"],
+    how: ["Как участвовать", "Earn, бонусы, Launchpool и соревнования — пошагово"],
     safety: ["Безопасность", "10 правил, чтобы не потерять деньги из-за мошенников"],
     quiz: ["Подобрать мне", "Сумма и опыт → 3 конкретных варианта именно для вас"],
     glossary: ["Словарь", "APR, стейк, KYC и другие слова простым языком"],
@@ -185,19 +187,20 @@ const ru: LearnDict = {
     title: "Старт с нуля", sub: "Путь от обычных денег к первому доходу на бирже. Самый простой и безопасный вариант — стейблкоины.",
     steps: [
       ["Выберите одну большую биржу", "Binance, Bybit, OKX, Bitget или Gate — у них больше всего акций. Открывайте сайт биржи только из нашего списка или набрав адрес вручную."],
-      ["Зарегистрируйтесь и пройдите KYC", "Почта или телефон + паспорт и селфи. Занимает 5–15 минут. Без KYC большинство акций недоступно."],
-      ["Включите 2FA", "Google Authenticator в настройках безопасности. Главная защита от кражи аккаунта."],
-      ["Купите USDT", "Раздел «Купить крипту» → P2P (оплата с карты другому человеку, биржа гарантирует сделку) или «Карта». Начните с небольшой суммы: $20–100."],
-      ["Положите USDT в Earn или Launchpool", "Earn → гибкий USDT: проценты каждый день, забрать можно когда угодно. Или Launchpool со стейком USDT — будете получать новые токены."],
-      ["Забирайте награду", "Раз в несколько дней продавайте полученные токены Launchpool за USDT — новые токены часто дешевеют после листинга."],
+      ["Зарегистрируйтесь и подтвердите личность (KYC)", "Почта или телефон, потом фото паспорта и селфи — это обычная проверка, как в банке. Занимает 5–15 минут. Без неё большинство акций недоступны."],
+      ["Включите 2FA (второй код при входе)", "Приложение Google Authenticator в настройках безопасности: при входе биржа попросит ещё и код с телефона. Это главная защита от кражи аккаунта."],
+      ["Купите USDT (цифровой доллар)", "USDT всегда стоит ≈ $1, поэтому его цена не скачет. Раздел «Купить криптовалюту» → P2P (оплата с карты другому человеку, биржа блокирует монеты продавца, пока вы не оплатите) или «Карта». Начните с небольшой суммы: $20–100."],
+      ["Положите USDT в Earn (как депозит)", "Раздел Earn → гибкий (Flexible) USDT: проценты начисляются каждый день, забрать деньги можно когда угодно. Для первого раза этого достаточно."],
+      ["Берите простые бонусы", "Когда разберётесь, смотрите блок «Проще всего для новичка» на главной: бонусы за регистрацию или депозит. Фьючерсы и Launchpool — позже, когда привыкнете."],
     ],
     tip: "Совет: не вкладывайте деньги, которые могут понадобиться в ближайшее время, и не покупайте «монеты, которые точно вырастут» из Telegram-каналов.",
     next: "Что дальше: пройдите тест «Что мне подходит?» — подберём варианты из текущих акций.",
+    listLink: "Проверить адрес биржи по нашему списку →",
   },
   how: {
     title: "Как участвовать", sub: "Пошаговые инструкции для каждого типа акций. Названия кнопок на биржах похожи — ищите в меню «Earn», «Заработок» или «События».",
     sections: [
-      { id: "launchpool", title: "Launchpool / GemPool / PoolX", level: "easy",
+      { id: "launchpool", title: "Launchpool / GemPool / PoolX", level: "medium",
         steps: [["Откройте страницу Launchpool биржи", "Кнопка «Стейкать» на нашем сайте ведёт сразу туда."], ["Выберите пул со стейком USDT", "Это проще всего: цена USDT не меняется. Пулы со стейком нового токена — для опытных."], ["Нажмите «Stake» и введите сумму", "Не больше «Макс.» — сверх лимита награда не начисляется."], ["Забирайте награду", "Токены начисляются каждый час или день. В конце пула заберите стейк обратно (Redeem/Unstake)."]],
         watch: "Обратите внимание: APR падает, когда приходит больше участников, а новый токен может подешеветь." },
       { id: "earn", title: "Earn (депозит на бирже)", level: "easy",
@@ -236,8 +239,8 @@ const ru: LearnDict = {
       { id: "account", text: "У вас уже есть аккаунт на бирже?", opts: [["no", "Нет, ещё нет"], ["yes", "Да, есть"]] },
     ],
     result: "Вам подходит", again: "Пройти ещё раз", perMonth: "в месяц", perDays: "за {d} дн.", noAccount: "Сначала: Старт с нуля →",
-    why: { earn: "Earn на стейблкоине: цена не меняется, забрать можно когда угодно", lp: "Launchpool со стейком USDT: получаете новые токены, USDT не дешевеет", lpMajor: "Launchpool со стейком крупной монеты: доход выше, но цена монеты колеблется", bonus: "Бонус для новых пользователей этой биржи", fixed: "Фиксированный Earn: ставка выше, деньги заблокированы на срок" },
-    empty: "Сейчас нет подходящих вариантов — загляните завтра.",
+    why: { earn: "Earn на стейблкоине: цена не меняется, забрать можно когда угодно", lp: "Launchpool со стейком USDT: получаете новые токены, USDT не дешевеет", lpMajor: "Launchpool со стейком крупной монеты: доход выше, но цена монеты колеблется", bonus: "Бонус для новых пользователей этой биржи", newEarn: "Повышенная ставка для новых пользователей: только на небольшую сумму", fixed: "Фиксированный Earn: ставка выше, деньги заблокированы на срок" },
+    fallback: ["USDT в гибкий Earn на крупной бирже", "Под ваши ответы сейчас нет отдельной акции. Самое простое и безопасное: цена USDT не скачет, проценты каждый день, забрать можно когда угодно. Сравнить ставки →"],
   },
   glossary: { title: "Словарь", sub: "Криптослова простым языком. Эти же объяснения появляются, когда наводите на подчёркнутые слова на сайте.", search: "Поиск слова…" },
 };

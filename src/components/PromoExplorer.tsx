@@ -13,6 +13,7 @@ import { combosFor } from "@/lib/combos";
 import { clearHidden, HideToast, useHidden } from "./HideButton";
 import { statusOf, type Status } from "@/lib/slug";
 import { rankOf, friendlyRank } from "@/lib/rank";
+import { bigEntry } from "@/lib/level";
 import { titleOf } from "@/lib/titletpl";
 import { plural } from "@/lib/format";
 
@@ -238,8 +239,9 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
     const out = [...sponsored, ...full, ...thin];
     // today's top 3 lead the untouched list (no search, filters or other sort)
     if (pinned.length && sort === "best" && cat === "all" && !q && !venues.size && kind === "all" && status === "all" && !quick.size) {
-      const ids = new Set(pinned.map((x) => x.id));
-      const top = pinned.map((x) => out.find((p) => p.id === x.id)).filter((p): p is Promo => !!p);
+      // audit 07.12: a pin never lifts a promo that needs more than $1,000 to enter back above the reachable ones
+      const top = pinned.map((x) => out.find((p) => p.id === x.id)).filter((p): p is Promo => !!p && !bigEntry(p));
+      const ids = new Set(top.map((p) => p.id));
       return [...top, ...out.filter((p) => !ids.has(p.id))];
     }
     return out;

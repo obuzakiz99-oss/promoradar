@@ -7,7 +7,7 @@ import { VenueLogo } from "./VenueLogo";
 import { Term } from "./Term";
 import { ProsCons } from "./ProsCons";
 import { compactUsd, num, dec, parseAmount, poolMetaText } from "@/lib/format";
-import { dexPC } from "@/lib/proscons";
+import { dexPC, pcWords } from "@/lib/proscons";
 import type { Hedge } from "@/lib/pools";
 import { dexHedge } from "@/lib/dexhedge";
 import { HedgeVenues } from "./HedgeVenues";
@@ -29,7 +29,6 @@ const CAT_L: Record<Locale, Record<string, string>> = {
   en: {},
   ru: { DEX: "Биржи (DEX)", Lending: "Кредитование", Yield: "Доходность", Derivatives: "Деривативы", "Liquid Staking": "Ликвидный стейкинг", CDP: "CDP (стейблкоины под залог)", "Yield Aggregator": "Агрегаторы доходности", "Liquidity manager": "Управление ликвидностью", Restaking: "Рестейкинг", "Basis Trading": "Базисная торговля", RWA: "RWA (реальные активы)", Farm: "Фарм" },
 };
-const PC_SR: Record<Locale, (p: number, c: number) => string> = { uk: (p, c) => `плюсів: ${p}, ризиків: ${c}`, en: (p, c) => `pros: ${p}, risks: ${c}`, ru: (p, c) => `плюсов: ${p}, рисков: ${c}` };
 const GO: Record<Locale, (x: string) => string> = { uk: (x) => `Перейти на ${x}`, en: (x) => `Go to ${x}`, ru: (x) => `Перейти на ${x}` };
 const RISKS: Record<Locale, string> = { uk: "Плюси й ризики", en: "Pros & risks", ru: "Плюсы и риски" };
 const WHAT: Record<Locale, (pr: string, s: string, ch: string) => string> = {
@@ -120,8 +119,7 @@ export function DexBoard({ pools: initial, chains, categories, t, lang, fullUrl,
     <button type="button" onClick={() => setOpenId(open ? null : p.id)} aria-expanded={open} className={`btn btn-ghost h-10 gap-2 px-3 text-xs ${open ? "border-lime/50 text-ink" : ""} ${cls}`}>
       {EXPLAIN[lang]}
       {/* secondary action (audit 12.11): the lime primary read as "go"; zero counts are not shown */}
-      <span aria-hidden="true" className="font-mono">{pc.pros.length ? <span className="text-lime">✓{pc.pros.length} </span> : null}{pc.cons.length ? <span className="text-rose">✕{pc.cons.length}</span> : null}</span>
-      <span className="sr-only">({PC_SR[lang](pc.pros.length, pc.cons.length)})</span>
+      <span>{pc.pros.length ? <span className="text-lime">{pcWords(lang, pc.pros.length, pc.cons.length).pros}</span> : null}{pc.pros.length && pc.cons.length ? " · " : null}{pc.cons.length ? <span className="text-rose">{pcWords(lang, pc.pros.length, pc.cons.length).cons}</span> : null}</span>
     </button>
   );
   const detail = (p: DexPool, pc: ReturnType<typeof dexPC>) => (

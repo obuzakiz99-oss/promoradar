@@ -25,11 +25,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const byVenue = (id: string) => { const t = Math.max(0, ...promos.filter((p) => p.venue.id === id).map((p) => p.publishedAt || 0)); return t ? new Date(t) : TEXT_DATE; };
   const TEXT_DATE = new Date("2026-11-25T00:00:00Z");
   const TEXT = new Set(["learn", "learn/start", "learn/how", "learn/safety", "learn/rewards", "check", "learn/quiz", "learn/glossary", "about", "privacy", "terms", "api", "hedge", "calc"]);
+  const MORE_DATE = new Date("2026-12-07T00:00:00Z");   // audit 07.12: the new "Ще" page (a list of sections)
   const out: MetadataRoute.Sitemap = [{ url: `${base}/`, lastModified: newest }];
   for (const l of LOCALES) {
     out.push({ url: `${base}/${l}`, lastModified: newest });
-    for (const s of ["calc", "launchpools", "earn", "dex", "calendar", "bonuses", "history", "hedge", "learn", "learn/start", "learn/how", "learn/safety", "learn/rewards", "check", "learn/quiz", "learn/glossary", "fixed", "drops", "zero-fees", "unlocks", "sales", "about", "privacy", "terms", "api"])
-      out.push({ url: `${base}/${l}/${s}`, lastModified: TEXT.has(s) ? TEXT_DATE : newest });
+    for (const s of ["calc", "launchpools", "earn", "dex", "calendar", "bonuses", "history", "hedge", "learn", "learn/start", "learn/how", "learn/safety", "learn/rewards", "check", "learn/quiz", "learn/glossary", "fixed", "drops", "zero-fees", "unlocks", "sales", "about", "privacy", "terms", "api", "more"])
+      out.push({ url: `${base}/${l}/${s}`, lastModified: s === "more" ? MORE_DATE : TEXT.has(s) ? TEXT_DATE : newest });
     for (const id of Object.keys(VENUES)) out.push({ url: `${base}/${l}/v/${id}`, lastModified: byVenue(id) });
     out.push({ url: `${base}/${l}/t`, lastModified: newest });
     for (const id of GUIDE_IDS) out.push({ url: `${base}/${l}/learn/guide/${id}`, lastModified: TEXT_DATE });

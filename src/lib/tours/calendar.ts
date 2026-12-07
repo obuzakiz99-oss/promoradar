@@ -7,7 +7,7 @@ export const CALENDAR_TOUR: Tour = {
   steps: {
     uk: [
       { title: "Для чого календар", text: "Тут по днях зібрано, що стартує і що закінчується найближчі 45 днів: акції бірж і пули Launchpool. Зручно, щоб не пропустити старт підписки чи останній день для виконання умов." },
-      { sel: "calendar-tabs", title: "Три календарі", text: "Перемикайте, що саме показати.", points: ["Акції — старти й завершення акцій і пулів", "Розлоки токенів — коли на ринок виходять заблоковані монети", "Токен-сейли — продажі нових токенів", "Позначка поруч — коли оновились дані: зелена — свіжі, жовта — давно не оновлювались"] },
+      { sel: "calendar-tabs", title: "Три календарі", text: "Перемикайте, що саме показати.", points: ["Календар акцій — старти й завершення акцій і пулів", "Розблокування токенів — коли на ринок виходять заблоковані монети", "Токен-сейли — продажі нових токенів", "Позначка поруч — коли оновились дані: зелена — свіжі, жовта — давно не оновлювались"] },
       { sel: "calendar-utc", title: "Час — за UTC", text: "Усі години на сторінці вказано за UTC. У Києві взимку це +2 години, улітку +3: подія о 12:00 UTC взимку — це 14:00 за Києвом." },
       { sel: "calendar-day", title: "Дні", text: "Події згруповано по днях: «Сьогодні», «Завтра», далі дати. Заголовок дня прилипає вгорі екрана, поки гортаєте його події." },
       { sel: "calendar-row", title: "Подія", text: "Один рядок — одна подія.", points: ["Час — коли саме (UTC)", "Старт (синім) — акція чи пул відкривається, можна долучатися", "Кінець (жовтим) — останній момент участі, після нього умови вже не зарахують", "Назва — натисніть, щоб відкрити умови на PromoRadar (для Launchpool — сторінку пулів)"] },
@@ -17,7 +17,7 @@ export const CALENDAR_TOUR: Tour = {
     ],
     en: [
       { title: "What the calendar is for", text: "Everything that starts or ends in the next 45 days, day by day: exchange promos and Launchpool pools. Handy so you don’t miss a subscription start or the last day to meet the terms." },
-      { sel: "calendar-tabs", title: "Three calendars", text: "Switch what to show.", points: ["Promos — starts and ends of promos and pools", "Token unlocks — when locked coins hit the market", "Token sales — sales of new tokens", "The tag next to them — when the data was updated: green is fresh, amber is stale"] },
+      { sel: "calendar-tabs", title: "Three calendars", text: "Switch what to show.", points: ["Promo calendar — starts and ends of promos and pools", "Token unlocks — when locked coins hit the market", "Token sales — sales of new tokens", "The tag next to them — when the data was updated: green is fresh, amber is stale"] },
       { sel: "calendar-utc", title: "Times are UTC", text: "Every time on this page is UTC. Convert to your own time zone: for example, 12:00 UTC is 14:00 in Kyiv in winter and 15:00 in summer." },
       { sel: "calendar-day", title: "Days", text: "Events are grouped by day: “Today”, “Tomorrow”, then dates. The day heading sticks to the top while you scroll its events." },
       { sel: "calendar-row", title: "An event", text: "One row, one event.", points: ["Time — exactly when (UTC)", "Starts (blue) — the promo or pool opens, you can join", "Ends (amber) — the last moment to take part; after it nothing counts", "Title — tap to open the terms on PromoRadar (for Launchpool, the pools page)"] },
@@ -27,7 +27,7 @@ export const CALENDAR_TOUR: Tour = {
     ],
     ru: [
       { title: "Для чего календарь", text: "Здесь по дням собрано, что стартует и что заканчивается в ближайшие 45 дней: акции бирж и пулы Launchpool. Удобно, чтобы не пропустить старт подписки или последний день для выполнения условий." },
-      { sel: "calendar-tabs", title: "Три календаря", text: "Переключайте, что именно показать.", points: ["Акции — старты и завершения акций и пулов", "Разлоки токенов — когда на рынок выходят заблокированные монеты", "Токен-сейлы — продажи новых токенов", "Пометка рядом — когда обновились данные: зелёная — свежие, жёлтая — давно не обновлялись"] },
+      { sel: "calendar-tabs", title: "Три календаря", text: "Переключайте, что именно показать.", points: ["Календарь акций — старты и завершения акций и пулов", "Разблокировки токенов — когда на рынок выходят заблокированные монеты", "Токен-сейлы — продажи новых токенов", "Пометка рядом — когда обновились данные: зелёная — свежие, жёлтая — давно не обновлялись"] },
       { sel: "calendar-utc", title: "Время — по UTC", text: "Всё время на странице указано по UTC. В Киеве зимой это +2 часа, летом +3: событие в 12:00 UTC зимой — это 14:00 по Киеву." },
       { sel: "calendar-day", title: "Дни", text: "События сгруппированы по дням: «Сегодня», «Завтра», дальше даты. Заголовок дня прилипает вверху экрана, пока листаете его события." },
       { sel: "calendar-row", title: "Событие", text: "Одна строка — одно событие.", points: ["Время — когда именно (UTC)", "Старт (синим) — акция или пул открывается, можно участвовать", "Конец (жёлтым) — последний момент участия, после него условия уже не засчитают", "Название — нажмите, чтобы открыть условия на PromoRadar (для Launchpool — страницу пулов)"] },

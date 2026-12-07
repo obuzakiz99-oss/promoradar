@@ -17,9 +17,9 @@ const DO: Record<L, Record<"trade" | "deposit" | "stake" | "hold" | "buy", (x: s
 };
 const FREE: Record<L, string> = { uk: "Без вкладень", en: "No deposit", ru: "Без вложений" };
 const KIND: Record<L, Record<Promo["category"], string>> = {
-  uk: { competition: "Змагання", airdrop: "Аірдроп", bonus: "Бонус", earn: "Earn", listing: "Лістинг", referral: "Реферальна програма", other: "Промоакція", farming: "Фарм" },
-  en: { competition: "Competition", airdrop: "Airdrop", bonus: "Bonus", earn: "Earn", listing: "Listing", referral: "Referral programme", other: "Promo", farming: "Farm" },
-  ru: { competition: "Соревнование", airdrop: "Аирдроп", bonus: "Бонус", earn: "Earn", listing: "Листинг", referral: "Реферальная программа", other: "Промоакция", farming: "Фарм" },
+  uk: { competition: "Торгове змагання", airdrop: "Роздача токенів", bonus: "Бонус", earn: "Earn", listing: "Лістинг", referral: "Реферальна програма", other: "Промоакція", farming: "DeFi-пул" },
+  en: { competition: "Trading competition", airdrop: "Airdrop", bonus: "Bonus", earn: "Earn", listing: "Listing", referral: "Referral programme", other: "Promo", farming: "DeFi pool" },
+  ru: { competition: "Торговое соревнование", airdrop: "Раздача токенов", bonus: "Бонус", earn: "Earn", listing: "Листинг", referral: "Реферальная программа", other: "Промоакция", farming: "DeFi-пул" },
 };
 const PER: Record<L, (x: string) => string> = { uk: (x) => `до ${x} на 1 людину`, en: (x) => `up to ${x} per person`, ru: (x) => `до ${x} на 1 человека` };
 const TOP: Record<L, (x: string) => string> = { uk: (x) => `1-ше місце до ${x}`, en: (x) => `1st place up to ${x}`, ru: (x) => `1-е место до ${x}` };
