@@ -204,10 +204,13 @@ async function checkMenuCoverage(p, trigger, name) {
 // home feed helpers
 const SEARCH = 'input[placeholder^="Пошук: токен"]';
 const SORT = 'button[aria-haspopup="listbox"][aria-label="Сортувати"]';
-async function feedReady(p) {
+async function feedReady(p, open = true) {
   // the full list arrives from /api/promos.json after the first paint
   await p.waitForFunction(() => { const b = [...document.querySelectorAll("button.chip")].find((x) => /^Усі\s/.test(x.innerText.trim())); return b && Number(b.innerText.replace(/\D+/g, "")) > 27; }, null, { timeout: 20000 }).catch(() => {}); // r2: the static HTML already has 27 (3 pins + 24)
   await p.waitForTimeout(300);
+  // audit 07.12 (wave 2): search, sort and the category chips fold under «Фільтри» (collapsed by default; S.homefirst checks
+  // that) — the feed checks below work with the panel open
+  if (open && (await filtersBtn(p).count())) await openFilters(p);
 }
 async function cards(p) {
   return p.$$eval("article.card", (els) => els.map((a) => {
@@ -236,6 +239,8 @@ async function expandAll(p) {
 }
 const chips = (p) => p.locator('[role=group][aria-label="Категорія"] button.chip');
 async function chipInfo(p) { return p.$$eval('[role=group][aria-label="Категорія"] button.chip', (els) => els.map((e) => ({ t: e.innerText.replace(/\s+/g, " ").trim(), on: e.getAttribute("aria-pressed") }))); }
+// audit 07.12 (wave 2): the plain chip row above the list («Усі · Без вкладень · Бонуси новачкам · Відсотки (Earn) · Роздачі токенів»)
+async function rowInfo(p) { return p.$$eval('[role=group][aria-label="Показати"] button.chip', (els) => els.map((e) => ({ t: e.innerText.replace(/\s+/g, " ").trim(), on: e.getAttribute("aria-pressed") }))); }
 const filtersBtn = (p) => p.locator("main button[aria-expanded]").filter({ hasText: /^Фільтри/ }).first();
 async function openFilters(p) { const b = filtersBtn(p); if ((await b.getAttribute("aria-expanded")) !== "true") await b.click(); await p.waitForTimeout(150); }
 async function closeFilters(p) { const b = filtersBtn(p); if ((await b.getAttribute("aria-expanded")) === "true") await b.click(); await p.waitForTimeout(100); }
@@ -479,7 +484,7 @@ S.home = async () => {
     check(p, "Filters button opens the panel (aria-expanded)", (await filtersBtn(p).getAttribute("aria-expanded")) === "true");
     const kinds = await p.$$eval('[role=group][aria-label="Тип"] button', (els) => els.map((e) => e.innerText.replace(/\s+/g, " ").trim()));
     info(p, "type tabs", JSON.stringify(kinds));
-    const kindMap = { "Біржі": "cex", "DEX": "dex", "DeFi": "defi", "Airdrop-и": "airdrop" };
+    const kindMap = { "Біржі": "cex", "DEX": "dex", "DeFi": "defi", "Airdrop-и": "airdrop", "Аірдропи": "airdrop" };   // the tab is «Аірдропи» since the 07.12 names
     for (const k of kinds) {
       const label = k.replace(/\s*\d+$/, ""); const n = Number(k.match(/\d+$/)?.[0]);
       if (label === "Усе") { check(p, "type tab «Усе» count = all", n === geoUa.length, k); continue; }
@@ -589,7 +594,7 @@ S.home = async () => {
     await p.reload({ waitUntil: "domcontentloaded" }); await settle(p); await feedReady(p);
     const st = { q: await p.inputValue(SEARCH), sort: txt(await p.locator(SORT).innerText()), chip: (await chipInfo(p)).find((x) => x.on === "true")?.t, badge: txt(await filtersBtn(p).innerText()) };
     const afterH = (await allCardsMapped(p)).map((x) => x.href);
-    check(p, "filters restored on reload", st.q === "usdt" && st.sort === "Скоро завершуються" && /^Відсотки \(Earn\)/.test(st.chip ?? "") && (qk === null || /1/.test(st.badge)) && before.length > 0 && JSON.stringify(before) === JSON.stringify(afterH), `${JSON.stringify(st)} cards ${before.length}→${afterH.length}`);
+    check(p, "filters restored on reload", st.q === "usdt" && st.sort === "Скоро завершуються" && /^Відсотки \(Earn\)/.test(st.chip ?? "") && num(st.badge) === (qk === null ? 2 : 3) /* wave 2: search + sort (+ quick) are counted on the badge */ && before.length > 0 && JSON.stringify(before) === JSON.stringify(afterH), `${JSON.stringify(st)} cards ${before.length}→${afterH.length}`);
     await go(p, "/uk/?cat=bonus&quick=noDeposit"); await feedReady(p);
     const st2 = { chip: (await chipInfo(p)).find((x) => x.on === "true")?.t, q: await p.inputValue(SEARCH), sort: txt(await p.locator(SORT).innerText()) };
     check(p, "a link with filters wins over the remembered ones", /^Бонус/.test(st2.chip ?? "") && st2.q === "" && st2.sort === "Найвигідніші", JSON.stringify(st2));
@@ -631,6 +636,65 @@ S.home = async () => {
     check(p, "«повернути всі» clears the hidden list", (await p.locator("main p").filter({ hasText: "Ви приховали" }).count()) === 0 && (await p.evaluate(() => localStorage.getItem("pr:hidden"))) === null);
     await p.close();
   });
+};
+
+// audit 07.12 (wave 2): the newcomer's first phone screen — promise, one button (the quiz), the first of exactly 3
+// «Можна почати сьогодні» cards above the fold; one row of plain chips, everything else folded under «Фільтри»
+const ROWQ = { uk: { row: "Показати", all: "Усі", noDep: "Без вкладень", forNew: "Бонуси новачкам", earn: "Відсотки (Earn)", air: "Роздачі токенів" }, en: { row: "Show" }, ru: { row: "Показать" } };
+S.homefirst = async () => {
+  for (const lang of ["uk", "en", "ru"]) {
+    await withCtx("phone", async (c) => {
+      const p = await newPage(c);
+      await go(p, `/${lang}/`); await p.waitForTimeout(1500);
+      const f = await p.evaluate(() => {
+        const h1 = document.querySelector("h1"); const lh = parseFloat(getComputedStyle(h1).lineHeight);
+        const hero = h1.closest("section");
+        const easy = [...document.querySelectorAll("[data-easy] a.card")];
+        return { h1Lines: Math.round(h1.getBoundingClientRect().height / lh), primary: [...hero.querySelectorAll(".btn-primary")].map((a) => a.getAttribute("href")), btns: hero.querySelectorAll(".btn").length,
+          dl: document.querySelectorAll("main dl").length, tg: hero.querySelectorAll('a[href*="t.me/"]').length, toPromos: !!hero.querySelector('a[href="#promos"]'),
+          easyN: easy.length, easyTop: easy[0] ? Math.round(easy[0].getBoundingClientRect().top + scrollY) : null, easyHrefs: easy.map((a) => a.getAttribute("href")) };
+      });
+      check(p, `${lang} phone hero: h1 ≤ 4 lines`, f.h1Lines <= 4, `${f.h1Lines} lines`);
+      check(p, `${lang} phone hero: one button, to the 4-question quiz, plus «↓ all promos»`, f.btns === 1 && f.primary.length === 1 && f.primary[0].endsWith(`/${lang}/learn/quiz/`) && f.toPromos, JSON.stringify(f.primary));
+      check(p, `${lang} phone hero: no stat boxes, no Telegram button`, f.dl === 0 && f.tg === 0, `dl ${f.dl}, tg ${f.tg}`);
+      check(p, `${lang} «Можна почати сьогодні»: exactly 3 cards, each to a promo or the Earn rates`, f.easyN === 3 && f.easyHrefs.every((h) => /\/p\/[^/]+\/?$|\/earn\/?\?coin=USDT&type=flexible/.test(h)), JSON.stringify(f.easyHrefs));
+      check(p, `${lang} phone: the first easy card starts on the first screen (y < 844)`, f.easyTop !== null && f.easyTop < 844, `y = ${f.easyTop}`);
+      const easyPromos = f.easyHrefs.filter((h) => /\/p\//.test(h)).map((h) => promoOf(h));
+      check(p, `${lang} easy cards: only bonus / Earn on an exchange, nothing over $1 000 to start`, easyPromos.every((x) => x && x.venue.kind === "cex" && ["bonus", "earn"].includes(x.category) && !((x.meta?.minEntry?.amount ?? 0) > 1000)), easyPromos.map((x) => x?.id).join(", ") || "Earn cards only");
+      const L = LX[lang];
+      await feedReadyL(p, L, false);   // wait for the feed, keep the panel closed
+      const row = await p.$$eval(`[role=group][aria-label="${ROWQ[lang].row}"] button.chip`, (els) => els.map((e) => e.innerText.replace(/\s+/g, " ").trim()));
+      const fb = filtersBtnL(p, L);
+      check(p, `${lang} list: one row of plain chips, «${L.filt}» collapsed, no search / categories on screen`, row.length >= 2 && row.length <= 6 && (await fb.getAttribute("aria-expanded")) === "false" && (await p.locator(searchSelL(L)).count()) === 0 && (await chipsL(p, L).count()) === 0, JSON.stringify(row));
+      const o = await overflow(p);
+      check(p, `${lang} phone home: no horizontal overflow`, o.sw <= 390, JSON.stringify(o));
+      if (lang === "uk") {
+        const R = ROWQ.uk; const rowBtn = (t) => p.locator(`[role=group][aria-label="${R.row}"] button.chip`).filter({ hasText: new RegExp(`^${t.replace(/[()]/g, "\\$&")}\\s`) }).first();
+        const geoUa = FEED.promos.filter((x) => geoAllowed(x, "ua"));
+        const cases = [[R.noDep, "quick=noDeposit", (x) => !!x.meta?.noDeposit], [R.forNew, "quick=forNew", (x) => !!x.meta?.forNew], [R.earn, "cat=earn", (x) => x.category === "earn" && !x.meta?.zeroFee], [R.air, "cat=airdrop", (x) => x.category === "airdrop" && !x.meta?.zeroFee]];
+        let last = null;
+        for (const [label, q, pred] of cases) {
+          const b = rowBtn(label);
+          if (!(await b.count())) { info(p, `row chip «${label}»: none today`); continue; }
+          last = label;
+          const n = num((await b.innerText()).match(/\d+\s*$/)?.[0]);
+          await b.click(); await p.waitForTimeout(250);
+          const l = await allCardsMapped(p); const want = geoUa.filter(pred).length;
+          const u = new URL(p.url()).search;
+          check(p, `row chip «${label}» = ${q}: count ${n} = cards = feed, only this filter in the URL`, u === `?${q}` && l.length === n && n === want && l.every((x) => x.p && pred(x.p)), `${u} · chip ${n}, cards ${l.length}, feed ${want}`);
+        }
+        await p.reload({ waitUntil: "domcontentloaded" }); await settle(p); await feedReady(p, false);
+        const on = await p.$$eval(`[role=group][aria-label="${R.row}"] button.chip[aria-pressed=true]`, (els) => els.map((e) => e.innerText.replace(/\s+/g, " ").trim()));
+        check(p, "row chip restored on reload (and the panel stays closed)", !!last && on.length === 1 && on[0].startsWith(last) && (await filtersBtn(p).getAttribute("aria-expanded")) === "false", JSON.stringify(on));
+        if (last) { await rowBtn(last).click(); await p.waitForTimeout(200); }
+        check(p, "pressing the active row chip again clears it", new URL(p.url()).search === "", rel(p.url()));
+        await go(p, "/uk/?sort=ending"); await feedReady(p, false);
+        check(p, "a link with a folded filter (sort) opens the «Фільтри» panel by itself", (await filtersBtn(p).getAttribute("aria-expanded")) === "true" && txt(await p.locator(SORT).innerText()) === "Скоро завершуються");
+        await resetFeed(p);
+      }
+      await p.close();
+    });
+  }
 };
 
 S.homephone = async () => {
@@ -1361,7 +1425,7 @@ S.lists = async () => {
       await go(p, `/uk/v/${v}/`);
       await p.waitForTimeout(500);
       const want = FEED.promos.filter((x) => x.venue.id === v && geoAllowed(x, "ua")).length;
-      const ci = await chipInfo(p);
+      const ci = await rowInfo(p);   // wave 2: the «Усі» chip of the plain row (the categories are in the folded panel)
       check(p, `/v/${v}/ «Усі» = this exchange's promos`, num(ci[0]?.t) === want, `${ci[0]?.t} vs feed ${want}`);
       const l = await allCardsMapped(p);
       check(p, `/v/${v}/ every card is from ${v}`, l.length === want && l.every((x) => x.p?.venue.id === v), `${l.length} cards, others: ${l.filter((x) => x.p?.venue.id !== v).length}`);
@@ -1585,9 +1649,10 @@ const chipInfoL = (p, L) => p.$$eval(`[role=group][aria-label="${L.cat}"] button
 const filtersBtnL = (p, L) => p.locator("main button[aria-expanded]").filter({ hasText: new RegExp(`^${L.filt}`) }).first();
 async function openFiltersL(p, L) { const b = filtersBtnL(p, L); if ((await b.getAttribute("aria-expanded")) !== "true") await b.click(); await p.waitForTimeout(150); }
 const moreBtnL = (p, L) => p.locator("main button").filter({ hasText: L.more });
-async function feedReadyL(p, L) {
+async function feedReadyL(p, L, open = true) {
   await p.waitForFunction((all) => { const b = [...document.querySelectorAll("button.chip")].find((x) => x.innerText.trim().startsWith(all + " ") || x.innerText.trim().startsWith(all + "\n")); return b && Number(b.innerText.replace(/\D+/g, "")) > 27; }, L.all, { timeout: 20000 }).catch(() => {});
   await p.waitForTimeout(300);
+  if (open && (await filtersBtnL(p, L).count())) await openFiltersL(p, L);   // audit 07.12 (wave 2): search / sort / categories sit in the panel
 }
 async function expandAllL(p, L) {
   for (let i = 0, stuck = 0; i < 40 && stuck < 4; i++) {
@@ -1660,8 +1725,9 @@ const usdLike = /^(\$|USD|USDT|USDC|FDUSD|USD1|USDE|DAI|PYUSD|RLUSD)$/i;
 function usdOfText(s) {
   if (!s) return NaN;
   const t = s.replace(/ | /g, " ");
-  let m = /\$\s?([\d.,\s]+)\s?([KMB])?\b/.exec(t);
-  if (m) return Number(m[1].replace(/[\s,]/g, "")) * ({ K: 1e3, M: 1e6, B: 1e9 }[m[2]] ?? 1);
+  // audit 07.12: uk/ru pages write «$1 млн», «$250 тис.» — read the word suffixes too (was 1 → «per person > pool»)
+  let m = /\$\s?([\d.,\s]+)\s?(K|M|B|тис|тыс|млн|млрд)?(?![A-Za-z])/.exec(t);
+  if (m) return Number(/,\d{1,2}\s*$/.test(m[1]) ? m[1].replace(/\s/g, "").replace(",", ".") : m[1].replace(/[\s,]/g, "")) /* «$1,5 млн» = decimal comma */ * ({ K: 1e3, M: 1e6, B: 1e9, "тис": 1e3, "тыс": 1e3, "млн": 1e6, "млрд": 1e9 }[m[2]] ?? 1);
   m = /([\d][\d.,\s]*)\s?([KMB])?\s+(USDT|USDC|USD1?|FDUSD|USDE|DAI)\b/i.exec(t);
   if (m) return Number(m[1].replace(/\s/g, "").replace(/,(?=\d{3}\b)/g, "").replace(",", ".")) * ({ K: 1e3, M: 1e6, B: 1e9 }[m[2]?.toUpperCase()] ?? 1);
   return NaN;
@@ -2002,7 +2068,7 @@ S.edge = async () => {
     await quickBtn(p, "Для нових").click(); await quickBtn(p, "Без вкладень").click(); await p.waitForTimeout(250);
     ci = await chipInfo(p);
     const zero = { cards: await p.locator("article.card").count(), empty: (await p.locator("main").innerText()).includes("Нічого не знайдено"), active: ci.find((x) => x.on === "true")?.t, badge: txt(await filtersBtn(p).innerText()) };
-    check(p, "edge: filter combo with 0 results → empty state, active chip still shown, badge counts 2", zero.cards === 0 && zero.empty && /^Відсотки \(Earn\)/.test(zero.active ?? "") && /Фільтри\s*2/.test(zero.badge), JSON.stringify(zero));
+    check(p, "edge: filter combo with 0 results → empty state, active chip still shown, badge counts 3 (2 quick + search, wave 2)", zero.cards === 0 && zero.empty && /^Відсотки \(Earn\)/.test(zero.active ?? "") && /Фільтри\s*3/.test(zero.badge), JSON.stringify(zero));
     await resetFeed(p);
     const after = { q: await p.inputValue(SEARCH), url: new URL(p.url()).search, cards: await p.locator("article.card").count(), badge: txt(await filtersBtn(p).innerText()), quick: await p.locator("main button[aria-pressed=true]").filter({ hasText: /^(Для нових|Без вкладень)$/ }).count() };
     check(p, "edge: «Скинути» after a 0-result combo restores everything", after.q === "" && after.url === "" && after.cards === 9 && after.badge === "Фільтри" && after.quick === 0, JSON.stringify(after));
@@ -2046,7 +2112,7 @@ S.edge = async () => {
       && `${tr[x.id] ?? ""} ${x.title} ${x.venue.name} змагання competition ${x.reward?.unit ?? ""} ${x.meta?.chain ?? ""} ${x.meta?.actions ?? ""}`.toLowerCase().includes("usdt");
     const want7 = FEED.promos.filter(okP);
     const ui7 = { q: await p.inputValue(SEARCH), sort: txt(await p.locator(SORT).innerText()), chip: (await chipInfo(p)).find((x) => x.on === "true")?.t, badge: txt(await filtersBtn(p).innerText()) };
-    check(p, "edge: deep link with 7 filters → UI shows them all (badge 4 = kind+status+venues+quick)", ui7.q === "usdt" && ui7.sort === "Скоро завершуються" && /^Треба торгувати/.test(ui7.chip ?? "") && /Фільтри\s*4/.test(ui7.badge) && u7.get("venue") === DLV.join(","), JSON.stringify(ui7));
+    check(p, "edge: deep link with 7 filters → UI shows them all (badge 7 = kind+status+venues+quick+search+sort+category, wave 2)", ui7.q === "usdt" && ui7.sort === "Скоро завершуються" && /^Треба торгувати/.test(ui7.chip ?? "") && /Фільтри\s*7/.test(ui7.badge) && u7.get("venue") === DLV.join(","), JSON.stringify(ui7));
     check(p, "edge: deep link with 7 filters → exactly the matching promos", l.length === want7.length && l.every((x) => okP(x.p)), `${l.length} cards vs model ${want7.length}: ${l.map((x) => x.p?.id).join(",").slice(0, 200)}`);
     const before7 = l.map((x) => x.href);
     await p.reload({ waitUntil: "domcontentloaded" }); await settle(p); await feedReady(p);
@@ -2384,13 +2450,8 @@ S.counters = async () => {
     const p = await newPage(c);
     // home hero + live line + geo note
     await go(p, "/uk/"); await feedReady(p);
-    const hero = await p.$$eval("main dl > div", (ds) => ds.map((d) => [...d.querySelectorAll("dd")].map((x) => x.innerText.trim())));
-    const active0 = num(hero[0]?.[0]); const venues0 = num(hero[2]?.[0]);
-    // since 27.11 the hero counts promos open to Ukraine on /uk/ that have already started (page.tsx)
-    const activeN = geoUa.filter((x) => !(x.startsAt && x.startsAt > FEED.fetchedAt)).length;
-    check(p, "counters: hero «активних акцій» = started promos in the feed (open to Ukraine)", active0 === activeN, `${hero[0]?.[0]} vs ${activeN}`);
-    const vN = new Set(FEED.promos.filter((x) => x.venue.kind !== "airdrop").map((x) => x.venue.id)).size;
-    check(p, "counters: hero «майданчиків» = distinct venues in the feed", venues0 === vN, `${hero[2]?.[0]} vs ${vN}`);
+    // audit 07.12 (wave 2): the hero stat boxes («активних акцій», «майданчиків») left the home page
+    check(p, "counters: no hero stat boxes on the home page (wave 2)", (await p.locator("main dl").count()) === 0, `${await p.locator("main dl").count()} <dl>`);
     const live = txt(await p.locator("main p").filter({ hasText: /нових за добу/ }).first().innerText().catch(() => ""));
     const day = FEED.promos.filter((x) => x.publishedAt > FEED.fetchedAt - 86400e3).length;
     check(p, "counters: «N нових за добу» = promos published in the 24 h before the update", num(live.match(/(\d+) нових за добу/)?.[1]) === day, `«${live}» vs ${day}`);
@@ -2450,7 +2511,7 @@ S.counters = async () => {
       await go(p, vp); await p.waitForTimeout(300);
       const all = FEED.promos.filter((x) => x.venue.id === id), ua = all.filter((x) => geoAllowed(x, "ua"));
       const headN = num(await p.locator("main p.font-mono").first().innerText().catch(() => ""));
-      const chipN = (await chipInfo(p)).length ? num((await chipInfo(p))[0]?.t) : 0;   // a venue with no promos today has no chips
+      const chipN = (await rowInfo(p)).length ? num((await rowInfo(p))[0]?.t) : 0;   // a venue with no promos today has no chips
       const cardsN = (await allCardsMapped(p)).length;
       if (!(headN === all.length && chipN === ua.length && cardsN === ua.length)) vbad.push(`${id}: header ${headN} (feed ${all.length}), chip «Усі» ${chipN} (UA ${ua.length}), cards ${cardsN}`);
     }
@@ -2481,8 +2542,6 @@ S.content = async () => {
     await go(p, "/uk/"); await feedReady(p);
     const c0 = (await cards(p))[0]; const pr0 = promoOf(c0?.href);
     check(p, "content: pin #1 «Найбільше на 1 людину» has the site's own ≈ estimate (not a bare headline figure) (r1 F4 / F2-1)", !!pr0 && pr0.meta?.value?.net !== undefined, `${pr0?.id}: perUser $${pr0?.meta?.perUser?.usd}, pool ${pr0?.reward?.usd ?? "—"}, value.net ${pr0?.meta?.value?.net} («${pr0?.meta?.perUser?.text ?? ""}»)`);
-    const heroPu = txt(await p.locator("main dl > div").nth(1).locator("dd").first().innerText().catch(() => ""));
-    info(p, "content: hero «максимум на 1 людину»", heroPu);
     const paths = (await sitemapPaths()).filter((u) => /^\/uk\/p\/[^/]+\/$/.test(u));
     const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ");
     const pages = [];
@@ -2545,7 +2604,7 @@ async function waitDeploy() {
   console.log("deploy not confirmed after 15 min — running anyway");
 }
 
-const order = ["header", "home", "homephone", "select", "popovers", "promo", "my", "tables", "yield", "lists", "check", "learn", "misc", "sweep",
+const order = ["header", "home", "homefirst", "homephone", "select", "popovers", "promo", "my", "tables", "yield", "lists", "check", "learn", "misc", "sweep",
   "i18n", "tablet", "edge", "keyboard", "promo10", "check2", "counters", "content"]; // r2 sections after the r1 ones
 const want = process.argv.slice(2).length ? process.argv.slice(2) : order;
 await waitDeploy();

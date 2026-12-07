@@ -1,36 +1,32 @@
 import type { Tour } from "./types";
 
-/** /v/<exchange>/ — one exchange (app/[lang]/v/[id]/page.tsx, VenuePayout.tsx, PromoExplorer.tsx, PromoCard.tsx). */
+/** /v/<exchange>/ — one exchange (app/[lang]/v/[id]/page.tsx, VenuePayout.tsx, PromoExplorer.tsx, PromoCard.tsx).
+ *  venue-noauto shows only for exchanges we can't read automatically (skipped elsewhere).
+ *  audit 07.12 (wave 2): 7 steps → 5. The feed's tools (4 points) and the other-venues links were dropped. */
 export const VENUE_TOUR: Tour = {
   id: "venue",
   name: { uk: "Сторінка біржі", en: "Exchange page", ru: "Страница биржи" },
   steps: {
     uk: [
-      { title: "Сторінка біржі", text: "Усе про одну біржу: її активні акції, як вона виплачує нагороди, і посилання на офіційний сайт. Сюди ведуть точки радара на головній і список майданчиків унизу сторінки." },
-      { sel: "venue-head", title: "Біржа", text: "Тип майданчика, назва і скільки в неї зараз акцій.", points: ["Зареєструватися ↗ — офіційний сайт біржі (для DEX — «Відкрити …»)", "Як взяти участь — покрокова інструкція для цієї біржі (є не для всіх)"] },
-      { sel: "venue-noauto", title: "Дані з затримкою", text: "Ця біржа не дає автоматично читати свої акції, тому тут їх може бути менше або вони з'являються із затримкою. Кнопка справа веде на офіційну сторінку акцій — там список завжди повний." },
-      { sel: "venue-payout", title: "Як платить біржа", text: "Що знати до участі: чи будуть це живі гроші і коли.", points: ["З офіційних правил біржі — перевірені факти, джерело і дата перевірки", "Можна вивести, Ваучер / бонус, Бали, не гроші — у чому платять її акції на сайті зараз", "Типова виплата — до N дн. після кінця акції", "Забирати вручну / Автоматично — чи треба самому натиснути «забрати»"] },
-      { sel: "venue-promos", title: "Акції біржі", text: "Та сама стрічка, що на головній, лише для цієї біржі.", points: ["Пошук і сортування — «Найвигідніші», «Нові», «Скоро завершуються»…", "Фільтри — статус, країна, «Без вкладень», «Поріг до $100», «Для нових»", "Типи — «Треба торгувати», бонуси, Earn тощо, з кількістю", "★ на картці — зберегти в «Збережені»"] },
-      { sel: "card-money", title: "Скільки можна отримати", text: "«≈ $…» — наша оцінка, скільки отримає звичайний учасник після витрат. «Максимум на 1 людину» — стеля за правилами, «Фонд» — на всіх учасників. Натисніть на картку — відкриються умови й кроки участі." },
-      { sel: "venue-others", title: "Інші майданчики", text: "Перехід на сторінки інших бірж і DEX — щоб порівняти, хто зараз дає більше." },
+      { title: "Сторінка біржі", text: "Усе про одну біржу: її активні акції і як вона виплачує нагороди." },
+      { sel: "venue-head", title: "Біржа", text: "Перша кнопка веде на офіційний сайт біржі. «Як взяти участь» — покрокова інструкція для неї (є не для всіх)." },
+      { sel: "venue-noauto", title: "Дані з затримкою", text: "Ця біржа не дає читати свої акції автоматично, тож тут їх може бути менше. Повний список — на її офіційній сторінці, кнопка справа." },
+      { sel: "venue-payout", title: "Як платить біржа", text: "Чи будуть це живі гроші і коли.", points: ["Ваучер, бонус, бали — не живі гроші: їх зазвичай можна лише використати на біржі", "Типова виплата — за скільки днів після кінця акції приходить нагорода", "Забирати вручну — нагороду треба забрати самому на сайті біржі"] },
+      { sel: "card-money", title: "Скільки можна отримати", text: "Головна цифра картки; рядок «Реально отримаєте ≈ $…», де він є, — наша оцінка для звичайного учасника після витрат. Натисніть картку — відкриються умови й кроки участі." },
     ],
     en: [
-      { title: "Exchange page", text: "Everything about one exchange: its live promos, how it pays rewards, and links to its official site. The radar dots on the home page and the venue list at the bottom lead here." },
-      { sel: "venue-head", title: "The exchange", text: "Venue type, name and how many promos it runs now.", points: ["Sign up ↗ — the exchange’s official site (for a DEX — “Open …”)", "How to join — a step-by-step guide for this exchange (not for all)"] },
-      { sel: "venue-noauto", title: "Data with a delay", text: "This exchange doesn’t let its promos be read automatically, so fewer may show here, or with a delay. The button on the right opens its official promo page — the full list is always there." },
-      { sel: "venue-payout", title: "How the exchange pays", text: "What to know before joining: is it real money, and when.", points: ["From the exchange’s official rules — verified facts, the source and the check date", "Withdrawable, Voucher / bonus, Points, not money — how its promos on the site pay now", "Typical payout — within N days after the promo ends", "Claim manually / Automatic — whether you must press “claim” yourself"] },
-      { sel: "venue-promos", title: "The exchange’s promos", text: "The same feed as on the home page, for this exchange only.", points: ["Search and sort — “Best value”, “Newest”, “Ending soon”…", "Filters — status, country, “No deposit”, “Entry under $100”, “New users”", "Types — competitions, bonuses, Earn and more, with counts", "★ on a card — save it to “Saved”"] },
-      { sel: "card-money", title: "What you can get", text: "“≈ $…” is our estimate of what an ordinary participant gets after costs. “Max per person” is the cap by the rules, “Pool” is shared by everyone. Tap a card for the rules and steps." },
-      { sel: "venue-others", title: "Other venues", text: "Links to the other exchanges and DEXs — to compare who pays more right now." },
+      { title: "Exchange page", text: "Everything about one exchange: its live promos and how it pays rewards." },
+      { sel: "venue-head", title: "The exchange", text: "The first button opens the exchange’s official site. “How to join” is a step-by-step guide for it (not for all)." },
+      { sel: "venue-noauto", title: "Data with a delay", text: "This exchange doesn’t let its promos be read automatically, so fewer may show here. The full list is on its official page, the button on the right." },
+      { sel: "venue-payout", title: "How the exchange pays", text: "Is it real money, and when.", points: ["Voucher, bonus, points — not real money: usually you can only use them on the exchange", "Typical payout — how many days after the promo ends the reward arrives", "Claim manually — you have to claim the reward yourself on the exchange’s site"] },
+      { sel: "card-money", title: "What you can get", text: "The card’s main number; a “You will really get ≈ $…” line, where there is one, is our estimate for an ordinary participant after costs. Tap a card for the terms and steps to join." },
     ],
     ru: [
-      { title: "Страница биржи", text: "Всё об одной бирже: её активные акции, как она выплачивает награды, и ссылки на официальный сайт. Сюда ведут точки радара на главной и список площадок внизу страницы." },
-      { sel: "venue-head", title: "Биржа", text: "Тип площадки, название и сколько у неё сейчас акций.", points: ["Зарегистрироваться ↗ — официальный сайт биржи (для DEX — «Открыть …»)", "Как участвовать — пошаговая инструкция для этой биржи (есть не для всех)"] },
-      { sel: "venue-noauto", title: "Данные с задержкой", text: "Эта биржа не даёт автоматически читать свои акции, поэтому здесь их может быть меньше или они появляются с задержкой. Кнопка справа ведёт на официальную страницу акций — там список всегда полный." },
-      { sel: "venue-payout", title: "Как платит биржа", text: "Что знать до участия: будут ли это живые деньги и когда.", points: ["Из официальных правил биржи — проверенные факты, источник и дата проверки", "Можно вывести, Ваучер / бонус, Баллы, не деньги — чем платят её акции на сайте сейчас", "Типичная выплата — до N дн. после конца акции", "Забирать вручную / Автоматически — нужно ли самому нажать «забрать»"] },
-      { sel: "venue-promos", title: "Акции биржи", text: "Та же лента, что на главной, только для этой биржи.", points: ["Поиск и сортировка — «Самые выгодные», «Новые», «Скоро завершатся»…", "Фильтры — статус, страна, «Без вложений», «Порог до $100», «Для новых»", "Типы — соревнования, бонусы, Earn и другие, с количеством", "★ на карточке — сохранить в «Сохранённые»"] },
-      { sel: "card-money", title: "Сколько можно получить", text: "«≈ $…» — наша оценка, сколько получит обычный участник после затрат. «Максимум на 1 человека» — потолок по правилам, «Фонд» — на всех участников. Нажмите на карточку — откроются условия и шаги участия." },
-      { sel: "venue-others", title: "Другие площадки", text: "Переход на страницы других бирж и DEX — чтобы сравнить, кто сейчас даёт больше." },
+      { title: "Страница биржи", text: "Всё об одной бирже: её активные акции и как она выплачивает награды." },
+      { sel: "venue-head", title: "Биржа", text: "Первая кнопка ведёт на официальный сайт биржи. «Как участвовать» — пошаговая инструкция для неё (есть не для всех)." },
+      { sel: "venue-noauto", title: "Данные с задержкой", text: "Эта биржа не даёт читать свои акции автоматически, поэтому здесь их может быть меньше. Полный список — на её официальной странице, кнопка справа." },
+      { sel: "venue-payout", title: "Как платит биржа", text: "Будут ли это живые деньги и когда.", points: ["Ваучер, бонус, баллы — не живые деньги: обычно их можно только использовать на бирже", "Типичная выплата — через сколько дней после конца акции приходит награда", "Забирать вручную — награду нужно забрать самому на сайте биржи"] },
+      { sel: "card-money", title: "Сколько можно получить", text: "Главная цифра карточки; строка «Реально получите ≈ $…», где она есть, — наша оценка для обычного участника после затрат. Нажмите карточку — откроются условия и шаги участия." },
     ],
   },
 };

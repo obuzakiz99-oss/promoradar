@@ -12,6 +12,9 @@ import type { TourStep } from "@/lib/tours/types";
  *  `pr:tour` unset          → "First time on PromoRadar?" (yes → this page's tour; no → never ask again);
  *  `pr:tour` = done         → a newcomer: on the first visit of each other page "Explain this page?" (`pr:tour:<id>`);
  *  `pr:tour` = no / qa      → never ask (qa = automated tests).
+ * audit 07.12 (wave 2): on the home page the prompt covered the bottom of the first screen on the first visit — there it
+ * shows only once the reader has scrolled past the hero (scrollY > 0.8 × screen height) and hides again above it.
+ * No timer fallback: "how to use the site" is a link under the promo list. `?tour=1` still starts at once.
  */
 type L = "uk" | "en" | "ru";
 const KEY = "pr:tour";
@@ -43,6 +46,8 @@ export function SiteTour({ lang, id, name, steps: all, noAsk }: { lang: L; id: s
   // «3 of 7» counts what the user will see
   const [steps, setSteps] = useState<TourStep[]>(all);
   const [ask, setAsk] = useState<"" | "new" | "page">("");
+  // audit 07.12 (wave 2): home only — the prompt waits until the hero is scrolled away (see the header comment)
+  const [past, setPast] = useState(id !== "home");
   const [i, setI] = useState(-1);                 // -1 = tour closed
   const [box, setBox] = useState<Box | null>(null);
   const [card, setCard] = useState<{ top: number; left: number } | null>(null);
@@ -68,21 +73,31 @@ export function SiteTour({ lang, id, name, steps: all, noAsk }: { lang: L; id: s
       const g = get(KEY);
       const mode = g === null ? "new" : g === "done" && get(`${KEY}:${id}`) === null ? "page" : "";
       // audit 23.11: on a promo page opened from a friend's link the prompt covered the key facts — it is never asked there
-      if (mode && !noAsk) t = setTimeout(() => setAsk(mode), 1500);
+      // (home: shown only while `past`, so it can be set at once — the scroll decides when it appears)
+      if (mode && !noAsk) t = setTimeout(() => setAsk(mode), id === "home" ? 0 : 1500);
     }
     const onStart = () => start();
     addEventListener(TOUR_EVENT, onStart);
     return () => { clearTimeout(t); removeEventListener(TOUR_EVENT, onStart); };
   }, [id, start]);
 
+  useEffect(() => {
+    if (id !== "home") return;
+    const f = () => setPast(scrollY > innerHeight * 0.8);
+    f();
+    addEventListener("scroll", f, { passive: true });
+    return () => removeEventListener("scroll", f);
+  }, [id]);
+  const asking = ask && past ? ask : "";
+
   // audit 23.11: the fixed "First time on PromoRadar?" card covered the footer links and the search row — while it is up the
   // page gets room at the bottom so everything under it can be scrolled into view
   useEffect(() => {
-    if (!ask) return;
+    if (!asking) return;
     const prev = document.body.style.paddingBottom;
     document.body.style.paddingBottom = "11rem";
     return () => { document.body.style.paddingBottom = prev; };
-  }, [ask]);
+  }, [asking]);
 
   const close = useCallback(() => {
     if (get(KEY) !== "no" && get(KEY) !== "qa") put(KEY, "done");
@@ -187,13 +202,13 @@ export function SiteTour({ lang, id, name, steps: all, noAsk }: { lang: L; id: s
     }
   };
 
-  if (ask) return (
+  if (asking) return (
     <div role="dialog" aria-labelledby="tour-ask" className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-md animate-fade-up rounded-2xl border border-lime/30 bg-surface/95 p-4 shadow-2xl backdrop-blur-xl md:bottom-5 sm:p-5">
-      <p id="tour-ask" className="font-bold text-ink">{ask === "new" ? U.ask : U.page(name)}</p>
-      <p className="mt-1 text-sm text-ink-2">{ask === "new" ? U.askSub : U.pageSub}</p>
+      <p id="tour-ask" className="font-bold text-ink">{asking === "new" ? U.ask : U.page(name)}</p>
+      <p className="mt-1 text-sm text-ink-2">{asking === "new" ? U.askSub : U.pageSub}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={start} className="btn btn-primary h-11 px-5 text-sm">{U.yes}</button>
-        {ask === "new"
+        {asking === "new"
           ? <button type="button" onClick={() => { put(KEY, "no"); put(`${KEY}:v`, "2"); setAsk(""); }} className="btn btn-ghost h-11 px-4 text-sm">{U.no}</button>
           : <>
               <button type="button" onClick={() => { put(`${KEY}:${id}`, "no"); setAsk(""); }} className="btn btn-ghost h-11 px-4 text-sm">{U.later}</button>

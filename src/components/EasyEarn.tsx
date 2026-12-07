@@ -23,7 +23,9 @@ const TX: Record<Locale, { h: string; sub: string; per: (x: string) => string; a
 const SUM = 1000;
 const rateOn = (o: EarnOffer) => (earnYear(o, SUM) / SUM) * 100;
 
-export function EasyEarn({ offers, lang }: { offers: EarnOffer[]; lang: Locale }) {
+/** The best flexible USDT rate per big exchange (no new-user-only or capped teaser rates), best first. */
+// audit 07.12 (wave 2): shared with the home block «Можна почати сьогодні» (EasyStart), which fills its 3 cards from here
+export function bestFlexUsdt(offers: EarnOffer[]): Array<EarnOffer & { rate: number; month: number }> {
   const best = new Map<string, EarnOffer>();
   for (const o of offers) {
     if (o.coin !== "USDT" || o.type !== "flexible" || !BIG.has(o.exchange) || !VENUES[o.exchange] || o.newUsers || !(o.apr > 0) || o.apr > 30) continue;
@@ -31,7 +33,11 @@ export function EasyEarn({ offers, lang }: { offers: EarnOffer[]; lang: Locale }
     const prev = best.get(o.exchange);
     if (!prev || rateOn(o) > rateOn(prev)) best.set(o.exchange, o);
   }
-  const top = [...best.values()].sort((a, b) => rateOn(b) - rateOn(a)).slice(0, 3);
+  return [...best.values()].sort((a, b) => rateOn(b) - rateOn(a)).map((o) => ({ ...o, rate: rateOn(o), month: Math.round(earnYear(o, SUM) / 12 * 10) / 10 }));
+}
+
+export function EasyEarn({ offers, lang }: { offers: EarnOffer[]; lang: Locale }) {
+  const top = bestFlexUsdt(offers).slice(0, 3);
   if (!top.length) return null;
   const T = TX[lang];
   return (

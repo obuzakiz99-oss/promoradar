@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Category, Promo, Venue, VenueKind } from "@/lib/types";
 import { geoAllowed, type Country } from "@/lib/geo";
-import type { Dict, Locale } from "@/lib/i18n";
+import { NAMES, type Dict, type Locale } from "@/lib/i18n";
 import { PromoCard, CAT_STYLE } from "./PromoCard";
 import { PROX } from "@/lib/i18n-pro";
 import { VenueLogo } from "./VenueLogo";
@@ -51,6 +51,16 @@ const MAX_Q = 600;
 // owner 18.11: 0% fee offers live only in their own tab (and "All"), not in Raffles / Other / the other categories
 const catOk = (p: Promo, cat: Category | "all" | "zerofee") => cat === "all" || (cat === "zerofee" ? !!p.meta?.zeroFee : !p.meta?.zeroFee && p.category === cat);
 const HID_TAB: Record<Locale, string> = { uk: "Приховані", en: "Hidden", ru: "Скрытые" };
+/**
+ * audit 07.12 (wave 2): one row of plain chips above the list — «Усі · Без вкладень · Бонуси новачкам · Відсотки (Earn) ·
+ * Роздачі токенів». Each one is an existing filter (quick=noDeposit, quick=forNew, cat=earn, cat=airdrop), so the URL and
+ * the reload restore stay as they were; picking one replaces the others of this row. Search, sort, the 8 categories and
+ * the rest fold under «Фільтри» (collapsed for everyone; it opens by itself when a link or reload brings such a filter).
+ */
+type Row = "all" | "noDeposit" | "forNew" | "earn" | "airdrop";
+const ROW: Row[] = ["all", "noDeposit", "forNew", "earn", "airdrop"];
+const ROW_CATS: Array<Category | "all" | "zerofee"> = ["all", "earn", "airdrop"];
+const ROW_LABEL: Record<Locale, string> = { uk: "Показати", en: "Show", ru: "Показать" };
 
 /** Search synonyms: what people type → words that appear in titles (original English and machine translations). */
 const SYN: Array<[RegExp, string[]]> = [
@@ -123,7 +133,8 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
   useEffect(() => { try { const c = localStorage.getItem("pr:country"); if (c === "any" || c === "ua" || c === "eu") setCountryS(c); } catch { /* blocked */ } }, []);
   const setCountry = (c: Country) => { setCountryS(c); try { localStorage.setItem("pr:country", c); } catch { /* blocked */ } };
   const [panel, setPanel] = useState(false);
-  const activeN = Number(kind !== "all") + Number(status !== "all") + Number(venues.size > 0) + quick.size;
+  // audit 07.12 (wave 2): search, sort and the categories now live in the panel too — the badge counts them while it is closed
+  const activeN = Number(kind !== "all") + Number(status !== "all") + Number(venues.size > 0) + quick.size + Number(!!q.trim()) + Number(sort !== "best") + Number(!ROW_CATS.includes(cat));
   const toggleQuick = (k: Quick) => setQuick((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; });
 
   useEffect(() => {
@@ -151,6 +162,8 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
     const v = many("venue"); if (v.length) setVenues(new Set(v));
     const qk = many("quick").filter((x): x is Quick => (QUICKS as readonly string[]).includes(x)); if (qk.length) setQuick(new Set(qk));
     const qq = src.get("q"); if (qq) setQ(qq.slice(0, MAX_Q));
+    // a link or a reload with a filter that sits in the folded panel opens it, so nothing applied is out of sight
+    if ((k && k !== "all" && showKinds) || (st && st !== "all") || (c && !ROW_CATS.includes(c)) || (so && so !== "best") || v.length || qk.some((x) => x === "low" || x === "cash") || qq) setPanel(true);
     setRestored(true);
   }, [showKinds]);
   useEffect(() => {
@@ -241,6 +254,23 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
     return c;
   }, [base]);
 
+  // the plain row: what each chip would show with the rest of the filters as they are
+  const rowCounts = useMemo(() => {
+    const pre = geoOk.filter((p) => (kind === "all" || (kind === "saved" ? saved.includes(p.id) : kind === "hidden" ? hiddenIds.includes(p.id) : p.venue.kind === kind)) && (status === "all" || statusOf(p, now) === status || (status === "live" && statusOf(p, now) === "ongoing"))
+      && (!quick.has("low") || (p.meta?.minEntry !== undefined && p.meta.minEntry.amount < 100) || !!p.meta?.noDeposit) && (!quick.has("cash") || isCash(p))
+      && (!venues.size || venues.has(p.venue.id)) && qOk(p));
+    return { all: pre.length, noDeposit: pre.filter((p) => !!p.meta?.noDeposit).length, forNew: pre.filter((p) => !!p.meta?.forNew).length, earn: pre.filter((p) => catOk(p, "earn")).length, airdrop: pre.filter((p) => catOk(p, "airdrop")).length } as Record<Row, number>;
+  }, [geoOk, kind, saved, hiddenIds, status, now, quick, venues, qOk]);
+  const rowOn = (r: Row) => (r === "all" ? cat === "all" && !quick.has("noDeposit") && !quick.has("forNew") : r === "noDeposit" || r === "forNew" ? quick.has(r) : cat === r);
+  // a pressed chip turns only itself off; another chip replaces the row's choice (Усі clears it)
+  const pickRow = (r: Row) => {
+    const isQuick = r === "noDeposit" || r === "forNew";
+    if (r !== "all" && rowOn(r)) { if (isQuick) toggleQuick(r); else setCat("all"); return; }
+    setQuick((s) => { const n = new Set(s); n.delete("noDeposit"); n.delete("forNew"); if (isQuick) n.add(r); return n; });
+    setCat(r === "earn" || r === "airdrop" ? r : "all");
+  };
+  const rowLabel = (r: Row) => (r === "all" ? t.filters.all : r === "noDeposit" ? G.quick.noDeposit : r === "forNew" ? NAMES[lang].bonuses : t.cat[r]);
+
   const list = useMemo(() => {
     const l = base.filter((p) => catOk(p, cat));
     const sponsored = l.filter((p) => p.sponsored);
@@ -274,9 +304,32 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
     <div>
       <HideToast lang={lang} />
       {/* toolbar */}
-      {/* phones: search + one row of sort / filters, sticky only from sm up (it used to take ~190px of a phone screen) */}
+      {/* audit 07.12 (wave 2): one row — the plain chips and «Фільтри»; sticky only from lg up */}
       <div className="relative z-30 -mx-4 mt-4 border-b border-line/60 bg-bg/85 px-4 py-3 backdrop-blur-xl lg:sticky lg:top-16 [@media(max-height:640px)]:relative sm:-mx-6 sm:px-6">
-        <div data-tour="tools" className="flex flex-wrap items-center gap-2 lg:flex-nowrap lg:gap-3">
+        <div data-tour="tools" className="flex items-center gap-2">
+          <div data-tour="quick" className="scroll-x -my-1 flex min-w-0 flex-1 gap-2 py-1 md:flex-wrap" role="group" aria-label={ROW_LABEL[lang]}>
+            {ROW.filter((r) => r === "all" || rowCounts[r] || rowOn(r)).map((r) => (
+              <button key={r} type="button" className="chip" data-on={rowOn(r)} onClick={() => pickRow(r)} aria-pressed={rowOn(r)}>
+                {rowLabel(r)} <span className="chip-count">{rowCounts[r] ?? 0}</span>
+              </button>
+            ))}
+            {dirty && (
+              <button type="button" className="chip border-dashed" onClick={() => { setKind("all"); setCat("all"); setVenues(new Set()); setQ(""); setSort("best"); setStatus("all"); setQuick(new Set()); }}>
+                ✕ {t.filters.reset}
+              </button>
+            )}
+          </div>
+          <button data-tour="filters" type="button" onClick={() => setPanel((x) => !x)} aria-expanded={panel} aria-controls="promo-filters"
+            className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border pl-4 pr-3 text-sm font-bold text-ink ${panel || activeN ? "border-lime/60 bg-lime/10" : "border-line bg-surface hover:border-line-2"}`}>
+            {FILT[lang]}{activeN ? <span className="rounded-md bg-lime/20 px-1.5 font-mono text-sm text-lime">{activeN}</span> : null}
+            <Icon name="chevronDown" className={`size-4 text-ink-3 transition-transform ${panel ? "rotate-180" : ""}`} />
+          </button>
+        </div>
+      </div>
+
+      {/* everything else folds under "Filters (N)" — search, sort, the categories, type, status, venues, country, quick picks */}
+      {panel && <div id="promo-filters" className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white/[0.02] p-3">
+        <div className="flex w-full flex-wrap items-center gap-2 lg:flex-nowrap lg:gap-3">
           <label data-tour="search" className="relative w-full lg:w-auto lg:max-w-sm lg:flex-1">
             <span className="sr-only">{t.filters.search}</span>
             <svg className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 3.4 9.83l3.64 3.63a.75.75 0 1 0 1.06-1.06l-3.63-3.64A5.5 5.5 0 0 0 9 3.5ZM5 9a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z" clipRule="evenodd" /></svg>
@@ -294,14 +347,8 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
               className="h-11 rounded-xl border border-line bg-surface pl-3 pr-2.5 text-sm font-bold text-ink"
               options={(["best", "newest", "ending", "biggest", "perUser", "minEntry"] as Sort[]).map((s) => ({ value: s, label: s === "best" ? G.best : s === "perUser" ? G.perUser : s === "minEntry" ? G.minEntry : t.filters[s] }))} />
           </div>
-          <button data-tour="filters" type="button" onClick={() => setPanel((x) => !x)} aria-expanded={panel} aria-controls="promo-filters"
-            className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border pl-4 pr-3 text-sm font-bold text-ink ${panel || activeN ? "border-lime/60 bg-lime/10" : "border-line bg-surface hover:border-line-2"}`}>
-            {FILT[lang]}{activeN ? <span className="rounded-md bg-lime/20 px-1.5 font-mono text-xs text-lime">{activeN}</span> : null}
-            <Icon name="chevronDown" className={`size-4 text-ink-3 transition-transform ${panel ? "rotate-180" : ""}`} />
-          </button>
         </div>
-
-        <div data-tour="cats" className="scroll-x -mx-1 mt-3 flex gap-2 px-1 md:flex-wrap" role="group" aria-label={({ uk: "Категорія", en: "Category", ru: "Категория" } as const)[lang]}>
+        <div data-tour="cats" className="scroll-x -mx-1 flex w-full gap-2 px-1 md:flex-wrap" role="group" aria-label={({ uk: "Категорія", en: "Category", ru: "Категория" } as const)[lang]}>
           <button className="chip" data-on={cat === "all"} onClick={() => setCat("all")} aria-pressed={cat === "all"}>
             {t.filters.all} <span className="chip-count">{counts.all ?? 0}</span>
           </button>
@@ -312,16 +359,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
               {t.cat[c]} <span className="chip-count">{counts[c] ?? 0}</span>
             </button>
           ))}
-          {dirty && (
-            <button className="chip ml-auto border-dashed" onClick={() => { setKind("all"); setCat("all"); setVenues(new Set()); setQ(""); setSort("best"); setStatus("all"); setQuick(new Set()); }}>
-              ✕ {t.filters.reset}
-            </button>
-          )}
         </div>
-      </div>
-
-      {/* everything else folds under "Filters (N)" — two rows stay visible (audit 08.11) */}
-      {panel && <div id="promo-filters" className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white/[0.02] p-3">
         {/* kind tabs */}
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center">
           <div className="scroll-x flex gap-1 rounded-2xl border border-line bg-white/[0.02] p-1 sm:w-fit" role="group" aria-label={lang === "en" ? "Type" : "Тип"}>

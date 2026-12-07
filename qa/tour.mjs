@@ -1,10 +1,13 @@
 // Site tour test (components/SiteTour.tsx, src/lib/tours/*). Since 22.11 every section page has its own tour.
-//  Home: first-visit prompt, «yes» → tour, «no» → never again, `?tour=1` replay, Esc, keyboard (→ ← Tab), axe.
+//  Home: no prompt on the first screen (audit 07.12, wave 2: it waits until the hero is scrolled away), then the first-visit
+//  prompt, «yes» → tour, «no» → never again, `?tour=1` replay (at once, no scrolling), Esc, keyboard (→ ← Tab), axe.
+//  Every tour: ≤ 5 steps, ≤ 3 points per step (the promo page's four-line «Коротко» is the one exception).
 //  Every page × width × language: the «How to use this page» button starts the tour; at every step the card is on
 //  screen (above the phone tab bar), its text fits without an inner scroll, it does not cover the highlight (unless
 //  there is no room), the highlight is on screen, focus is in the card, no sideways scroll; no page errors.
 //  A newcomer (pr:tour=done) gets «Explain this page?» on another page; «Not now» stops it there.
 // Usage: node tour.mjs [--base=URL] [--out=out/tour] [--only=launchpools,earn] [--fast]   (--fast: uk only, phone + desktop)
+//        BASE=http://localhost:3311 node tour.mjs   (the env var works too; --base wins)
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import path from "node:path";
@@ -12,8 +15,8 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, ...v] = a.replace(/^--/, "").split("="); return [k, v.length ? v.join("=") : true]; }));
-const BASE = (args.base || "https://promoradar.xyz").replace(/\/$/, "");
-const ORIGIN = new URL(BASE).origin, BP = new URL(BASE).pathname.replace(/\/$/, "");
+const BASE = (args.base || process.env.BASE || "https://promoradar.xyz").replace(/\/$/, "");
+const BP = new URL(BASE).pathname.replace(/\/$/, "");
 const OUT = path.resolve(HERE, args.out || "out/tour");
 fs.mkdirSync(OUT, { recursive: true });
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -26,6 +29,8 @@ const W = {
 const RUNS = args.fast ? [["phone", "uk"], ["desktop", "uk"]] : [["phone", "uk"], ["phone", "en"], ["phone", "ru"], ["tablet", "uk"], ["desktop", "uk"], ["desktop", "ru"]];
 const BTN = { uk: "Як користуватися сторінкою", en: "How to use this page", ru: "Как пользоваться страницей" };
 const DONE = /Зрозуміло|Got it|Понятно/;
+// audit 07.12 (wave 2): shorter tours — at most 5 steps, at most 3 points a step; the promo page's summary keeps its 4 lines
+const MAX_STEPS = 5, MAX_POINTS = 3, SUMMARY = /^(Коротко|In short)$/;
 const res = []; let fail = 0;
 const ok = (w, name, pass, info = "") => { res.push(`${pass ? "PASS" : "FAIL"} [${w}] ${name}${info ? ` — ${info}` : ""}`); if (!pass) fail++; };
 const note = (w, name, info = "") => res.push(`INFO [${w}] ${name}${info ? ` — ${info}` : ""}`);
@@ -34,7 +39,7 @@ const slugId = (id) => id.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|
 function hash(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); }
 
 // pages: the static sections + one live sample of each dynamic page
-const sm = [...(await (await fetch(`${BASE}/sitemap.xml?ts=${Date.now()}`)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, "").replace(BP, ""));
+const sm = [...(await (await fetch(`${BASE}/sitemap.xml?ts=${Date.now()}`)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, "").replace(BP, ""));   // any origin: the sitemap names the live domain even on a dev server
 const promos = (await (await fetch(`${BASE}/api/promos.json?ts=${Date.now()}`)).json()).promos;
 const pools = await (await fetch(`${BASE}/api/pools.json?ts=${Date.now()}`)).json().catch(() => ({ projects: [] }));
 const now = Date.now();
@@ -73,6 +78,7 @@ async function walk(p, w, tag, shots) {
         ring: b ? [b.top, b.left, b.width, b.height].map(Math.round) : null,
         cut: body ? body.scrollHeight - body.clientHeight : 0,
         focusIn: d.contains(document.activeElement), scrollW: document.documentElement.scrollWidth,
+        points: d.querySelectorAll("#tour-x li").length,
         top: scrollY < 2, end: scrollY + innerHeight >= document.documentElement.scrollHeight - 2,
       };
     });
@@ -94,6 +100,7 @@ async function walk(p, w, tag, shots) {
       ok(w, `${s}: card does not cover the highlight`, !overlap || roomless, overlap ? `card ${m.card} ring ${m.ring}` : "");
     }
     ok(w, `${s}: focus inside the card`, m.focusIn);
+    ok(w, `${s}: at most ${MAX_POINTS} points`, m.points <= MAX_POINTS || (SUMMARY.test(m.title) && m.points <= 4), `${m.points}`);
     ok(w, `${s}: no sideways scroll`, m.scrollW <= m.vw, String(m.scrollW));
     if (shots) await p.screenshot({ path: path.join(OUT, `${shots}-${String(k + 1).padStart(2, "0")}.png`) });
     const btn = card(p).locator("button.btn-primary");
@@ -103,6 +110,7 @@ async function walk(p, w, tag, shots) {
   }
   await sleep(300);
   ok(w, `${tag}: tour finished`, await card(p).count() === 0, seen.join(" → "));
+  ok(w, `${tag}: at most ${MAX_STEPS} steps`, total <= MAX_STEPS, `${total}`);
   note(w, `${tag}: steps shown ${seen.length} of ${total}`, seen.length < total ? "skipped: element absent here" : "");
   return seen;
 }
@@ -113,8 +121,18 @@ for (const [w, lang] of RUNS.filter(([, l]) => l === "uk")) {
   const errs = []; p.on("pageerror", (e) => errs.push(String(e).slice(0, 200)));
   await p.goto(`${BASE}/${lang}/`, { waitUntil: "load", timeout: 60_000 });
   const ask = p.getByRole("dialog").filter({ hasText: /PromoRadar\?/ });
+  // audit 07.12 (wave 2): the prompt covered the bottom of the first screen — on the home page it waits for a scroll past the hero
+  const early = await ask.waitFor({ timeout: 4000 }).then(() => true, () => false);
+  ok(w, `home ${lang}: no prompt on the first screen`, !early);
+  if (w === "phone") await p.screenshot({ path: path.join(OUT, `home-first-screen-${w}.png`) });
+  await p.evaluate(() => scrollTo({ top: innerHeight * 1.1, behavior: "instant" }));
   const shown = await ask.waitFor({ timeout: 6000 }).then(() => true, () => false);
-  ok(w, `home ${lang}: first-visit prompt appears`, shown);
+  ok(w, `home ${lang}: first-visit prompt appears after scrolling past the hero`, shown);
+  if (shown) {
+    await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await sleep(400);
+    ok(w, `home ${lang}: prompt hides when back on the hero`, await ask.count() === 0);
+    await p.evaluate(() => scrollTo({ top: innerHeight * 1.1, behavior: "instant" })); await ask.waitFor({ timeout: 4000 }).catch(() => {});
+  }
   if (shown) {
     await ask.locator("button").first().click();
     await card(p).waitFor({ timeout: 4000 });
@@ -132,7 +150,7 @@ for (const [w, lang] of RUNS.filter(([, l]) => l === "uk")) {
     ok(w, "home: → / ← move between steps", t2 !== t0 && t1 === t0, `${t0} → ${t2} → ${t1}`);
     await walk(p, w, `home ${lang}`, `home-${w}`);
     ok(w, "home: remembered as done", (await p.evaluate(() => [localStorage.getItem("pr:tour"), localStorage.getItem("pr:tour:home")].join())) === "done,done");
-    await p.reload({ waitUntil: "load" }); await sleep(2500);
+    await p.reload({ waitUntil: "load" }); await p.evaluate(() => scrollTo({ top: innerHeight * 1.1, behavior: "instant" })); await sleep(2500);
     ok(w, "home: no prompt on the next visit", await p.getByRole("dialog").count() === 0);
     // a newcomer on another page: «Explain this page?»; «Not now» → not asked there again
     await p.goto(`${BASE}/${lang}/launchpools/`, { waitUntil: "load" });
@@ -158,7 +176,7 @@ for (const [w, lang] of RUNS.filter(([, l]) => l === "uk")) {
   ok("phone", "first visit on a section page asks too", shown);
   if (shown) {
     await ask.getByRole("button", { name: /Ні, я розберусь/ }).click();
-    await p.goto(`${BASE}/uk/`, { waitUntil: "load" }); await sleep(2500);
+    await p.goto(`${BASE}/uk/`, { waitUntil: "load" }); await p.evaluate(() => scrollTo({ top: innerHeight * 1.1, behavior: "instant" })); await sleep(2500);
     ok("phone", "«Ні» — no prompt on any page afterwards", await p.getByRole("dialog").count() === 0);
   }
   await c.close();
