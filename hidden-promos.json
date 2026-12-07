@@ -1,5 +1,5 @@
 {
- "at": 1796666518151,
+ "at": 1796667367895,
  "items": [
   {
    "id": "hibt:18643806205199",
@@ -1264,8 +1264,8 @@
    "title": "Convert Lucky Draw: Unlock Multiple Rewards with $1, Win Up to 0.01 BTC",
    "url": "https://www.gate.com/announcements/article/103188",
    "why": "raffle",
-   "perUserUsd": 474.01,
-   "netUsd": 2.37
+   "perUserUsd": 478.45,
+   "netUsd": 2.39
   },
   {
    "id": "bitget:12560603902389",
@@ -1282,8 +1282,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 872.0689647411,
-   "netUsd": -0.06
+   "perUserUsd": 855.4679795342,
+   "netUsd": -0.07
   },
   {
    "id": "tg:coinstore_global/10450",
@@ -1298,8 +1298,8 @@
    "title": "CFD Gold Cashback: First-Trade Mystery Boxes and Up to 1 XAUT",
    "url": "https://www.gate.com/announcements/article/103183",
    "why": "raffle",
-   "perUserUsd": 3727.13,
-   "netUsd": 18.64
+   "perUserUsd": 3730.6,
+   "netUsd": 18.65
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1358,7 +1358,7 @@
    "title": "Trenches Solana Lucky Mystery Box: Guaranteed Win, Share 30,000 USDT",
    "url": "https://www.gate.com/announcements/article/103175",
    "why": "raffle",
-   "perUserUsd": 102.10289999999999,
+   "perUserUsd": 102.42549999999999,
    "netUsd": 4.8
   },
   {
@@ -1432,9 +1432,18 @@
    "venue": "KuCoin",
    "title": "Five friends — Bigger rewards!",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
-   "why": "small",
+   "why": "raffle",
    "perUserUsd": 100,
-   "netUsd": 4.17
+   "netUsd": 16.67
+  },
+  {
+   "id": "tg:MEXCofficialNews/38954",
+   "venue": "MEXC",
+   "title": "Got a MEXC Daily Scratch Card result? — You could win an extra 40 USDT!",
+   "url": "https://mexc.com/futures-activity/golden-age/2130?utm_source=community&utm_medium=tg&utm_campaign=goldbtcrush",
+   "why": "raffle",
+   "perUserUsd": 40,
+   "netUsd": 0.17
   },
   {
    "id": "tg:Kucoin_News/37437",
@@ -1452,12 +1461,13 @@
    "netUsd": 0.93
   },
   {
-   "id": "mexc:17827791540135",
+   "id": "tg:MEXCofficialNews/38950",
    "venue": "MEXC",
-   "title": "Quantum Fever: Compete for $200,000 in Limited-Time Rewards",
-   "url": "https://www.mexc.com/announcements/article/quantum-fever-17827791540135",
+   "title": "Share 200,000 USDT — MEXC Quantum Fever Is Live!",
+   "url": "https://www.mexc.com/events/star/Quantum-Fever?utm_source=community&utm_medium=tg&utm_campaign=fever_quantumevent",
    "why": "small",
-   "netUsd": 6.67
+   "perUserUsd": 1000,
+   "netUsd": 5
   },
   {
    "id": "binance:4ec36818b36c4498948ff12d5bdb6932",
@@ -1465,8 +1475,8 @@
    "title": "Binance Alpha Trading Competition: Trade Stable (STABLE) and Share $200K Worth of Rewards (2026-12-04)",
    "url": "https://www.binance.com/en/support/announcement/detail/4ec36818b36c4498948ff12d5bdb6932",
    "why": "small",
-   "perUserUsd": 41.51,
-   "netUsd": 1.33
+   "perUserUsd": 41.71,
+   "netUsd": 0.56
   },
   {
    "id": "bitget:12560603902296",
@@ -1477,20 +1487,13 @@
    "netUsd": 0.83
   },
   {
-   "id": "tg:Bitrue_official/11346",
-   "venue": "Bitrue",
-   "title": "Win $30,000! — Flash Champion Challenge Is LIVE!",
-   "url": "https://www.bitrue.com/Futures-Fortune-airdrop/Flash-Champion?cn=555504",
-   "why": "small",
-   "netUsd": 3.75
-  },
-  {
    "id": "hibt:18644353471119",
    "venue": "Hibt",
    "title": "Hibt Spot Trading Incentive Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18644353471119-Hibt-Spot-Trading-Incentive-Campaign",
    "why": "small",
-   "perUserUsd": 5
+   "perUserUsd": 1000,
+   "netUsd": 3.15
   },
   {
    "id": "tg:Phemex_Announcements/8104",
@@ -1519,8 +1522,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1493.9784304185,
-   "netUsd": 0.25
+   "perUserUsd": 1488.5859798485,
+   "netUsd": 0.24
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1618,17 +1621,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8116.2,
-   "netUsd": 0.55
-  },
-  {
-   "id": "tg:HotsCoinAnnouncements/2842",
-   "venue": "Hibt",
-   "title": "Earn 3 USDT Profit Boost Voucher + 200 CLAUDIA",
-   "url": "https://support.hibt.com/hc/en-us/articles/18613929902351",
-   "why": "small",
-   "perUserUsd": 3,
-   "netUsd": 0.9
+   "perUserUsd": 8181,
+   "netUsd": 0.56
   },
   {
    "id": "kucoin:363539",
@@ -1794,6 +1788,14 @@
    "netUsd": 9
   },
   {
+   "id": "tg:LBanknews/21018",
+   "venue": "LBank",
+   "title": "Join LBank’s Copy Trading Year-End Carnival to unlock rewards and compete for up to 6,000 USDT in cash prizes",
+   "url": "https://www.lbank.com/event-new/10004067-CopyTradingYear-EndCarnival?qcode=9isf2&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=CopyTrading-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "small",
+   "netUsd": 0.6
+  },
+  {
    "id": "xt:64946072345625",
    "venue": "XT.com",
    "title": "XT Loan Carnival — Unlock Exclusive Interest Discounts!",
@@ -1856,14 +1858,6 @@
    "url": "https://t.me/coinstore_global/10425",
    "why": "small",
    "netUsd": -0.98
-  },
-  {
-   "id": "tg:Toobit_announcements/6263",
-   "venue": "Toobit",
-   "title": "Got a Prediction? — Turn Your Perspective into Rewards!",
-   "url": "https://www.toobit.com/activities/c/Predictionmarket6",
-   "why": "small",
-   "netUsd": 9.38
   },
   {
    "id": "tg:LBanknews/21003",
@@ -1944,7 +1938,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4740.06,
+   "perUserUsd": 4784.46,
    "netUsd": 100
   },
   {
@@ -2486,8 +2480,9 @@
    "venue": "MEXC",
    "title": "Daily scratch cards, weekly spins and a 150,000 USDT grand prize await",
    "url": "https://mexc.com/futures-activity/golden-age/2130?utm_source=community&utm_medium=tg&utm_campaign=goldbtcrush",
-   "why": "duplicate",
-   "of": "tg:MEXCofficialNews/38954 (url)"
+   "why": "raffle",
+   "perUserUsd": 150000,
+   "netUsd": 7500
   },
   {
    "id": "tg:ourbitofficial/4290",
