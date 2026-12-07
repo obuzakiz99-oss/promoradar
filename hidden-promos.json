@@ -1,5 +1,5 @@
 {
- "at": 1796669655318,
+ "at": 1796670186608,
  "items": [
   {
    "id": "hibt:18643806205199",
@@ -1199,6 +1199,14 @@
    "why": "region"
   },
   {
+   "id": "tg:Bitget_Announcements/18644",
+   "venue": "Bitget",
+   "title": "Campaign Period: December 4 - 12",
+   "url": "https://www.bitget.com/campaigns/0a2717c1f8294aa09eecb05731e14e7a",
+   "why": "small",
+   "netUsd": 0.02
+  },
+  {
    "id": "tg:Bybit_Announcements/10261",
    "venue": "Bybit",
    "title": "Trade in the Legends Trading Challenge and compete for a share of up to 100,000 USDT in leaderboard rewards",
@@ -1279,8 +1287,8 @@
    "title": "Convert Lucky Draw: Unlock Multiple Rewards with $1, Win Up to 0.01 BTC",
    "url": "https://www.gate.com/announcements/article/103188",
    "why": "raffle",
-   "perUserUsd": 476.67,
-   "netUsd": 2.38
+   "perUserUsd": 475.17,
+   "netUsd": 2.37
   },
   {
    "id": "bitget:12560603902389",
@@ -1297,8 +1305,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 905.7635459919001,
-   "netUsd": -0.05
+   "perUserUsd": 870.935959816,
+   "netUsd": -0.06
   },
   {
    "id": "tg:coinstore_global/10450",
@@ -1313,8 +1321,8 @@
    "title": "CFD Gold Cashback: First-Trade Mystery Boxes and Up to 1 XAUT",
    "url": "https://www.gate.com/announcements/article/103183",
    "why": "raffle",
-   "perUserUsd": 3734.66,
-   "netUsd": 18.67
+   "perUserUsd": 3735.96,
+   "netUsd": 18.68
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1373,7 +1381,7 @@
    "title": "Trenches Solana Lucky Mystery Box: Guaranteed Win, Share 30,000 USDT",
    "url": "https://www.gate.com/announcements/article/103175",
    "why": "raffle",
-   "perUserUsd": 101.9416,
+   "perUserUsd": 102.10289999999999,
    "netUsd": 4.8
   },
   {
@@ -1512,8 +1520,8 @@
    "title": "Binance Alpha Trading Competition: Trade Stable (STABLE) and Share $200K Worth of Rewards (2026-12-04)",
    "url": "https://www.binance.com/en/support/announcement/detail/4ec36818b36c4498948ff12d5bdb6932",
    "why": "small",
-   "perUserUsd": 41.67,
-   "netUsd": 0.56
+   "perUserUsd": 41.45,
+   "netUsd": 0.55
   },
   {
    "id": "bitget:12560603902296",
@@ -1559,7 +1567,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1440.323547247,
+   "perUserUsd": 1444.0982626460002,
    "netUsd": 0.22
   },
   {
@@ -1658,7 +1666,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8132.400000000001,
+   "perUserUsd": 8112.599999999999,
    "netUsd": 0.55
   },
   {
@@ -1975,7 +1983,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4766.650000000001,
+   "perUserUsd": 4751.72,
    "netUsd": 100
   },
   {
