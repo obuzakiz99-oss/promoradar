@@ -2054,6 +2054,7 @@ S.edge = async () => {
     check(p, "edge: no hidden promo shows in the feed", l.length === geoUa.length - 100 && !l.some((x) => hid100.includes(x.p?.id)), `${l.length}`);
     await p.evaluate((ids) => localStorage.setItem("pr:hidden", JSON.stringify(ids)), FEED.promos.map((x) => x.id));
     await go(p, "/uk/"); await p.waitForTimeout(2500);
+    await openFilters(p);   // audit 07.12 (wave 2): the category chips live in the «Фільтри» panel
     const mainT = await p.locator("main").innerText();
     ci = await chipInfo(p);
     check(p, "edge: every promo hidden → 0 cards, «Ви приховали: N» with «показати», no pins", (await p.locator("article.card").count()) === 0 && /Ви приховали: \d+/.test(mainT) && num(ci[0].t) === 0, `${await p.locator("article.card").count()} cards, chip ${ci[0].t}`);
@@ -2171,11 +2172,14 @@ S.keyboard = async () => {
     await p.keyboard.press("Home"); await p.keyboard.press(" "); await p.waitForTimeout(200);
     check(p, "kbd: Space opens the menu and Space picks (Home → «Найвигідніші»)", spaceOpen && txt(await p.locator(SORT).innerText()) === "Найвигідніші");
     // Filters panel
-    n = await tabUntil(p, (x) => /^Фільтри/.test(x.text) && x.expanded !== null, 10);
-    check(p, "kbd: Tab from sort → Filters button", n > 0, `${n}`);
+    // audit 07.12 (wave 2): «Фільтри» sits in the chip row ABOVE the panel (search and sort are inside it) — focus it, close and
+    // reopen by keyboard, then Tab on into the panel
+    await filtersBtn(p).focus();
     await p.keyboard.press("Enter"); await p.waitForTimeout(150);
-    check(p, "kbd: Enter opens the Filters panel", (await filtersBtn(p).getAttribute("aria-expanded")) === "true");
-    n = await tabUntil(p, (x) => x.tag === "BUTTON" && /^Біржі/.test(x.text), 25);
+    const kClosed = (await filtersBtn(p).getAttribute("aria-expanded")) === "false";
+    await p.keyboard.press("Enter"); await p.waitForTimeout(150);
+    check(p, "kbd: Enter on «Фільтри» closes and reopens the panel", kClosed && (await filtersBtn(p).getAttribute("aria-expanded")) === "true");
+    n = await tabUntil(p, (x) => x.tag === "BUTTON" && /^Біржі/.test(x.text), 45);
     check(p, "kbd: Tab reaches the «Біржі» type tab inside the panel", n > 0, `${n}`);
     await p.keyboard.press("Enter"); await p.waitForTimeout(150);
     check(p, "kbd: Enter on «Біржі» → pressed", (await p.locator('[role=group][aria-label="Тип"] button[aria-pressed=true]').innerText()).startsWith("Біржі"));
