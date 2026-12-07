@@ -78,7 +78,7 @@ function localize(c: Collected, lang: "uk" | "ru"): Collected {
       ...p, ...(t ? { title: tidy(t), titleOrig: p.title } : {}),
       // audit 02.12 (texts): a pool name keeps its English note on uk/ru ("WBTC-strkbtc · 0.01% fee | CL range 0.13%") —
       // the DEX board's note translation + decimal comma now applies to the title too
-      ...(p.id.startsWith("llama:") ? { title: poolMetaText(p.title, lang) } : {}),
+      ...(p.id.startsWith("llama:") ? { title: poolMetaText(p.title, lang), titleOrig: p.titleOrig ?? p.title } : {}),   // audit 07.12 (qa): keep the English name for the slug — uk/ru links went to «…-usds/» while the page is «…-usds-rewards/» (404)
       meta: m && {
         ...m,
         actions: m.actions && tr(m.actions),

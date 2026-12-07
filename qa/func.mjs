@@ -8,7 +8,7 @@ import fs from "node:fs";
 import pth from "node:path";
 import { fileURLToPath } from "node:url";
 
-const BASE = "https://promoradar.xyz";
+const BASE = (process.env.BASE || "https://promoradar.xyz").replace(/\/$/, "");   // BASE=http://localhost:3311 checks a dev server
 const ORIGIN = new URL(BASE).origin;
 const BP = new URL(BASE).pathname.replace(/\/$/, ""); // "" on promoradar.xyz ("/promoradar" on github.io)
 const ROUNDS = pth.resolve(pth.dirname(fileURLToPath(import.meta.url)), "out");
@@ -54,18 +54,40 @@ const OK_FOR = { ua: /^(CEE|CIS.*|Europe|Ukraine|region)$/i, eu: /^(CEE|CIS & CE
 const geoAllowed = (p, c) => { const g = p.meta?.geo; if (!g || c === "any") return true; if (c === "ua" && g.noUA) return false; if (c === "eu" && g.noEU) return false; return !g.only || OK_FOR[c].test(g.only); };
 const statusOf = (p, now) => (p.startsAt && p.startsAt > now ? "upcoming" : p.endsAt && p.endsAt - now < 3 * 86400_000 ? "ending" : p.evergreen ? "ongoing" : "live");
 const rankOf = (v) => (!v || v.net === undefined ? 5 : v.net * (v.conf === "high" ? 1 : v.conf === "mid" ? 0.6 : 0.3));
-const valueOf = (p) => p.reward?.usd ?? (p.meta?.apr !== undefined ? p.meta.apr * 100 : -1);
+// audit 04.12 (PromoExplorer): an APR-only promo sorts after every dollar pool (APR ÷ 1000), not as "$8 870"
+const valueOf = (p) => p.reward?.usd ?? (p.meta?.apr !== undefined ? p.meta.apr / 1000 : -1);
+// audit 07.12 (level.ts): the money needed to take part; > $1 000 = "big entry" (sorted after the reachable ones, never pinned)
+const STABLE_UNIT = /^(USD|USDT|USDC|FDUSD|USD1|DAI|PYUSD|USDE|USDG|RLUSD)$/i;
+const needOf = (p) => { const m = p.meta ?? {}; if (m.minEntry && STABLE_UNIT.test(m.minEntry.unit) && m.minEntry.amount > 0) return m.minEntry.amount; const v = m.value?.need; return v !== undefined && v > 0 ? v : undefined; };
+const bigEntry = (p) => (needOf(p) ?? 0) > 1000;
+/** rank.ts friendlyRank — the default «Найвигідніші» order (audit 23.11 + big entries last, audit 07.12) */
+function friendlyRank(p) {
+  const m = p.meta ?? {};
+  if ((needOf(p) ?? 0) > 1000) return -1e9 + friendlyRank({ ...p, meta: { ...m, minEntry: undefined, value: m.value ? { ...m.value, need: undefined } : undefined } });
+  let k = 1;
+  if (m.futures) k *= 0.5;
+  if (p.category === "referral") k *= 0.5;
+  if (p.category === "competition") k *= 0.6;
+  if ((m.minEntry?.amount ?? 0) > 500) k *= 0.6;
+  if (m.noDeposit) k *= 1.3;
+  if (m.forNew) k *= 1.2;
+  if (m.payout?.form === "cash") k *= 1.1; else if (m.payout?.form === "voucher" || m.payout?.form === "points") k *= 0.8;
+  return rankOf(m.value) * k;
+}
 const entryOf = (p) => (p.meta?.noDeposit ? 0 : p.meta?.minEntry?.amount ?? Infinity);
 function todayPins(promos, now) {
-  const ok = promos.filter((p) => p.category !== "farming" && !p.meta?.thin && !p.meta?.geo?.only && !p.meta?.geo?.noUA && !(p.startsAt && p.startsAt > now) && !(p.endsAt && p.endsAt < now));
+  // r4 (audit 07.12): a pin must be reachable — no promo that needs more than $1 000 (TodayTop.tsx)
+  const ok = promos.filter((p) => p.category !== "farming" && !p.meta?.thin && !p.meta?.geo?.only && !p.meta?.geo?.noUA && !(p.startsAt && p.startsAt > now) && !(p.endsAt && p.endsAt < now) && !bigEntry(p));
   const val = (p) => p.meta?.perUser?.usd ?? 0; const used = new Set();
   const pick = (xs) => { const p = xs.find((x) => !used.has(x.id)); if (p) used.add(p.id); return p; };
   // r2: since dec2d6b a per-person figure counts only when it is not a ranking prize and is below the pool (TodayTop.tsx)
   // r3: since 7a97a90 a "win $X" figure is a prize, not a per-person amount (any language), and the no-deposit pin skips
   // headlines that ask to trade / deposit / stake / buy / swap (TodayTop.tsx)
-  const WIN = /(?<![\p{L}\p{N}_])(win|won|вигра|выигра)/iu;
+  const WIN = /\bwin|\bwon|вигр|выигр/i;
   const real = (p) => p.category !== "competition" && !WIN.test(p.meta?.perUser?.text ?? "") && (p.reward?.usd === undefined || val(p) < p.reward.usd);
-  const best = pick([...ok].filter((p) => val(p) >= 10 && real(p)).sort((a, b) => val(b) - val(a)));
+  // r4: since audit 2 (25.11) «Найбільше на 1 людину» is ranked by the realistic estimate (sure / likely, not APR), from $15
+  const est = (p) => (p.meta?.value && p.meta.value.conf !== "low" && p.meta.value.mech !== "apr" ? p.meta.value.net ?? 0 : 0);
+  const best = pick([...ok].filter((p) => est(p) >= 15 && real(p)).sort((a, b) => est(b) - est(a)));
   const free = pick([...ok].filter((p) => p.meta?.noDeposit && !/\b(trade|trading|deposit|stake|buy|swap)\b/i.test(p.titleOrig ?? p.title)).sort((a, b) => val(b) - val(a) || (b.reward?.usd ?? 0) - (a.reward?.usd ?? 0) || b.publishedAt - a.publishedAt));
   const ending = pick([...ok].filter((p) => p.endsAt && p.endsAt - now < 72 * 3600_000).sort((a, b) => (val(b) || (b.reward?.usd ?? 0) / 1000) - (val(a) || (a.reward?.usd ?? 0) / 1000)));
   return [best, free, ending].filter(Boolean).map((p) => p.id);
@@ -345,9 +367,10 @@ S.home = async () => {
     check(p, "«Ще» adds 24 cards", cs.length === 33, `${cs.length}`);
     // pinned top-3
     const pins = todayPins(FEED.promos, FEED.fetchedAt);
-    const firstIds = cs.slice(0, 3).map((x) => promoOf(x.href)?.id);
-    check(p, "pinned badges on exactly the first 3 cards", cs.slice(0, 3).every((x) => x.pin) && cs.slice(3).every((x) => !x.pin), JSON.stringify(cs.slice(0, 4).map((x) => x.pin)));
-    check(p, "pinned cards = today's picks (best / no-deposit / ending)", JSON.stringify(firstIds) === JSON.stringify(pins), `${JSON.stringify(firstIds)} vs ${JSON.stringify(pins)}`);
+    const firstIds = cs.slice(0, Math.max(3, pins.length)).map((x) => promoOf(x.href)?.id);
+    // r4: a day without a no-deposit (or ending) pick has 2 pins, not 3
+    check(p, `pinned badges on exactly the first ${pins.length} cards (today's picks)`, pins.length > 0 && cs.slice(0, pins.length).every((x) => x.pin) && cs.slice(pins.length).every((x) => !x.pin), JSON.stringify(cs.slice(0, 4).map((x) => x.pin)));
+    check(p, "pinned cards = today's picks (best / no-deposit / ending)", JSON.stringify(firstIds.slice(0, pins.length)) === JSON.stringify(pins), `${JSON.stringify(firstIds)} vs ${JSON.stringify(pins)}`);
     const pin0 = FEED.promos.find((x) => x.id === pins[0]);
     if (pin0) check(p, "pin #1 «Найбільше на 1 людину» is not a ranking prize and its per-person figure is below the pool (r1 F4)", pin0.category !== "competition" && (pin0.reward?.usd === undefined || (pin0.meta?.perUser?.usd ?? 0) < pin0.reward.usd), `${pin0.id} ${pin0.category} perUser ${pin0.meta?.perUser?.usd} pool ${pin0.reward?.usd}`);
     if (pin0) info(p, "top pin «Найвигідніше»", `${pin0.id}: ${pin0.title.slice(0, 70)} | perUser $${pin0.meta?.perUser?.usd} | value net $${pin0.meta?.value?.net} conf ${pin0.meta?.value?.conf} | badge "${cs[0].pin}" | value line "${cs[0].val}"`);
@@ -368,10 +391,17 @@ S.home = async () => {
     for (const x of all) {
       const v = x.p?.meta?.value; const farm = x.p?.category === "farming" && x.p?.meta?.apr !== undefined;
       if (!x.p || farm) continue;
-      if (!v || v.net === undefined || v.gross === undefined) { if (x.val) badVal.push(`${x.p.id}: unexpected "${x.val}"`); continue; }
+      // since 26.11 / 03.12 guesses ("chance", "max") and unsure Telegram posts are kept for sorting but not printed (ValueLine)
+      if (!v || v.net === undefined || v.gross === undefined || v.basis === "chance" || v.basis === "max" || v.unsure) { if (x.val) badVal.push(`${x.p.id}: unexpected "${x.val}"`); continue; }
       if (v.net <= 0) { if (!x.val || !/(з'їдають|Не вигідніше)/.test(x.val)) badVal.push(`${x.p.id}: net ${v.net} shows "${x.val}"`); continue; }
+      // audit 07.12: interest reads as on the promo page — "≈ +$1,34 за 7 дн. на 200 USDT" (rate × amount × days it applies to)
+      if (v.mech === "apr" && v.apr !== undefined && v.base !== undefined && v.days !== undefined && v.apr <= 100) {
+        const d = Math.max(1, Math.round(v.days));
+        if (!x.val || !/≈ \+/.test(x.val) || !x.val.includes(`за ${d} дн.`)) badVal.push(`${x.p.id}: apr ${v.apr}% on ${v.base} for ${d} d → "${x.val}"`);
+        continue;
+      }
       const f = fmt(v.net);
-      if (!x.val || (f && !x.val.includes(f))) badVal.push(`${x.p.id}: net ${v.net} → "${x.val}"`);
+      if (!x.val || (f && !x.val.replace(/(\d),(\d)/g, "$1.$2").includes(f))) badVal.push(`${x.p.id}: net ${v.net} → "${x.val}"`);   // uk/ru decimal comma: "$6,9"
       const pu = x.p.meta?.perUser?.usd; if (pu && v.net > pu * 1.001) badVal.push(`${x.p.id}: ≈$${v.net} > max per person $${pu}`);
     }
     check(p, "card «≈ $X» value line matches the expected value", badVal.length === 0, badVal.slice(0, 5).join(" ; ") || `${all.filter((x) => x.val).length} lines checked`);
@@ -383,7 +413,9 @@ S.home = async () => {
       const label = ci[i].t.replace(/\s*\d+$/, "");
       const list = await allCardsMapped(p);
       // the 0% fee tab (owner 16.11) gathers zero-fee offers from every category; such "other" cards are labelled "0% комісії"
-      const wrong = list.filter((x) => (label === "0% комісії" ? !x.p?.meta?.zeroFee : x.cat !== label && !(x.cat === "0% комісії" && x.p?.category === "other")));
+      // audit 07.12: a broker stock transfer stays in its category but is labelled "Перенесення акцій", not "Роздачі токенів"
+      const sameCat = list.find((x) => x.cat === label)?.p?.category;
+      const wrong = list.filter((x) => (label === "0% комісії" ? !x.p?.meta?.zeroFee : x.cat !== label && !(x.cat === "0% комісії" && x.p?.category === "other") && !(x.cat === "Перенесення акцій" && x.p?.category === sameCat)));
       check(p, `chip «${label}»: count ${num(ci[i].t.match(/\d+$/)?.[0])} = cards and all of that category`, list.length === Number(ci[i].t.match(/\d+$/)?.[0]) && wrong.length === 0, `${list.length} cards, ${wrong.length} wrong`);
     }
     await chips(p).nth(0).click(); await p.waitForTimeout(150);
@@ -392,8 +424,13 @@ S.home = async () => {
     const sA = await searchSet("аірдроп"), sB = await searchSet("айрдроп"), sC = await searchSet("airdrop"), sD = await searchSet("Аирдроп");
     check(p, "search «аірдроп» finds airdrops", sA.length > 0, `${sA.length} results`);
     check(p, "search «аірдроп» = «айрдроп» = «airdrop» = «Аирдроп»", JSON.stringify(sA) === JSON.stringify(sB) && JSON.stringify(sB) === JSON.stringify(sC) && JSON.stringify(sC) === JSON.stringify(sD), `${sA.length}/${sB.length}/${sC.length}/${sD.length}`);
-    for (const q of ["розіграш", "бонус", "стейкінг", "реферал", "новачків", "змагання", "лістинг"]) {
+    // «лістинг» / «розіграш» need a listing campaign / a lucky draw in today's feed (audit 07.12: the old category names stay
+    // searchable — PromoExplorer CAT_ALIAS); with none in the feed an empty result is right
+    const feedTxt = (x) => `${x.title} ${x.titleOrig ?? ""} ${FEED.titles?.uk?.[x.id] ?? ""} ${x.meta?.actions ?? ""} ${x.meta?.perUser?.text ?? ""} ${x.meta?.minEntry?.text ?? ""}`;
+    const has = { "лістинг": FEED.promos.some((x) => x.category === "listing" || /listing|лістинг|листинг/i.test(feedTxt(x))), "розіграш": FEED.promos.some((x) => x.meta?.value?.mech === "lucky_draw" || /lucky draw|raffle|giveaway|chance to win|розіграш|розыгрыш|лотере/i.test(feedTxt(x))) };
+    for (const q of ["розіграш", "бонус", "стейкінг", "реферал", "новачків", "змагання", "лістинг", "фарм", "відсотки"]) {
       const s = await searchSet(q);
+      if (q in has && !has[q]) { info(p, `search «${q}»: no such promos in the feed today`, `${s.length} results`); continue; }
       check(p, `search «${q}» returns results`, s.length > 0, `${s.length}`);
     }
     const sBin = await (async () => { await p.fill(SEARCH, "bybit"); await p.waitForTimeout(250); return allCardsMapped(p); })();
@@ -415,13 +452,13 @@ S.home = async () => {
       ["Найбільша винагорода", "biggest", (a, b) => (valueOf(b) > valueOf(a) ? 1 : 0)],
       ["Більше на 1 людину", "perUser", (a, b) => ((b.meta?.perUser?.usd ?? -1) > (a.meta?.perUser?.usd ?? -1) ? 1 : 0)],
       ["Найменший поріг", "minEntry", (a, b) => (entryOf(a) > entryOf(b) ? 1 : 0)],
-      ["Найвигідніші", "best", (a, b) => (rankOf(b.meta?.value) > rankOf(a.meta?.value) + 1e-9 ? 1 : 0)],
+      ["Найвигідніші", "best", (a, b) => (friendlyRank(b) > friendlyRank(a) + 1e-9 ? 1 : 0)],   // rank.ts friendlyRank (audit 23.11 / 07.12)
     ];
     for (const [label, key, cmp] of sortCases) {
       await selPick(p, p.locator(SORT), label);
       const l = (await allCardsMapped(p)).filter((x) => x.p);
       const ps = l.map((x) => x.p);
-      const body = key === "best" ? ps.slice(3) : ps; // default view leads with the 3 pins
+      const body = key === "best" ? ps.slice(l.findIndex((x) => !x.pin) < 0 ? 0 : l.findIndex((x) => !x.pin)) : ps; // default view leads with today's pins (2 or 3)
       const full = body.filter((x) => !x.meta?.thin), thin = body.filter((x) => x.meta?.thin);
       const thinAfter = body.findIndex((x) => x.meta?.thin) === -1 || body.slice(body.findIndex((x) => x.meta?.thin)).every((x) => x.meta?.thin);
       const br = firstBreak(full, cmp);
@@ -429,7 +466,8 @@ S.home = async () => {
       const u = new URL(p.url()).searchParams.get("sort");
       check(p, `sort «${label}» synced to URL`, key === "best" ? u === null : u === key, `sort=${u}`);
       if (key === "ending") { const top = ps.slice(0, 3).map((x) => `${x.id} ${x.endsAt ? Math.round((x.endsAt - Date.now()) / 3600e3) + "h" : "∞"}`); info(p, "«Скоро завершуються» first cards", top.join(" ; ")); const past = ps.filter((x) => x.endsAt && x.endsAt < Date.now()); check(p, "no already-ended promos in the feed", past.length === 0, past.slice(0, 3).map((x) => x.id).join(", ")); }
-      if (key === "minEntry") { const first = ps.slice(0, 8).map(entryOf); check(p, "«Найменший поріг» starts with no-deposit promos (entry 0)", first[0] === 0, JSON.stringify(first)); }
+      // teaser cards go last whatever their entry (a no-deposit teaser can't lead), so the list starts with the lowest full one
+      if (key === "minEntry") { const first = full.slice(0, 8).map(entryOf); const min = Math.min(...full.map(entryOf)); check(p, `«Найменший поріг» starts with the lowest entry (${min === 0 ? "no deposit" : `$${min}`})`, first[0] === min, JSON.stringify(first)); }
       if (key === "biggest") { info(p, "«Найбільша винагорода» first cards", ps.slice(0, 4).map((x) => `${x.reward?.label ?? x.meta?.apr + "% APR"} ${x.category}`).join(" ; ")); }
     }
     // pins only in the untouched list
@@ -551,7 +589,7 @@ S.home = async () => {
     await p.reload({ waitUntil: "domcontentloaded" }); await settle(p); await feedReady(p);
     const st = { q: await p.inputValue(SEARCH), sort: txt(await p.locator(SORT).innerText()), chip: (await chipInfo(p)).find((x) => x.on === "true")?.t, badge: txt(await filtersBtn(p).innerText()) };
     const afterH = (await allCardsMapped(p)).map((x) => x.href);
-    check(p, "filters restored on reload", st.q === "usdt" && st.sort === "Скоро завершуються" && /^Earn/.test(st.chip ?? "") && (qk === null || /1/.test(st.badge)) && before.length > 0 && JSON.stringify(before) === JSON.stringify(afterH), `${JSON.stringify(st)} cards ${before.length}→${afterH.length}`);
+    check(p, "filters restored on reload", st.q === "usdt" && st.sort === "Скоро завершуються" && /^Відсотки \(Earn\)/.test(st.chip ?? "") && (qk === null || /1/.test(st.badge)) && before.length > 0 && JSON.stringify(before) === JSON.stringify(afterH), `${JSON.stringify(st)} cards ${before.length}→${afterH.length}`);
     await go(p, "/uk/?cat=bonus&quick=noDeposit"); await feedReady(p);
     const st2 = { chip: (await chipInfo(p)).find((x) => x.on === "true")?.t, q: await p.inputValue(SEARCH), sort: txt(await p.locator(SORT).innerText()) };
     check(p, "a link with filters wins over the remembered ones", /^Бонус/.test(st2.chip ?? "") && st2.q === "" && st2.sort === "Найвигідніші", JSON.stringify(st2));
@@ -1440,7 +1478,7 @@ S.learn = async () => {
     await go(p, "/uk/learn/quiz/");
     let steps = 0;
     for (; steps < 10; steps++) {
-      const opts = p.locator("main .card button");
+      const opts = p.locator("main .card button:visible");
       if (!(await opts.count())) break;
       await opts.first().click(); await p.waitForTimeout(150);
     }
@@ -1451,7 +1489,7 @@ S.learn = async () => {
     const badPick = picks.filter((x) => x.h?.startsWith(BP) && x.h.includes("/p/") && !promoOf(x.h));
     check(p, "learn/quiz picks link to existing pages", badPick.length === 0, badPick.map((x) => x.h).join(","));
     const again = p.locator("main button").filter({ hasText: "↺" });
-    if (await again.count()) { await again.click(); await p.waitForTimeout(100); check(p, "learn/quiz «↺ again» restarts", (await p.locator("main .card button").count()) > 0); }
+    if (await again.count()) { await again.click(); await p.waitForTimeout(100); check(p, "learn/quiz «↺ again» restarts", (await p.locator("main .card button:visible").count()) > 0); }
     await go(p, "/uk/learn/");
     nc = await nextCard();
     check(p, "learn hub: Quiz marked done", !!nc.find((x) => /quiz/.test(x.h ?? ""))?.done, JSON.stringify(nc.find((x) => /quiz/.test(x.h ?? ""))));
@@ -1653,7 +1691,7 @@ S.i18n = async () => {
       let cs = await cardsL(p, L);
       check(p, `${lang} home: 9 cards on the first screen, «show more» present`, cs.length === 9 && (await moreBtnL(p, L).count()) === 1, `${cs.length} cards`);
       const pins = todayPins(FEED.promos, FEED.fetchedAt);
-      check(p, `${lang} home: pinned top-3 = today's picks`, JSON.stringify(cs.slice(0, 3).map((x) => promoOf(x.href)?.id)) === JSON.stringify(pins) && cs.slice(0, 3).every((x) => x.pin), JSON.stringify(cs.slice(0, 3).map((x) => [promoOf(x.href)?.id, x.pin])));
+      check(p, `${lang} home: pinned top-${pins.length} = today's picks`, pins.length > 0 && JSON.stringify(cs.slice(0, pins.length).map((x) => promoOf(x.href)?.id)) === JSON.stringify(pins) && cs.slice(0, pins.length).every((x) => x.pin) && !cs[pins.length]?.pin, JSON.stringify(cs.slice(0, 3).map((x) => [promoOf(x.href)?.id, x.pin])));
       const ui = await uiText(p);
       const leak = UK_UI.filter((w) => ukWord(w).test(ui));
       check(p, `${lang} home: no Ukrainian UI strings`, leak.length === 0, leak.join(", "));
@@ -1674,7 +1712,8 @@ S.i18n = async () => {
         const want = Number(ci[i].t.match(/\d+$/)?.[0]); const label = ci[i].t.replace(/\s*\d+$/, "");
         const l = await allCardsL(p, L);
         // the 0% fee chip (owner 16.11) gathers zero-fee offers from every category
-        const zf = /^0%/.test(label); const bad = l.filter((x) => (zf ? !x.p?.meta?.zeroFee : x.cat !== label && !(/^0%/.test(x.cat ?? "") && x.p?.category === "other")));
+        const zf = /^0%/.test(label); const sameCat = l.find((x) => x.cat === label)?.p?.category;
+        const bad = l.filter((x) => (zf ? !x.p?.meta?.zeroFee : x.cat !== label && !(/^0%/.test(x.cat ?? "") && x.p?.category === "other") && !(/^(Stock transfer|Перенос акций)$/.test(x.cat ?? "") && x.p?.category === sameCat)));   // audit 07.12 honestLabel
         check(p, `${lang} chip «${label}»: ${want} = cards, all of that category`, l.length === want && bad.length === 0, `${l.length} cards, wrong ${bad.length}`);
       }
       await chipsL(p, L).nth(0).click(); await p.waitForTimeout(150);
@@ -1794,14 +1833,14 @@ S.i18n = async () => {
       } else check(p, `${lang} /unlocks/ has calendar buttons «${L.calAdd}»`, false);
       // quiz
       await go(p, `/${lang}/learn/quiz/`);
-      let n = 0; for (; n < 10; n++) { const o = p.locator("main .card button"); if (!(await o.count())) break; await o.first().click(); await p.waitForTimeout(120); }
+      let n = 0; for (; n < 10; n++) { const o = p.locator("main .card button:visible"); if (!(await o.count())) break; await o.first().click(); await p.waitForTimeout(120); }
       const res = await p.locator("main").innerText();
       check(p, `${lang} quiz: ${n} answers → «${L.quizResult}» + hub mark`, res.includes(L.quizResult) && (await p.evaluate(() => localStorage.getItem("pr:learn:quiz"))) === "1", res.slice(0, 120).replace(/\s+/g, " "));
       const picks = await p.$$eval("main a.card", (as) => as.map((a) => a.href));
       const bad = []; for (const h of picks) if (h.startsWith(ORIGIN)) { const r = await sameOriginStatus(p, h); if (r.st !== 200) bad.push(`${rel(h)} ${r.st}`); } else if (!/^https:\/\//.test(h)) bad.push(h);
       check(p, `${lang} quiz: ${picks.length} picks, every link resolves`, picks.length > 0 && bad.length === 0, bad.join(", "));
       const again = p.locator("main button").filter({ hasText: L.quizAgain });
-      if (await again.count()) { await again.click(); await p.waitForTimeout(100); check(p, `${lang} quiz «${L.quizAgain}» restarts`, (await p.locator("main .card button").count()) > 0); } else check(p, `${lang} quiz «↺ ${L.quizAgain}» button`, false);
+      if (await again.count()) { await again.click(); await p.waitForTimeout(100); check(p, `${lang} quiz «${L.quizAgain}» restarts`, (await p.locator("main .card button:visible").count()) > 0); } else check(p, `${lang} quiz «↺ ${L.quizAgain}» button`, false);
       await p.close();
     });
     // phone: same pages, layout + menus
@@ -1931,7 +1970,7 @@ S.edge = async () => {
     check(p, "edge: a saved promo that left the feed shows «Акція вже не активна» and «Завершились 1»", gone === 1 && (await p.locator("main [role=tab]").filter({ hasText: /^Завершились\s*1$/ }).count()) === 1, `${gone}`);
     await p.locator("main ul > li.card").filter({ hasText: "Акція вже не активна" }).locator("button").filter({ hasText: "✕" }).click(); await p.waitForTimeout(120);
     check(p, "edge: ✕ removes the gone promo", (await p.locator("main ul > li.card").count()) === 3);
-    await p.evaluate(() => { localStorage.setItem("pr:saved", "{not json"); localStorage.setItem("pr:hidden", "[1,2"); localStorage.setItem("pr:track", "nope"); localStorage.setItem("pr:my:view", "{{"); localStorage.setItem(`pr:filters:${BP}/uk/`, "%%%&cat=&&sort"); });
+    await p.evaluate((BP) => { localStorage.setItem("pr:saved", "{not json"); localStorage.setItem("pr:hidden", "[1,2"); localStorage.setItem("pr:track", "nope"); localStorage.setItem("pr:my:view", "{{"); localStorage.setItem(`pr:filters:${BP}/uk/`, "%%%&cat=&&sort"); }, BP);
     for (const u of ["/uk/", "/uk/my/"]) {
       await go(p, u); if (u === "/uk/") await feedReady(p); else await p.waitForTimeout(800);
       const mtx = await p.locator("main").innerText();
@@ -1963,7 +2002,7 @@ S.edge = async () => {
     await quickBtn(p, "Для нових").click(); await quickBtn(p, "Без вкладень").click(); await p.waitForTimeout(250);
     ci = await chipInfo(p);
     const zero = { cards: await p.locator("article.card").count(), empty: (await p.locator("main").innerText()).includes("Нічого не знайдено"), active: ci.find((x) => x.on === "true")?.t, badge: txt(await filtersBtn(p).innerText()) };
-    check(p, "edge: filter combo with 0 results → empty state, active chip still shown, badge counts 2", zero.cards === 0 && zero.empty && /^Earn/.test(zero.active ?? "") && /Фільтри\s*2/.test(zero.badge), JSON.stringify(zero));
+    check(p, "edge: filter combo with 0 results → empty state, active chip still shown, badge counts 2", zero.cards === 0 && zero.empty && /^Відсотки \(Earn\)/.test(zero.active ?? "") && /Фільтри\s*2/.test(zero.badge), JSON.stringify(zero));
     await resetFeed(p);
     const after = { q: await p.inputValue(SEARCH), url: new URL(p.url()).search, cards: await p.locator("article.card").count(), badge: txt(await filtersBtn(p).innerText()), quick: await p.locator("main button[aria-pressed=true]").filter({ hasText: /^(Для нових|Без вкладень)$/ }).count() };
     check(p, "edge: «Скинути» after a 0-result combo restores everything", after.q === "" && after.url === "" && after.cards === 9 && after.badge === "Фільтри" && after.quick === 0, JSON.stringify(after));
@@ -1972,6 +2011,10 @@ S.edge = async () => {
     for (const [q, wantFn, label] of [["airdrop zzqxjw", () => 0, "0 results"], ["бонус bybit", (l) => l.every((x) => x.p?.venue.id === "bybit"), "only Bybit"], ["стейкінг binance", (l) => l.every((x) => x.p?.venue.id === "binance"), "only Binance"]]) {
       await p.fill(SEARCH, q); await p.waitForTimeout(300);
       const lq = await allCardsMapped(p);
+      // r4: «бонус bybit» / «стейкінг binance» need such a promo in today's feed — with none an empty list is right
+      const vId = q.split(" ")[1], kw = q.startsWith("бонус") ? /bonus|бонус|voucher|ваучер/i : /stak|стейк|earn|launchpool/i;
+      const inFeed = FEED.promos.some((x) => x.venue.id === vId && (kw.test(`${x.title} ${FEED.titles?.uk?.[x.id] ?? ""} ${x.category}`)));
+      if (q !== "airdrop zzqxjw" && !inFeed && lq.length === 0) { info(p, `edge: search «${q}»: no such promo in the feed today`, "0 cards"); continue; }
       const ok = q === "airdrop zzqxjw" ? lq.length === 0 : lq.length > 0 && wantFn(lq);
       check(p, `edge: search «${q}» → ${label}`, ok, `${lq.length} cards; venues ${[...new Set(lq.map((x) => x.p?.venue.id))].slice(0, 8).join(",")}`);
     }
@@ -2027,7 +2070,7 @@ S.edge = async () => {
     await p.locator("header [role=group] a", { hasText: "EN" }).first().click(); await p.waitForURL(/\/en\//, { timeout: 8000 }).catch(() => {}); await settle(p); await p.waitForTimeout(800);
     check(p, "edge: UA→EN keeps the filters in the address (r1 F9)", /cat=bonus/.test(p.url()) && /q=bitget/.test(p.url()), rel(p.url()));
     const enChip = (await chipInfoL(p, LX.en)).find((x) => x.on === "true")?.t;
-    check(p, "edge: …and /en/ applies them (Deposit bonus chip on, search = bitget)", /^Deposit bonus/.test(enChip ?? "") && (await p.inputValue(searchSelL(LX.en)).catch(() => "")) === "bitget", `chip ${enChip}`);
+    check(p, "edge: …and /en/ applies them (Bonuses chip on, search = bitget)", /^(Bonuses|Deposit bonus)/.test(enChip ?? "") && (await p.inputValue(searchSelL(LX.en)).catch(() => "")) === "bitget", `chip ${enChip}`);
     await p.goBack({ waitUntil: "domcontentloaded" }); await settle(p); await feedReady(p);
     check(p, "edge: Back after the language switch → /uk/ with the same filters", rel(p.url()).startsWith("/uk/") && /cat=bonus/.test(p.url()) && (await p.inputValue(SEARCH)) === "bitget", rel(p.url()));
     await resetFeed(p);
@@ -2165,14 +2208,14 @@ S.keyboard = async () => {
       const af = await active(p);
       if (!af || af.tag === "BODY" || !af.visible) lost++;
       // the result screen has cards with buttons too (recommendations): stop on its heading
-      if ((await p.locator("main .card button").count()) === 0 || (await p.locator("main h2").filter({ hasText: "Вам підходить" }).count())) break;
+      if ((await p.locator("main .card button:visible").count()) === 0 || (await p.locator("main h2").filter({ hasText: "Вам підходить" }).count())) break;
     }
     const resT = await p.locator("main").innerText();
     check(p, `kbd: quiz completed with the keyboard (${per.length} answers)`, resT.includes("Вам підходить") && per.length === 4, `Tabs per answer ${JSON.stringify(per)}`);
     check(p, "kbd: quiz — the next question's options are 1–3 Tabs away after each answer (no restart from the page top)", per.length > 1 && per.slice(1).every((x) => x <= 3), `Tabs needed to reach the next options: ${JSON.stringify(per)}`);
     check(p, "kbd: quiz — focus stays on an element after each answer (not dropped to <body>, so screen readers hear the next question)", lost === 0, `focus dropped to <body> after ${lost} of ${per.length} answers`);
     const k2 = await tabUntil(p, (x) => /↺/.test(x.text), 60);
-    if (k2 > 0) { await p.keyboard.press("Enter"); await p.waitForTimeout(120); check(p, "kbd: quiz «↺ Пройти ще раз» by keyboard restarts", (await p.locator("main .card button").count()) > 0); }
+    if (k2 > 0) { await p.keyboard.press("Enter"); await p.waitForTimeout(120); check(p, "kbd: quiz «↺ Пройти ще раз» by keyboard restarts", (await p.locator("main .card button:visible").count()) > 0); }
     else check(p, "kbd: quiz «↺» button reachable by Tab", false);
     // earn coin search by keyboard (r1 F11 fix: Esc / blur close the list)
     await go(p, "/uk/earn/"); await hydrated(p, 'main input[placeholder="Інша монета…"]');
@@ -2250,7 +2293,8 @@ S.promo10 = async () => {
       if (v?.net !== undefined && pool !== undefined && v.net > pool * 1.001) vbad.push(`card ≈$${v.net} > pool $${pool}`);
       const tileR = pg.tiles.find((x) => x.startsWith("Нагорода")) ?? "";
       const tileUsd = usdOfText(tileR.replace(/^Нагорода\s*/, ""));
-      const factPool = usdOfText(pg.facts["Винагорода"]); const factPu = usdOfText(pg.facts["Можна заробити (1 людина)"]);
+      // audit 07.12: the «Винагорода» cell leads with what one person gets; the shared pool is its sub-line «фонд на всіх: …»
+      const factPool = usdOfText(/фонд на всіх:\s*(.+)$/.exec(pg.facts["Винагорода"] ?? "")?.[1]); const factPu = usdOfText(pg.facts["Можна заробити (1 людина)"]);
       if (Number.isFinite(factPu) && Number.isFinite(factPool) && factPu > factPool * 1.001) vbad.push(`page: per person ${pg.facts["Можна заробити (1 людина)"].slice(0, 40)} > pool ${pg.facts["Винагорода"]}`);
       if (Number.isFinite(tileUsd) && Number.isFinite(factPool) && tileUsd > factPool * 1.001) vbad.push(`tile «${tileR.slice(0, 50)}» > pool ${pg.facts["Винагорода"]}`);
       for (const rc of pg.related) {
@@ -2342,14 +2386,17 @@ S.counters = async () => {
     await go(p, "/uk/"); await feedReady(p);
     const hero = await p.$$eval("main dl > div", (ds) => ds.map((d) => [...d.querySelectorAll("dd")].map((x) => x.innerText.trim())));
     const active0 = num(hero[0]?.[0]); const venues0 = num(hero[2]?.[0]);
-    check(p, "counters: hero «активних акцій» = promos in the feed", active0 === FEED.promos.length, `${hero[0]?.[0]} vs ${FEED.promos.length}`);
+    // since 27.11 the hero counts promos open to Ukraine on /uk/ that have already started (page.tsx)
+    const activeN = geoUa.filter((x) => !(x.startsAt && x.startsAt > FEED.fetchedAt)).length;
+    check(p, "counters: hero «активних акцій» = started promos in the feed (open to Ukraine)", active0 === activeN, `${hero[0]?.[0]} vs ${activeN}`);
     const vN = new Set(FEED.promos.filter((x) => x.venue.kind !== "airdrop").map((x) => x.venue.id)).size;
     check(p, "counters: hero «майданчиків» = distinct venues in the feed", venues0 === vN, `${hero[2]?.[0]} vs ${vN}`);
     const live = txt(await p.locator("main p").filter({ hasText: /нових за добу/ }).first().innerText().catch(() => ""));
     const day = FEED.promos.filter((x) => x.publishedAt > FEED.fetchedAt - 86400e3).length;
     check(p, "counters: «N нових за добу» = promos published in the 24 h before the update", num(live.match(/(\d+) нових за добу/)?.[1]) === day, `«${live}» vs ${day}`);
     const geoNote = txt(await p.locator("main p").filter({ hasText: /^Сховано/ }).first().innerText().catch(() => ""));
-    check(p, "counters: «Сховано N акцій…» = promos not shown for Ukraine", num(geoNote) === FEED.promos.length - geoUa.length, `«${geoNote.slice(0, 60)}» vs ${FEED.promos.length - geoUa.length}`);
+    // no note at all when nothing is hidden
+    check(p, "counters: «Сховано N акцій…» = promos not shown for Ukraine", (geoNote ? num(geoNote) : 0) === FEED.promos.length - geoUa.length, `«${geoNote.slice(0, 60)}» vs ${FEED.promos.length - geoUa.length}`);
     // type tabs with a status filter / search
     await openFilters(p);
     await selPick(p, p.locator('button[aria-haspopup="listbox"][aria-label="Будь-який статус"]'), "Скоро старт");
@@ -2392,7 +2439,7 @@ S.counters = async () => {
     check(p, "counters: /sales/ section counts = rows (and pre-IPO «· N бірж» = exchange cards)", sales.length > 0 && sb.length === 0, sb.map((x) => `«${x.h}» has ${x.li}`).join(" ; ") || JSON.stringify(sales));
     // /bonuses/: «Пропозицій: N» vs listed links
     await go(p, "/uk/bonuses/");
-    const bon = await p.$$eval("main section.card", (ss) => ss.map((s) => ({ v: s.querySelector(".text-lg")?.innerText.trim(), n: Number(s.innerText.match(/Акцій:\s*(\d+)/)?.[1]), links: s.querySelectorAll("ul a").length, more: !!s.querySelector("a[href*='/v/']") })));
+    const bon = await p.$$eval("main section.card", (ss) => ss.map((s) => ({ v: s.querySelector(".text-lg")?.innerText.trim(), n: Number((s.innerText.match(/Акцій:\s*(\d+)/) ?? s.innerText.match(/(\d+)\s*акці/))?.[1])   /* "Акцій: 2" (old) or "2 акції" */, links: s.querySelectorAll("ul a").length, more: !!s.querySelector("a[href*='/v/']") })));
     const bonBad = bon.filter((x) => x.n !== x.links && !x.more);
     check(p, "counters: /bonuses/ «Акцій: N» = offers listed (or a link to the rest)", bon.length > 0 && bonBad.length === 0, bonBad.map((x) => `${x.v}: says ${x.n}, lists ${x.links}`).join(" ; ") || `${bon.length} venues`);
     // /v/<venue>/ for every venue page in the sitemap
@@ -2403,7 +2450,7 @@ S.counters = async () => {
       await go(p, vp); await p.waitForTimeout(300);
       const all = FEED.promos.filter((x) => x.venue.id === id), ua = all.filter((x) => geoAllowed(x, "ua"));
       const headN = num(await p.locator("main p.font-mono").first().innerText().catch(() => ""));
-      const chipN = num((await chipInfo(p))[0]?.t);
+      const chipN = (await chipInfo(p)).length ? num((await chipInfo(p))[0]?.t) : 0;   // a venue with no promos today has no chips
       const cardsN = (await allCardsMapped(p)).length;
       if (!(headN === all.length && chipN === ua.length && cardsN === ua.length)) vbad.push(`${id}: header ${headN} (feed ${all.length}), chip «Усі» ${chipN} (UA ${ua.length}), cards ${cardsN}`);
     }

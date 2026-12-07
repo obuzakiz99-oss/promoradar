@@ -13,7 +13,7 @@ import { combosFor } from "@/lib/combos";
 import { clearHidden, HideToast, useHidden } from "./HideButton";
 import { statusOf, type Status } from "@/lib/slug";
 import { rankOf, friendlyRank } from "@/lib/rank";
-import { bigEntry } from "@/lib/level";
+import { bigEntry, promoTraits } from "@/lib/level";
 import { titleOf } from "@/lib/titletpl";
 import { plural } from "@/lib/format";
 
@@ -63,6 +63,24 @@ const SYN: Array<[RegExp, string[]]> = [
   [/^(лістинг|листинг|listing)/, ["listing", "лістинг", "листинг"]],
   [/^(новач|новичк|new user)/, ["new user", "newcomer", "новач", "нових користувач", "новых пользоват"]],
 ];
+
+/**
+ * audit 07.12 (qa): the categories got plainer names ("Змагання" → "Треба торгувати", "Лістинг-кампанія" → "Нова монета на біржі",
+ * "Фарм ліквідності" → "DeFi-пули (складно)", "Earn / Стейкінг" → "Відсотки (Earn)") — the words people already type still find
+ * them. Search-only: never shown on the page.
+ */
+const CAT_ALIAS: Record<Category, string> = {
+  airdrop: "airdrop аірдроп айрдроп аирдроп роздача раздача",
+  competition: "competition contest tournament змагання соревнование конкурс турнір турнир",
+  bonus: "bonus бонус",
+  earn: "earn staking стейкінг стейкинг відсотки проценты interest",
+  farming: "farming liquidity фарм ліквідності ликвидности defi пул pool",
+  listing: "listing campaign лістинг листинг нова монета новая монета new coin",
+  referral: "referral реферальна реферальная invite запросити пригласить",
+  other: "",
+};
+// a lucky draw keeps its own words even when the card calls it "шанс виграти" (honestTitle)
+const DRAW_ALIAS = "розіграш розыгрыш giveaway lucky draw lottery лотерея raffle";
 
 /** Smallest known money needed: 0 for no-deposit promos, unknown last. */
 // rules say the reward is withdrawable coins (fully or partly); APR / farming interest is paid in the coin itself
@@ -178,7 +196,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
     if (!words.length) return () => true;
     const alts = words.map((w) => [w, ...SYN.filter(([re]) => re.test(w)).flatMap(([, ws]) => ws)]);
     return (p: Promo) => {
-      const hay = `${titleOf(p, lang) ?? ""} ${p.title} ${p.titleOrig ?? ""} ${p.venue.name} ${t.cat[p.category]} ${p.category} ${p.reward?.unit ?? ""} ${p.meta?.chain ?? ""} ${p.meta?.actions ?? ""}`.toLowerCase().replace(/[’ʼ`]/g, "'");
+      const hay = `${titleOf(p, lang) ?? ""} ${p.title} ${p.titleOrig ?? ""} ${p.venue.name} ${t.cat[p.category]} ${p.category} ${CAT_ALIAS[p.category] ?? ""} ${promoTraits(p).chance ? DRAW_ALIAS : ""} ${p.reward?.unit ?? ""} ${p.meta?.chain ?? ""} ${p.meta?.actions ?? ""}`.toLowerCase().replace(/[’ʼ`]/g, "'");
       return alts.every((a) => a.some((x) => hay.includes(x.replace(/[’ʼ`]/g, "'"))));
     };
   }, [q, t, lang]);
