@@ -1,5 +1,5 @@
 {
- "at": 1796672148400,
+ "at": 1796672715501,
  "items": [
   {
    "id": "hibt:18643806205199",
@@ -337,6 +337,13 @@
    "why": "news"
   },
   {
+   "id": "tg:MEXCofficialNews/38895",
+   "venue": "MEXC",
+   "title": "Join the Giveback Season for a chance to share 1 BTC and a 1,000,000 USDT prize pool!",
+   "url": "https://www.mexc.com/campaigns/RewardsSeason?utm_source=community&utm_medium=tg&utm_campaign=prediction_rewards",
+   "why": "news"
+  },
+  {
    "id": "tg:Bitrue_official/11309",
    "venue": "Bitrue",
    "title": "Stake $SOL for 7% APY now: Details",
@@ -395,20 +402,6 @@
    "title": "Africa Exclusive: Trade and Earn on Binance P2P",
    "url": "https://www.binance.com/en/support/announcement/detail/04011e0d153f456897322f70dea20a92",
    "why": "region"
-  },
-  {
-   "id": "mexc:17827791539961",
-   "venue": "MEXC",
-   "title": "Esports Claw Machine: Play to Win the GTA 6 Ultimate Setup & More",
-   "url": "https://www.mexc.com/announcements/article/esports-claw-machine-17827791539961",
-   "why": "news"
-  },
-  {
-   "id": "mexc:17827791539960",
-   "venue": "MEXC",
-   "title": "GTA 6 Referral Race: Invite & Win a PS5 + GTA 6 Bundle",
-   "url": "https://www.mexc.com/announcements/article/gta-6-referral-race-17827791539960",
-   "why": "news"
   },
   {
    "id": "tg:LBanknews/20966",
@@ -480,13 +473,6 @@
    "venue": "Bitrue",
    "title": "Trade on Bitrue this Black Friday for your share of 60,000 $USDT in total rewards!",
    "url": "https://t.me/Bitrue_official/11306",
-   "why": "news"
-  },
-  {
-   "id": "mexc:17827791539951",
-   "venue": "MEXC",
-   "title": "Explore the Top Trending Stock: SOXL In-Depth Analysis and $50 SOXL Reward",
-   "url": "https://www.mexc.com/announcements/article/explore-the-top-trending-stock-17827791539951",
    "why": "news"
   },
   {
@@ -654,13 +640,6 @@
    "venue": "Bitrue",
    "title": "Grab 7% APR in $ACU with no lock-up",
    "url": "https://www.bitrue.com/flexible-staking/acu?cn=399990",
-   "why": "news"
-  },
-  {
-   "id": "mexc:17827791539942",
-   "venue": "MEXC",
-   "title": "MEXC Earn Thanksgiving Season: iPhone Duo Giveaway & 60,000 USDT Prize Pool",
-   "url": "https://www.mexc.com/announcements/article/mexc-earn-thanksgiving-season-17827791539942",
    "why": "news"
   },
   {
@@ -923,13 +902,6 @@
    "why": "news"
   },
   {
-   "id": "mexc:17827791539918",
-   "venue": "MEXC",
-   "title": "Golden Gratitude Gala: Win 40 oz Gold Bar & BTC from a 10,000,000 USDT Prize Pool",
-   "url": "https://www.mexc.com/announcements/article/golden-gratitude-gala-17827791539918",
-   "why": "news"
-  },
-  {
    "id": "kraken:https://blog.kraken.com/product/krak/credit-card-up-to-4-cashback-on-all-purchases",
    "venue": "Kraken",
    "title": "Meet the new Krak Credit Card: up to 4% cashback on all purchases¹",
@@ -952,10 +924,10 @@
    "of": "2026-11-30T23:59"
   },
   {
-   "id": "mexc:17827791539909",
+   "id": "mexc:17827791539912",
    "venue": "MEXC",
-   "title": "Prediction Markets Giveback Season: Share 1 BTC and a 1,000,000 USDT Prize Pool",
-   "url": "https://www.mexc.com/announcements/article/prediction-markets-giveback-season-17827791539909",
+   "title": "$1M TradFi Flip Fest: Enjoy Exclusive User Benefits & Fee Perks",
+   "url": "https://www.mexc.com/announcements/article/1m-tradfi-flip-fest-17827791539912",
    "why": "news"
   },
   {
@@ -981,6 +953,13 @@
    "why": "region"
   },
   {
+   "id": "mexc:17827791539878",
+   "venue": "MEXC",
+   "title": "$200,000 Futures League: Choose Your Team and Compete to Win a Share",
+   "url": "https://www.mexc.com/announcements/article/200-000-futures-league-17827791539878",
+   "why": "news"
+  },
+  {
    "id": "hibt:18458866523663",
    "venue": "Hibt",
    "title": "Hibt Popular Spot Trading Competition",
@@ -995,6 +974,13 @@
    "url": "https://blog.kraken.com/product/promotions/antx-trading-challenge",
    "why": "ended",
    "of": "2026-11-27T23:59"
+  },
+  {
+   "id": "mexc:17827791539811",
+   "venue": "MEXC",
+   "title": "Q4 Spotlights: New Listings Lucky Wheel",
+   "url": "https://www.mexc.com/announcements/article/q4-spotlights-17827791539811",
+   "why": "news"
   },
   {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
@@ -1282,15 +1268,6 @@
    "netUsd": 4
   },
   {
-   "id": "gate:103188",
-   "venue": "Gate",
-   "title": "Convert Lucky Draw: Unlock Multiple Rewards with $1, Win Up to 0.01 BTC",
-   "url": "https://www.gate.com/announcements/article/103188",
-   "why": "raffle",
-   "perUserUsd": 475.55,
-   "netUsd": 2.38
-  },
-  {
    "id": "bitget:12560603902389",
    "venue": "Bitget",
    "title": "Bitget CFD Championship (phase 25): Four reward pools, 75,000 USDT to share",
@@ -1305,8 +1282,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 831.7733982745,
-   "netUsd": -0.08
+   "perUserUsd": 800.9359598783001,
+   "netUsd": -0.1
   },
   {
    "id": "tg:coinstore_global/10450",
@@ -1314,15 +1291,6 @@
    "title": "The first All Time High ($ATH) Launchpad round is now live on Coinstore",
    "url": "https://www.coinstore.com/launchpadDetail?activityId=245&fromPath=%2Flaunchpad%3Fts%3D1796623903514&ts=1796623918769",
    "why": "news"
-  },
-  {
-   "id": "gate:103183",
-   "venue": "Gate",
-   "title": "CFD Gold Cashback: First-Trade Mystery Boxes and Up to 1 XAUT",
-   "url": "https://www.gate.com/announcements/article/103183",
-   "why": "raffle",
-   "perUserUsd": 3738.71,
-   "netUsd": 18.69
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1333,33 +1301,6 @@
    "netUsd": -9.9
   },
   {
-   "id": "gate:103180",
-   "venue": "Gate",
-   "title": "Gate ETF Treasure Hunt Edition 13: Up to 88 USDT per Draw & Trade for up to 900 USDT",
-   "url": "https://www.gate.com/announcements/article/103180",
-   "why": "raffle",
-   "perUserUsd": 900,
-   "netUsd": 4
-  },
-  {
-   "id": "gate:103179",
-   "venue": "Gate",
-   "title": "DOGE & PEPE Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
-   "url": "https://www.gate.com/announcements/article/103179",
-   "why": "small",
-   "perUserUsd": 240,
-   "netUsd": 0
-  },
-  {
-   "id": "gate:103178",
-   "venue": "Gate",
-   "title": "ANT & OPENAI Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
-   "url": "https://www.gate.com/announcements/article/103178",
-   "why": "small",
-   "perUserUsd": 240,
-   "netUsd": 0
-  },
-  {
    "id": "tg:LBanknews/21059",
    "venue": "LBank",
    "title": "Which prize are you hoping the claw grabs, a MacBook or an iPhone Duo?",
@@ -1368,20 +1309,12 @@
    "netUsd": 24.5
   },
   {
-   "id": "gate:103176",
-   "venue": "Gate",
-   "title": "Belong (BELONG) Lucky Draw: 100% Winning Chance to Share 8,004,055 BELONG",
-   "url": "https://www.gate.com/announcements/article/103176",
-   "why": "raffle",
-   "netUsd": -0.1
-  },
-  {
    "id": "gate:103175",
    "venue": "Gate",
    "title": "Trenches Solana Lucky Mystery Box: Guaranteed Win, Share 30,000 USDT",
    "url": "https://www.gate.com/announcements/article/103175",
    "why": "raffle",
-   "perUserUsd": 102.26419999999999,
+   "perUserUsd": 102.42549999999999,
    "netUsd": 4.8
   },
   {
@@ -1520,7 +1453,7 @@
    "title": "Binance Alpha Trading Competition: Trade Stable (STABLE) and Share $200K Worth of Rewards (2026-12-04)",
    "url": "https://www.binance.com/en/support/announcement/detail/4ec36818b36c4498948ff12d5bdb6932",
    "why": "small",
-   "perUserUsd": 41.18,
+   "perUserUsd": 41.27,
    "netUsd": 0.55
   },
   {
@@ -1567,7 +1500,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1428.7297785215,
+   "perUserUsd": 1427.3816658790001,
    "netUsd": 0.21
   },
   {
@@ -1666,7 +1599,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8112.599999999999,
+   "perUserUsd": 8134.2,
    "netUsd": 0.55
   },
   {
@@ -1983,7 +1916,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4755.54,
+   "perUserUsd": 4776.29,
    "netUsd": 100
   },
   {
