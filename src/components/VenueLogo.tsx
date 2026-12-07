@@ -4,10 +4,21 @@ import type { Venue } from "@/lib/types";
 
 // audit 07.12 (wave 2, a11y): white letters on light brand colours were 2.7–4.5:1 (axe color-contrast on /v/, launchpools,
 // dex) — the monogram takes whichever of white / near-black reads better on the brand colour
-const lum = (hex: string) => {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
-  if (!m) return null;
-  const c = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+// brand colours come as "#rrggbb"; DeFi protocols and pools get a generated "hsl(H S% L%)"
+const rgbOf = (col: string): number[] | null => {
+  const hex = /^#?([0-9a-f]{6})$/i.exec(col.trim());
+  if (hex) return [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16) / 255);
+  const h = /^hsl\(\s*([\d.]+)[\s,]+([\d.]+)%[\s,]+([\d.]+)%\s*\)$/i.exec(col.trim());
+  if (!h) return null;
+  const H = Number(h[1]) / 360, S = Number(h[2]) / 100, L = Number(h[3]) / 100;
+  const q = L < 0.5 ? L * (1 + S) : L + S - L * S, p = 2 * L - q;
+  const ch = (t: number) => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+  return [ch(H + 1 / 3), ch(H), ch(H - 1 / 3)];
+};
+const lum = (col: string) => {
+  const rgb = rgbOf(col);
+  if (!rgb) return null;
+  const c = rgb.map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 };
 export const readableInk = (bg: string | undefined, ink: string | undefined) => {
