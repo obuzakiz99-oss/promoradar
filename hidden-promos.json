@@ -1,6 +1,22 @@
 {
- "at": 1796701304573,
+ "at": 1796703017332,
  "items": [
+  {
+   "id": "tg:ourbitofficial/4312",
+   "venue": "Ourbit",
+   "title": "Head to the event page, create one, and invite friends to join",
+   "url": "https://www.ourbit.com/activity/xp-arena/task",
+   "why": "ended",
+   "of": "2026-12-08T03:59"
+  },
+  {
+   "id": "tg:ourbitofficial/4305",
+   "venue": "Ourbit",
+   "title": "Captains Get an Exclusive 20% of the Team Prize",
+   "url": "https://www.ourbit.com/activity/xp-arena/task",
+   "why": "ended",
+   "of": "2026-12-08T03:59"
+  },
   {
    "id": "hibt:18643806205199",
    "venue": "Hibt",
@@ -1208,13 +1224,20 @@
    "why": "region"
   },
   {
+   "id": "binance:d579912042e845428ffe86c46a55df0d",
+   "venue": "Binance",
+   "title": "Binance Updates the RWUSD Zero Trading Fee Promotion for All Users",
+   "url": "https://www.binance.com/en/support/announcement/detail/d579912042e845428ffe86c46a55df0d",
+   "why": "news"
+  },
+  {
    "id": "gate:103196",
    "venue": "Gate",
    "title": "Futures Referral Rally: Invite New and Existing Friends to Trade and Share a 70,000 USDT Cash Prize..",
    "url": "https://www.gate.com/announcements/article/103196",
    "why": "small",
-   "perUserUsd": 10,
-   "netUsd": -2
+   "perUserUsd": 1000,
+   "netUsd": -1.67
   },
   {
    "id": "tg:Bitget_Announcements/18644",
@@ -1305,7 +1328,7 @@
    "title": "Convert Lucky Draw: Unlock Multiple Rewards with $1, Win Up to 0.01 BTC",
    "url": "https://www.gate.com/announcements/article/103188",
    "why": "raffle",
-   "perUserUsd": 470.55,
+   "perUserUsd": 469.77,
    "netUsd": 2.35
   },
   {
@@ -1323,8 +1346,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 750.1477825836,
-   "netUsd": -0.12
+   "perUserUsd": 700.3448269628999,
+   "netUsd": -0.15
   },
   {
    "id": "tg:coinstore_global/10450",
@@ -1339,8 +1362,8 @@
    "title": "CFD Gold Cashback: First-Trade Mystery Boxes and Up to 1 XAUT",
    "url": "https://www.gate.com/announcements/article/103183",
    "why": "raffle",
-   "perUserUsd": 3764.58,
-   "netUsd": 18.82
+   "perUserUsd": 3760.76,
+   "netUsd": 18.8
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1349,15 +1372,6 @@
    "url": "https://www.bitget.com/aboutus",
    "why": "small",
    "netUsd": -9.9
-  },
-  {
-   "id": "gate:103180",
-   "venue": "Gate",
-   "title": "Gate ETF Treasure Hunt Edition 13: Up to 88 USDT per Draw & Trade for up to 900 USDT",
-   "url": "https://www.gate.com/announcements/article/103180",
-   "why": "raffle",
-   "perUserUsd": 900,
-   "netUsd": 4
   },
   {
    "id": "tg:LBanknews/21059",
@@ -1405,6 +1419,13 @@
    "title": "Community Weekly Activity: KuStar Spotlight",
    "url": "https://t.me/Kucoin_News/37461",
    "why": "social"
+  },
+  {
+   "id": "tg:ourbitofficial/4308",
+   "venue": "Ourbit",
+   "title": "Earn Golden Tickets through eligible Futures trading or valid referrals",
+   "url": "https://www.ourbit.com/activity/xp-arena/task",
+   "why": "raffle"
   },
   {
    "id": "tg:Kucoin_News/37460",
@@ -1503,7 +1524,7 @@
    "title": "Binance Alpha Trading Competition: Trade Stable (STABLE) and Share $200K Worth of Rewards (2026-12-04)",
    "url": "https://www.binance.com/en/support/announcement/detail/4ec36818b36c4498948ff12d5bdb6932",
    "why": "small",
-   "perUserUsd": 41.25,
+   "perUserUsd": 41.07,
    "netUsd": 0.55
   },
   {
@@ -1559,8 +1580,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1562.192930129,
-   "netUsd": 0.28
+   "perUserUsd": 1657.3696826895,
+   "netUsd": 0.33
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1658,7 +1679,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8083.8,
+   "perUserUsd": 8074.8,
    "netUsd": 0.55
   },
   {
@@ -1959,7 +1980,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4705.47,
+   "perUserUsd": 4697.740000000001,
    "netUsd": 100
   },
   {
@@ -2303,14 +2324,6 @@
    "netUsd": 3.15
   },
   {
-   "id": "tg:ourbitofficial/4308",
-   "venue": "Ourbit",
-   "title": "Earn Golden Tickets through eligible Futures trading or valid referrals",
-   "url": "https://www.ourbit.com/activity/xp-arena/task",
-   "why": "duplicate",
-   "of": "tg:ourbitofficial/4312 (url)"
-  },
-  {
    "id": "tg:Kucoin_News/37452",
    "venue": "KuCoin",
    "title": "Every crypto win deserves a toast, kufam!",
@@ -2326,14 +2339,6 @@
    "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
    "why": "duplicate",
    "of": "tg:coinstore_global/10444 (url)"
-  },
-  {
-   "id": "tg:ourbitofficial/4305",
-   "venue": "Ourbit",
-   "title": "Captains Get an Exclusive 20% of the Team Prize",
-   "url": "https://www.ourbit.com/activity/xp-arena/task",
-   "why": "duplicate",
-   "of": "tg:ourbitofficial/4312 (url)"
   },
   {
    "id": "tg:Kucoin_News/37432",
@@ -2471,14 +2476,6 @@
    "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
    "why": "duplicate",
    "of": "tg:coinstore_global/10444 (url)"
-  },
-  {
-   "id": "tg:ourbitofficial/4292",
-   "venue": "Ourbit",
-   "title": "Team up for a shot at million-dollar prizes",
-   "url": "https://www.ourbit.com/activity/xp-arena/task",
-   "why": "duplicate",
-   "of": "tg:ourbitofficial/4312 (url)"
   },
   {
    "id": "tg:coinwofficialchannel/8179",
