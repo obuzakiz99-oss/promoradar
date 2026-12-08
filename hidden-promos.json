@@ -1,5 +1,5 @@
 {
- "at": 1796740125840,
+ "at": 1796741934984,
  "items": [
   {
    "id": "bitget:12560603902243",
@@ -1263,7 +1263,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "netUsd": 0.75
+   "netUsd": 0.73
   },
   {
    "id": "gate:103202",
@@ -1353,7 +1353,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.68
+   "netUsd": 0.67
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1387,7 +1387,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 607.6354674395,
+   "perUserUsd": 593.4975364176,
    "netUsd": -0.2
   },
   {
@@ -1578,8 +1578,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1398.8016778580002,
-   "netUsd": 0.2
+   "perUserUsd": 1420.6411026665,
+   "netUsd": 0.21
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1677,8 +1677,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8037,
-   "netUsd": 0.54
+   "perUserUsd": 7920,
+   "netUsd": 0.53
   },
   {
    "id": "kucoin:363539",
@@ -1960,7 +1960,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4755.39,
+   "perUserUsd": 4672.2699999999995,
    "netUsd": 100
   },
   {
