@@ -1,5 +1,5 @@
 {
- "at": 1796705326832,
+ "at": 1796707172252,
  "items": [
   {
    "id": "tg:ourbitofficial/4312",
@@ -281,6 +281,13 @@
    "url": "https://www.kucoin.com/campaigns/Crypto_Loans_Nov",
    "why": "ended",
    "of": "2026-12-01T00:00"
+  },
+  {
+   "id": "tg:Toobit_announcements/6227",
+   "venue": "Toobit",
+   "title": "Consistency pays off! — Trade Event Contracts on Toobit and unlock up to 100 USDT in rewards by reaching…",
+   "url": "https://t.me/Toobit_announcements/6227",
+   "why": "news"
   },
   {
    "id": "tg:Toobit_announcements/6220",
@@ -940,13 +947,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bitrue_official/11290",
-   "venue": "Bitrue",
-   "title": "Stake $SOL on Bitrue for up to 50% APY!",
-   "url": "https://www.bitrue.com/flexible-staking?cn=399990",
-   "why": "news"
-  },
-  {
    "id": "mexc:17827791539918",
    "venue": "MEXC",
    "title": "Golden Gratitude Gala: Win 40 oz Gold Bar & BTC from a 10,000,000 USDT Prize Pool",
@@ -1223,15 +1223,6 @@
    "why": "news"
   },
   {
-   "id": "gate:103196",
-   "venue": "Gate",
-   "title": "Futures Referral Rally: Invite New and Existing Friends to Trade and Share a 70,000 USDT Cash Prize..",
-   "url": "https://www.gate.com/announcements/article/103196",
-   "why": "small",
-   "perUserUsd": 1000,
-   "netUsd": -1.67
-  },
-  {
    "id": "tg:Bitget_Announcements/18644",
    "venue": "Bitget",
    "title": "Campaign Period: December 4 - 12",
@@ -1315,15 +1306,6 @@
    "netUsd": 4
   },
   {
-   "id": "gate:103188",
-   "venue": "Gate",
-   "title": "Convert Lucky Draw: Unlock Multiple Rewards with $1, Win Up to 0.01 BTC",
-   "url": "https://www.gate.com/announcements/article/103188",
-   "why": "raffle",
-   "perUserUsd": 472.31,
-   "netUsd": 2.36
-  },
-  {
    "id": "bitget:12560603902389",
    "venue": "Bitget",
    "title": "Bitget CFD Championship (phase 25): Four reward pools, 75,000 USDT to share",
@@ -1338,8 +1320,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 697.0443343549999,
-   "netUsd": -0.15
+   "perUserUsd": 749.7044328303,
+   "netUsd": -0.13
   },
   {
    "id": "tg:coinstore_global/10450",
@@ -1347,15 +1329,6 @@
    "title": "The first All Time High ($ATH) Launchpad round is now live on Coinstore",
    "url": "https://www.coinstore.com/launchpadDetail?activityId=245&fromPath=%2Flaunchpad%3Fts%3D1796623903514&ts=1796623918769",
    "why": "news"
-  },
-  {
-   "id": "gate:103183",
-   "venue": "Gate",
-   "title": "CFD Gold Cashback: First-Trade Mystery Boxes and Up to 1 XAUT",
-   "url": "https://www.gate.com/announcements/article/103183",
-   "why": "raffle",
-   "perUserUsd": 3752.17,
-   "netUsd": 18.76
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1372,6 +1345,15 @@
    "url": "https://www.lbank.com/event-new/10004140-quantum-luckydraw?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "raffle",
    "netUsd": 24.5
+  },
+  {
+   "id": "gate:103175",
+   "venue": "Gate",
+   "title": "Trenches Solana Lucky Mystery Box: Guaranteed Win, Share 30,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103175",
+   "why": "raffle",
+   "perUserUsd": 101.29639999999999,
+   "netUsd": 4.8
   },
   {
    "id": "bitget:12560603902386",
@@ -1516,7 +1498,7 @@
    "title": "Binance Alpha Trading Competition: Trade Stable (STABLE) and Share $200K Worth of Rewards (2026-12-04)",
    "url": "https://www.binance.com/en/support/announcement/detail/4ec36818b36c4498948ff12d5bdb6932",
    "why": "small",
-   "perUserUsd": 41.05,
+   "perUserUsd": 41.19,
    "netUsd": 0.55
   },
   {
@@ -1572,8 +1554,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1660.3355305030002,
-   "netUsd": 0.33
+   "perUserUsd": 1681.0964651975,
+   "netUsd": 0.34
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1671,7 +1653,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8087.400000000001,
+   "perUserUsd": 8114.400000000001,
    "netUsd": 0.55
   },
   {
@@ -1972,7 +1954,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4723.06,
+   "perUserUsd": 4741.43,
    "netUsd": 100
   },
   {
@@ -2616,14 +2598,6 @@
    "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37457 (url)"
-  },
-  {
-   "id": "tg:Toobit_announcements/6227",
-   "venue": "Toobit",
-   "title": "Consistency pays off! — Trade Event Contracts on Toobit and unlock up to 100 USDT in rewards by reaching…",
-   "url": "https://t.me/Toobit_announcements/6227",
-   "why": "duplicate",
-   "of": "tg:Toobit_announcements/6247 (link)"
   },
   {
    "id": "kucoin:361772",
