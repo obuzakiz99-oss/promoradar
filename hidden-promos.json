@@ -1,5 +1,5 @@
 {
- "at": 1796710813466,
+ "at": 1796712070424,
  "items": [
   {
    "id": "tg:ourbitofficial/4312",
@@ -951,21 +951,6 @@
    "of": "2026-11-27T10:00"
   },
   {
-   "id": "tg:coinstore_global/10398",
-   "venue": "Coinstore",
-   "title": "Trade eligible spot pairs in the 0 Fee Zone and compete for up to 100,000 USDT in rewards!",
-   "url": "https://h5.coinstore.com/trading_contest/detail?id=296",
-   "why": "ended",
-   "of": "2026-12-08T06:00"
-  },
-  {
-   "id": "tg:MEXCofficialNews/38870",
-   "venue": "MEXC",
-   "title": "Welcome Power Reward ($50K)",
-   "url": "https://mexc.com/events/star/tradfi-flip-card?utm_source=community&utm_medium=tg&utm_campaign=Tradfi_flip",
-   "why": "news"
-  },
-  {
    "id": "mexc:17827791539918",
    "venue": "MEXC",
    "title": "Golden Gratitude Gala: Win 40 oz Gold Bar & BTC from a 10,000,000 USDT Prize Pool",
@@ -1235,12 +1220,28 @@
    "why": "region"
   },
   {
+   "id": "gate:103202",
+   "venue": "Gate",
+   "title": "Gate ETF Bitcoin Bonuses: For New ETF Traders, Futures Points Users, Stock Traders & VIP5+",
+   "url": "https://www.gate.com/announcements/article/103202",
+   "why": "small",
+   "perUserUsd": 10
+  },
+  {
+   "id": "tg:HotsCoinAnnouncements/2862",
+   "venue": "Hibt",
+   "title": "Four reward programs are still available",
+   "url": "https://support.hibt.com/hc/en-us/articles/18644353471119",
+   "why": "small",
+   "perUserUsd": 12
+  },
+  {
    "id": "tg:OKXAnnouncements/7456",
    "venue": "OKX",
    "title": "Trade eligible @xStocksFi assets on Boost X Trade via Multiply for a chance to share in a 30K USDC reward…",
    "url": "https://web3.okx.com/ul/A9oz14?channelid=ACE505900",
    "why": "small",
-   "netUsd": 0.4
+   "netUsd": 0.5
   },
   {
    "id": "binance:d579912042e845428ffe86c46a55df0d",
@@ -1347,7 +1348,7 @@
    "title": "Convert Lucky Draw: Unlock Multiple Rewards with $1, Win Up to 0.01 BTC",
    "url": "https://www.gate.com/announcements/article/103188",
    "why": "raffle",
-   "perUserUsd": 475.48,
+   "perUserUsd": 475.94,
    "netUsd": 2.38
   },
   {
@@ -1365,8 +1366,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 685.0246299321999,
-   "netUsd": -0.16
+   "perUserUsd": 598.0788172017,
+   "netUsd": -0.2
   },
   {
    "id": "tg:coinstore_global/10450",
@@ -1534,7 +1535,7 @@
    "title": "Binance Alpha Trading Competition: Trade Stable (STABLE) and Share $200K Worth of Rewards (2026-12-04)",
    "url": "https://www.binance.com/en/support/announcement/detail/4ec36818b36c4498948ff12d5bdb6932",
    "why": "small",
-   "perUserUsd": 41.21,
+   "perUserUsd": 40.9,
    "netUsd": 0.55
   },
   {
@@ -1590,7 +1591,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1647.1240266065,
+   "perUserUsd": 1642.001198565,
    "netUsd": 0.32
   },
   {
@@ -1689,7 +1690,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8137.8,
+   "perUserUsd": 8132.400000000001,
    "netUsd": 0.55
   },
   {
@@ -1981,7 +1982,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4754.82,
+   "perUserUsd": 4759.38,
    "netUsd": 100
   },
   {
