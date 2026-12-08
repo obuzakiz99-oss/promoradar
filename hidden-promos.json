@@ -1,5 +1,5 @@
 {
- "at": 1796686888739,
+ "at": 1796688476504,
  "items": [
   {
    "id": "hibt:18643806205199",
@@ -108,6 +108,22 @@
    "url": "https://www.bitget.com/support/articles/12560603901899",
    "why": "ended",
    "of": "2026-12-06T16:00"
+  },
+  {
+   "id": "tg:KCEX_announcements/5818",
+   "venue": "KCEX",
+   "title": "Trade $ANTON Spot and share a 2,000 USDT Futures Bonus pool!",
+   "url": "https://kcex.com/hot-coin-special",
+   "why": "ended",
+   "of": "2026-12-08T00:00"
+  },
+  {
+   "id": "biconomy:64904789344409",
+   "venue": "Biconomy.com",
+   "title": "Share $2,000 XLA Airdrop, Enjoy Welfare from Xsolla Gas!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64904789344409-Share-2-000-XLA-Airdrop-Enjoy-Welfare-from-Xsolla-Gas",
+   "why": "ended",
+   "of": "2026-12-08T00:00"
   },
   {
    "id": "tg:Bitget_Announcements/18555",
@@ -1287,8 +1303,8 @@
    "title": "Convert Lucky Draw: Unlock Multiple Rewards with $1, Win Up to 0.01 BTC",
    "url": "https://www.gate.com/announcements/article/103188",
    "why": "raffle",
-   "perUserUsd": 477.07,
-   "netUsd": 2.38
+   "perUserUsd": 475,
+   "netUsd": 2.37
   },
   {
    "id": "bitget:12560603902389",
@@ -1305,7 +1321,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 742.5123146101,
+   "perUserUsd": 737.7832505749,
    "netUsd": -0.13
   },
   {
@@ -1321,8 +1337,8 @@
    "title": "CFD Gold Cashback: First-Trade Mystery Boxes and Up to 1 XAUT",
    "url": "https://www.gate.com/announcements/article/103183",
    "why": "raffle",
-   "perUserUsd": 3756.77,
-   "netUsd": 18.78
+   "perUserUsd": 3757.28,
+   "netUsd": 18.79
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1381,7 +1397,7 @@
    "title": "Trenches Solana Lucky Mystery Box: Guaranteed Win, Share 30,000 USDT",
    "url": "https://www.gate.com/announcements/article/103175",
    "why": "raffle",
-   "perUserUsd": 102.42549999999999,
+   "perUserUsd": 102.5868,
    "netUsd": 4.8
   },
   {
@@ -1520,8 +1536,8 @@
    "title": "Binance Alpha Trading Competition: Trade Stable (STABLE) and Share $200K Worth of Rewards (2026-12-04)",
    "url": "https://www.binance.com/en/support/announcement/detail/4ec36818b36c4498948ff12d5bdb6932",
    "why": "small",
-   "perUserUsd": 40.94,
-   "netUsd": 0.55
+   "perUserUsd": 40.6,
+   "netUsd": 0.54
   },
   {
    "id": "bitget:12560603902296",
@@ -1567,8 +1583,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1429.538646107,
-   "netUsd": 0.21
+   "perUserUsd": 1434.9310966770001,
+   "netUsd": 0.22
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1666,7 +1682,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8134.2,
+   "perUserUsd": 8107.2,
    "netUsd": 0.55
   },
   {
@@ -1947,22 +1963,6 @@
    "netUsd": 50
   },
   {
-   "id": "tg:KCEX_announcements/5818",
-   "venue": "KCEX",
-   "title": "Trade $ANTON Spot and share a 2,000 USDT Futures Bonus pool!",
-   "url": "https://kcex.com/hot-coin-special",
-   "why": "small",
-   "netUsd": -0.4
-  },
-  {
-   "id": "biconomy:64904789344409",
-   "venue": "Biconomy.com",
-   "title": "Share $2,000 XLA Airdrop, Enjoy Welfare from Xsolla Gas!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64904789344409-Share-2-000-XLA-Airdrop-Enjoy-Welfare-from-Xsolla-Gas",
-   "why": "small",
-   "netUsd": 0.25
-  },
-  {
    "id": "kraken:https://blog.kraken.com/product/promotions/win-a-signed-atlassian-williams-f1-team-car-replica-halo",
    "venue": "Kraken",
    "title": "Win a signed Atlassian Williams F1 Team car replica halo",
@@ -1983,7 +1983,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4770.71,
+   "perUserUsd": 4749.96,
    "netUsd": 100
   },
   {
