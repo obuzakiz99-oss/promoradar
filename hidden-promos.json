@@ -1,5 +1,5 @@
 {
- "at": 1796697628752,
+ "at": 1796699470547,
  "items": [
   {
    "id": "hibt:18643806205199",
@@ -939,13 +939,6 @@
    "of": "2026-11-30T15:59"
   },
   {
-   "id": "tg:MEXCofficialNews/38863",
-   "venue": "MEXC",
-   "title": "Up to 13% APR — A little more for your USDT",
-   "url": "https://t.me/MEXCofficialNews/38863",
-   "why": "news"
-  },
-  {
    "id": "mexc:17827791539918",
    "venue": "MEXC",
    "title": "Golden Gratitude Gala: Win 40 oz Gold Bar & BTC from a 10,000,000 USDT Prize Pool",
@@ -1285,7 +1278,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.68
+   "netUsd": 0.67
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1310,8 +1303,8 @@
    "title": "Convert Lucky Draw: Unlock Multiple Rewards with $1, Win Up to 0.01 BTC",
    "url": "https://www.gate.com/announcements/article/103188",
    "why": "raffle",
-   "perUserUsd": 472.61,
-   "netUsd": 2.36
+   "perUserUsd": 466.16,
+   "netUsd": 2.33
   },
   {
    "id": "bitget:12560603902389",
@@ -1328,8 +1321,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 602.9556644879999,
-   "netUsd": -0.2
+   "perUserUsd": 659.7536939941,
+   "netUsd": -0.17
   },
   {
    "id": "tg:coinstore_global/10450",
@@ -1344,8 +1337,8 @@
    "title": "CFD Gold Cashback: First-Trade Mystery Boxes and Up to 1 XAUT",
    "url": "https://www.gate.com/announcements/article/103183",
    "why": "raffle",
-   "perUserUsd": 3765.83,
-   "netUsd": 18.83
+   "perUserUsd": 3757.48,
+   "netUsd": 18.79
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1374,29 +1367,12 @@
    "netUsd": 0
   },
   {
-   "id": "gate:103178",
-   "venue": "Gate",
-   "title": "ANT & OPENAI Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
-   "url": "https://www.gate.com/announcements/article/103178",
-   "why": "small",
-   "perUserUsd": 240,
-   "netUsd": 0
-  },
-  {
    "id": "tg:LBanknews/21059",
    "venue": "LBank",
    "title": "Which prize are you hoping the claw grabs, a MacBook or an iPhone Duo?",
    "url": "https://www.lbank.com/event-new/10004140-quantum-luckydraw?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "raffle",
    "netUsd": 24.5
-  },
-  {
-   "id": "gate:103176",
-   "venue": "Gate",
-   "title": "Belong (BELONG) Lucky Draw: 100% Winning Chance to Share 8,004,055 BELONG",
-   "url": "https://www.gate.com/announcements/article/103176",
-   "why": "raffle",
-   "netUsd": -0.09
   },
   {
    "id": "bitget:12560603902386",
@@ -1534,7 +1510,7 @@
    "title": "Binance Alpha Trading Competition: Trade Stable (STABLE) and Share $200K Worth of Rewards (2026-12-04)",
    "url": "https://www.binance.com/en/support/announcement/detail/4ec36818b36c4498948ff12d5bdb6932",
    "why": "small",
-   "perUserUsd": 41.08,
+   "perUserUsd": 40.92,
    "netUsd": 0.55
   },
   {
@@ -1590,8 +1566,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1551.6776515175,
-   "netUsd": 0.28
+   "perUserUsd": 1641.1923309795,
+   "netUsd": 0.32
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1689,8 +1665,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8082,
-   "netUsd": 0.55
+   "perUserUsd": 8020.8,
+   "netUsd": 0.54
   },
   {
    "id": "kucoin:363539",
@@ -1990,7 +1966,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4726.080000000001,
+   "perUserUsd": 4661.59,
    "netUsd": 100
   },
   {
