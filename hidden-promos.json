@@ -1,6 +1,13 @@
 {
- "at": 1796721811084,
+ "at": 1796723643643,
  "items": [
+  {
+   "id": "bitget:12560603902243",
+   "venue": "Bitget",
+   "title": "Bitget CFD demo trading competition: Trade risk-free, prove your skills, and win the exclusive $1000…",
+   "url": "https://www.bitget.com/support/articles/12560603902243",
+   "why": "region"
+  },
   {
    "id": "tg:coinstore_global/10450",
    "venue": "Coinstore",
@@ -306,6 +313,13 @@
    "url": "https://www.kcex.com/zh-TW/hot-coin-special",
    "why": "ended",
    "of": "2026-11-30T23:59"
+  },
+  {
+   "id": "tg:Kucoin_News/37338",
+   "venue": "KuCoin",
+   "title": "Every gathering needs a little friendly competition!",
+   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
+   "why": "news"
   },
   {
    "id": "tg:Phemex_Announcements/8058",
@@ -923,13 +937,6 @@
    "of": "2026-11-30T23:59"
   },
   {
-   "id": "tg:Kucoin_News/37288",
-   "venue": "KuCoin",
-   "title": "We’ve teamed up with @XPINNetwork & @coingate_cards to bring you massive Black Friday savings + a PS5 Giveaway! 🎮🔥",
-   "url": "https://www.kucoin.com/campaigns/XPIN_CoinGateGiftCards_BlackFridaySale?appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "news"
-  },
-  {
    "id": "mexc:17827791539918",
    "venue": "MEXC",
    "title": "Golden Gratitude Gala: Win 40 oz Gold Bar & BTC from a 10,000,000 USDT Prize Pool",
@@ -1206,6 +1213,23 @@
    "why": "raffle"
   },
   {
+   "id": "gate:103205",
+   "venue": "Gate",
+   "title": "Gate Social Christmas Carnival: Hunt for Treasures",
+   "url": "https://www.gate.com/announcements/article/103205",
+   "why": "small",
+   "netUsd": 0.01
+  },
+  {
+   "id": "gate:103204",
+   "venue": "Gate",
+   "title": "ZEC & NEAR Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
+   "url": "https://www.gate.com/announcements/article/103204",
+   "why": "small",
+   "perUserUsd": 240,
+   "netUsd": 0
+  },
+  {
    "id": "biconomy:65168757902489",
    "venue": "Biconomy.com",
    "title": "LINK Trading Competition — Share 1,000 LINK!",
@@ -1236,6 +1260,15 @@
    "title": "Binance Updates the RWUSD Zero Trading Fee Promotion for All Users",
    "url": "https://www.binance.com/en/support/announcement/detail/d579912042e845428ffe86c46a55df0d",
    "why": "news"
+  },
+  {
+   "id": "gate:103196",
+   "venue": "Gate",
+   "title": "Futures Referral Rally: Invite New and Existing Friends to Trade and Share a 70,000 USDT Cash Prize..",
+   "url": "https://www.gate.com/announcements/article/103196",
+   "why": "small",
+   "perUserUsd": 1000,
+   "netUsd": -1.67
   },
   {
    "id": "tg:Bitget_Announcements/18644",
@@ -1326,8 +1359,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 575.1231521975001,
-   "netUsd": -0.21
+   "perUserUsd": 595.5172408492999,
+   "netUsd": -0.2
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1479,7 +1512,7 @@
    "title": "Binance Alpha Trading Competition: Trade Stable (STABLE) and Share $200K Worth of Rewards (2026-12-04)",
    "url": "https://www.binance.com/en/support/announcement/detail/4ec36818b36c4498948ff12d5bdb6932",
    "why": "small",
-   "perUserUsd": 40.75,
+   "perUserUsd": 40.6,
    "netUsd": 0.54
   },
   {
@@ -1535,8 +1568,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1496.1354106465,
-   "netUsd": 0.25
+   "perUserUsd": 1484.8112644495,
+   "netUsd": 0.24
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1634,7 +1667,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8109,
+   "perUserUsd": 8083.8,
    "netUsd": 0.55
   },
   {
@@ -1917,7 +1950,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4790.11,
+   "perUserUsd": 4758.5199999999995,
    "netUsd": 100
   },
   {
@@ -2184,6 +2217,14 @@
    "netUsd": 4.37
   },
   {
+   "id": "tg:Bitget_Announcements/18652",
+   "venue": "Bitget",
+   "title": "Bitget Super Earn Festival – Hold Your rTokens, Earn Extra Interest!",
+   "url": "https://www.bitget.com/finance/savings?source1=earn&source2=savings",
+   "why": "duplicate",
+   "of": "bitget:12560603901858 (event)"
+  },
+  {
    "id": "tg:Kucoin_News/37469",
    "venue": "KuCoin",
    "title": "Here’s your backstage pass to the rewards",
@@ -2214,7 +2255,7 @@
    "title": "Bitget Super Earn Festival – Buy Low, Sell High, Earn While You Wait!",
    "url": "https://www.bitget.com/campaigns/7b7bd5b325dd4e96beba1499f3ec9d3f",
    "why": "duplicate",
-   "of": "bitget:12560603901858 (event)"
+   "of": "tg:Bitget_Announcements/18652 (event)"
   },
   {
    "id": "tg:Kucoin_News/37462",
@@ -2336,7 +2377,7 @@
    "title": "Bitget Super Earn Festival – Earn While Holding rTokens!",
    "url": "https://www.bitget.com/finance/savings?source1=earn&source2=savings",
    "why": "duplicate",
-   "of": "tg:Bitget_Announcements/18636 (event)"
+   "of": "tg:Bitget_Announcements/18652 (url)"
   },
   {
    "id": "tg:coinstore_global/10432",
@@ -2376,7 +2417,7 @@
    "title": "Bitget Super Earn Festival – rToken Edition",
    "url": "https://www.bitget.com/aboutus",
    "why": "duplicate",
-   "of": "tg:Bitget_Announcements/18636 (event)"
+   "of": "tg:Bitget_Announcements/18652 (event)"
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15955",
@@ -2540,14 +2581,6 @@
    "url": "https://www.bitget.com/campaigns/super-earn-season",
    "why": "duplicate",
    "of": "bitget:12560603901858 (event)"
-  },
-  {
-   "id": "tg:Kucoin_News/37338",
-   "venue": "KuCoin",
-   "title": "Every gathering needs a little friendly competition!",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37434 (url)"
   },
   {
    "id": "kucoin:361772",
