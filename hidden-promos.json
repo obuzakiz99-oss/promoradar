@@ -1,5 +1,5 @@
 {
- "at": 1796692144616,
+ "at": 1796693977313,
  "items": [
   {
    "id": "hibt:18643806205199",
@@ -1278,7 +1278,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.67
+   "netUsd": 0.68
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1298,15 +1298,6 @@
    "netUsd": 4
   },
   {
-   "id": "gate:103188",
-   "venue": "Gate",
-   "title": "Convert Lucky Draw: Unlock Multiple Rewards with $1, Win Up to 0.01 BTC",
-   "url": "https://www.gate.com/announcements/article/103188",
-   "why": "raffle",
-   "perUserUsd": 469.76,
-   "netUsd": 2.35
-  },
-  {
    "id": "bitget:12560603902389",
    "venue": "Bitget",
    "title": "Bitget CFD Championship (phase 25): Four reward pools, 75,000 USDT to share",
@@ -1321,8 +1312,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 676.5024624521001,
-   "netUsd": -0.16
+   "perUserUsd": 658.9162555711999,
+   "netUsd": -0.17
   },
   {
    "id": "tg:coinstore_global/10450",
@@ -1330,15 +1321,6 @@
    "title": "The first All Time High ($ATH) Launchpad round is now live on Coinstore",
    "url": "https://www.coinstore.com/launchpadDetail?activityId=245&fromPath=%2Flaunchpad%3Fts%3D1796623903514&ts=1796623918769",
    "why": "news"
-  },
-  {
-   "id": "gate:103183",
-   "venue": "Gate",
-   "title": "CFD Gold Cashback: First-Trade Mystery Boxes and Up to 1 XAUT",
-   "url": "https://www.gate.com/announcements/article/103183",
-   "why": "raffle",
-   "perUserUsd": 3749.18,
-   "netUsd": 18.75
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1349,47 +1331,12 @@
    "netUsd": -9.9
   },
   {
-   "id": "gate:103180",
-   "venue": "Gate",
-   "title": "Gate ETF Treasure Hunt Edition 13: Up to 88 USDT per Draw & Trade for up to 900 USDT",
-   "url": "https://www.gate.com/announcements/article/103180",
-   "why": "raffle",
-   "perUserUsd": 900,
-   "netUsd": 4
-  },
-  {
-   "id": "gate:103179",
-   "venue": "Gate",
-   "title": "DOGE & PEPE Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
-   "url": "https://www.gate.com/announcements/article/103179",
-   "why": "small",
-   "perUserUsd": 240,
-   "netUsd": 0
-  },
-  {
-   "id": "gate:103178",
-   "venue": "Gate",
-   "title": "ANT & OPENAI Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
-   "url": "https://www.gate.com/announcements/article/103178",
-   "why": "small",
-   "perUserUsd": 240,
-   "netUsd": 0
-  },
-  {
    "id": "tg:LBanknews/21059",
    "venue": "LBank",
    "title": "Which prize are you hoping the claw grabs, a MacBook or an iPhone Duo?",
    "url": "https://www.lbank.com/event-new/10004140-quantum-luckydraw?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "raffle",
    "netUsd": 24.5
-  },
-  {
-   "id": "gate:103176",
-   "venue": "Gate",
-   "title": "Belong (BELONG) Lucky Draw: 100% Winning Chance to Share 8,004,055 BELONG",
-   "url": "https://www.gate.com/announcements/article/103176",
-   "why": "raffle",
-   "netUsd": -0.09
   },
   {
    "id": "gate:103175",
@@ -1536,7 +1483,7 @@
    "title": "Binance Alpha Trading Competition: Trade Stable (STABLE) and Share $200K Worth of Rewards (2026-12-04)",
    "url": "https://www.binance.com/en/support/announcement/detail/4ec36818b36c4498948ff12d5bdb6932",
    "why": "small",
-   "perUserUsd": 40.31,
+   "perUserUsd": 40.18,
    "netUsd": 0.54
   },
   {
@@ -1546,6 +1493,15 @@
    "url": "https://www.bitget.com/support/articles/12560603902296",
    "why": "small",
    "netUsd": 0.83
+  },
+  {
+   "id": "gate:103162",
+   "venue": "Gate",
+   "title": "Claim Free Popular Grid Bots 15, Exclusive Rewards for Returning Users",
+   "url": "https://www.gate.com/announcements/article/103162",
+   "why": "small",
+   "perUserUsd": 100,
+   "netUsd": 1.5
   },
   {
    "id": "hibt:18644353471119",
@@ -1571,6 +1527,14 @@
    "why": "news"
   },
   {
+   "id": "bydfi:17827791534801",
+   "venue": "BYDFi",
+   "title": "BYDFi Christmas Mystery Party: 200K in Prizes, Including 100g Gold!",
+   "url": "https://www.bydfi.com/announcements/article/bydfi-christmas-mystery-party-17827791534801",
+   "why": "small",
+   "perUserUsd": 0.5
+  },
+  {
    "id": "binance:90c242c3c6ae43aa923ddb6ab370868f",
    "venue": "Binance",
    "title": "Zero Gas Fees for a Limited Time on Binance Wallet Gacha",
@@ -1583,8 +1547,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1448.6818456305,
-   "netUsd": 0.22
+   "perUserUsd": 1497.7531458175001,
+   "netUsd": 0.25
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1682,7 +1646,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8031.599999999999,
+   "perUserUsd": 8013.599999999999,
    "netUsd": 0.54
   },
   {
@@ -1983,7 +1947,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4697.59,
+   "perUserUsd": 4686.45,
    "netUsd": 100
   },
   {
