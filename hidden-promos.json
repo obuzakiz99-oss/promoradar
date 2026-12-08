@@ -1,5 +1,5 @@
 {
- "at": 1796743626214,
+ "at": 1796743942419,
  "items": [
   {
    "id": "bitget:12560603902243",
@@ -1288,7 +1288,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1461.2,
+   "perUserUsd": 1467.3999999999999,
    "netUsd": -14.27
   },
   {
@@ -1604,8 +1604,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1383.4331937335,
-   "netUsd": 0.19
+   "perUserUsd": 1400.958658086,
+   "netUsd": 0.2
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1703,8 +1703,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 7896.599999999999,
-   "netUsd": 0.52
+   "perUserUsd": 7929,
+   "netUsd": 0.53
   },
   {
    "id": "kucoin:363539",
@@ -1986,7 +1986,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4662.57,
+   "perUserUsd": 4682.45,
    "netUsd": 100
   },
   {
