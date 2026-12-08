@@ -1,5 +1,5 @@
 {
- "at": 1796712070424,
+ "at": 1796712649104,
  "items": [
   {
    "id": "tg:ourbitofficial/4312",
@@ -1348,7 +1348,7 @@
    "title": "Convert Lucky Draw: Unlock Multiple Rewards with $1, Win Up to 0.01 BTC",
    "url": "https://www.gate.com/announcements/article/103188",
    "why": "raffle",
-   "perUserUsd": 475.94,
+   "perUserUsd": 476.35,
    "netUsd": 2.38
   },
   {
@@ -1366,8 +1366,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 598.0788172017,
-   "netUsd": -0.2
+   "perUserUsd": 559.5073886646,
+   "netUsd": -0.22
   },
   {
    "id": "tg:coinstore_global/10450",
@@ -1535,8 +1535,8 @@
    "title": "Binance Alpha Trading Competition: Trade Stable (STABLE) and Share $200K Worth of Rewards (2026-12-04)",
    "url": "https://www.binance.com/en/support/announcement/detail/4ec36818b36c4498948ff12d5bdb6932",
    "why": "small",
-   "perUserUsd": 40.9,
-   "netUsd": 0.55
+   "perUserUsd": 40.85,
+   "netUsd": 0.54
   },
   {
    "id": "bitget:12560603902296",
@@ -1591,8 +1591,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1642.001198565,
-   "netUsd": 0.32
+   "perUserUsd": 1602.636309404,
+   "netUsd": 0.3
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1982,7 +1982,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4759.38,
+   "perUserUsd": 4763.45,
    "netUsd": 100
   },
   {
