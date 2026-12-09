@@ -1,5 +1,5 @@
 {
- "at": 1796858106036,
+ "at": 1796858636107,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -1151,7 +1151,7 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
    "why": "small",
-   "perUserUsd": 2832,
+   "perUserUsd": 2833.2,
    "netUsd": 0.38
   },
   {
@@ -1187,7 +1187,7 @@
    "title": "CFD Referral Rewards: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
    "url": "https://www.gate.com/announcements/article/103229",
    "why": "small",
-   "perUserUsd": 569400,
+   "perUserUsd": 571095,
    "netUsd": 4
   },
   {
@@ -1241,7 +1241,7 @@
    "title": "Trenches Surprise Scratch Card Phase 2: Scratch Daily, 100% Win Rate, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103222",
    "why": "raffle",
-   "perUserUsd": 102.92920000000001,
+   "perUserUsd": 102.7653,
    "netUsd": 2.83
   },
   {
@@ -1325,7 +1325,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1502,
+   "perUserUsd": 1507.4,
    "netUsd": -14.25
   },
   {
@@ -1416,7 +1416,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 450.246305018,
+   "perUserUsd": 451.82265969639997,
    "netUsd": -0.27
   },
   {
@@ -1582,8 +1582,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1179.328939659,
-   "netUsd": 0.09
+   "perUserUsd": 1169.622528633,
+   "netUsd": 0.08
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1916,7 +1916,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5023.46,
+   "perUserUsd": 5034.75,
    "netUsd": 100
   },
   {
