@@ -36,7 +36,7 @@ export default async function BlogPage({ params }: { params: Params }) {
         <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2">
           {list.map((p) => (
             <Link key={p.href} href={p.href} className="card block p-5">
-              <time dateTime={p.date} className="text-xs text-ink-3">{blogDay(p.date, lang)}</time>
+              <time dateTime={p.date} className="text-sm text-ink-3">{/* audit 07.12 (wave 3): dates 14px */}{blogDay(p.date, lang)}</time>
               <h2 className="mt-1 font-bold leading-snug text-ink">{p.title}</h2>
               <p className="mt-1 text-sm text-ink-2">{p.sub}</p>
             </Link>

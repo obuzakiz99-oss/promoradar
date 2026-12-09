@@ -12,6 +12,7 @@ import { AutoTerms } from "./AutoTerms";
 import type { EarnOffer } from "@/lib/earn";
 import { bestFlexUsdt } from "./EasyEarn";
 import { VENUES, venueOf } from "@/config/site";
+import { ROW_NUM } from "./rowtext";
 
 /**
  * "Найпростіше для новачка" (owner 27.11: "сайт для не розуміючих людей зрозумілий?") — up to 4 easy exchange offers right
@@ -62,7 +63,12 @@ const TX: Record<Locale, {
 };
 
 const CARDS = 3;
-const CLOCK = <svg className="size-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-12.25a.75.75 0 0 0-1.5 0V10c0 .2.08.39.22.53l2.5 2.5a.75.75 0 1 0 1.06-1.06l-2.28-2.28V5.75Z" clipRule="evenodd" /></svg>;
+// audit 07.12 (wave 3): the same card language as PromoCard — label over one lime figure on the right
+const FIG: Record<Locale, { real: string; yr: string; mo: string }> = {
+  uk: { real: "Реально отримаєте", yr: "річних", mo: "з $1 000 за місяць" },
+  en: { real: "You will really get", yr: "a year", mo: "a month on $1,000" },
+  ru: { real: "Реально получите", yr: "годовых", mo: "с $1 000 в месяц" },
+};
 
 export async function EasyStart({ promos, lang, now, offers }: { promos: Promo[]; lang: Locale; now: number; offers?: EarnOffer[] }) {
   // the AI steps (all languages) and the English rules — what the promo page shows as "what to do"
@@ -96,47 +102,55 @@ export async function EasyStart({ promos, lang, now, offers }: { promos: Promo[]
   const untilOf = (p: Promo) => (p.endsAt ? T.until(shortDate(p.endsAt, lang)) : p.evergreen ? T.noEnd : T.noDate);
   return (
     <section data-easy="" aria-labelledby="easy-h" className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 md:pt-8">
-      <div className="rounded-2xl border border-lime/25 bg-lime/[0.04] p-4 sm:p-6">
-        <h2 id="easy-h" className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{T.h}</h2>
+      {/* audit 07.12 (wave 3, rule 1): no lime wash on the block — lime is only the main figure of each card */}
+      <div className="rounded-2xl border border-line bg-white/[0.02] p-4 sm:p-6">
+        <h2 id="easy-h" className="font-sans text-xl font-bold tracking-tight sm:text-2xl">{T.h}</h2>
         <p className="mt-1 max-w-2xl text-sm text-ink-2"><AutoTerms text={list.length ? T.sub : earn.length ? T.subEarn : T.subNone} lang={lang} /></p>
-        {/* what to do → how much → until when; one lime figure per card */}
+        {/* one card = logo · exchange · what to do (bold) · one grey line (until when · the promo) · one lime figure; the card is the link */}
         <div className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 md:grid-cols-3">
           {list.map((p) => (
-            <Link key={p.id} href={`/${lang}/p/${slugOf(p)}`} className="card flex flex-col gap-1.5 p-4">
-              <div className="flex items-center gap-2 text-sm font-bold text-ink-2"><VenueLogo v={p.venue} size={24} rounded="rounded-md" />{p.venue.name}</div>
-              <div className="text-base font-bold leading-snug text-ink"><AutoTerms text={doLine(p)} lang={lang} /></div>
-              {/* audit 05.12: an untranslated KuCoin headline showed on /uk/ and /ru/ — the structured title in the reader's language */}
-              <div className="line-clamp-2 text-sm leading-snug text-ink-2">{noEmoji(listTitle(p, lang))}</div>
-              <div className="font-mono text-base font-bold text-lime">{p.category === "earn" ? T.apr(`${p.meta?.aprUpTo ? T.upTo : ""}${num(apr(p)!, lang)}`) : T.get(compactUsd(net(p), lang))}</div>
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-1 text-sm">
-                <span className="inline-flex items-center gap-1.5 text-ink-2">{CLOCK}{untilOf(p)}</span>
-                <span className="shrink-0 font-bold text-ink-3">{T.how}</span>
-              </div>
+            <Link key={p.id} href={`/${lang}/p/${slugOf(p)}`} className="card flex flex-col gap-2 p-4">
+              <span className="flex items-start gap-3">
+                <VenueLogo v={p.venue} size={40} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-bold text-ink-2">{p.venue.name}</span>
+                  <span className="block text-base font-bold leading-snug text-ink"><AutoTerms text={doLine(p)} lang={lang} /></span>
+                </span>
+              </span>
+              <span className="mt-auto flex items-end justify-between gap-3">
+                {/* audit 05.12: an untranslated KuCoin headline showed on /uk/ and /ru/ — the structured title in the reader's language */}
+                <span className="line-clamp-2 min-w-0 text-sm leading-snug text-ink-3">{untilOf(p)} · {noEmoji(listTitle(p, lang))}</span>
+                <span className="shrink-0 text-right">
+                  <span className="block text-sm text-ink-3">{p.category === "earn" ? FIG[lang].yr : FIG[lang].real}</span>
+                  <span className={`block text-lime ${ROW_NUM} sm:text-xl`}>{p.category === "earn" ? `${p.meta?.aprUpTo ? T.upTo : ""}${num(apr(p)!, lang)}%` : `≈ ${compactUsd(net(p), lang)}`}</span>
+                </span>
+              </span>
             </Link>
           ))}
           {earn.map((o) => (
-            <Link key={o.exchange} href={`/${lang}/earn/?coin=USDT&type=flexible&ex=${o.exchange}`} className="card flex flex-col gap-1.5 p-4">
-              <div className="flex items-center gap-2 text-sm font-bold text-ink-2"><VenueLogo v={venueOf(o.exchange)} size={24} rounded="rounded-md" />{VENUES[o.exchange].name}</div>
-              <div className="text-base font-bold leading-snug text-ink"><AutoTerms text={T.doEarn} lang={lang} /></div>
-              <div className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-mono text-base font-bold text-lime">{T.per(num(o.month, lang, 1))}</span>
-                <span className="text-sm text-ink-2">{T.rate(num(Math.round(o.rate * 10) / 10, lang, 1))}</span>
-              </div>
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-1 text-sm">
-                <span className="inline-flex items-center gap-1.5 text-ink-2">{CLOCK}{T.fbGet}</span>
-                <span className="shrink-0 font-bold text-ink-3">{T.fbHow}</span>
-              </div>
+            <Link key={o.exchange} href={`/${lang}/earn/?coin=USDT&type=flexible&ex=${o.exchange}`} className="card flex flex-col gap-2 p-4">
+              <span className="flex items-start gap-3">
+                <VenueLogo v={venueOf(o.exchange)} size={40} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-bold text-ink-2">{VENUES[o.exchange].name}</span>
+                  <span className="block text-base font-bold leading-snug text-ink"><AutoTerms text={T.doEarn} lang={lang} /></span>
+                </span>
+              </span>
+              <span className="mt-auto flex items-end justify-between gap-3">
+                <span className="min-w-0 text-sm leading-snug text-ink-3">{T.fbGet} · {T.rate(num(Math.round(o.rate * 10) / 10, lang, 1))}</span>
+                <span className="shrink-0 text-right">
+                  <span className="block text-sm text-ink-3">{FIG[lang].mo}</span>
+                  <span className={`block text-lime ${ROW_NUM} sm:text-xl`}>≈ +${num(o.month, lang, 1)}</span>
+                </span>
+              </span>
             </Link>
           ))}
           {/* nothing (more) honest to offer: the simplest real thing a beginner can do instead of "anything" */}
           {fallback && (
-            <Link href={`/${lang}/earn/?coin=USDT&type=flexible`} className="card flex flex-col gap-1.5 p-4">
-              <div className="text-base font-bold text-ink"><AutoTerms text={T.fbTitle} lang={lang} /></div>
-              <p className="text-sm leading-snug text-ink-2">{T.fbText}</p>
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-1 text-sm">
-                <span className="inline-flex items-center gap-1.5 text-ink-2">{CLOCK}{T.fbGet}</span>
-                <span className="shrink-0 font-bold text-ink-3">{T.fbHow}</span>
-              </div>
+            <Link href={`/${lang}/earn/?coin=USDT&type=flexible`} className="card flex flex-col gap-2 p-4">
+              <span className="block text-base font-bold text-ink"><AutoTerms text={T.fbTitle} lang={lang} /></span>
+              <span className="block text-sm leading-snug text-ink-2">{T.fbText}</span>
+              <span className="mt-auto block text-sm text-ink-3">{T.fbGet}</span>
             </Link>
           )}
         </div>

@@ -42,6 +42,7 @@ const PRESETS = [100, 1000, 10000];
 // number format follows the page language (audit 12.11)
 const usdOf = (lc: string) => (x: number, d = x < 10 ? 2 : 0) => `$${x.toLocaleString(lc, { maximumFractionDigits: d, minimumFractionDigits: 0 })}`;
 
+/* audit 07.12 (wave 3): lime only on the total; per-row gains success-green; labels 14px sentence case; notes stay 12px */
 export function MoneyBlock({ lang, plan, bt, venues, extras = [] }: { lang: Locale; plan: PlanData; bt?: Backtest; venues: Record<string, Venue>; extras?: Extra[] }) {
   const T = TX[lang];
   const usd = usdOf(nfLocale(lang));
@@ -78,7 +79,7 @@ export function MoneyBlock({ lang, plan, bt, venues, extras = [] }: { lang: Loca
 
   const Presets = ({ v, set }: { v: number; set: (n: number) => void }) => (
     <div className="flex gap-1.5">
-      {PRESETS.map((p) => <button key={p} type="button" onClick={() => set(p)} className={`h-8 rounded-lg px-2.5 font-mono text-xs font-bold ${v === p ? "bg-lime text-on-accent" : "bg-white/[0.05] text-ink-2 hover:text-ink"}`}>{usd(p)}</button>)}
+      {PRESETS.map((p) => <button key={p} type="button" onClick={() => set(p)} className={`h-8 rounded-lg px-2.5 font-mono text-sm font-bold ${v === p ? "bg-lime text-on-accent" : "bg-white/[0.05] text-ink-2 hover:text-ink"}`}>{usd(p)}</button>)}
     </div>
   );
 
@@ -86,11 +87,11 @@ export function MoneyBlock({ lang, plan, bt, venues, extras = [] }: { lang: Loca
     <section className={`mx-auto grid max-w-7xl gap-4 px-4 pt-6 sm:px-6 ${bt ? "lg:grid-cols-2" : ""}`}>
       {/* today's plan */}
       <div className="card p-5 hover:transform-none sm:p-6" style={{ background: "linear-gradient(135deg, rgb(200 255 61 / 0.07), transparent 55%), var(--color-surface)" }}>
-        <h2 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{T.planTitle}</h2>
+        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">{T.planTitle}</h2>
         <p className="mt-1 text-sm text-ink-3">{T.planSub}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <label className="flex h-12 items-center gap-2 rounded-xl border border-line bg-white/[0.03] px-3 focus-within:border-lime/50">
-            <span className="text-sm font-semibold text-ink-3">{T.have} $</span>
+            <span className="text-sm font-bold text-ink-3">{T.have} $</span>
             <input type="number" min={10} step={50} value={amount} onChange={(e) => setAmount(Math.max(0, Number(e.target.value) || 0))} className="w-28 bg-transparent font-mono text-xl font-bold text-ink focus:outline-none" />
           </label>
           <Presets v={amount} set={setAmount} />
@@ -99,24 +100,24 @@ export function MoneyBlock({ lang, plan, bt, venues, extras = [] }: { lang: Loca
           <ol className="mt-5 space-y-2">
             {rows.map((r, i) => (
               <li key={r.key}>
-                <a href={r.url} target="_blank" rel="noopener" className="flex items-center gap-3 rounded-xl border border-line bg-white/[0.02] px-3 py-2.5 hover:border-lime/40">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-md bg-lime/10 font-mono text-xs font-bold text-lime">{i + 1}</span>
+                <a href={r.url} target="_blank" rel="noopener" className="flex items-center gap-3 rounded-xl border border-line bg-white/[0.02] px-3 py-2.5 hover:border-line-2">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-md bg-white/5 font-mono text-sm font-bold text-ink-2">{i + 1}</span>
                   {r.venue && <VenueLogo v={r.venue} size={28} rounded="rounded-lg" />}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold">{r.text}</span>
-                    <span className="block font-mono text-xs text-ink-3">{usd(r.put)} · {r.when}</span>
+                    <span className="block font-mono text-sm text-ink-3">{usd(r.put)} · {r.when}</span>
                   </span>
-                  <span className="shrink-0 font-mono text-sm font-bold text-lime">+{usd(r.income)}</span>
+                  <span className="shrink-0 font-mono text-sm font-bold text-success">+{usd(r.income)}</span>
                 </a>
               </li>
             ))}
             {plan.bonus && (
               <li>
-                <a href={plan.bonus.href} className="flex items-center gap-3 rounded-xl border border-dashed border-line-2 px-3 py-2.5 hover:border-lime/40">
+                <a href={plan.bonus.href} className="flex items-center gap-3 rounded-xl border border-dashed border-line-2 px-3 py-2.5 hover:border-line-2">
                   <span className="grid size-6 shrink-0 place-items-center rounded-md bg-amber/10 text-amber"><Icon name="gift" className="size-3.5" /></span>
                   <VenueLogo v={plan.bonus.venue} size={28} rounded="rounded-lg" />
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold text-amber">{T.bonus}</span><span className="block truncate text-sm font-semibold">{plan.bonus.title}</span></span>
-                  {plan.bonus.label && <span className="shrink-0 font-mono text-xs font-bold text-amber">{plan.bonus.label}</span>}
+                  <span className="min-w-0 flex-1"><span className="block text-sm text-ink-3">{T.bonus}</span><span className="block truncate text-sm font-bold">{plan.bonus.title}</span></span>
+                  {plan.bonus.label && <span className="shrink-0 font-mono text-sm font-bold text-ink-2">{plan.bonus.label}</span>}
                 </a>
               </li>
             )}
@@ -124,8 +125,8 @@ export function MoneyBlock({ lang, plan, bt, venues, extras = [] }: { lang: Loca
         )}
         {rows.length > 0 && (
           <div className="mt-4 flex items-baseline justify-between border-t border-line pt-3">
-            <span className="text-sm font-semibold text-ink-2">{T.total}</span>
-            <span className="font-display text-2xl font-semibold text-lime">+{usd(total)}</span>
+            <span className="text-sm font-bold text-ink-2">{T.total}</span>
+            <span className="text-2xl font-bold text-lime">+{usd(total)}</span>
           </div>
         )}
       </div>
@@ -133,32 +134,32 @@ export function MoneyBlock({ lang, plan, bt, venues, extras = [] }: { lang: Loca
       {/* backtest — removed from the home page 06.11 (user: "$50 за 3 місяці це смішно"); kept for possible reuse */}
       {bt && res && (
       <div className="card p-5 hover:transform-none sm:p-6">
-        <h2 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{T.btTitle}</h2>
+        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">{T.btTitle}</h2>
         <p className="mt-1 text-sm text-ink-3">{T.btSub(bt.days)}</p>
         {!res || bt.poolsUsed === 0 ? <p className="mt-5 text-sm text-ink-3">{T.noBt}</p> : (
           <>
             <div className="mt-4"><Presets v={btAmount} set={setBtAmount} /></div>
             <div className="mt-5 flex flex-wrap items-end gap-x-4 gap-y-1">
               <span className="font-mono text-lg text-ink-3">{usd(res.amount)} →</span>
-              <span className="font-display text-4xl font-semibold text-gradient">{usd(res.amount + btTotal)}</span>
-              <span className="font-mono text-sm font-bold text-lime">{sgn(btTotal)} · {((btTotal / res.amount) * 100).toFixed(1)}%</span>
+              <span className="text-3xl font-bold text-lime">{usd(res.amount + btTotal)}</span>
+              <span className="font-mono text-sm font-bold text-success">{sgn(btTotal)} · {((btTotal / res.amount) * 100).toFixed(1)}%</span>
             </div>
-            <div className="mt-1 text-xs text-ink-3">{T.would}</div>
+            <div className="mt-1 text-sm text-ink-3">{T.would}</div>
             <dl className={`mt-4 grid gap-2 text-sm ${bonusAdd > 0 ? "grid-cols-3" : "grid-cols-2"}`}>
-              <div className="rounded-xl bg-white/[0.03] px-3 py-2"><dt className="text-xs font-semibold text-ink-3">{T.inLp}</dt><dd className="font-mono font-bold">+{usd(res.lpPart)}</dd></div>
-              <div className="rounded-xl bg-white/[0.03] px-3 py-2"><dt className="text-xs font-semibold text-ink-3">{T.inEarn(`${bt.idleApr.toFixed(1)}%`)}</dt><dd className="font-mono font-bold">+{usd(res.idlePart)}</dd></div>
-              {bonusAdd > 0 && <div className="rounded-xl bg-lime/[0.08] px-3 py-2"><dt className="text-xs font-semibold text-lime">{T.bonusTile}</dt><dd className="font-mono font-bold text-lime">+{usd(bonusAdd)}</dd></div>}
+              <div className="rounded-xl bg-white/[0.03] px-3 py-2"><dt className="text-sm text-ink-3">{T.inLp}</dt><dd className="font-mono font-bold">+{usd(res.lpPart)}</dd></div>
+              <div className="rounded-xl bg-white/[0.03] px-3 py-2"><dt className="text-sm text-ink-3">{T.inEarn(`${bt.idleApr.toFixed(1)}%`)}</dt><dd className="font-mono font-bold">+{usd(res.idlePart)}</dd></div>
+              {bonusAdd > 0 && <div className="rounded-xl bg-white/[0.03] px-3 py-2"><dt className="text-sm text-ink-3">{T.bonusTile}</dt><dd className="font-mono font-bold">+{usd(bonusAdd)}</dd></div>}
             </dl>
             {res.pools.length > 0 && (
               <div className="mt-4">
-                <div className="text-xs font-bold uppercase tracking-wider text-ink-3">{T.top}</div>
+                <div className="text-sm font-bold text-ink-2">{T.top}</div>
                 <ul className="mt-2 space-y-1.5">
                   {res.pools.slice(0, 3).map((p) => (
                     <li key={`${p.exchange}:${p.token}:${p.start}`} className="flex items-center gap-2 text-sm">
                       {venues[p.exchange] && <VenueLogo v={venues[p.exchange]} size={20} rounded="rounded-md" />}
-                      <span className="font-semibold">{p.stake} → {p.token}</span>
-                      <span className="text-xs text-ink-3">{new Date(p.start).toLocaleDateString(lang === "en" ? "en-GB" : lang === "ru" ? "ru-RU" : "uk-UA", { day: "numeric", month: "short" })} · {p.apr.toFixed(1)}%</span>
-                      <span className="ml-auto font-mono text-xs font-bold text-lime">+{usd(p.earned)}</span>
+                      <span className="font-bold">{p.stake} → {p.token}</span>
+                      <span className="text-sm text-ink-3">{new Date(p.start).toLocaleDateString(lang === "en" ? "en-GB" : lang === "ru" ? "ru-RU" : "uk-UA", { day: "numeric", month: "short" })} · {p.apr.toFixed(1)}%</span>
+                      <span className="ml-auto font-mono text-sm font-bold text-success">+{usd(p.earned)}</span>
                     </li>
                   ))}
                 </ul>
@@ -169,29 +170,29 @@ export function MoneyBlock({ lang, plan, bt, venues, extras = [] }: { lang: Loca
               const ex = extras.map((x) => ({ ...x, got: x.kind === "newEarn" && x.cap ? x.usd * Math.min(1, res.amount / x.cap) : x.usd }));
               const add = ex.reduce((s, x) => s + x.got, 0);
               return (
-                <div className="mt-4 rounded-xl border border-lime/25 bg-lime/[0.05] p-3">
-                  <div className="text-xs font-bold uppercase tracking-wider text-lime">{T.extraTitle}</div>
+                <div className="mt-4 rounded-xl border border-line-2 bg-white/[0.03] p-3">
+                  <div className="text-sm font-bold text-ink-2">{T.extraTitle}</div>
                   <ul className="mt-2 space-y-1.5">
                     {ex.map((x) => (
                       <li key={x.key}>
-                        <a href={x.url} {...(x.url.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="flex items-center gap-2 text-sm hover:text-lime">
+                        <a href={x.url} {...(x.url.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="flex items-center gap-2 text-sm hover:text-ink">
                           {venues[x.exchange] && <VenueLogo v={venues[x.exchange]} size={20} rounded="rounded-md" />}
-                          <span className="min-w-0 flex-1 truncate"><span className="font-semibold">{x.kind === "welcome" ? T.welcome : T.newEarn}</span> <span className="text-xs text-ink-3">· {x.title}</span></span>
-                          <span className="shrink-0 font-mono text-xs font-bold text-lime">+{usd(x.got)}</span>
+                          <span className="min-w-0 flex-1 truncate"><span className="font-bold">{x.kind === "welcome" ? T.welcome : T.newEarn}</span> <span className="text-sm text-ink-3">· {x.title}</span></span>
+                          <span className="shrink-0 font-mono text-sm font-bold text-success">+{usd(x.got)}</span>
                         </a>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-t border-lime/20 pt-2">
-                    <span className="text-xs font-semibold text-ink-2">{T.withExtras}</span>
-                    <span className="font-mono text-sm font-bold text-lime">{usd(res.amount)} → {usd(res.amount + res.profit + add)} <span className="text-ink-3">({sgn(res.profit + add)})</span></span>
+                  <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-t border-line pt-2">
+                    <span className="text-sm font-bold text-ink-2">{T.withExtras}</span>
+                    <span className="font-mono text-sm font-bold text-ink">{usd(res.amount)} → {usd(res.amount + res.profit + add)} <span className="text-ink-3">({sgn(res.profit + add)})</span></span>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-ink-3">{T.extraNote}</p>
                 </div>
               );
             })()}
             {res.heldDelta !== undefined && Math.abs(res.heldDelta) >= 0.01 && (
-              <p className="mt-4 text-xs font-semibold text-ink-2">{T.held(`${sgn(res.lpPart + res.heldDelta + res.idlePart)} ${res.heldDelta < 0 ? "↓" : "↑"}`)}</p>
+              <p className="mt-4 text-sm font-bold text-ink-2">{T.held(`${sgn(res.lpPart + res.heldDelta + res.idlePart)} ${res.heldDelta < 0 ? "↓" : "↑"}`)}</p>
             )}
             <p className="mt-3 text-xs leading-relaxed text-ink-3">{T.note}</p>
           </>

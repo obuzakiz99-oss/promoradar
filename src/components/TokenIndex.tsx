@@ -6,6 +6,7 @@ import { coinLogos, coinMonogram } from "@/lib/coinlogo";
 
 export interface TokenRow { sym: string; logo?: string; href: string; promos: number; lp: number; earnMax?: number; score: number }
 
+/* audit 07.12 (wave 3): row meta 14px */
 /** Searchable grid of all token pages. */
 export function TokenIndex({ rows, labels }: { rows: TokenRow[]; labels: { search: string; promos: string; lp: string; earn: string; empty: string; gPromos: string; gLp: string; gEarn: string; more: string /* "{n}" = hidden count; only data can cross to a client component */ } }) {
   const [q, setQ] = useState("");
@@ -25,7 +26,7 @@ export function TokenIndex({ rows, labels }: { rows: TokenRow[]; labels: { searc
       <VenueLogo v={{ name: r.sym, logo: r.logo, color: "#2a3140", ink: "#e8ecf1", monogram: coinMonogram(r.sym) }} alts={coinLogos(r.sym)} size={34} rounded="rounded-full" />
       <div className="min-w-0">
         <div className="break-all font-bold">{r.sym}</div>
-        <div className="text-xs font-semibold text-ink-3">
+        <div className="text-sm text-ink-3">
           {[r.promos ? `${r.promos} ${plural(r.promos, langOf(labels.promos), "promo")}` : "", r.lp ? `${r.lp} ${labels.lp}` : "", r.earnMax ? `${labels.earn} ${num(r.earnMax, langOf(labels.promos), 1)}%` : ""].filter(Boolean).join(" · ")}
         </div>
       </div>
@@ -34,10 +35,10 @@ export function TokenIndex({ rows, labels }: { rows: TokenRow[]; labels: { searc
   return (
     <>
       <input data-tour="tokens-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={labels.search} aria-label={labels.search}
-        className="mt-6 h-12 w-full max-w-md rounded-xl border border-line bg-white/[0.03] px-4 text-base font-medium text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none" />
+        className="mt-6 h-12 w-full max-w-md rounded-xl border border-line bg-white/[0.03] px-4 text-base font-normal text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none" />
       {list.length ? groups.map(([h, g], gi) => [h, g, s ? "" : ["tokens-promos", "tokens-lp", "tokens-earn"][gi]] as const).filter(([, g]) => g.length).map(([h, g, tour]) => (
         <section key={h || "search"} className="mt-8">
-          {h && <h2 data-tour={tour || undefined} className="font-display text-xl font-semibold tracking-tight">{h} <span className="font-mono text-base text-ink-3">{g.length}</span></h2>}
+          {h && <h2 data-tour={tour || undefined} className="text-xl font-bold tracking-tight">{h} <span className="font-mono text-base text-ink-3">{g.length}</span></h2>}
           <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">{(s || all[h] ? g : g.slice(0, 30)).map(tile)}</div>
           {!s && !all[h] && g.length > 30 && <button type="button" onClick={() => setAll((x) => ({ ...x, [h]: true }))} className="btn btn-ghost mt-3 h-10 px-4 text-sm">{labels.more.replace("{n}", String(g.length - 30))}</button>}
         </section>

@@ -163,7 +163,8 @@ export function PromoTldr({ p, m, lang, now, lock, steps, stepsEn, facts, rules,
   type R = { t: string; c: string; dot: string; need?: boolean };
   const hiR = (x: string): R => ({ t: x, c: "text-rose", dot: "bg-rose" });
   const midR = (x: string): R => ({ t: x, c: "text-amber", dot: "bg-amber", need: true });
-  const lowR = (x: string): R => ({ t: x, c: "text-lime", dot: "bg-lime", need: true });
+  // audit 07.12 (wave 3): colour only for risk (rose high, amber medium); low risk is plain text, the box is neutral
+  const lowR = (x: string): R => ({ t: x, c: "text-ink", dot: "bg-ink-3", need: true });
   const greyR = (x: string): R => ({ t: x, c: "text-ink-2", dot: "bg-ink-3", need: true });
   const risk: R = t.futures || lock === "futures" ? hiR(T.hi)
     : t.copy ? hiR(T.copy)
@@ -185,17 +186,17 @@ export function PromoTldr({ p, m, lang, now, lock, steps, stepsEn, facts, rules,
 
   const end = m.standing ? T.standing : p.startsAt && p.startsAt > now ? T.starts(dateOf(p.startsAt, lang, now)) : p.endsAt ? dateOf(p.endsAt, lang, now) : T.noEnd;
   const row = (label: string, body: React.ReactNode) => (
-    <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-3"><dt className="shrink-0 text-xs font-bold uppercase tracking-wider text-ink-3 sm:w-36 sm:pt-0.5">{label}</dt><dd className="min-w-0 text-sm font-semibold text-ink [overflow-wrap:anywhere]">{body}</dd></div>
+    <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-3"><dt className="shrink-0 text-sm font-normal text-ink-3 sm:w-36">{label}</dt><dd className="min-w-0 text-sm font-bold text-ink [overflow-wrap:anywhere]">{body}</dd></div>
   );
   return (
-    <section id={id} data-tour="promo-summary" className="mt-6 rounded-2xl border border-lime/25 bg-lime/[0.04] p-4 sm:p-5">
-      <h2 className="text-xs font-bold uppercase tracking-wider text-lime">{T.h}</h2>
+    <section id={id} data-tour="promo-summary" className="mt-6 rounded-2xl border border-line-2 bg-white/[0.03] p-4 sm:p-5">
+      <h2 className="text-base font-bold text-ink">{T.h}</h2>
       <dl className="mt-3 space-y-2.5">
-        {row(T.get, <><AutoTerms text={get.charAt(0).toUpperCase() + get.slice(1)} lang={lang} />{form && <span className={`ml-2 inline-block rounded-md px-1.5 py-0.5 text-xs font-bold ${formTone}`}>{form}</span>}</>)}
+        {row(T.get, <><AutoTerms text={get.charAt(0).toUpperCase() + get.slice(1)} lang={lang} />{form && <span className={`ml-2 inline-block rounded-md px-1.5 py-0.5 text-sm font-bold ${formTone}`}>{form}</span>}</>)}
         {row(T.todo, noData
-          ? <span className="text-ink-2">{rules === "full" ? T.rulesBelow : <>{T.siteOnly} · <a href={p.url} target="_blank" rel="noopener" className="text-lime hover:underline">{T.siteLink} ↗</a></>}</span>
+          ? <span className="text-ink-2">{rules === "full" ? T.rulesBelow : <>{T.siteOnly} · <a href={p.url} target="_blank" rel="noopener" className="text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{T.siteLink} ↗</a></>}</span>
           : todo.length > 1
-            ? <ol className="space-y-1">{todo.map((x, i) => <li key={i} className="flex gap-2"><span className="shrink-0 font-mono text-lime">{i + 1}.</span><span className="min-w-0"><AutoTerms text={x} lang={lang} /></span></li>)}</ol>
+            ? <ol className="space-y-1">{todo.map((x, i) => <li key={i} className="flex gap-2"><span className="shrink-0 font-mono text-ink-3">{i + 1}.</span><span className="min-w-0"><AutoTerms text={x} lang={lang} /></span></li>)}</ol>
             : <AutoTerms text={todo[0]} lang={lang} />)}
         {row(T.risk, <span className={`inline-flex items-start gap-2 ${risk.c}`}><span className={`mt-1.5 size-2 shrink-0 rounded-full ${risk.dot}`} /><span><AutoTerms text={risk.t} lang={lang} />{needTail && <span> · {needTail}</span>}</span></span>)}
         {row(T.until, <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1"><span className={!p.endsAt && !m.standing ? "text-ink-2" : ""}>{end}</span>{calendar}</span>)}

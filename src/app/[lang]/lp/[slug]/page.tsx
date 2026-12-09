@@ -198,14 +198,14 @@ export default async function LaunchpoolPage({ params }: { params: Params }) {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-ink-3">
               <span>{T.kicker(ex.name)}</span>
-              <span className={`rounded-md px-2 py-0.5 text-xs ${live ? "bg-lime/10 text-lime" : ended ? "bg-white/5 text-ink-3" : "bg-sky/10 text-sky"}`}>
+              {/* audit 07.12 (wave 3): neutral status pill and labels, 14px data; lime only on high APR (main number); hedged gain success-green */}<span className={`rounded-md px-2 py-0.5 text-sm ${ended ? "bg-white/5 text-ink-3" : "bg-white/5 text-ink-2"}`}>
                 {live ? t.lp.live : ended ? T.ended : t.lp.upcoming}
               </span>
             </div>
             <h1 className="mt-2 break-words font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
               {p.name} <span className="text-ink-3">({p.token})</span>
             </h1>
-            <p className="mt-1 text-lg font-semibold text-lime">{T.title(stakes.join(" / "), p.token)}</p>
+            <p className="mt-1 text-lg font-bold text-ink">{T.title(stakes.join(" / "), p.token)}</p>
           </div>
         </header>
         <p className="mt-4 max-w-3xl text-ink-2">{T.sub(ex.name, p.token)}</p>
@@ -213,13 +213,13 @@ export default async function LaunchpoolPage({ params }: { params: Params }) {
 
         {/* key facts */}
         <dl data-tour="lp-facts" className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className={tile}><dt className="text-xs font-semibold text-ink-3">{T.start}</dt><dd className="mt-1 font-mono font-bold">{shortDate(p.start, lang)}</dd>
-            {!live && !ended && <dd className="text-xs text-sky">{T.startsIn} {duration(p.start - now, t.time)}</dd>}</div>
-          <div className={tile}><dt className="text-xs font-semibold text-ink-3">{T.end}</dt><dd className="mt-1 font-mono font-bold">{shortDate(p.end, lang)}</dd>
-            {!ended && <dd className="text-xs text-lime">{T.endsIn} {duration(p.end - now, t.time)}</dd>}</div>
-          <div className={tile}><dt className="text-xs font-semibold text-ink-3">{T.fund}</dt><dd className="mt-1 font-mono font-bold">{p.rewardUsd ? compactUsd(p.rewardUsd, lang) : "—"}</dd>
-            {p.rewardTotal ? <dd className="text-xs text-ink-3">{fmtNum(p.rewardTotal, lang)} {p.token}</dd> : null}</div>
-          <div className={tile}><dt className="text-xs font-semibold text-ink-3">{T.users}</dt><dd className="mt-1 font-mono font-bold">{fmtNum(participants, lang)}</dd></div>
+          <div className={tile}><dt className="text-sm text-ink-3">{T.start}</dt><dd className="mt-1 font-mono font-bold">{shortDate(p.start, lang)}</dd>
+            {!live && !ended && <dd className="text-sm text-ink-2">{T.startsIn} {duration(p.start - now, t.time)}</dd>}</div>
+          <div className={tile}><dt className="text-sm text-ink-3">{T.end}</dt><dd className="mt-1 font-mono font-bold">{shortDate(p.end, lang)}</dd>
+            {!ended && <dd className="text-sm text-ink-2">{T.endsIn} {duration(p.end - now, t.time)}</dd>}</div>
+          <div className={tile}><dt className="text-sm text-ink-3">{T.fund}</dt><dd className="mt-1 font-mono font-bold">{p.rewardUsd ? compactUsd(p.rewardUsd, lang) : "—"}</dd>
+            {p.rewardTotal ? <dd className="text-sm text-ink-3">{fmtNum(p.rewardTotal, lang)} {p.token}</dd> : null}</div>
+          <div className={tile}><dt className="text-sm text-ink-3">{T.users}</dt><dd className="mt-1 font-mono font-bold">{fmtNum(participants, lang)}</dd></div>
         </dl>
 
         {/* CTA */}
@@ -232,7 +232,7 @@ export default async function LaunchpoolPage({ params }: { params: Params }) {
 
         {/* pools */}
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-semibold tracking-tight">{T.poolsTitle}</h2>
+          <h2 className="text-2xl font-bold tracking-tight">{T.poolsTitle}</h2>
           <p className="mt-1 text-sm text-ink-3">{T.poolsSub}</p>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {p.pools.map((x, xi) => (
@@ -241,28 +241,28 @@ export default async function LaunchpoolPage({ params }: { params: Params }) {
                   <VenueLogo v={{ name: x.stake, logo: x.stakeLogo, color: "#2a313b", ink: "#eef2f6", monogram: x.stake.slice(0, 3) }} size={36} rounded="rounded-full" />
                   <div className="min-w-0">
                     <div className="font-bold">{T.stake} {x.stake} → {p.token}</div>
-                    {x.reward ? <div className="text-xs text-ink-3">{T.fund}: {fmtNum(x.reward, lang)} {p.token}{pxOf(p.token) ? ` ≈ ${compactUsd(x.reward * pxOf(p.token)!, lang)}` : ""}</div> : null}
+                    {x.reward ? <div className="text-sm text-ink-3">{T.fund}: {fmtNum(x.reward, lang)} {p.token}{pxOf(p.token) ? ` ≈ ${compactUsd(x.reward * pxOf(p.token)!, lang)}` : ""}</div> : null}
                   </div>
                   <div className="ml-auto text-right">
                     <div className={`font-mono text-2xl font-bold ${(x.apr ?? 0) >= 50 ? "text-lime" : "text-ink"}`}>{fmtApr(x.apr, lang)}</div>
-                    <div className="text-xs text-ink-3">{ended ? "APR" : T.apr}{x.aprStart ? ` · ${T.aprStart} ${fmtApr(x.aprStart, lang)}` : ""}</div>
+                    <div className="text-sm text-ink-3">{ended ? "APR" : T.apr}{x.aprStart ? ` · ${T.aprStart} ${fmtApr(x.aprStart, lang)}` : ""}</div>
                     {!ended && (() => {
                       const hc = hedgeCalc(x, p, data.hedge, 1000, now);
                       if (!hc.needed) return null;
                       // a negative hedged APR next to the pool APR read as a second, contradictory APR (audit 12.11)
-                      if (hc.possible && hc.hedgedApr !== undefined && hc.hedgedApr <= 0) return <div className="mt-1 text-xs font-semibold text-ink-3" title={t.lp.hedgeNote}>{HEDGE_LOSS_LP[lang]}</div>;
+                      if (hc.possible && hc.hedgedApr !== undefined && hc.hedgedApr <= 0) return <div className="mt-1 text-sm font-bold text-ink-3" title={t.lp.hedgeNote}>{HEDGE_LOSS_LP[lang]}</div>;
                       return (
-                        <div className={`mt-1 font-mono text-sm font-bold ${hc.possible && (hc.hedgedApr ?? 0) > 0 ? "text-teal" : "text-ink-3"}`} title={t.lp.hedgeNote}>
-                          {hc.possible && hc.hedgedApr !== undefined ? fmtApr(hc.hedgedApr, lang) : "—"} <span className="font-sans text-xs font-semibold">{t.lp.hedgeApr}</span>
+                        <div className={`mt-1 font-mono text-sm font-bold ${hc.possible && (hc.hedgedApr ?? 0) > 0 ? "text-success" : "text-ink-3"}`} title={t.lp.hedgeNote}>
+                          {hc.possible && hc.hedgedApr !== undefined ? fmtApr(hc.hedgedApr, lang) : "—"} <span className="font-sans font-bold">{t.lp.hedgeApr}</span>
                         </div>
                       );
                     })()}
                   </div>
                 </div>
                 <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
-                  <div><dt className="text-xs font-bold uppercase tracking-wider text-ink-3">{T.limits}</dt>
+                  <div><dt className="text-sm text-ink-3">{T.limits}</dt>
                     <dd className="font-mono">{x.minStake || x.maxStake ? [x.minStake ? `${T.min} ${fmtNum(x.minStake, lang)}` : "", x.maxStake ? `${T.max} ${fmtNum(x.maxStake, lang)}` : ""].filter(Boolean).join(" · ") + ` ${x.stake}` : T.noLimit}</dd></div>
-                  <div><dt className="text-xs font-bold uppercase tracking-wider text-ink-3">{T.staked}</dt>
+                  <div><dt className="text-sm text-ink-3">{T.staked}</dt>
                     <dd className="font-mono">{x.staked ? `${fmtNum(x.staked, lang)} ${x.stake}${pxOf(x.stake) && !isStable(x.stake) ? ` ≈ ${compactUsd(x.staked * pxOf(x.stake)!, lang)}` : ""}` : "—"}{x.participants ? ` · ${fmtNum(x.participants, lang)} ${plural(x.participants >= 1000 ? 5 : x.participants, lang, "participant")   /* shown as "2.3K" → «учасників» */}` : ""}</dd></div>
                 </dl>
                 {!ended && (data.hedge[x.stake] || (x.stake !== p.token && data.hedge[p.token])) && (
@@ -272,13 +272,13 @@ export default async function LaunchpoolPage({ params }: { params: Params }) {
                   </div>
                 )}
                 {!ended && realApr(x) !== undefined && (
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-ink-3">
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 text-sm text-ink-3">
                     {CHART_TX[lang].real}: <span className={`font-mono font-bold ${realApr(x)! >= (x.apr ?? 0) * 0.7 ? "text-ink" : "text-amber"}`}>{fmtApr(realApr(x), lang)}</span>
                     <Hint lang={lang}>{CHART_TX[lang].realNote}</Hint>
                   </div>
                 )}
-                {x.newUsers && <p className="mt-3 rounded-lg bg-amber/10 px-3 py-2 text-xs font-semibold text-amber">{T.newUsers}</p>}
-                {x.stake === p.token && <p className="mt-3 rounded-lg bg-rose/10 px-3 py-2 text-xs font-semibold text-rose">{T.priceRisk}</p>}
+                {x.newUsers && <p className="mt-3 rounded-lg bg-amber/10 px-3 py-2 text-sm font-bold text-amber">{T.newUsers}</p>}
+                {x.stake === p.token && <p className="mt-3 rounded-lg bg-rose/10 px-3 py-2 text-sm font-bold text-rose">{T.priceRisk}</p>}
               </div>
             ))}
           </div>
@@ -287,7 +287,7 @@ export default async function LaunchpoolPage({ params }: { params: Params }) {
         {/* history charts (audit 12.11): APR, participants and value staked over time, per stake coin */}
         {(aprSeries.length > 0 || usersSeries.length > 0 || stakedSeries.length > 0) && (
           <section className="mt-14">
-            <h2 className="font-display text-2xl font-semibold tracking-tight">{CHART_TX[lang].title}</h2>
+            <h2 className="text-2xl font-bold tracking-tight">{CHART_TX[lang].title}</h2>
             <p className="mt-1 text-sm text-ink-3">{CHART_TX[lang].sub}</p>
             <div data-tour="lp-charts" className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
               {([[CHART_TX[lang].apr, aprSeries, "pct"], [CHART_TX[lang].users, usersSeries, "num"], [CHART_TX[lang].staked, stakedSeries, "usd"]] as const).map(([title, ser, kind]) => ser.length > 0 && (
@@ -303,10 +303,10 @@ export default async function LaunchpoolPage({ params }: { params: Params }) {
         {/* earnings */}
         {!ended && (
           <section className="mt-12">
-            <h2 className="flex flex-wrap items-center gap-2 font-display text-2xl font-semibold tracking-tight">{T.calcTitle} <Hint lang={lang}>{T.calcSub}</Hint></h2>
+            <h2 className="flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight">{T.calcTitle} <Hint lang={lang}>{T.calcSub}</Hint></h2>
             <div data-tour="lp-calc" tabIndex={0} role="region" aria-label={({ uk: "Таблиця — гортайте вбік", en: "Table — scroll sideways", ru: "Таблица — листайте вбок" } as const)[lang]} className="mt-4 overflow-x-auto rounded-2xl border border-line">
               <table className="w-full min-w-[520px] text-left text-sm">
-                <thead className="bg-white/[0.03] text-xs font-bold uppercase tracking-wider text-ink-3">
+                <thead className="bg-white/[0.03] text-sm font-bold text-ink-3">
                   <tr><th className="px-4 py-3">{T.stake}</th><th className="px-4 py-3">{T.with("$100")}</th><th className="px-4 py-3">{T.with(`$${num(1000, lang, 0)}`)}</th><th className="px-4 py-3">{T.withMax}</th></tr>
                 </thead>
                 <tbody className="divide-y divide-line">
@@ -319,9 +319,9 @@ export default async function LaunchpoolPage({ params }: { params: Params }) {
                           <td key={i} className="px-4 py-3">
                             {!x.apr ? <span className="text-ink-3">{T.noApr}</span>
                               : !c ? <span className="text-ink-3">—</span>
-                              : c.below ? <span className="text-xs font-semibold text-amber">{T.belowMin(`${fmtNum(x.minStake, lang)} ${x.stake}`)}</span>
+                              : c.below ? <span className="text-sm font-bold text-amber">{T.belowMin(`${fmtNum(x.minStake, lang)} ${x.stake}`)}</span>
                               : <><div className="font-mono font-bold text-ink">≈ {usd(c.total, lang)}</div>
-                                  <div className="font-mono text-xs text-ink-3">{i === 2 ? `${STAKE_OF[lang](usd(c.amount, lang))} · ` : ""}{usd(c.perDay, lang)}{T.perDay} · {T.untilEnd}</div></>}
+                                  <div className="font-mono text-sm text-ink-3">{i === 2 ? `${STAKE_OF[lang](usd(c.amount, lang))} · ` : ""}{usd(c.perDay, lang)}{T.perDay} · {T.untilEnd}</div></>}
                           </td>
                         ))}
                       </tr>
@@ -336,11 +336,11 @@ export default async function LaunchpoolPage({ params }: { params: Params }) {
         {/* how to join */}
         {steps && steps.length > 0 && (
           <section className="mt-12">
-            <h2 className="font-display text-2xl font-semibold tracking-tight">{T.stepsTitle}</h2>
+            <h2 className="text-2xl font-bold tracking-tight">{T.stepsTitle}</h2>
             <ol data-tour="lp-steps" className="mt-4 space-y-3">
               {steps.map((s, i) => (
                 <li key={i} className="card flex gap-4 p-4 hover:transform-none">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-lime/10 font-mono text-sm font-bold text-lime">{i + 1}</span>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/5 font-mono text-sm font-bold text-ink-2">{i + 1}</span>
                   <div className="min-w-0">
                     <div className="font-bold">{s.h.replaceAll("{n}", ex.name)}</div>
                     <p className="mt-1 text-sm leading-relaxed text-ink-2">{s.b.replaceAll("{n}", ex.name)}</p>
@@ -348,13 +348,13 @@ export default async function LaunchpoolPage({ params }: { params: Params }) {
                 </li>
               ))}
             </ol>
-            {guide && <a href={withBase(`/${lang}/learn/guide/${guide.id}/`)} className="mt-3 inline-block text-sm font-bold text-lime hover:underline">{T.fullGuide}</a>}
+            {guide && <a href={withBase(`/${lang}/learn/guide/${guide.id}/`)} className="mt-3 inline-block text-sm font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{T.fullGuide}</a>}
           </section>
         )}
 
         {/* pros & cons for each pool */}
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-semibold tracking-tight">{T.prosTitle}</h2>
+          <h2 className="text-2xl font-bold tracking-tight">{T.prosTitle}</h2>
           <p className="mt-1 text-sm text-ink-3">{T.prosSub}</p>
           <div className="mt-4 space-y-4">
             {p.pools.map((x, xi) => (
@@ -368,7 +368,7 @@ export default async function LaunchpoolPage({ params }: { params: Params }) {
 
         {/* how launchpools work */}
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-semibold tracking-tight">{t.lp.howTitle}</h2>
+          <h2 className="text-2xl font-bold tracking-tight">{t.lp.howTitle}</h2>
           <div data-tour="lp-how" className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
             {t.lp.how.map(([h, b]) => (
               <div key={h} className="card p-5 hover:transform-none"><h3 className="font-bold">{h}</h3><p className="mt-2 text-sm leading-relaxed text-ink-2">{b}</p></div>

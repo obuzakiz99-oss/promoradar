@@ -34,10 +34,11 @@ const put = (k: string, v: string) => { try { localStorage.setItem(k, v); } catc
 
 type Box = { top: number; left: number; width: number; height: number };
 
+/* audit 07.12 (wave 3): tour chrome is neutral (grey bullets and borders); lime stays on the spotlight and the Next button */
 /** «Term — explanation» → the term in bold. */
 function Point({ s }: { s: string }) {
   const k = s.indexOf(" — ");
-  return <li className="relative pl-3.5 before:absolute before:left-0 before:top-[0.6em] before:size-1.5 before:rounded-full before:bg-lime/70">{k > 0 ? <><b className="font-bold text-ink">{s.slice(0, k)}</b>{s.slice(k)}</> : s}</li>;
+  return <li className="relative pl-3.5 before:absolute before:left-0 before:top-[0.6em] before:size-1.5 before:rounded-full before:bg-ink-3">{k > 0 ? <><b className="font-bold text-ink">{s.slice(0, k)}</b>{s.slice(k)}</> : s}</li>;
 }
 
 export function SiteTour({ lang, id, name, steps: all, noAsk }: { lang: L; id: string; name: string; steps: TourStep[]; noAsk?: boolean }) {
@@ -203,7 +204,7 @@ export function SiteTour({ lang, id, name, steps: all, noAsk }: { lang: L; id: s
   };
 
   if (asking) return (
-    <div role="dialog" aria-labelledby="tour-ask" className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-md animate-fade-up rounded-2xl border border-lime/30 bg-surface/95 p-4 shadow-2xl backdrop-blur-xl md:bottom-5 sm:p-5">
+    <div role="dialog" aria-labelledby="tour-ask" className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-md animate-fade-up rounded-2xl border border-line-2 bg-surface/95 p-4 shadow-2xl backdrop-blur-xl md:bottom-5 sm:p-5">
       <p id="tour-ask" className="font-bold text-ink">{asking === "new" ? U.ask : U.page(name)}</p>
       <p className="mt-1 text-sm text-ink-2">{asking === "new" ? U.askSub : U.pageSub}</p>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -212,7 +213,7 @@ export function SiteTour({ lang, id, name, steps: all, noAsk }: { lang: L; id: s
           ? <button type="button" onClick={() => { put(KEY, "no"); put(`${KEY}:v`, "2"); setAsk(""); }} className="btn btn-ghost h-11 px-4 text-sm">{U.no}</button>
           : <>
               <button type="button" onClick={() => { put(`${KEY}:${id}`, "no"); setAsk(""); }} className="btn btn-ghost h-11 px-4 text-sm">{U.later}</button>
-              <button type="button" onClick={() => { put(KEY, "no"); setAsk(""); }} className="inline-flex h-11 items-center px-2 text-sm font-semibold text-ink-3 hover:text-ink">{U.never}</button>
+              <button type="button" onClick={() => { put(KEY, "no"); setAsk(""); }} className="inline-flex h-11 items-center px-2 text-sm font-bold text-ink-3 hover:text-ink">{U.never}</button>
             </>}
       </div>
     </div>
@@ -230,9 +231,9 @@ export function SiteTour({ lang, id, name, steps: all, noAsk }: { lang: L; id: s
           style={{ top: box.top, left: box.left, width: box.width, height: box.height, boxShadow: "0 0 0 9999px rgb(3 5 8 / 0.72)" }} />
       )}
       <div ref={cardRef} role="dialog" aria-modal="true" aria-labelledby="tour-t" aria-describedby="tour-x"
-        className="fixed flex max-h-[calc(100dvh-7rem)] w-[min(25rem,calc(100vw-2rem))] flex-col rounded-2xl border border-lime/40 bg-surface p-5 shadow-2xl md:max-h-[calc(100dvh-2rem)]"
+        className="fixed flex max-h-[calc(100dvh-7rem)] w-[min(25rem,calc(100vw-2rem))] flex-col rounded-2xl border border-line-2 bg-surface p-5 shadow-2xl md:max-h-[calc(100dvh-2rem)]"
         style={card ? { top: card.top, left: card.left } : { top: -9999, left: 0 }}>
-        <div className="flex items-center justify-between gap-3 text-xs font-bold text-ink-3">
+        <div className="flex items-center justify-between gap-3 text-sm text-ink-3">
           <span>{i + 1} {U.of} {steps.length}</span>
           {!last && <button type="button" onClick={close} className="inline-flex min-h-6 items-center hover:text-ink">{U.skip}</button>}
         </div>
@@ -257,7 +258,7 @@ export function TourButton({ lang, className = "" }: { lang: L; className?: stri
   return (
     <button type="button" onClick={() => dispatchEvent(new Event(TOUR_EVENT))}
       className={`inline-flex min-h-11 items-center gap-2 text-sm font-bold text-ink-2 hover:text-ink md:min-h-8 ${className}`}>
-      <span aria-hidden="true" className="grid size-5 place-items-center rounded-full border border-line-2 text-xs text-lime">?</span>
+      <span aria-hidden="true" className="grid size-5 place-items-center rounded-full border border-line-2 text-xs text-ink-2">?</span>
       {BTN[lang]}
     </button>
   );

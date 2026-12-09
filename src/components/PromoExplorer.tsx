@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Category, Promo, Venue, VenueKind } from "@/lib/types";
 import { geoAllowed, type Country } from "@/lib/geo";
 import { NAMES, type Dict, type Locale } from "@/lib/i18n";
-import { PromoCard, CAT_STYLE } from "./PromoCard";
+import { PromoCard } from "./PromoCard";
 import { PROX } from "@/lib/i18n-pro";
 import { VenueLogo } from "./VenueLogo";
 import { Select } from "./Select";
@@ -320,8 +320,8 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
             )}
           </div>
           <button data-tour="filters" type="button" onClick={() => setPanel((x) => !x)} aria-expanded={panel} aria-controls="promo-filters"
-            className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border pl-4 pr-3 text-sm font-bold text-ink ${panel || activeN ? "border-lime/60 bg-lime/10" : "border-line bg-surface hover:border-line-2"}`}>
-            {FILT[lang]}{activeN ? <span className="rounded-md bg-lime/20 px-1.5 font-mono text-sm text-lime">{activeN}</span> : null}
+            className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border pl-4 pr-3 text-sm font-bold text-ink ${panel || activeN ? "border-lime/60 bg-white/5" : "border-line bg-surface hover:border-line-2"}`}>
+            {FILT[lang]}{activeN ? <span className="rounded-md bg-white/10 px-1.5 font-mono text-sm text-ink">{activeN}</span> : null}
             <Icon name="chevronDown" className={`size-4 text-ink-3 transition-transform ${panel ? "rotate-180" : ""}`} />
           </button>
         </div>
@@ -338,7 +338,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
               maxLength={MAX_Q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={t.filters.search}
-              className="h-11 w-full rounded-xl border border-line bg-white/[0.03] pl-10 pr-9 text-sm font-medium text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none"
+              className="h-11 w-full rounded-xl border border-line bg-white/[0.03] pl-10 pr-9 text-sm font-normal text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none"
             />
             {q && <button onClick={() => setQ("")} className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-lg text-ink-3 hover:bg-white/5 hover:text-ink" aria-label={t.filters.reset}>✕</button>}
           </label>
@@ -355,7 +355,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
           {/* owner 23.11: no "0% fees" chip here — the offers have their own page (/zero-fees/), linked in the menu and the tabs above */}
           {CATS.filter((c) => counts[c] || cat === c).map((c) => (
             <button key={c} className="chip" data-on={cat === c} onClick={() => setCat(c)} aria-pressed={cat === c}>
-              <span className="size-2 rounded-full" style={{ background: CAT_STYLE[c].dot }} />
+              {/* audit 07.12 (wave 3): category = grey text, no coloured dot; one lime cue per active filter */}
               {t.cat[c]} <span className="chip-count">{counts[c] ?? 0}</span>
             </button>
           ))}
@@ -368,10 +368,10 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
                 key={k}
                 aria-pressed={kind === k}
                 onClick={() => { setKind(k); setVenues(new Set()); setCat("all"); }}
-                className={`flex h-10 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-bold transition-colors ${kind === k ? (k === "saved" ? "bg-amber text-on-accent" : k === "hidden" ? "bg-white/15 text-ink" : "bg-lime text-on-accent") : "text-ink-2 hover:bg-white/5 hover:text-ink"}`}
+                className={`flex h-10 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-bold transition-colors ${kind === k ? (k === "hidden" ? "bg-white/15 text-ink" : "bg-lime text-on-accent") : "text-ink-2 hover:bg-white/5 hover:text-ink"}`}
               >
                 {k === "saved" ? <>★ {t.saved.tab}</> : k === "hidden" ? HID_TAB[lang] : t.kinds[k as Exclude<Kind, "saved" | "hidden">]}
-                <span className={`font-mono text-xs ${kind === k && k !== "hidden" ? "text-black/60" : "text-ink-3"}`}>{kindCounts[k] ?? 0}</span>
+                <span className={`font-mono text-sm ${kind === k && k !== "hidden" ? "text-black/60" : "text-ink-3"}`}>{kindCounts[k] ?? 0}</span>
               </button>
             ))}
           </div>
@@ -388,49 +388,49 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
         // overscroll-contained, a swipe inside it never scrolled the page to the hidden rows — bring it into view
         <details data-pop="" className="group relative w-fit"
           onToggle={(e) => { const el = e.currentTarget; if (el.open) requestAnimationFrame(() => el.querySelector<HTMLElement>("[role=group]")?.scrollIntoView({ block: "nearest" })); }}>
-          <summary className={`flex h-11 cursor-pointer list-none items-center gap-2 rounded-xl border px-3 text-[13px] sm:h-9 font-bold [&::-webkit-details-marker]:hidden ${venues.size ? "border-lime/60 bg-lime/10 text-ink" : "border-line bg-white/[0.02] text-ink-2 hover:text-ink"}`}>
+          <summary className={`flex h-11 cursor-pointer list-none items-center gap-2 rounded-xl border px-3 text-sm sm:h-9 font-bold [&::-webkit-details-marker]:hidden ${venues.size ? "border-lime/60 bg-white/5 text-ink" : "border-line bg-white/[0.02] text-ink-2 hover:text-ink"}`}>
             {t.filters.venues}
             {venues.size > 0 && <span className="flex -space-x-1.5">{venueList.filter(({ v }) => venues.has(v.id)).slice(0, 5).map(({ v }) => <VenueLogo key={v.id} v={v} size={20} rounded="rounded-md" />)}</span>}
-            {venues.size > 0 && <span className="font-mono text-xs text-lime">{venues.size}</span>}
+            {venues.size > 0 && <span className="font-mono text-sm text-ink">{venues.size}</span>}
             <Icon name="chevronDown" className="size-4 text-ink-3 transition-transform group-open:rotate-180" />
           </summary>
           <div className="absolute left-0 top-11 z-30 grid max-h-[60vh] w-[min(36rem,calc(100vw-2rem))] scroll-mb-24 md:scroll-mb-4 grid-cols-2 gap-1.5 overflow-y-auto overscroll-contain rounded-2xl border border-line-2 bg-surface p-2 shadow-2xl sm:grid-cols-3" role="group" aria-label={t.filters.venues}>
             {venueList.map(({ v, n }) => (
               <button key={v.id} type="button" onClick={() => toggleVenue(v.id)} aria-pressed={venues.has(v.id)}
-                className={`flex min-h-9 items-center gap-2 rounded-xl border py-1 pl-1.5 pr-3 text-left text-[13px] font-bold leading-tight transition-all ${venues.has(v.id) ? "border-lime/60 bg-lime/10 text-ink" : "border-transparent text-ink-2 hover:bg-white/5 hover:text-ink"}`}>
+                className={`flex min-h-9 items-center gap-2 rounded-xl border py-1 pl-1.5 pr-3 text-left text-sm font-bold leading-tight transition-all ${venues.has(v.id) ? "border-lime/60 bg-white/5 text-ink" : "border-transparent text-ink-2 hover:bg-white/5 hover:text-ink"}`}>
                 <VenueLogo v={v} size={22} rounded="rounded-lg" />
                 <span className="min-w-0 break-words">{v.name}</span>
-                <span className="ml-auto font-mono text-xs text-ink-3">{n}</span>
+                <span className="ml-auto font-mono text-sm text-ink-3">{n}</span>
               </button>
             ))}
           </div>
         </details>
       )}
         <Select label={G.country} title={G.country} value={country} onChange={setCountry}
-          className={`h-11 rounded-xl border pl-3 pr-2.5 text-[13px] font-bold sm:h-9 ${country !== "any" ? "border-lime/60 bg-lime/10 text-ink" : "border-line bg-surface text-ink-2"}`}
+          className={`h-11 rounded-xl border pl-3 pr-2.5 text-sm font-bold sm:h-9 ${country !== "any" ? "border-lime/60 bg-white/5 text-ink" : "border-line bg-surface text-ink-2"}`}
           options={(["any", "ua", "eu"] as Country[]).map((c) => ({ value: c, label: G[c] }))} />
         {(["noDeposit", "low", "forNew", "cash"] as Quick[]).map((k) => (
           <button key={k} type="button" onClick={() => toggleQuick(k)} aria-pressed={quick.has(k)}
-            className={`h-11 rounded-xl border px-3 text-[13px] font-bold transition-colors sm:h-9 ${quick.has(k) ? "border-lime/60 bg-lime/10 text-ink" : "border-line bg-white/[0.02] text-ink-2 hover:text-ink"}`}>
+            className={`h-11 rounded-xl border px-3 text-sm font-bold transition-colors sm:h-9 ${quick.has(k) ? "border-lime/60 bg-white/5 text-ink" : "border-line bg-white/[0.02] text-ink-2 hover:text-ink"}`}>
             {G.quick[k]}
           </button>
         ))}
       </div>}
       {userHidden > 0 && (
-        <p className="mt-2 text-xs text-ink-3">
+        <p className="mt-2 text-sm text-ink-3">
           {HID[lang].n(userHidden)} ·{" "}
-          <button type="button" className="font-semibold text-ink-2 underline-offset-2 hover:underline" onClick={() => setShowHidden((x) => !x)}>{showHidden ? HID[lang].hideAgain : HID[lang].show}</button>
+          <button type="button" className="font-bold text-ink-2 underline-offset-2 hover:underline" onClick={() => setShowHidden((x) => !x)}>{showHidden ? HID[lang].hideAgain : HID[lang].show}</button>
           {" · "}
-          <button type="button" className="font-semibold text-ink-2 underline-offset-2 hover:underline" onClick={() => { clearHidden(); setShowHidden(false); }}>{HID[lang].reset}</button>
+          <button type="button" className="font-bold text-ink-2 underline-offset-2 hover:underline" onClick={() => { clearHidden(); setShowHidden(false); }}>{HID[lang].reset}</button>
         </p>
       )}
       {geoHidden > 0 && (
-        <p className="mt-2 text-xs text-ink-3">{G.hidden(geoHidden)} · <button type="button" className="font-semibold text-ink-2 underline-offset-2 hover:underline" onClick={() => setCountry("any")}>{G.showAll}</button></p>
+        <p className="mt-2 text-sm text-ink-3">{G.hidden(geoHidden)} · <button type="button" className="font-bold text-ink-2 underline-offset-2 hover:underline" onClick={() => setCountry("any")}>{G.showAll}</button></p>
       )}
 
       {/* grid */}
       {since !== null && (
-        <p className="mt-5 text-sm font-semibold text-ink-2">{PROX[lang].sinceTitle}: <span className={freshCount ? "text-lime" : "text-ink-3"}>{freshCount ? PROX[lang].sinceNew(freshCount) : PROX[lang].sinceNone}</span></p>
+        <p className="mt-5 text-sm font-bold text-ink-2">{PROX[lang].sinceTitle}: <span className={freshCount ? "text-ink" : "text-ink-3"}>{freshCount ? PROX[lang].sinceNew(freshCount) : PROX[lang].sinceNone}</span></p>
       )}
       {list.length ? (
         <>

@@ -162,9 +162,10 @@ export const LEVEL_TXT: Record<Locale, Record<Level, [string, string]>> = {
 };
 
 export const LEVEL_CLS: Record<Level, string> = {
-  easy: "bg-lime/10 text-lime",
+  // audit 07.12 (wave 3): colour = meaning — easy is plain, medium amber (attention), hard rose (can lose money)
+  easy: "bg-white/[0.06] text-ink-2",
   medium: "bg-amber/10 text-amber",
-  hard: "bg-white/[0.06] text-ink-3",
+  hard: "bg-rose/10 text-rose",
 };
 
 /** "$100 → +$0.83 a month" — profit in plain dollars. */

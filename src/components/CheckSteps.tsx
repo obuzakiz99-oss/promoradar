@@ -17,6 +17,7 @@ const DONE: Record<string, (n: number, of: number) => string> = {
 };
 
 /** Numbered guide steps with tick boxes; progress is kept in this browser (localStorage `pr:steps:<id>`). */
+/* audit 07.12 (wave 3): 14px text; step numbers, progress and done states are neutral (lime is for the main action). */
 export function CheckSteps({ id, steps, lang = "uk", big = false, cols = 1 }: { id: string; steps: CheckStep[]; lang?: string; big?: boolean; cols?: 1 | 2 }) {
   const key = `pr:steps:${id}`;
   const [done, setDone] = useState<number[]>([]);
@@ -30,8 +31,8 @@ export function CheckSteps({ id, steps, lang = "uk", big = false, cols = 1 }: { 
   const M = MARK[lang] ?? MARK.uk;
   return (
     <div>
-      <div className="mb-3 flex items-center gap-3 text-xs font-semibold text-ink-3">
-        <div className="h-1.5 w-40 overflow-hidden rounded-full bg-white/5"><div className="h-full rounded-full bg-lime transition-all" style={{ width: `${pct}%` }} /></div>
+      <div className="mb-3 flex items-center gap-3 text-sm text-ink-3">
+        <div className="h-1.5 w-40 overflow-hidden rounded-full bg-white/5"><div className="h-full rounded-full bg-ink-2 transition-all" style={{ width: `${pct}%` }} /></div>
         <span>{(DONE[lang] ?? DONE.uk)(done.length, steps.length)}</span>
         {done.length === 0 && <span className="hidden font-normal sm:inline">· {M.hint}</span>}
       </div>
@@ -42,16 +43,16 @@ export function CheckSteps({ id, steps, lang = "uk", big = false, cols = 1 }: { 
           return (
             <li key={s.h} className={`card p-5 hover:transform-none ${big ? "sm:p-6" : ""} ${on ? "opacity-70" : ""}`}>
               <div className="flex gap-4">
-                <span aria-hidden="true" className={`grid size-9 shrink-0 place-items-center rounded-xl font-mono text-sm font-bold transition ${on ? "bg-lime text-on-accent" : "bg-lime/10 text-lime"}`}>
+                <span aria-hidden="true" className={`grid size-9 shrink-0 place-items-center rounded-xl font-mono text-sm font-bold transition ${on ? "bg-white/15 text-ink" : "bg-white/5 text-ink-2"}`}>
                   {on ? "✓" : i + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className={`font-bold ${big ? "text-lg" : ""} ${on ? "line-through decoration-lime/60" : ""}`}>{s.h}</h3>
+                  <h3 className={`font-bold ${big ? "text-lg" : ""} ${on ? "line-through decoration-ink-3" : ""}`}>{s.h}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-ink-2"><AutoTerms text={s.b} lang={lang as Locale} /></p>
-                  {s.link && <Link href={s.link.href} className="mt-2 inline-flex min-h-9 items-center text-sm font-bold text-lime hover:underline">{s.link.text}</Link>}
+                  {s.link && <Link href={s.link.href} className="mt-2 inline-flex min-h-9 items-center text-sm font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{s.link.text}</Link>}
                   <button type="button" onClick={() => toggle(i)} aria-pressed={on}
-                    className={`mt-3 inline-flex min-h-9 items-center gap-2 rounded-lg border px-3 text-xs font-bold transition ${on ? "border-lime/50 bg-lime/10 text-lime" : "border-line text-ink-2 hover:border-lime/40 hover:text-ink"}`}>
-                    <span aria-hidden="true" className={`grid size-4 place-items-center rounded border ${on ? "border-lime bg-lime text-on-accent" : "border-ink-3"}`}>{on ? "✓" : ""}</span>
+                    className={`mt-3 inline-flex min-h-9 items-center gap-2 rounded-lg border px-3 text-sm font-bold transition ${on ? "border-line-2 bg-white/10 text-ink" : "border-line text-ink-2 hover:border-line-2 hover:text-ink"}`}>
+                    <span aria-hidden="true" className={`grid size-4 place-items-center rounded border ${on ? "border-ink-2 bg-ink-2 text-bg" : "border-ink-3"}`}>{on ? "✓" : ""}</span>
                     {on ? M.done : M.mark}
                   </button>
                 </div>

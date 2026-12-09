@@ -44,7 +44,7 @@ export default async function LearnHub({ params }: { params: Params }) {
         <div className="-mx-4 sm:-mx-6"><EasyStart promos={promos} lang={lang} now={fetchedAt} /></div>
         <EasyEarn offers={earn.offers} lang={lang} />
         {/* search articles (owner 27.11): plain answers to what beginners google */}
-        <h2 className="mt-12 font-display text-2xl font-semibold tracking-tight">{({ uk: "Статті", en: "Articles", ru: "Статьи" } as const)[lang]}</h2>
+        <h2 className="mt-12 text-2xl font-bold tracking-tight">{({ uk: "Статті", en: "Articles", ru: "Статьи" } as const)[lang]}</h2>
         <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
           {blogList(lang).map((a) => (
             <Link key={a.href} href={a.href} className="card block p-5">
@@ -53,7 +53,7 @@ export default async function LearnHub({ params }: { params: Params }) {
             </Link>
           ))}
         </div>
-        <Link href={`/${lang}/blog`} className="mt-4 inline-flex min-h-11 items-center font-bold text-lime hover:underline">{BLOG_TX[lang].all} →</Link>
+        <Link href={`/${lang}/blog`} className="mt-4 inline-flex min-h-11 items-center font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{/* audit 07.12 (wave 3): secondary link neutral */}{BLOG_TX[lang].all} →</Link>
       </main>
       <Footer t={t} fetchedAt={Date.now()} lang={lang} />
       <SiteTour lang={lang} {...tourOf(LEARN_TOUR, lang)} />

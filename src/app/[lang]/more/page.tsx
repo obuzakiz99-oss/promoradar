@@ -66,14 +66,14 @@ export default async function More({ params }: { params: Params }) {
           <Row href={u("my")} lang={lang} title={`★ ${N.saved}`} text={M.d.saved} badge={<SavedCount />} />
         </ul>
         <section aria-labelledby="more-adv" className="mt-10">
-          <h2 id="more-adv" className="font-display text-xl font-semibold tracking-tight">{N.advanced}</h2>
+          <h2 id="more-adv" className="text-xl font-bold tracking-tight">{N.advanced}</h2>
           <p className="mt-1 text-sm text-ink-3">{M.advSub}</p>
           <ul className="mt-4 grid gap-2">
             {adv.map(([p, title, text]) => <Row key={p} href={u(p)} lang={lang} title={title} text={text} />)}
           </ul>
         </section>
         <section aria-labelledby="more-useful" className="mt-10">
-          <h2 id="more-useful" className="font-display text-xl font-semibold tracking-tight">{M.useful}</h2>
+          <h2 id="more-useful" className="text-xl font-bold tracking-tight">{M.useful}</h2>
           <ul className="mt-4 grid gap-2">
             {useful.map(([p, title, text]) => <Row key={p} href={u(p)} lang={lang} title={title} text={text} />)}
             {HAS_TG && <Row href={SITE.telegram} ext lang={lang} title="Telegram" text={M.d.telegram} />}

@@ -42,7 +42,7 @@ function Row({ tabs, active, lang, small, label, parent }: { tabs: Tab[]; active
       <nav className="scroll-x mt-3 flex max-w-full gap-1 rounded-xl border border-line bg-white/[0.02] p-1 sm:w-fit" aria-label={label}>
         {tabs.map((x) => (
           <Link key={x.id} href={`/${lang}${x.href}`} aria-current={cur(x.id)}
-            className={`flex h-9 shrink-0 items-center rounded-lg px-3.5 text-[13px] font-bold transition-colors ${active === x.id ? "bg-white/10 text-ink" : "text-ink-2 hover:bg-white/5 hover:text-ink"}`}>
+            className={`flex h-9 shrink-0 items-center rounded-lg px-3.5 text-sm font-bold transition-colors ${active === x.id ? "bg-white/10 text-ink" : "text-ink-2 hover:bg-white/5 hover:text-ink"}`}>
             {x.label[lang]}
           </Link>
         ))}
@@ -51,7 +51,7 @@ function Row({ tabs, active, lang, small, label, parent }: { tabs: Tab[]; active
       <nav className="scroll-x flex max-w-full gap-6 border-b border-line" aria-label={label}>
         {tabs.map((x) => (
           <Link key={x.id} href={`/${lang}${x.href}`} aria-current={cur(x.id)}
-            className={`relative flex h-11 shrink-0 items-center text-[15px] font-bold transition-colors ${active === x.id ? "text-ink" : "text-ink-3 hover:text-ink"}`}>
+            className={`relative flex h-11 shrink-0 items-center text-base font-bold transition-colors ${active === x.id ? "text-ink" : "text-ink-3 hover:text-ink"}`}>
             {x.short ? <><span className="sm:hidden">{x.short[lang]}</span><span className="max-sm:hidden">{x.label[lang]}</span></> : x.label[lang]}
             {active === x.id && <span aria-hidden="true" className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-lime" />}
           </Link>

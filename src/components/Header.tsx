@@ -37,8 +37,9 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
       {/* audit 07.12 (qa): with "Ще" added the 768px tablet bar ran 35px past the screen (RU off-screen), and the ru bar 17px at
           1024px — tighter link padding and gaps below 1280px (xl); wide screens keep their spacing */}
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 md:gap-2 lg:gap-3 xl:gap-6">
-        <Link href={`/${lang}`} aria-label={SITE.name}><Logo name={SITE.name} /></Link>
-        <nav aria-label={({ uk: "Розділи", en: "Sections", ru: "Разделы" } as Record<string, string>)[lang] ?? "Sections"} /* same name as the phone tab bar — never both on screen; the footer list has its own (audit 07.12, axe landmark-unique) */ data-tour="nav" className="hidden items-center gap-0.5 whitespace-nowrap text-sm font-semibold text-ink-2 md:flex">
+        {/* audit 07.12 (wave 3): the logo link is a 44px-tall tap target */}
+        <Link href={`/${lang}`} aria-label={SITE.name} className="flex min-h-11 items-center"><Logo name={SITE.name} /></Link>
+        <nav aria-label={({ uk: "Розділи", en: "Sections", ru: "Разделы" } as Record<string, string>)[lang] ?? "Sections"} /* same name as the phone tab bar — never both on screen; the footer list has its own (audit 07.12, axe landmark-unique) */ data-tour="nav" className="hidden items-center gap-0.5 whitespace-nowrap text-sm font-bold text-ink-2 md:flex">
           <NavLinks items={items} />
         </nav>
         <div className="ml-auto flex items-center gap-2 sm:gap-3">

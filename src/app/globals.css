@@ -12,11 +12,13 @@
   --color-ink-3: #808b9b;   /* ≥ 4.9:1 on bg, card and surface-2 (WCAG AA) — audit 08.11 */
   --color-lime: #c8ff3d;
   --color-lime-2: #9be22a;
-  --color-teal: #3de0c8;
-  --color-amber: #ffb547;
-  --color-rose: #ff6b8b;
-  --color-violet: #a38bff;
-  --color-sky: #5ab8ff;
+  --color-amber: #ffb547;   /* attention */
+  --color-rose: #ff6b8b;    /* ending soon · high risk · error */
+  /* audit 07.12 (wave 3): colour = meaning. Teal / sky / violet only coded categories and secondary links; they are
+     retired and alias the neutral greys so any leftover class renders calm (scripts/audit-ui.mjs flags new uses). */
+  --color-teal: #a6b0bd;
+  --color-violet: #a6b0bd;
+  --color-sky: #a6b0bd;
 
   /* design tokens (audit 08.11, round 3): 4 radii — sm 8 (badges, small buttons, fields) · md 12 (buttons, inputs) ·
      lg 20 (cards, panels) · full. Tailwind's names map onto them, so rounded-md…rounded-3xl can't drift again. */
@@ -41,7 +43,16 @@
      (Linux), Roboto Mono / Droid Sans Mono (Android) all have Cyrillic; ui-monospace covers Safari. */
   --font-display: "Unbounded Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", "Roboto Mono", "Droid Sans Mono", monospace;
+  /* audit 07.12 (wave 3): numbers are Manrope with tabular figures, no monospace face. font-mono stays as the "number"
+     class (columns line up via tabular-nums below); the old mono web font is no longer loaded. */
+  --font-mono: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* audit 07.12 (wave 3): type scale 14 / 16 / 20 / 30 (+ h1). xs 12 = footnotes only (source lines, legal);
+     lg and 2xl fold into 20 so the old 18 / 24 steps can't come back. 4xl+ are h1-only. */
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.4;
+  --text-2xl: 1.25rem;
+  --text-2xl--line-height: 1.35;
 
   --animate-sweep: sweep 6s linear infinite;
   --animate-ping-slow: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
@@ -71,9 +82,9 @@ body {
 .page-bg {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(60rem 36rem at 85% -10%, rgb(200 255 61 / 0.10), transparent 60%),
-    radial-gradient(48rem 30rem at -10% 10%, rgb(61 224 200 / 0.08), transparent 60%),
-    radial-gradient(40rem 40rem at 50% 120%, rgb(163 139 255 / 0.06), transparent 60%);
+    /* audit 07.12 (wave 3): one faint lime glow, no teal / violet wash */
+    radial-gradient(60rem 36rem at 85% -10%, rgb(200 255 61 / 0.07), transparent 60%),
+    radial-gradient(48rem 30rem at -10% 10%, rgb(255 255 255 / 0.03), transparent 60%);
 }
 .page-bg::after {
   content: ""; position: absolute; inset: 0;
@@ -85,10 +96,8 @@ body {
 }
 
 @layer components {
-.text-gradient {
-  background: linear-gradient(100deg, var(--color-lime) 0%, var(--color-teal) 55%, var(--color-sky) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+/* audit 07.12 (wave 3): no rainbow text. Kept as a plain-lime alias for the main "how much you get" number only. */
+.text-gradient { color: var(--color-lime); }
 
 .card {
   background: linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0.008)), var(--color-surface);
@@ -99,8 +108,8 @@ body {
 @media (hover: hover) {
   .card:hover {
     transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--tint, #c8ff3d) 35%, transparent);
-    box-shadow: 0 20px 50px -24px rgb(0 0 0 / 0.8), 0 0 40px -18px color-mix(in srgb, var(--tint, #c8ff3d) 55%, transparent);
+    border-color: color-mix(in srgb, var(--tint, #a6b0bd) 35%, transparent);
+    box-shadow: 0 20px 50px -24px rgb(0 0 0 / 0.8), 0 0 40px -18px color-mix(in srgb, var(--tint, #a6b0bd) 55%, transparent);
   }
 }
 
@@ -108,21 +117,21 @@ body {
   display: inline-flex; align-items: center; gap: 0.5rem;
   height: 2.5rem; padding: 0 0.95rem; border-radius: 999px;   /* 40px tap target (audit 23.11) */
   border: 1px solid var(--color-line); background: rgb(255 255 255 / 0.02);
-  color: var(--color-ink-2); font-size: 0.875rem; font-weight: 600; white-space: nowrap;
+  color: var(--color-ink-2); font-size: 0.875rem; font-weight: 700; white-space: nowrap;   /* audit 07.12 (wave 3): weights 400/700 */
   transition: all 0.2s;
 }
 .chip:hover { color: var(--color-ink); border-color: var(--color-line-2); }
 .chip[data-on="true"] { color: #0b0f05; background: var(--color-lime); border-color: var(--color-lime); }
 .chip[data-on="true"] .chip-count { background: rgb(0 0 0 / 0.14); color: var(--color-on-accent); }
 .chip-count {
-  font-family: var(--font-mono); font-size: 0.75rem; padding: 0.05rem 0.45rem; border-radius: 999px;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.875rem;   /* audit 07.12 (wave 3): 14px */ padding: 0.05rem 0.45rem; border-radius: 999px;
   background: rgb(255 255 255 / 0.06); color: var(--color-ink-3);
 }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   height: var(--control-md); padding: 0 1.15rem; border-radius: var(--radius-xl);
-  font-weight: 700; font-size: 0.92rem; white-space: nowrap;
+  font-weight: 700; font-size: 0.875rem; white-space: nowrap;   /* audit 07.12 (wave 3): on the 14 / 16 scale */
   transition: transform 0.15s, background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 .btn:active { transform: scale(0.97); }
@@ -151,10 +160,14 @@ html, body { overflow-x: clip; }
   table.rt td:first-child { position: static !important; background: none !important; box-shadow: none !important; }
   .overflow-x-auto:has(> table.rt) { mask-image: none; -webkit-mask-image: none; }
   table.rt td.rt-act { position: absolute; top: 10px; right: 10px; }
-  table.rt td[data-l]::before { content: attr(data-l); display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-ink-3); }
+  /* audit 07.12 (wave 3): labels of numbers are plain grey 14px, no caps */
+  table.rt td[data-l]::before { content: attr(data-l); display: block; margin-bottom: 2px; font-size: 14px; font-weight: 400; color: var(--color-ink-3); }
 }
 /* a card with an open menu / popover sits above its neighbours (audit 14.11: on /my/ the next row covered "Беру участь") */
 .card:has([aria-expanded="true"], details[open]) { position: relative; z-index: 30; transform: none; }
+
+/* audit 07.12 (wave 3): font-mono = "number" style — Manrope with tabular figures so columns of amounts still align */
+@layer utilities { .font-mono { font-variant-numeric: tabular-nums; } }
 
 /* base layer: Tailwind focus utilities can override it; no forced radius (it turned round chips into rectangles) */
 @layer base {
@@ -183,7 +196,8 @@ html { scroll-padding-top: 72px; }
 html[data-novice="1"] .nov { display: revert !important; }
 html[data-novice="1"] .adv { display: none !important; }
 /* glossary tooltips */
-.term { text-decoration: underline dotted rgb(200 255 61 / 0.55); text-underline-offset: 3px; cursor: help; }
+.term { text-decoration: underline dotted rgb(166 176 189 / 0.6);   /* audit 07.12 (wave 3): grey, lime is for the main action */
+   text-underline-offset: 3px; cursor: help; }
 html[data-novice="1"] .nov-1col { grid-template-columns: minmax(0, 1fr) !important; }
 
 /* long words / links / Telegram handles inside promo texts must wrap instead of pushing cards off the screen */
@@ -207,7 +221,8 @@ main :where(p, li, dd, blockquote) { overflow-wrap: anywhere; }
 
 /* audit 23.11 (phone): sort buttons, amount inputs, FAQ rows, "Пояснення", tour "Пропустити" were 16–36px tall.
    On touch screens every control gets at least a 40px tap height; inline text buttons stay inline. */
+/* audit 07.12 (wave 3, rule 11): 44px, not 40 — every touch control meets the 44×44 target */
 @media (pointer: coarse) {
-  button, [role="button"], input:not([type="checkbox"]):not([type="radio"]), select, summary { min-height: 2.5rem; }
+  button, [role="button"], input:not([type="checkbox"]):not([type="radio"]), select, summary { min-height: 2.75rem; }
   p > button { min-height: 0; padding-block: 0.6rem; margin-block: -0.6rem; }
 }

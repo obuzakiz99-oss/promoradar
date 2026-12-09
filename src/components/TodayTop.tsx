@@ -50,31 +50,32 @@ export function TodayTop({ promos, lang, now, siteUrl }: { promos: Promo[]; lang
   const best = pick([...ok].filter((p) => est(p) >= 15 && real(p)).sort((a, b) => est(b) - est(a)));
   const free = pick([...ok].filter((p) => p.meta?.noDeposit && !/\b(trade|trading|deposit|stake|buy|swap)\b/i.test(p.titleOrig ?? p.title)).sort((a, b) => val(b) - val(a) || (b.reward?.usd ?? 0) - (a.reward?.usd ?? 0) || b.publishedAt - a.publishedAt));
   const ending = pick([...ok].filter((p) => p.endsAt && p.endsAt - now < 72 * 3600_000).sort((a, b) => (val(b) || (b.reward?.usd ?? 0) / 1000) - (val(a) || (a.reward?.usd ?? 0) / 1000)));
-  const cards = ([[T.best, best, "text-lime"], [T.free, free, "text-teal"], [T.ending, ending, "text-rose"]] as const).filter(([, p]) => p);
+  // audit 07.12 (wave 3): [label colour, main-number colour] — lime only on the best card's amount, rose only marks "ending"
+  const cards = ([[T.best, best, "text-ink-3", "text-lime"], [T.free, free, "text-ink-3", "text-ink"], [T.ending, ending, "text-rose", "text-ink"]] as const).filter(([, p]) => p);
   if (!cards.length) return null;
 
   return (
     <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
-      <h2 className="font-display text-2xl font-semibold tracking-tight">{T.title}</h2>
+      <h2 className="text-2xl font-bold tracking-tight">{T.title}</h2>
       <p className="mt-1 text-sm text-ink-3">{T.sub}</p>
       <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-        {cards.map(([label, p, tone]) => {
+        {cards.map(([label, p, tone, numTone]) => {
           const href = withBase(`/${lang}/p/${slugOf(p!)}/`);
           const pu = p!.meta?.perUser;
           const hours = p!.endsAt ? Math.max(1, Math.round((p!.endsAt - now) / 3600_000)) : undefined;
           const main = pu ? `${T.perPerson} ${pu.usd !== undefined ? compactUsd(pu.usd, lang) : `${pu.amount.toLocaleString(nfLocale(lang))} ${pu.unit}`}` : p!.reward ? `${T.pool} ${fmtLabel(p!.reward.label, lang)}` : T.noDep;
           return (
             <article key={p!.id} className="card relative flex flex-col p-5" style={{ ["--tint" as string]: p!.venue.color }}>
-              <div className={`text-xs font-extrabold uppercase tracking-wider ${tone}`}>{label}</div>
+              <div className={`text-sm font-bold ${tone}`}>{label}</div>
               <div className="mt-3 flex items-center gap-2.5">
                 <VenueLogo v={p!.venue} size={28} rounded="rounded-lg" />
                 <span className="text-sm font-bold">{p!.venue.name}</span>
-                {hours !== undefined && <span className={`ml-auto font-mono text-xs font-bold ${hours < 48 ? "text-rose" : "text-ink-3"}`}>{T.left(hours)}</span>}
+                {hours !== undefined && <span className={`ml-auto font-mono text-sm font-bold ${hours < 48 ? "text-rose" : "text-ink-3"}`}>{T.left(hours)}</span>}
               </div>
-              <h3 className="mt-2 text-[0.98rem] font-bold leading-snug">
+              <h3 className="mt-2 text-base font-bold leading-snug">
                 <a href={href} className="after:absolute after:inset-0 after:rounded-2xl">{p!.title}</a>
               </h3>
-              <div className={`mt-3 font-display text-3xl font-semibold ${tone}`}>{main}</div>
+              <div className={`mt-3 text-3xl font-bold ${numTone}`}>{main}</div>
               <div className="relative z-10 mt-auto flex items-center justify-between gap-2 pt-4">
                 <a href={href} className="text-sm font-bold text-ink-2 hover:text-ink">{T.open}</a>
                 <ShareTg url={`${siteUrl}/${lang}/p/${slugOf(p!)}/`} text={`${p!.venue.name}: ${p!.title} — ${main}`} label={T.share} />

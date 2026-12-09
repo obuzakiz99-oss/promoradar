@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n";
 import type { Venue } from "@/lib/types";
 import { TOOLS } from "@/lib/i18n-tools";
 import { VenueLogo } from "./VenueLogo";
+import { ROW_LIST, ROW_NUM } from "./rowtext";
 import { noEmoji, sentenceCase } from "@/lib/format";
 import { SITE } from "@/config/site";
 
@@ -79,7 +80,7 @@ export function CalendarBoard({ events: built, lang, now: serverNow }: { events:
   return (
     <div className="mt-8">
       {/* the page is static: dates and times are UTC everywhere, and say so (audit 14.11: "23:59" without a zone was misread) */}
-      <p data-tour="calendar-utc" className="mb-4 text-xs text-ink-3">{({ uk: "Час указано за UTC (Київ: +2 год взимку, +3 влітку)", en: "Times are UTC", ru: "Время указано по UTC (Киев: +2 ч зимой, +3 летом)" } as const)[lang]}</p>
+      <p data-tour="calendar-utc" className="mb-4 text-sm text-ink-3">{({ uk: "Час указано за UTC (Київ: +2 год взимку, +3 влітку)", en: "Times are UTC", ru: "Время указано по UTC (Киев: +2 ч зимой, +3 летом)" } as const)[lang]}</p>
       <div className="space-y-8">
         {all.slice(0, days).map(([d, list]) => (
           <section key={d}>
@@ -88,24 +89,27 @@ export function CalendarBoard({ events: built, lang, now: serverNow }: { events:
             <h2 suppressHydrationWarning data-tour="calendar-day" className="sticky top-16 z-10 -mx-1 bg-bg/90 px-1 py-2 text-lg font-bold backdrop-blur">
               {d === today ? T.today : d === tomorrow ? T.tomorrow : dayTitle(d, lang)}
             </h2>
-            <ul className="mt-2 space-y-2">
+            {/* audit 07.12 (wave 3, rule 7): rows with a 1px divider instead of boxes — logo circle 40px · title + one grey line
+                (start / end) · the time on the right · one 44px «add to calendar» button; the row is a link to the promo */}
+            <ul className={`mt-1 ${ROW_LIST}`}>
               {list.map((e) => {
                 const label = e.kind === "start" ? T.starts : T.ends;
                 return (
-                  <li key={e.id + e.kind} data-tour="calendar-row" className="card relative flex items-center gap-3 p-3 has-[details[open]]:z-30" style={{ ["--tint" as string]: e.venue.color }}>
-                    <span suppressHydrationWarning className="w-12 shrink-0 text-sm font-bold tabular-nums text-ink-2">{new Date(e.at).toISOString().slice(11, 16)}</span>
-                    <VenueLogo v={e.venue} size={28} rounded="rounded-lg" />
-                    <a href={e.href} className="min-w-0 flex-1 text-sm hover:text-lime">
-                      <span className={`text-xs font-bold ${e.kind === "start" ? "text-sky" : "text-amber"}`}>{label}</span>
-                      <span className="line-clamp-2 break-words font-semibold">{named(e)}</span>
+                  <li key={e.id + e.kind} data-tour="calendar-row" className="relative flex min-h-16 items-center gap-3 px-1 py-3 hover:bg-white/[0.025] has-[details[open]]:z-30 has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-lime">
+                    <VenueLogo v={e.venue} size={40} />
+                    <a href={e.href} className="min-w-0 flex-1 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+                      <span className="line-clamp-2 break-words font-bold leading-snug text-ink">{named(e)}</span>
+                      {/* amber = attention: the last moment to take part */}
+                      <span className={`mt-0.5 block text-sm font-normal ${e.kind === "end" ? "text-amber" : "text-ink-3"}`}>{label}</span>
                     </a>
-                    <details data-tour="calendar-add" data-pop="" className="relative shrink-0">
+                    <span suppressHydrationWarning className={`shrink-0 text-ink ${ROW_NUM}`}>{new Date(e.at).toISOString().slice(11, 16)}</span>
+                    <details data-tour="calendar-add" data-pop="" className="relative z-10 shrink-0">
                       <summary aria-label={L.add} title={L.add} className="grid size-11 cursor-pointer list-none place-items-center rounded-xl border border-line text-ink-2 hover:border-line-2 hover:text-ink [&::-webkit-details-marker]:hidden">
                         <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v5M9.5 15.5h5" /></svg>
                       </summary>
-                      <div className="absolute right-0 top-12 z-40 flex w-56 flex-col rounded-xl border border-line-2 bg-surface p-1 shadow-2xl">
-                        <a href={gcal(e, label, lang)} target="_blank" rel="noopener" onClick={(ev) => ev.currentTarget.closest("details")?.removeAttribute("open")} className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-white/5">Google Calendar</a>
-                        <button type="button" onClick={(ev) => { downloadIcs([[e, label]], `promoradar-${e.id}`, lang); const d = ev.currentTarget.closest("details"); d?.removeAttribute("open"); d?.querySelector<HTMLElement>("summary")?.focus(); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-semibold hover:bg-white/5">{T.addIcs}</button>
+                      <div className="absolute right-0 top-12 z-40 flex w-56 flex-col gap-2 rounded-xl border border-line-2 bg-surface p-1 shadow-2xl">
+                        <a href={gcal(e, label, lang)} target="_blank" rel="noopener" onClick={(ev) => ev.currentTarget.closest("details")?.removeAttribute("open")} className="flex min-h-11 items-center rounded-lg px-3 text-sm font-bold hover:bg-white/5">Google Calendar</a>
+                        <button type="button" onClick={(ev) => { downloadIcs([[e, label]], `promoradar-${e.id}`, lang); const d = ev.currentTarget.closest("details"); d?.removeAttribute("open"); d?.querySelector<HTMLElement>("summary")?.focus(); }} className="flex min-h-11 items-center rounded-lg px-3 text-left text-sm font-bold hover:bg-white/5">{T.addIcs}</button>
                       </div>
                     </details>
                   </li>

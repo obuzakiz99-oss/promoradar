@@ -44,6 +44,7 @@ const TX: Record<Locale, {
 // audit 04.12 (sections): "20,000" (en grouping) was read as 20 — fee $0,02 instead of $20; the shared parseAmount knows both styles
 const read = (s: string) => { const n = parseAmount(s); return Number.isFinite(n) && n > 0 ? Math.min(n, 1e9) : 0; };
 
+/* audit 07.12 (wave 3): 14px hints; lime only on a good net result and the active toggle. */
 export function BonusCalc({ lang }: { lang: Locale }) {
   const T = TX[lang], lc = nfLocale(lang);
   const [bonus, setBonus] = useState("15");
@@ -58,10 +59,10 @@ export function BonusCalc({ lang }: { lang: Locale }) {
 
   const field = (id: string, label: string, v: string, set: (s: string) => void, hint?: string) => (
     <div>
-      <label htmlFor={id} className="text-sm font-semibold text-ink-2">{label}</label>
+      <label htmlFor={id} className="text-sm font-bold text-ink-2">{label}</label>
       <input id={id} inputMode="decimal" autoComplete="off" value={v} onChange={(e) => set(e.target.value)} aria-describedby={hint ? `${id}-h` : undefined}
         className="mt-1 h-12 w-full rounded-xl border border-line bg-white/[0.03] px-3 font-mono text-lg text-ink focus:border-lime/50 focus:outline-none" />
-      {hint && <p id={`${id}-h`} className="mt-1 text-xs leading-relaxed text-ink-3">{hint}</p>}
+      {hint && <p id={`${id}-h`} className="mt-1 text-sm leading-relaxed text-ink-3">{hint}</p>}
     </div>
   );
 
@@ -72,7 +73,7 @@ export function BonusCalc({ lang }: { lang: Locale }) {
         {field("bc-volume", T.volume, volume, setVolume, T.volumeHint)}
         {field("bc-fee", T.fee, fee, setFee, T.feeHint)}
         <fieldset>
-          <legend className="text-sm font-semibold text-ink-2">{T.kind}</legend>
+          <legend className="text-sm font-bold text-ink-2">{T.kind}</legend>
           <div className="mt-1 grid grid-cols-2 gap-2">
             {[false, true].map((x) => (
               <button key={String(x)} type="button" aria-pressed={voucher === x} onClick={() => setVoucher(x)}
@@ -86,13 +87,13 @@ export function BonusCalc({ lang }: { lang: Locale }) {
           <div className="flex justify-between gap-4"><dt className="text-ink-2">{T.rBonus}</dt><dd className="font-mono font-bold">+{usd(b)}</dd></div>
           <div className="flex justify-between gap-4"><dt className="text-ink-2">{T.rFee}</dt><dd className="font-mono font-bold">{usd(-r.fee)}</dd></div>
           <div className="border-t border-line pt-4">
-            <dt className="text-sm font-semibold text-ink-2">{T.rNet}</dt>
-            <dd className={`mt-1 break-words font-mono text-5xl font-bold ${color}`}>{usd(r.net)}</dd>
+            <dt className="text-sm font-bold text-ink-2">{T.rNet}</dt>
+            <dd className={`mt-1 break-words font-mono text-3xl font-bold ${color}`}>{usd(r.net)}</dd>
           </div>
         </dl>
         <p className={`mt-3 text-lg font-bold ${color}`}>{T[tone]}</p>
         {b > 0 && r.breakEven !== undefined && <p className="mt-1 text-sm text-ink-2">{T.edge(usd(r.breakEven))}</p>}
-        {voucher && <p className="mt-4 rounded-xl bg-amber/10 px-4 py-3 text-sm font-semibold text-amber">{T.voucherNote}</p>}
+        {voucher && <p className="mt-4 rounded-xl bg-amber/10 px-4 py-3 text-sm font-bold text-amber">{T.voucherNote}</p>}
         <p className="mt-4 text-xs leading-relaxed text-ink-3">{T.note}</p>
       </div>
     </div>

@@ -13,6 +13,7 @@ const TX = {
  * pool in the legend to see only it (and click again to go back). The y-axis rescales to what is shown.
  * Series names start with the reward token ("VLX ETH→VLX · Gate").
  */
+/* audit 07.12 (wave 3): 14px legend. */
 export function ChartPicker({ series, lang, locale, height, signed }: { series: Series[]; lang: "uk" | "en" | "ru"; locale: string; height?: number; signed?: boolean }) {
   const T = TX[lang];
   const tokens = [...new Set(series.map((s) => s.name.split(" ")[0]))];
@@ -31,7 +32,7 @@ export function ChartPicker({ series, lang, locale, height, signed }: { series: 
         </div>
       )}
       <LineChart series={shown.length ? shown : byToken} locale={locale} height={height} signed={signed} legend={false} />
-      <div className="mt-3 flex flex-wrap gap-x-1 gap-y-1 text-xs font-semibold text-ink-2">
+      <div className="mt-3 flex flex-wrap gap-x-1 gap-y-1 text-sm font-bold text-ink-2">
         {byToken.map((s) => {
           const last = s.points[s.points.length - 1]?.[1];
           const on = !only || only === s.name;

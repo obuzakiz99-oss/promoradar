@@ -75,6 +75,7 @@ const entryPay = (t?: string): number | undefined => {
 
 /** "How much would I get" for one promo: threshold check, reward tier, exchange fees, net — or interest for APR promos. */
 /** `lock`: a fixed-term / locked product or Dual Investment (read from the title and rules on the page) — changes the risk line. */
+/* audit 07.12 (wave 3): no sky ring; presets use the lime active cue, the main result is the one lime number; 14px text. */
 export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Locale; m: M; startsAt?: number; endsAt?: number; now: number; lock?: "lock" | "dual" | "futures" }) {
   const T = TX[lang];
   const { usd, amt } = fmtOf(nfLocale(lang));
@@ -177,30 +178,30 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
   }
 
   return (
-    <section className="card mt-4 p-5 hover:transform-none ring-1 ring-sky/20 sm:p-6">
-      <h2 className="font-display text-xl font-semibold tracking-tight">{T.title}</h2>
-      <p className="mt-1 text-xs text-ink-3">{T.sub}</p>
+    <section className="card mt-4 p-5 hover:transform-none sm:p-6">
+      <h2 className="text-xl font-bold tracking-tight">{T.title}</h2>
+      <p className="mt-1 text-sm text-ink-3">{T.sub}</p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <label className="flex h-12 items-center gap-2 rounded-xl border border-line bg-white/[0.03] px-3 focus-within:border-sky/50">
-          <span className="text-sm font-semibold text-ink-3">{T.input[kind]}</span>
+        <label className="flex h-12 items-center gap-2 rounded-xl border border-line bg-white/[0.03] px-3 focus-within:border-lime/50">
+          <span className="text-sm font-bold text-ink-3">{T.input[kind]}</span>
           <input type="number" min={0} step={50} value={v || ""} placeholder="0" onChange={(e) => setV(Math.min(1e9, Math.max(0, Number(e.target.value) || 0)))}
             className="w-28 bg-transparent font-mono text-xl font-bold text-ink focus:outline-none" />
         </label>
         <div className="flex gap-1.5">
           {[...new Set([start, start * 2, start * 10].map((x) => Math.round(x)))].filter((x) => x > 0).map((x) => (
-            <button key={x} type="button" onClick={() => setV(x)} className={`h-8 rounded-lg px-2.5 font-mono text-xs font-bold ${v === x ? "bg-sky text-on-accent" : "bg-white/[0.05] text-ink-2 hover:text-ink"}`}>{usd(x)}</button>
+            <button key={x} type="button" onClick={() => setV(x)} className={`h-8 rounded-lg px-2.5 font-mono text-sm font-bold ${v === x ? "bg-lime text-on-accent" : "bg-white/[0.05] text-ink-2 hover:text-ink"}`}>{usd(x)}</button>
           ))}
         </div>
-        {big && <span className="ml-auto font-display text-2xl font-semibold text-lime">{big}</span>}
+        {big && <span className="ml-auto text-2xl font-bold text-lime">{big}</span>}
       </div>
       <ul className="mt-4 space-y-1.5 text-sm">
         {lines.map((l, i) => (
-          <li key={i} className={l.tone === "good" ? "font-semibold text-lime" : l.tone === "bad" ? "font-semibold text-rose" : l.tone === "muted" ? "text-ink-3" : "text-ink"}>{l.text}</li>
+          <li key={i} className={l.tone === "good" ? "font-bold text-success" : l.tone === "bad" ? "font-bold text-rose" : l.tone === "muted" ? "text-ink-3" : "text-ink"}>{l.text}</li>
         ))}
       </ul>
       {m.aprPct === undefined && m.tiers && m.tiers.length > 1 && (
-        <div className="mt-3 flex flex-wrap gap-1.5 text-xs font-mono">
-          {m.tiers.map((t) => <span key={t.min} className={`rounded-md px-1.5 py-0.5 ${t.min <= v ? "bg-lime/10 text-lime" : "bg-white/5 text-ink-3"}`}>≥{usd(t.min)} → {t.amount ? amt(t.amount, t.unit) : t.reward}</span>)}
+        <div className="mt-3 flex flex-wrap gap-1.5 text-sm font-mono">
+          {m.tiers.map((t) => <span key={t.min} className={`rounded-md px-1.5 py-0.5 ${t.min <= v ? "bg-white/10 text-ink" : "bg-white/5 text-ink-3"}`}>≥{usd(t.min)} → {t.amount ? amt(t.amount, t.unit) : t.reward}</span>)}
         </div>
       )}
       <p className="mt-3 text-xs text-ink-3">{T.note}</p>

@@ -9,7 +9,8 @@ export const FORM_BADGE: Record<L, Record<PayoutForm, string>> = {
   ru: { cash: "Можно вывести", voucher: "Ваучер / бонус", mixed: "Деньги и ваучеры", points: "Баллы, не деньги" },
 };
 export const FORM_CLS: Record<PayoutForm, string> = {
-  cash: "bg-lime/10 text-lime", voucher: "bg-amber/10 text-amber", mixed: "bg-teal/10 text-teal", points: "bg-violet/10 text-violet",
+  // audit 07.12 (wave 3): withdrawable cash is plain; anything that is not fully cash is amber (attention), as in PromoTldr
+  cash: "bg-white/[0.06] text-ink-2", voucher: "bg-amber/10 text-amber", mixed: "bg-amber/10 text-amber", points: "bg-amber/10 text-amber",
 };
 
 /** What each form means, in one sentence (promo page). */

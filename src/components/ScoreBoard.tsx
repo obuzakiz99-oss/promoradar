@@ -49,27 +49,28 @@ export function ScoreBoard({ data, lang, venueBase }: { data: Record<Country, Sc
 
   const Th = ({ k, className = "" }: { k: Key; className?: string }) => (
     <th className={`px-3 py-2 text-right ${className}`} aria-sort={sort === k ? (k === "entryMedian" ? "ascending" : "descending") : undefined}>
-      <button type="button" onClick={() => setSort(k)} className={`inline-flex min-h-8 items-center text-xs font-bold uppercase tracking-wider ${sort === k ? "text-lime" : "text-ink-3 hover:text-ink"}`}>{T.cols[k]}{sort === k ? arrow(k) : ""}</button>
+      <button type="button" onClick={() => setSort(k)} className={`inline-flex min-h-8 items-center text-sm font-bold ${sort === k ? "text-lime" : "text-ink-3 hover:text-ink"}`}>{T.cols[k]}{sort === k ? arrow(k) : ""}</button>
     </th>
   );
 
   return (
     <div className="mt-6">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-ink-3">{T.country}:</span>
+        <span className="text-sm text-ink-3">{T.country}:</span>
         {(["any", "ua", "eu"] as Country[]).map((x) => (
           <button key={x} type="button" onClick={() => pick(x)} aria-pressed={c === x}
-            className={`h-9 rounded-xl border px-3 text-[13px] font-bold ${c === x ? "border-lime/60 bg-lime/10 text-ink" : "border-line bg-white/[0.02] text-ink-2 hover:text-ink"}`}>{T[x]}</button>
+            className={`h-9 rounded-xl border px-3 text-sm font-bold ${c === x ? "border-lime/60 bg-white/5 text-ink" : "border-line bg-white/[0.02] text-ink-2 hover:text-ink"}`}>{T[x]}</button>
         ))}
       </div>
 
+      {/* audit 07.12 (wave 3): sentence-case 14px headers and labels; score neutral; lime only marks the active sort / filter */}
       {/* desktop table */}
       <div className="mt-5 hidden overflow-x-auto rounded-2xl border border-line lg:block">
         <table className="w-full text-sm">
           <thead className="bg-white/[0.03]">
             <tr>
-              <th className="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider text-ink-3">#</th>
-              <th className="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider text-ink-3"></th>
+              <th className="px-3 py-2 text-left text-sm font-normal text-ink-3">#</th>
+              <th className="px-3 py-2 text-left text-sm font-normal text-ink-3"></th>
               {keys.map((k) => <Th key={k} k={k} />)}
             </tr>
           </thead>
@@ -78,19 +79,19 @@ export function ScoreBoard({ data, lang, venueBase }: { data: Record<Country, Sc
               <tr key={r.venue.id} className="border-t border-line hover:bg-white/[0.02]">
                 <td className="px-3 py-3 font-mono text-ink-3">{i + 1}</td>
                 <td className="px-3 py-3">
-                  <a href={`${venueBase}${r.venue.id}/`} className="flex items-center gap-2.5 font-bold hover:text-lime">
+                  <a href={`${venueBase}${r.venue.id}/`} className="flex items-center gap-2.5 font-bold hover:text-ink-2">
                     <VenueLogo v={r.venue} size={28} rounded="rounded-lg" /> {r.venue.name}
                   </a>
-                  <div className="mt-1 flex flex-wrap gap-1.5 pl-[38px] text-xs font-bold">
+                  <div className="mt-1 flex flex-wrap gap-1.5 pl-[38px] text-sm">
                     {r.kycPct !== undefined && <span className="rounded bg-white/5 px-1.5 py-0.5 text-ink-3">{T.kyc} {r.kycPct}%</span>}
-                    {r.newUsersPct > 0 && <span className="rounded bg-sky/10 px-1.5 py-0.5 text-sky">{r.newUsersPct}% {T.newUsers}</span>}
+                    {r.newUsersPct > 0 && <span className="rounded bg-white/5 px-1.5 py-0.5 text-ink-2">{r.newUsersPct}% {T.newUsers}</span>}
                     {r.hidden > 0 && <span className="rounded bg-amber/10 px-1.5 py-0.5 text-amber">{T.hidden(r.hidden)}</span>}
                   </div>
                 </td>
-                <td className="px-3 py-3 text-right"><span className="rounded-lg bg-lime/10 px-2 py-1 font-mono font-bold text-lime">{r.score}</span></td>
+                <td className="px-3 py-3 text-right"><span className="rounded-lg bg-white/5 px-2 py-1 font-mono font-bold text-ink">{r.score}</span></td>
                 <td className="px-3 py-3 text-right font-mono">{r.promos}</td>
                 <td className="px-3 py-3 text-right font-mono">{usd(r.poolUsd) ?? T.none}</td>
-                <td className="px-3 py-3 text-right font-mono">{usd(r.perUserMedian) ?? T.none}{r.perUserMax ? <span className="block text-xs text-ink-3">max {usd(r.perUserMax)}</span> : null}</td>
+                <td className="px-3 py-3 text-right font-mono">{usd(r.perUserMedian) ?? T.none}{r.perUserMax ? <span className="block text-sm text-ink-3">max {usd(r.perUserMax)}</span> : null}</td>
                 <td className="px-3 py-3 text-right font-mono">{r.entryMedian === undefined ? T.none : r.entryMedian === 0 ? "$0" : usd(r.entryMedian)}</td>
                 <td className="px-3 py-3 text-right font-mono">{r.noDepositPct}%</td>
                 {show.launchpools && <td className="px-3 py-3 text-right font-mono">{r.launchpools || T.none}</td>}
@@ -105,7 +106,7 @@ export function ScoreBoard({ data, lang, venueBase }: { data: Record<Country, Sc
       <div className="mt-5 grid gap-3 lg:hidden">
         <div className="scroll-x -mx-1 flex gap-1.5 px-1 md:flex-wrap">
           {keys.map((k) => (
-            <button key={k} type="button" onClick={() => setSort(k)} aria-pressed={sort === k} className={`h-8 shrink-0 rounded-lg px-2.5 text-xs font-bold ${sort === k ? "bg-lime text-on-accent" : "bg-white/[0.05] text-ink-2"}`}>{T.cols[k]}</button>
+            <button key={k} type="button" onClick={() => setSort(k)} aria-pressed={sort === k} className={`h-8 shrink-0 rounded-lg px-2.5 text-sm font-bold ${sort === k ? "bg-lime text-on-accent" : "bg-white/[0.05] text-ink-2"}`}>{T.cols[k]}</button>
           ))}
         </div>
         {rows.map((r, i) => (
@@ -114,18 +115,18 @@ export function ScoreBoard({ data, lang, venueBase }: { data: Record<Country, Sc
               <span className="font-mono text-sm text-ink-3">{i + 1}</span>
               <VenueLogo v={r.venue} size={32} rounded="rounded-lg" />
               <span className="font-bold">{r.venue.name}</span>
-              <span className="ml-auto rounded-lg bg-lime/10 px-2 py-1 font-mono font-bold text-lime">{r.score}</span>
+              <span className="ml-auto rounded-lg bg-white/5 px-2 py-1 font-mono font-bold text-ink">{r.score}</span>
             </div>
-            <div className="mt-3 grid grid-cols-3 gap-2 text-center font-mono text-xs">
-              <div><div className="text-xs text-ink-3">{T.cols.promos}</div>{r.promos}</div>
-              <div><div className="text-xs text-ink-3">{T.cols.perUserMedian}</div>{usd(r.perUserMedian) ?? T.none}</div>
-              <div><div className="text-xs text-ink-3">{T.cols.entryMedian}</div>{r.entryMedian === undefined ? T.none : r.entryMedian === 0 ? "$0" : usd(r.entryMedian)}</div>
-              <div><div className="text-xs text-ink-3">{T.cols.poolUsd}</div>{usd(r.poolUsd) ?? T.none}</div>
-              <div><div className="text-xs text-ink-3">{T.cols.noDepositPct}</div>{r.noDepositPct}%</div>
-              {show.usdtEarn && <div><div className="text-xs text-ink-3">{T.cols.usdtEarn}</div>{r.usdtEarn ? `${r.usdtEarn.toFixed(1)}%` : T.none}</div>}
+            <div className="mt-3 grid grid-cols-3 gap-2 text-center font-mono text-sm">
+              <div><div className="text-sm text-ink-3">{T.cols.promos}</div>{r.promos}</div>
+              <div><div className="text-sm text-ink-3">{T.cols.perUserMedian}</div>{usd(r.perUserMedian) ?? T.none}</div>
+              <div><div className="text-sm text-ink-3">{T.cols.entryMedian}</div>{r.entryMedian === undefined ? T.none : r.entryMedian === 0 ? "$0" : usd(r.entryMedian)}</div>
+              <div><div className="text-sm text-ink-3">{T.cols.poolUsd}</div>{usd(r.poolUsd) ?? T.none}</div>
+              <div><div className="text-sm text-ink-3">{T.cols.noDepositPct}</div>{r.noDepositPct}%</div>
+              {show.usdtEarn && <div><div className="text-sm text-ink-3">{T.cols.usdtEarn}</div>{r.usdtEarn ? `${r.usdtEarn.toFixed(1)}%` : T.none}</div>}
             </div>
             {(r.kycPct !== undefined || r.hidden > 0) && (
-              <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-bold">
+              <div className="mt-2 flex flex-wrap gap-1.5 text-sm">
                 {r.kycPct !== undefined && <span className="rounded bg-white/5 px-1.5 py-0.5 text-ink-3">{T.kyc} {r.kycPct}%</span>}
                 {r.hidden > 0 && <span className="rounded bg-amber/10 px-1.5 py-0.5 text-amber">{T.hidden(r.hidden)}</span>}
               </div>

@@ -75,19 +75,19 @@ export default async function Bonuses({ params }: { params: Params }) {
                     <VenueLogo v={v} size={44} />
                     <div>
                       <div className="text-lg font-bold">{v.name}</div>
-                      <div className="text-xs font-semibold text-ink-3">{list.length} {plural(list.length, lang, "promo")}</div>
-                      {perHead(best) > 0 && <div className="mt-1 font-mono text-xl font-bold text-lime">{({ uk: "до ", en: "up to ", ru: "до " } as const)[lang]}{compactUsd(perHead(best), lang)}<span className="ml-1 font-sans text-xs font-semibold text-ink-3">{(forNewcomer(best) ? { uk: "новачку", en: "per newcomer", ru: "новичку" } as const : { uk: "на людину", en: "per person", ru: "на человека" } as const)[lang]}</span></div>}
+                      {/* audit 07.12 (wave 3): 14px data, lime only on the main "up to" number */}<div className="text-sm font-bold text-ink-3">{list.length} {plural(list.length, lang, "promo")}</div>
+                      {perHead(best) > 0 && <div className="mt-1 font-mono text-xl font-bold text-lime">{({ uk: "до ", en: "up to ", ru: "до " } as const)[lang]}{compactUsd(perHead(best), lang)}<span className="ml-1 font-sans text-sm font-bold text-ink-3">{(forNewcomer(best) ? { uk: "новачку", en: "per newcomer", ru: "новичку" } as const : { uk: "на людину", en: "per person", ru: "на человека" } as const)[lang]}</span></div>}
                     </div>
                   </div>
                   <ul className="space-y-1.5 text-sm">
                     {list.slice(0, 5).map((p) => (
                       <li key={p.id} className="flex gap-2">
-                        <span className="text-lime">•</span>
-                        <Link href={`/${lang}/p/${slugOf(p)}`} className="break-words font-semibold text-ink underline decoration-line-2 underline-offset-4 hover:text-lime hover:decoration-lime/60">{noEmoji(p.title)}{p.meta?.perUser ? <span className="ml-1.5 font-mono text-xs font-bold text-lime">({({ uk: "до", en: "up to", ru: "до" } as const)[lang]} {money(p.meta.perUser.amount, p.meta.perUser.unit, lang)})</span> : p.reward ? <span className="ml-1.5 font-mono text-xs font-bold text-ink-3">({({ uk: "фонд", en: "pool", ru: "фонд" } as const)[lang]} {fmtLabel(p.reward.label, lang)})</span> : null}</Link>
+                        <span className="text-ink-3">•</span>
+                        <Link href={`/${lang}/p/${slugOf(p)}`} className="break-words font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{noEmoji(p.title)}{p.meta?.perUser ? <span className="ml-1.5 font-mono text-sm font-bold text-ink-2">({({ uk: "до", en: "up to", ru: "до" } as const)[lang]} {money(p.meta.perUser.amount, p.meta.perUser.unit, lang)})</span> : p.reward ? <span className="ml-1.5 font-mono text-sm font-bold text-ink-3">({({ uk: "фонд", en: "pool", ru: "фонд" } as const)[lang]} {fmtLabel(p.reward.label, lang)})</span> : null}</Link>
                       </li>
                     ))}
                   </ul>
-                  {cfg && <a href={cfg.refUrl || cfg.site} target="_blank" rel={cfg.refUrl ? "sponsored noopener" : "noopener"} className="btn btn-ghost h-11 px-5">{T.colJoin} ↗{cfg.refUrl && <span className="ml-1.5 rounded bg-white/10 px-1 py-0.5 text-xs font-bold uppercase tracking-wide text-ink-3" title={({ uk: "Реферальне посилання: ми можемо отримати комісію від біржі. Для вас умови ті самі.", en: "Referral link: we may earn a commission from the exchange. Your terms are the same.", ru: "Реферальная ссылка: мы можем получить комиссию от биржи. Для вас условия те же." } as const)[lang]}>{({ uk: "реф.", en: "ref", ru: "реф." } as const)[lang]}</span>}</a>}
+                  {cfg && <a href={cfg.refUrl || cfg.site} target="_blank" rel={cfg.refUrl ? "sponsored noopener" : "noopener"} className="btn btn-ghost h-11 px-5">{T.colJoin} ↗{cfg.refUrl && <span className="ml-1.5 rounded bg-white/10 px-1 py-0.5 text-sm font-bold text-ink-2" title={({ uk: "Реферальне посилання: ми можемо отримати комісію від біржі. Для вас умови ті самі.", en: "Referral link: we may earn a commission from the exchange. Your terms are the same.", ru: "Реферальная ссылка: мы можем получить комиссию от биржи. Для вас условия те же." } as const)[lang]}>{({ uk: "реф.", en: "ref", ru: "реф." } as const)[lang]}</span>}</a>}
                 </section>
               );
             })}

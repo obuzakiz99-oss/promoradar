@@ -59,7 +59,7 @@ export default async function DropsPage({ params }: { params: Params }) {
         {/* jump links */}
         <nav aria-label={({ uk: "На цій сторінці", en: "On this page", ru: "На этой странице" } as const)[lang]} data-tour="drops-jump" className="mt-6 flex flex-wrap gap-2">
           {sections.filter((s) => s.list.length).map((s) => (
-            <a key={s.id} href={`#${s.id}`} className={`${s.level === "hard" ? "adv " : ""}flex h-9 items-center gap-1.5 rounded-full border border-line bg-white/[0.02] px-3.5 text-xs font-bold text-ink-2 hover:text-ink`}>
+            <a key={s.id} href={`#${s.id}`} className={`${s.level === "hard" ? "adv " : ""}flex h-9 items-center gap-1.5 rounded-full border border-line bg-white/[0.02] px-3.5 text-sm font-bold text-ink-2 hover:text-ink`}>{/* audit 07.12 (wave 3): 14px chips and steps, neutral icons; lime only on the reward */}
               <Icon name={s.icon} /> {s.text.title} <span className="font-mono text-ink-3">{s.list.length}</span>
             </a>
           ))}
@@ -70,20 +70,20 @@ export default async function DropsPage({ params }: { params: Params }) {
           return (
             <section key={k} id={k} className={`mt-14 scroll-mt-20 ${lvl === "hard" ? "adv" : ""}`}>
               <div data-tour="drops-head" className="flex flex-wrap items-center gap-3">
-                <h2 className="font-display text-2xl font-semibold tracking-tight"><Icon name={icon} className="size-6 text-lime" /> {T.title} <span className="font-mono text-base text-ink-3">{list.length}</span></h2>
-                <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${LEVEL_CLS[lvl]}`} title={LEVEL_TXT[lang][lvl][1]}>{LEVEL_TXT[lang][lvl][0]}</span>
+                <h2 className="text-2xl font-bold tracking-tight"><Icon name={icon} className="size-6 text-ink-3" /> {T.title} <span className="font-mono text-base text-ink-3">{list.length}</span></h2>
+                <span className={`rounded-md px-2 py-0.5 text-sm font-bold ${LEVEL_CLS[lvl]}`} title={LEVEL_TXT[lang][lvl][1]}>{LEVEL_TXT[lang][lvl][0]}</span>
               </div>
               <p className="mt-2 max-w-3xl text-ink-2">{T.what}</p>
               <div className="mt-5 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)]">
                 {/* phones: the promos come first, the how-to after them (audit 14.11: ~80 % explanation before 1–2 items) */}
                 <div data-tour="drops-how" className="card p-5 hover:transform-none max-lg:order-2 lg:sticky lg:top-24">
-                  <div className="text-xs font-bold uppercase tracking-wider text-lime">{P.how}</div>
+                  <div className="text-sm font-bold text-ink-2">{P.how}</div>
                   <ol className="mt-3 space-y-2.5 text-sm">
                     {T.how.map((s, i) => (
-                      <li key={i} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-md bg-lime/10 font-mono text-xs font-bold text-lime">{i + 1}</span><span className="text-ink-2">{s}</span></li>
+                      <li key={i} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-md bg-white/5 font-mono text-sm font-bold text-ink-2">{i + 1}</span><span className="text-ink-2">{s}</span></li>
                     ))}
                   </ol>
-                  <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-ink-3"><Icon name="alert" /> <b className="text-ink-2">{P.risk}:</b> {T.risk}</p>
+                  <p className="mt-4 border-t border-line pt-3 text-sm leading-relaxed text-ink-3"><Icon name="alert" /> <b className="text-ink-2">{P.risk}:</b> {T.risk}</p>
                 </div>
                 <div className="group max-lg:order-1">
                   {list.length === 0 ? <p className="rounded-2xl border border-dashed border-line-2 px-5 py-8 text-center text-sm text-ink-3">{P.none}</p> : (
@@ -93,10 +93,10 @@ export default async function DropsPage({ params }: { params: Params }) {
                           <a href={withBase(`/${lang}/p/${slugOf(p)}/`)} className="card flex items-center gap-3 p-3.5">
                             <VenueLogo v={p.venue} size={32} rounded="rounded-lg" />
                             <span className="min-w-0 flex-1">
-                              <span className="block text-xs font-bold text-ink-3">{p.venue.name}</span>
-                              <span className="block break-words text-sm font-semibold">{noEmoji(listTitle(p, lang))}</span>{/* audit 06.12: English headline on /ru/drops/ */}
+                              <span className="block text-sm font-bold text-ink-3">{p.venue.name}</span>
+                              <span className="block break-words text-sm font-bold">{noEmoji(listTitle(p, lang))}</span>{/* audit 06.12: English headline on /ru/drops/ */}
                             </span>
-                            {p.reward?.label && <span className="shrink-0 font-mono text-xs font-bold text-lime">{fmtLabel(p.reward.label, lang)}</span>}
+                            {p.reward?.label && <span className="shrink-0 font-mono text-sm font-bold text-lime">{fmtLabel(p.reward.label, lang)}</span>}
                           </a>
                         </li>
                       ))}

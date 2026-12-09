@@ -64,7 +64,7 @@ const H: Record<Locale, {
 
 // audit 28.11 (texts): "1752%", "×0.55" on uk/ru — big APRs had no thousands space, ratios kept the decimal point
 const pct = (x?: number, lang = "en") => (x === undefined ? "—" : aprText(x, lang, 1));
-const chg = (x?: number) => (x === undefined ? <span className="text-ink-3">—</span> : <span className={x < 0 ? "text-rose" : "text-lime"}>{x > 0 ? "+" : ""}{x.toFixed(0)}%</span>);
+const chg = (x?: number) => (x === undefined ? <span className="text-ink-3">—</span> : <span className={x < 0 ? "text-rose" : "text-success"}>{x > 0 ? "+" : ""}{x.toFixed(0)}%</span>);
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { lang } = await params;
@@ -108,40 +108,40 @@ export default async function HistoryPage({ params }: { params: Params }) {
 
         {/* ---- how APR is falling now ---- */}
         <section className="mt-12">
-          <h2 className="flex flex-wrap items-center gap-2 font-display text-2xl font-semibold tracking-tight">{X.drop} <Hint lang={lang}>{X.dropSub}</Hint></h2>
+          <h2 className="flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight">{X.drop} <Hint lang={lang}>{X.dropSub}</Hint></h2>
           {S.drop.length === 0 ? <p className="mt-6 rounded-2xl border border-dashed border-line-2 px-6 py-10 text-center text-ink-2">{X.dropNone}</p> : (
             <>
               <div data-tour="history-drop-chart" className="card mt-5 p-5 hover:transform-none"><ChartPicker series={dropSeries} lang={lang} locale={locale} height={260} signed /></div>
               <div tabIndex={0} role="region" aria-label={`${X.drop} — ${({ uk: "гортайте вбік", en: "scroll sideways", ru: "листайте вбок" } as const)[lang]}`} data-tour="history-drop-table" className="mt-4 overflow-x-auto rounded-2xl border border-line">
                 <table className="w-full min-w-[620px] text-left text-sm">
-                  <thead className="bg-white/[0.03] text-xs font-bold uppercase tracking-wider text-ink-3"><tr>{X.dropCols.map((c, i) => <th key={c} className={`px-4 py-3 ${i ? "text-right" : ""}`}>{c}</th>)}</tr></thead>
+                  {/* audit 07.12 (wave 3): 14px tables, no caps headers; gains success-green, lime retired here */}<thead className="bg-white/[0.03] text-sm font-bold text-ink-3"><tr>{X.dropCols.map((c, i) => <th key={c} className={`px-4 py-3 ${i ? "text-right" : ""}`}>{c}</th>)}</tr></thead>
                   <tbody className="divide-y divide-line">
                     {S.drop.map((d) => (
                       <tr key={d.key} className="hover:bg-white/[0.02]">
                         <td className="px-4 py-2.5"><span className="flex items-center gap-2 font-bold"><VenueLogo v={venueOf(d.exchange)} size={20} rounded="rounded-md" />{d.name}</span></td>
-                        <td className="px-4 py-2.5 text-right font-mono text-xs">{pct(d.first, lang)} <span className="text-ink-3">· {shortDate(d.firstT, lang)}</span></td>
-                        <td className="px-4 py-2.5 text-right font-mono text-xs font-bold">{pct(d.now, lang)}</td>
-                        <td className="px-4 py-2.5 text-right font-mono text-xs font-bold">{chg(d.change)}</td>
-                        <td className="px-4 py-2.5 text-right font-mono text-xs font-bold">{d.launch ? chg((d.now / d.launch - 1) * 100) : <span className="text-ink-3">—</span>}</td>
+                        <td className="px-4 py-2.5 text-right font-mono text-sm">{pct(d.first, lang)} <span className="text-ink-3">· {shortDate(d.firstT, lang)}</span></td>
+                        <td className="px-4 py-2.5 text-right font-mono text-sm font-bold">{pct(d.now, lang)}</td>
+                        <td className="px-4 py-2.5 text-right font-mono text-sm font-bold">{chg(d.change)}</td>
+                        <td className="px-4 py-2.5 text-right font-mono text-sm font-bold">{d.launch ? chg((d.now / d.launch - 1) * 100) : <span className="text-ink-3">—</span>}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p className="mt-2 text-xs text-ink-3">{X.launchNote}</p>
+              <p className="mt-2 text-sm text-ink-3">{X.launchNote}</p>
             </>
           )}
         </section>
 
         {/* ---- typical decay curve: shown only once ≥ 10 pools back it (audit 08.11: ×1.25 / ×0.09 on 3 pools misled) ---- */}
         {Math.max(0, ...curve.map((c) => c.n ?? 0)) >= 10 && <section className="mt-14">
-          <h2 className="flex flex-wrap items-center gap-2 font-display text-2xl font-semibold tracking-tight">{X.curve} <Hint lang={lang}>{X.curveSub}</Hint></h2>
+          <h2 className="flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight">{X.curve} <Hint lang={lang}>{X.curveSub}</Hint></h2>
           <div data-tour="history-curve" className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-6">
             {curve.map((c) => (
               <div key={c.h} className="rounded-2xl border border-line bg-white/[0.02] px-4 py-3.5">
-                <div className={`font-display text-2xl font-semibold ${c.ratio === undefined ? "text-ink-3" : c.ratio < 0.7 ? "text-rose" : c.ratio < 0.95 ? "text-amber" : "text-lime"}`}>{c.ratio === undefined ? "…" : dec(`×${c.ratio.toFixed(2)}`, lang)}</div>
-                <div className="mt-1 text-xs font-semibold text-ink-2">{X.after(c.h)}</div>
-                <div className="mt-0.5 font-mono text-xs text-ink-3">{c.ratio === undefined ? X.collecting : `${c.n} ${plural(c.n, lang, "pool")}`}</div>{/* audit 06.12: "3 пулів" / "3 пулов" — fixed genitive label */}
+                <div className={`text-2xl font-bold ${c.ratio === undefined ? "text-ink-3" : c.ratio < 0.7 ? "text-rose" : c.ratio < 0.95 ? "text-amber" : "text-ink"}`}>{c.ratio === undefined ? "…" : dec(`×${c.ratio.toFixed(2)}`, lang)}</div>
+                <div className="mt-1 text-sm font-bold text-ink-2">{X.after(c.h)}</div>
+                <div className="mt-0.5 font-mono text-sm text-ink-3">{c.ratio === undefined ? X.collecting : `${c.n} ${plural(c.n, lang, "pool")}`}</div>{/* audit 06.12: "3 пулів" / "3 пулов" — fixed genitive label */}
               </div>
             ))}
           </div>
@@ -149,7 +149,7 @@ export default async function HistoryPage({ params }: { params: Params }) {
 
         {/* ---- 3-month statistics ---- */}
         <section className="mt-16">
-          <h2 className="flex flex-wrap items-center gap-2 font-display text-2xl font-semibold tracking-tight">{X.past} <Hint lang={lang}>{X.pastSub}</Hint></h2>
+          <h2 className="flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight">{X.past} <Hint lang={lang}>{X.pastSub}</Hint></h2>
           <div data-tour="history-stats">
           <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {([
@@ -159,8 +159,8 @@ export default async function HistoryPage({ params }: { params: Params }) {
               [S.totals.medDecay ? dec(`×${S.totals.medDecay.toFixed(2)}`, lang) : "—", X.tiles[5]],
             ] as const).map(([v, l]) => (
               <div key={l} className="rounded-2xl border border-line bg-white/[0.02] px-4 py-3.5">
-                <dd className="font-display text-2xl font-semibold tracking-tight">{v}</dd>
-                <dt className="mt-1 text-xs font-semibold leading-tight text-ink-3">{l}</dt>
+                <dd className="text-2xl font-bold tracking-tight">{v}</dd>
+                <dt className="mt-1 text-sm leading-tight text-ink-3">{l}</dt>
               </div>
             ))}
           </dl>
@@ -169,20 +169,21 @@ export default async function HistoryPage({ params }: { params: Params }) {
           {S.byMonth.length > 0 && (
             <div className="card mt-6 p-5 hover:transform-none">
               <div className="font-bold">{X.months}</div>
-              <p className="mt-0.5 text-xs text-ink-3">{X.monthsSub}</p>
+              <p className="mt-0.5 text-sm text-ink-3">{X.monthsSub}</p>
+              {/* audit 07.12 (wave 3): chart tick labels stay 12px on phones (unbounded number of month columns), 14px from sm */}
               <div className="mt-5 flex items-end gap-4" style={{ height: 180 }}>
                 {S.byMonth.map((m) => (
                   <div key={m.month} className="flex flex-1 flex-col items-center justify-end gap-1.5" style={{ height: "100%" }}>
-                    <span className="font-mono text-xs font-bold text-ink-2">{m.pools}</span>
+                    <span className="font-mono text-xs font-bold text-ink-2 sm:text-sm">{m.pools}</span>
                     <div className="flex w-full max-w-16 flex-col-reverse overflow-hidden rounded-lg" style={{ height: `${(m.pools / maxMonth) * 120}px` }}>
                       {exList.map((ex) => m.byEx[ex] ? <div key={ex} title={`${exName(ex)}: ${m.byEx[ex]}`} style={{ height: `${(m.byEx[ex] / m.pools) * 100}%`, background: venueOf(ex).color }} /> : null)}
                     </div>
-                    <span className="text-xs font-semibold text-ink-3">{new Date(m.t).toLocaleString(locale, { month: "short", timeZone: "UTC" })}</span>
-                    <span className="font-mono text-xs text-lime">{pct(m.medApr, lang)}</span>
+                    <span className="text-xs font-bold text-ink-3 sm:text-sm">{new Date(m.t).toLocaleString(locale, { month: "short", timeZone: "UTC" })}</span>
+                    <span className="font-mono text-xs text-ink-2 sm:text-sm">{pct(m.medApr, lang)}</span>
                   </div>
                 ))}
               </div>
-              <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold text-ink-2">
+              <div className="mt-4 flex flex-wrap gap-3 text-sm font-bold text-ink-2">
                 {exList.map((ex) => <span key={ex} className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ background: venueOf(ex).color }} />{exName(ex)}</span>)}
               </div>
             </div>
@@ -193,16 +194,16 @@ export default async function HistoryPage({ params }: { params: Params }) {
           <h3 className="mt-10 text-lg font-bold">{X.exTitle}</h3>
           <div tabIndex={0} role="region" aria-label={`${X.exTitle} — ${({ uk: "гортайте вбік", en: "scroll sideways", ru: "листайте вбок" } as const)[lang]}`} data-tour="history-ex" className="mt-3 overflow-x-auto rounded-2xl border border-line">
             <table className="w-full min-w-[600px] text-left text-sm">
-              <thead className="bg-white/[0.03] text-xs font-bold uppercase tracking-wider text-ink-3"><tr>{X.exCols.map((c, i) => <th key={c} className={`px-4 py-3 ${i ? "text-right" : ""}`}>{c}</th>)}</tr></thead>
+              <thead className="bg-white/[0.03] text-sm font-bold text-ink-3"><tr>{X.exCols.map((c, i) => <th key={c} className={`px-4 py-3 ${i ? "text-right" : ""}`}>{c}</th>)}</tr></thead>
               <tbody className="divide-y divide-line">
                 {S.byEx.map((e) => (
                   <tr key={e.exchange} className="hover:bg-white/[0.02]">
                     <td className="px-4 py-2.5"><span className="flex items-center gap-2 font-bold"><VenueLogo v={venueOf(e.exchange)} size={20} rounded="rounded-md" />{exName(e.exchange)}</span></td>
-                    <td className="px-4 py-2.5 text-right font-mono text-xs">{e.pools} <span className="text-ink-3">/ {e.projects}</span></td>
-                    <td className="px-4 py-2.5 text-right font-mono text-xs">{pct(e.medStable, lang)}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-xs">{pct(e.medOther, lang)}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-xs">{e.avgDays.toFixed(0)}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-xs">{e.rewardUsd ? compactUsd(e.rewardUsd, lang) : "—"}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-sm">{e.pools} <span className="text-ink-3">/ {e.projects}</span></td>
+                    <td className="px-4 py-2.5 text-right font-mono text-sm">{pct(e.medStable, lang)}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-sm">{pct(e.medOther, lang)}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-sm">{e.avgDays.toFixed(0)}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-sm">{e.rewardUsd ? compactUsd(e.rewardUsd, lang) : "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -213,17 +214,17 @@ export default async function HistoryPage({ params }: { params: Params }) {
           <h3 className="mt-10 text-lg font-bold">{X.list}</h3>
           <div tabIndex={0} role="region" aria-label={`${X.list} — ${({ uk: "гортайте вбік", en: "scroll sideways", ru: "листайте вбок" } as const)[lang]}`} data-tour="history-list" className="mt-3 overflow-x-auto rounded-2xl border border-line">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="bg-white/[0.03] text-xs font-bold uppercase tracking-wider text-ink-3"><tr>{X.listCols.map((c, i) => <th key={c} className={`px-4 py-3 ${i >= 4 ? "text-right" : ""}`}>{c}</th>)}</tr></thead>
+              <thead className="bg-white/[0.03] text-sm font-bold text-ink-3"><tr>{X.listCols.map((c, i) => <th key={c} className={`px-4 py-3 ${i >= 4 ? "text-right" : ""}`}>{c}</th>)}</tr></thead>
               <tbody className="divide-y divide-line">
                 {S.past.map((r) => (
                   <tr key={r.id} className="hover:bg-white/[0.02]">
-                    <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-ink-2">{shortDate(r.start, lang)}</td>
+                    <td className="whitespace-nowrap px-4 py-2.5 font-mono text-sm text-ink-2">{shortDate(r.start, lang)}</td>
                     <td className="px-4 py-2.5"><span className="flex items-center gap-2 text-ink-2"><VenueLogo v={venueOf(r.exchange)} size={18} rounded="rounded-md" />{exName(r.exchange)}</span></td>
                     <td className="px-4 py-2.5 font-bold">{r.token}</td>
-                    <td className="px-4 py-2.5 text-ink-2">{r.stake} {r.stable && <span className="ml-1 rounded bg-teal/10 px-1 text-xs font-bold text-teal">{X.stable}</span>}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-xs">{pct(r.aprStart, lang)}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-xs font-bold">{pct(r.apr, lang)}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-xs font-bold">{r.aprStart && r.apr ? chg((r.apr / r.aprStart - 1) * 100) : <span className="text-ink-3">—</span>}</td>
+                    <td className="px-4 py-2.5 text-ink-2">{r.stake} {r.stable && <span className="ml-1 rounded bg-white/5 px-1 text-sm font-bold text-ink-2">{X.stable}</span>}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-sm">{pct(r.aprStart, lang)}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-sm font-bold">{pct(r.apr, lang)}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-sm font-bold">{r.aprStart && r.apr ? chg((r.apr / r.aprStart - 1) * 100) : <span className="text-ink-3">—</span>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -234,11 +235,11 @@ export default async function HistoryPage({ params }: { params: Params }) {
         {/* ---- Earn rates over time ---- */}
         {earnCharts.length > 0 && (
           <section className="mt-16">
-            <h2 className="font-display text-2xl font-semibold tracking-tight">{X.earn}</h2>
+            <h2 className="text-2xl font-bold tracking-tight">{X.earn}</h2>
             <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
               {earnCharts.map((c) => (
                 <div key={c.coin} className="card p-5 hover:transform-none">
-                  <div className="mb-3 font-display text-lg font-semibold">{c.coin}</div>
+                  <div className="mb-3 text-lg font-bold">{c.coin}</div>
                   <LineChart series={c.series} locale={locale} />
                 </div>
               ))}

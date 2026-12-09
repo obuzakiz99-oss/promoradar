@@ -23,12 +23,13 @@ function useAge(at: number, every: number): number | null {
  * amber and says only "Дані від <дата>, оновлення затримується" — no "every 30 min" promise next to stale data.
  * The age is shown only after mount (the static HTML can't know the reader's time).
  */
+/* audit 07.12 (wave 3): neutral live dot (amber when late). */
 export function LiveStatus({ at, newDay, lang, text }: { at: number; newDay: number; lang: Locale; text: string }) {
   const T = TX[lang];
   const age = useAge(at, 30_000);
   const stale = age !== null && age > STALE_MIN;
   if (stale) return (
-    <p role="status" className="flex items-center gap-2 text-sm font-semibold text-amber">
+    <p role="status" className="flex items-center gap-2 text-sm font-bold text-amber">
       <span aria-hidden="true">⚠</span>{staleText(at, lang)}
     </p>
   );
@@ -36,10 +37,10 @@ export function LiveStatus({ at, newDay, lang, text }: { at: number; newDay: num
   const ago = age === null ? "" : age < 1 ? T.justNow : age < 90 ? T.min(age) : T.hr(Math.round(age / 60));
   const parts = [text, ...(age !== null ? [T.upd(ago).replace(/^./, (c) => c.toLowerCase())] : []), ...(newDay > 0 ? [T.fresh(newDay)] : [])];
   return (
-    <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-semibold text-ink-3">
+    <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-bold text-ink-3">
       <span className="relative flex size-2 shrink-0" aria-hidden="true">
-        {!late && <span className="absolute inline-flex size-full animate-ping-slow rounded-full bg-lime" />}
-        <span className={`relative inline-flex size-2 rounded-full ${late ? "bg-amber" : "bg-lime"}`} />
+        {!late && <span className="absolute inline-flex size-full animate-ping-slow rounded-full bg-ink-3" />}
+        <span className={`relative inline-flex size-2 rounded-full ${late ? "bg-amber" : "bg-ink-2"}`} />
       </span>
       {/* the "·" stays at the end of the part before it, so a wrapped line never starts with a lone dot */}
       {parts.map((x, i) => <span key={i} className="whitespace-nowrap" suppressHydrationWarning>{x}{i < parts.length - 1 && <span aria-hidden="true"> ·</span>}</span>)}

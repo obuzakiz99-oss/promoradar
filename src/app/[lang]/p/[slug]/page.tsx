@@ -39,7 +39,7 @@ const FACT_ICON: Record<FactKey, IconName> = { period: "clock", who: "user", min
 import { SaveButton } from "@/components/SaveButton";
 import { HideButton } from "@/components/HideButton";
 import { Share } from "@/components/Share";
-import { PromoCard, CAT_STYLE, honestLabel, honestTitle } from "@/components/PromoCard";
+import { PromoCard, honestLabel, honestTitle } from "@/components/PromoCard";
 import { Footer } from "@/components/Sections";
 import type { Block, FactKey } from "@/lib/details";
 import { deadlineReminder, googleCalUrl, icsHref, type CalEvent } from "@/lib/ics";
@@ -186,7 +186,7 @@ function translateUrl(url: string, lang: Locale): string | undefined {
 
 function BlockView({ b }: { b: Block }) {
   if (b.t === "h") return <h3 className="pt-3 text-base font-bold text-ink">{b.x}</h3>;
-  if (b.t === "li") return <p className="flex gap-2 pl-1"><span className="text-lime">•</span><span>{b.x}</span></p>;
+  if (b.t === "li") return <p className="flex gap-2 pl-1"><span className="text-ink-3">•</span><span>{b.x}</span></p>;
   return <p>{b.x}</p>;
 }
 
@@ -212,7 +212,7 @@ function Rules({ blocks: all, more, lang }: { blocks: Block[]; more: string; lan
   }
   const render = (g: Block | Block[], i: number) => Array.isArray(g) ? (
     <div key={i} className="overflow-x-auto rounded-xl border border-line">
-      <table className="w-full text-left text-xs">
+      <table className="w-full text-left text-sm">
         <tbody>
           {g.map((r, j) => (
             <tr key={j} className={j === 0 ? "bg-white/[0.04] font-bold text-ink" : "border-t border-line"}>
@@ -229,7 +229,7 @@ function Rules({ blocks: all, more, lang }: { blocks: Block[]; more: string; lan
       {groups.slice(0, cut).map(render)}
       {cut < groups.length && (
         <details className="group">
-          <summary className="inline-flex cursor-pointer list-none items-center gap-1 pt-2 text-sm font-bold text-lime group-open:hidden [&::-webkit-details-marker]:hidden"><Icon name="chevronDown" className="size-4" /> {more}</summary>
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1 pt-2 text-sm font-bold text-ink-2 hover:text-ink group-open:hidden [&::-webkit-details-marker]:hidden"><Icon name="chevronDown" className="size-4" /> {more}</summary>
           <div className="space-y-2">{groups.slice(cut).map((g, i) => render(g, cut + i))}</div>
         </details>
       )}
@@ -408,7 +408,7 @@ export default async function PromoPage({ params }: { params: Params }) {
   const linkCoins = (text: string): React.ReactNode => {
     if (!coins.length) return text;
     const re = new RegExp(`\\b(${coins.map((c) => c.sym.replace(/[^A-Z0-9]/gi, "")).join("|")})\\b`, "g");
-    return text.split(re).map((part, i) => (i % 2 ? <Link key={i} href={`/${lang}/t/${part}`} className="underline decoration-line-2 decoration-2 underline-offset-4 hover:text-lime">{part}</Link> : part));
+    return text.split(re).map((part, i) => (i % 2 ? <Link key={i} href={`/${lang}/t/${part}`} className="underline decoration-line-2 decoration-2 underline-offset-4 hover:decoration-ink">{part}</Link> : part));
   };
   const pu = m.perUser;
   // referral promos: is the bonus paid to both sides? (owner 13.11: Pump.fun pays the inviter too, the page didn't say so)
@@ -416,9 +416,9 @@ export default async function PromoPage({ params }: { params: Params }) {
   const puUsd = pu ? inUsd(pu.amount, pu.unit, pu.usd) : undefined;
   const perUserCell: React.ReactNode = pu ? (
     <span>
-      <span className="text-lime">{R.upTo} {pu.amount.toLocaleString(nfLocale(lang))} {pu.unit}</span>
+      <span className="font-bold text-ink">{R.upTo} {pu.amount.toLocaleString(nfLocale(lang))} {pu.unit}</span>
       {puUsd !== undefined && pu.unit !== "USD" && !/^USD/.test(pu.unit) && <span className="text-ink-3"> (≈{compactUsd(puUsd, lang)})</span>}
-      {pu.text.trim() && <span className="mt-1 block text-xs font-normal text-ink-3">“{pu.text}”</span>}
+      {pu.text.trim() && <span className="mt-1 block text-sm font-normal text-ink-3">“{pu.text}”</span>}
     </span>
   ) : <span className="font-normal text-ink-2">{(p.category === "earn" || m.aprPct !== undefined || m.apr !== undefined || /\b(APR|APY)\b/.test(p.titleOrig ?? p.title)) && p.reward
     // audit 04.12 (accuracy): Binance "share rewards from a grand prize pool of 600,000 XRP", OKX "100,000 USDT reward pool" said
@@ -434,7 +434,7 @@ export default async function PromoPage({ params }: { params: Params }) {
     // audit 07.12: Binance Earn showed four different figures on one page ("≈ $1", "+$1,2 на $1 000", "не вказано", "1,34 USDT") —
     // this row repeats the one figure of "Коротко", the pool stays as a detail
     [t.detail.reward, p.category === "farming" ? (m.apr !== undefined ? <span className="text-success">{aprLabel(p, m.apr, lang)}</span> : t.detail.noData)
-      : <>{(() => { const h = headlineOf(p, m, lang, trait); return h.charAt(0).toUpperCase() + h.slice(1); })()}{p.reward && !m.perUser ? null : p.reward ? <span className="block text-xs font-normal text-ink-3">{({ uk: "фонд на всіх", en: "pool for everyone", ru: "фонд на всех" } as const)[lang]}: {fmtLabel(p.reward.label, lang)}{rewardUsd ? ` ≈ ${compactUsd(rewardUsd, lang)}` : ""}</span> : null}</>],
+      : <>{(() => { const h = headlineOf(p, m, lang, trait); return h.charAt(0).toUpperCase() + h.slice(1); })()}{p.reward && !m.perUser ? null : p.reward ? <span className="block text-sm font-normal text-ink-3">{({ uk: "фонд на всіх", en: "pool for everyone", ru: "фонд на всех" } as const)[lang]}: {fmtLabel(p.reward.label, lang)}{rewardUsd ? ` ≈ ${compactUsd(rewardUsd, lang)}` : ""}</span> : null}</>],
       ...(p.category !== "farming" ? [[R.perUser, perUserCell] as [string, React.ReactNode]] : []),
     [t.detail.start, p.startsAt ? dateFull(p.startsAt, lang) : t.detail.noData],
     [t.detail.end, p.endsAt ? <>{dateFull(p.endsAt, lang)} <span className="text-ink-3">· {duration(p.endsAt - now, t.time)}</span></> : p.evergreen ? t.card.ongoing : t.detail.noData],
@@ -448,7 +448,7 @@ export default async function PromoPage({ params }: { params: Params }) {
   const actions = (
         <div data-tour="promo-actions" className="mt-6 flex flex-wrap items-center gap-3">
           <a href={joinUrl} target="_blank" rel="noopener" className="btn btn-primary h-12 px-6 text-base">{p.category === "farming" ? t.card.open : t.card.join} ↗</a>
-          {refUrl && <a href={refUrl} target="_blank" rel="sponsored noopener" className="btn btn-ghost h-12 px-6 text-base">{R.signup(p.venue.name)} ↗<span className="ml-1.5 rounded bg-white/10 px-1 py-0.5 text-xs font-bold uppercase tracking-wide text-ink-3" title={({ uk: "Реферальне посилання: ми можемо отримати комісію від біржі. Для вас умови ті самі.", en: "Referral link: we may earn a commission from the exchange. Your terms are the same.", ru: "Реферальная ссылка: мы можем получить комиссию от биржи. Для вас условия те же." } as const)[lang]}>{({ uk: "реф.", en: "ref", ru: "реф." } as const)[lang]}</span></a>}
+          {refUrl && <a href={refUrl} target="_blank" rel="sponsored noopener" className="btn btn-ghost h-12 px-6 text-base">{R.signup(p.venue.name)} ↗<span className="ml-1.5 rounded bg-white/10 px-1 py-0.5 text-sm font-bold text-ink-2" title={({ uk: "Реферальне посилання: ми можемо отримати комісію від біржі. Для вас умови ті самі.", en: "Referral link: we may earn a commission from the exchange. Your terms are the same.", ru: "Реферальная ссылка: мы можем получить комиссию от биржи. Для вас условия те же." } as const)[lang]}>{({ uk: "реф.", en: "ref", ru: "реф." } as const)[lang]}</span></a>}
           {p.category !== "farming" && <a href="#rules" className="btn btn-ghost h-12 px-6 text-base">{R.title} ↓</a>}
           <SaveButton id={p.id} labelAdd={t.saved.add} labelRemove={t.saved.remove} size="lg" />
           <HideButton id={p.id} lang={lang} size="lg" />
@@ -467,31 +467,34 @@ export default async function PromoPage({ params }: { params: Params }) {
             { "@type": "ListItem", position: venueCfg ? 3 : 2, name: own ?? p.title, item: `https://${SITE.domain}/${lang}/p/${slug}/` },
           ],
         }).replace(/</g, "\\u003c") }} />
-        <nav aria-label={({ uk: "Навігація", en: "Breadcrumbs", ru: "Навигация" } as const)[lang]} className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink-3">
+        <nav aria-label={({ uk: "Навігація", en: "Breadcrumbs", ru: "Навигация" } as const)[lang]} className="flex flex-wrap items-center gap-2 text-sm font-bold text-ink-3">
           <Link href={`/${lang}#promos`} className="inline-flex min-h-8 items-center hover:text-ink">← {t.detail.back}</Link>
           <span>/</span>
           {venueCfg ? <Link href={`/${lang}/v/${p.venue.id}`} className="hover:text-ink">{p.venue.name}</Link> : <span>{p.venue.name}</span>}
         </nav>
 
         <header data-tour="promo-head" className="mt-6 flex flex-col gap-6 md:flex-row md:items-start">
-          <VenueLogo v={p.venue} size={72} rounded="rounded-2xl" />
+          <VenueLogo v={p.venue} size={56} />{/* audit 07.12 (wave 3): one logo shape — circle, 56px in the promo header */}
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-              <span className={`inline-flex items-center gap-1.5 rounded-md bg-white/5 px-2 py-1 ${CAT_STYLE[p.category].text}`}>
-                <span className="size-1.5 rounded-full" style={{ background: CAT_STYLE[p.category].dot }} /> {p.meta?.zeroFee && p.category === "other" ? ({ uk: "0% комісії", en: "0% fees", ru: "0% комиссии" } as const)[lang] : honestLabel(catLabel(p, lang, t.cat), trait, lang)}
+            <div className="flex flex-wrap items-center gap-2 text-sm font-bold">
+              {/* audit 07.12 (wave 3): category is grey text without a coloured dot; status coloured only when ending (rose); icons and links neutral, lime stays on the join button */}
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-white/5 px-2 py-1 text-ink-2">
+                {p.meta?.zeroFee && p.category === "other" ? ({ uk: "0% комісії", en: "0% fees", ru: "0% комиссии" } as const)[lang] : honestLabel(catLabel(p, lang, t.cat), trait, lang)}
               </span>
-              <span className={`rounded-md px-2 py-1 ${st === "ending" ? "bg-rose/10 text-rose" : st === "upcoming" ? "bg-sky/10 text-sky" : "bg-lime/10 text-lime"}`}>{t.status[st]}</span>
-              {m.confirmed && <span className="rounded-md bg-teal/10 px-2 py-1 text-teal">✓ {t.card.confirmed}</span>}
+              <span className={`rounded-md px-2 py-1 ${st === "ending" ? "bg-rose/10 text-rose" : "bg-white/5 text-ink-2"}`}>{t.status[st]}</span>
+              {m.confirmed && <span className="rounded-md bg-white/5 px-2 py-1 text-ink-2">✓ {t.card.confirmed}</span>}
               {(m.hot ?? 0) >= 60 && <span className="rounded-md bg-amber/10 px-2 py-1 text-amber"><Icon name="flame" /> {m.hot}°</span>}
             </div>
             {/* H1 = our short title; the exchange's own headline is in the rules below (audit 12.11: less text up top) */}
-            <h1 className={`mt-3 break-words leading-tight tracking-tight ${own ? "font-display text-2xl font-semibold sm:text-4xl" : "text-2xl font-bold sm:text-3xl"}`} title={own ? p.title : undefined}>
+            {/* audit 07.12 (wave 3): one h1 style on every promo page (it was Unbounded 30 or Manrope 24 by title source) */}
+            {/* audit 07.12 (wave 3): a promo title is a sentence (often 60–90 chars) — Unbounded ran it to 5 lines on phone; plain bold reads easier */}
+            <h1 className="mt-3 break-words text-[1.5rem] font-bold leading-snug sm:text-3xl" title={own ? p.title : undefined}>
               {own ? linkCoins(own) : sentenceCase(noEmoji(isAggregator ? `${p.title} — Airdrop` : p.title))}
             </h1>
             {coins.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {coins.map((c) => (
-                  <Link key={c.sym} href={`/${lang}/t/${c.sym}`} className="flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white/[0.03] pl-1 pr-2.5 text-xs font-bold text-ink-2 hover:border-line-2 hover:text-ink">
+                  <Link key={c.sym} href={`/${lang}/t/${c.sym}`} className="flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white/[0.03] pl-1 pr-2.5 text-sm font-bold text-ink-2 hover:border-line-2 hover:text-ink">
                     <VenueLogo v={{ name: c.sym, logo: c.logo, color: "#2a3140", ink: "#e8ecf1", monogram: c.sym.slice(0, 3) }} size={20} rounded="rounded-full" />
                     {c.sym} · {R.coinMore}
                   </Link>
@@ -508,8 +511,8 @@ export default async function PromoPage({ params }: { params: Params }) {
           facts={(det?.facts ?? []).filter((f) => f.k === "how" || f.k === "min").map((f) => f.text)}
           rules={det && det.blocks.length > 0 && !det.partial ? "full" : det?.blocks.length ? "partial" : "none"}
           calendar={cal ? <>
-            <a href={googleCalUrl(cal)} target="_blank" rel="noopener" className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-sky hover:underline"><Icon name="calendar" /> Google</a>
-            <a href={icsHref([cal])} download={`promo-${slug.split("-")[0]}.ics`} className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-sky hover:underline"><Icon name="calendar" /> {R.calIcs}</a>
+            <a href={googleCalUrl(cal)} target="_blank" rel="noopener" className="inline-flex min-h-8 items-center gap-1 text-sm font-bold text-ink-2 hover:text-ink hover:underline"><Icon name="calendar" /> Google</a>
+            <a href={icsHref([cal])} download={`promo-${slug.split("-")[0]}.ics`} className="inline-flex min-h-8 items-center gap-1 text-sm font-bold text-ink-2 hover:text-ink hover:underline"><Icon name="calendar" /> {R.calIcs}</a>
           </> : undefined} />}
 
         {p.category === "farming" && actions}
@@ -534,8 +537,8 @@ export default async function PromoPage({ params }: { params: Params }) {
             <section data-tour="promo-summary" className="card mt-6 grid gap-6 p-6 hover:transform-none md:grid-cols-3">
               <div><h2 className="font-bold">{F.what}</h2><p className="mt-2 text-sm leading-relaxed text-ink-2">{F.whatT}</p></div>
               <div><h2 className="font-bold">{F.risk}</h2><ul className="mt-2 space-y-1.5 text-sm text-ink-2">{F.risks.map((x) => <li key={x} className="flex gap-2"><span className="text-amber">•</span>{x}</li>)}</ul></div>
-              <div><h2 className="font-bold">{F.how}</h2><ol className="mt-2 space-y-1.5 text-sm text-ink-2">{F.hows.map((x, i) => <li key={x} className="flex gap-2"><span className="shrink-0 whitespace-nowrap font-mono text-lime">{i + 1}.</span>{x}</li>)}</ol>
-                <a href={withBase(`/${lang}/dex/`)} className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-lime hover:underline">{F.more}</a></div>
+              <div><h2 className="font-bold">{F.how}</h2><ol className="mt-2 space-y-1.5 text-sm text-ink-2">{F.hows.map((x, i) => <li key={x} className="flex gap-2"><span className="shrink-0 whitespace-nowrap font-mono text-ink-3">{i + 1}.</span>{x}</li>)}</ol>
+                <a href={withBase(`/${lang}/dex/`)} className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{F.more}</a></div>
             </section>
           );
         })()}
@@ -573,28 +576,28 @@ export default async function PromoPage({ params }: { params: Params }) {
             .map((x) => x.replace(/^\s*[-–•]\s*/, "")).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
           return (
             <section data-tour="promo-steps" className="card mt-4 p-5 hover:transform-none sm:p-6">
-              <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight"><Icon name="checkCircle" className="size-5 text-lime" /> {U.todo}</h2>
+              <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight"><Icon name="checkCircle" className="size-5 text-ink-3" /> {U.todo}</h2>
               <ol className={`mt-4 grid gap-3 sm:grid-cols-2 ${steps.length % 3 === 0 || steps.length === 5 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
                 {steps.map(([ic, x], i) => (
                   <li key={i} className="flex gap-3 rounded-xl bg-white/[0.03] p-3">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-lime/10 font-mono text-sm font-bold text-lime">{i + 1}</span>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/5 font-mono text-sm font-bold text-ink-2">{i + 1}</span>
                     <span className="min-w-0 text-sm leading-snug text-ink [overflow-wrap:anywhere]"><Icon name={ic} className="mr-1 size-4 text-ink-3" /><AutoTerms text={x} lang={lang} /></span>
                   </li>
                 ))}
               </ol>
               {tasks.length > 0 && (
                 <div className="mt-5">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-ink-3">{U.ex} · <span className="normal-case tracking-normal">{U.exTasks}</span></h3>
+                  <h3 className="text-sm font-bold text-ink-3">{U.ex} · <span className="normal-case tracking-normal">{U.exTasks}</span></h3>
                   <ul className="mt-2 divide-y divide-line">
                     {tasks.map((x) => (
-                      <li key={x.title} className="py-2.5 text-sm"><span className="font-semibold text-ink">{x.title}</span>{x.desc ? <span className="block text-xs text-ink-3">{x.desc}</span> : null}</li>
+                      <li key={x.title} className="py-2.5 text-sm"><span className="font-bold text-ink">{x.title}</span>{x.desc ? <span className="block text-sm text-ink-3">{x.desc}</span> : null}</li>
                     ))}
                   </ul>
                 </div>
               )}
               {warn.length > 0 && (
                 <div className="mt-5 rounded-xl border border-amber/25 bg-amber/[0.05] p-3">
-                  <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber"><Icon name="alert" /> {U.good}</h3>
+                  <h3 className="flex items-center gap-1.5 text-sm font-bold text-amber"><Icon name="alert" /> {U.good}</h3>
                   <ul className="mt-2 space-y-1.5 text-sm text-ink-2">{warn.map((x) => <li key={x} className="flex gap-2"><span className="text-amber">•</span><span className="min-w-0 [overflow-wrap:anywhere]">{x}</span></li>)}</ul>
                 </div>
               )}
@@ -606,18 +609,18 @@ export default async function PromoPage({ params }: { params: Params }) {
             the "Хто може" tile) */}
         {p.category !== "farming" && (m.geo || m.forNew || m.audience || kycNeeded || det) && (
           <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white/[0.02] px-4 py-3 text-sm">
-            <span className="text-xs font-bold uppercase tracking-wider text-ink-3">{R.geoTitle}:</span>
+            <span className="text-sm font-bold text-ink-3">{R.geoTitle}:</span>
             {m.geo?.only && <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber"><Icon name="globe" /> {R.geoOnly(m.geo.only)}</span>}
             {m.geo?.noUA && <span className="rounded-md bg-rose/10 px-2 py-0.5 font-bold text-rose"><Icon name="alert" /> {R.geoNoUA}</span>}
             {m.geo?.noEU && <span className="rounded-md bg-rose/10 px-2 py-0.5 font-bold text-rose"><Icon name="alert" /> {R.geoNoEU}</span>}
-            {m.forNew && <span className="rounded-md bg-sky/10 px-2 py-0.5 font-bold text-sky">{R.forNew}</span>}
+            {m.forNew && <span className="rounded-md bg-white/5 px-2 py-0.5 font-bold text-ink-2">{R.forNew}</span>}
             {/* (from the removed "Хто може" tile, audit 07.12) */}
             {m.audience && <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber">{({ uk: "Лише окремі користувачі", en: "Only some users", ru: "Только отдельные пользователи" } as const)[lang]}</span>}
             {kycNeeded && <span className="rounded-md bg-white/5 px-2 py-0.5 font-bold text-ink-2"><AutoTerms text="KYC" lang={lang} /></span>}
-            {!m.geo?.only && !m.geo?.noUA && det && (m.geo?.checked ? <span className="font-semibold text-ink-2">✓ {R.geoAll}{m.geo.occupied ? ` (${R.geoOcc})` : ""}</span>
-              : m.geo?.vague ? <span className="rounded-md bg-amber/10 px-2 py-0.5 font-semibold text-amber"><Icon name="alert" /> {R.geoVague}</span>
+            {!m.geo?.only && !m.geo?.noUA && det && (m.geo?.checked ? <span className="font-bold text-ink-2">✓ {R.geoAll}{m.geo.occupied ? ` (${R.geoOcc})` : ""}</span>
+              : m.geo?.vague ? <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber"><Icon name="alert" /> {R.geoVague}</span>
               : <span className="text-ink-3">{R.geoNone}</span>)}
-            {m.geo?.text && <span className="block w-full text-xs text-ink-3">“{m.geo.text}”</span>}
+            {m.geo?.text && <span className="block w-full text-sm text-ink-3">“{m.geo.text}”</span>}
           </div>
         )}
 
@@ -627,20 +630,20 @@ export default async function PromoPage({ params }: { params: Params }) {
         {/* mix promos (audit 12.11): same exchange, same time, the same action counts in each */}
         {combos.length > 0 && (
           <section id="combo" data-tour="promo-combo" className="card mt-6 scroll-mt-24 p-5 hover:transform-none sm:p-6">
-            <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight"><Icon name="layers" className="size-5 text-lime" /> {C.title}</h2>
+            <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight"><Icon name="layers" className="size-5 text-ink-3" /> {C.title}</h2>
             <p className="mt-1.5 max-w-3xl text-sm text-ink-2">{C.sub(p.venue.name)}</p>
             <ul className="mt-4 divide-y divide-line">
               {combos.map(({ p: q, why }) => (
                 <li key={q.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3">
-                  <Link href={`/${lang}/p/${slugOf(q)}/`} className="min-w-0 basis-full font-semibold hover:text-lime sm:flex-1 sm:basis-0">{/* audit 07.12: on a phone the title was squeezed to one letter per line */}{titleOf(q, lang) ?? q.title}</Link>
-                  <span className="rounded-md border border-line px-2 py-0.5 text-xs font-semibold text-ink-2">{C.why[why]}</span>
-                  {q.meta?.perUser?.usd ? <span className="font-mono text-sm font-bold text-lime">{C.upTo} {compactUsd(q.meta.perUser.usd, lang)}</span> : null}
-                  {q.endsAt ? <span className="font-mono text-xs text-ink-3">{duration(q.endsAt - now, t.time)}</span> : null}
+                  <Link href={`/${lang}/p/${slugOf(q)}/`} className="min-w-0 basis-full font-bold hover:underline sm:flex-1 sm:basis-0">{/* audit 07.12: on a phone the title was squeezed to one letter per line */}{titleOf(q, lang) ?? q.title}</Link>
+                  <span className="rounded-md border border-line px-2 py-0.5 text-sm font-bold text-ink-2">{C.why[why]}</span>
+                  {q.meta?.perUser?.usd ? <span className="font-mono text-sm font-bold text-ink">{C.upTo} {compactUsd(q.meta.perUser.usd, lang)}</span> : null}
+                  {q.endsAt ? <span className="font-mono text-sm text-ink-3">{duration(q.endsAt - now, t.time)}</span> : null}
                 </li>
               ))}
             </ul>
-            {comboSum > 0 && <p className="mt-3 text-sm font-semibold">{C.sum(compactUsd(comboSum, lang), combos.length + 1)}</p>}
-            <p className="mt-2 text-xs text-ink-3"><Icon name="alert" /> {C.note}</p>
+            {comboSum > 0 && <p className="mt-3 text-sm font-bold">{C.sum(compactUsd(comboSum, lang), combos.length + 1)}</p>}
+            <p className="mt-2 text-sm text-ink-3"><Icon name="alert" /> {C.note}</p>
           </section>
         )}
 
@@ -653,7 +656,7 @@ export default async function PromoPage({ params }: { params: Params }) {
         {/* everything below is detail: folded by default (audit 12.11); #rules opens it (Chrome expands <details> on a fragment) */}
         <details data-tour="promo-more" className="group mt-6 rounded-2xl border border-line bg-white/[0.015]">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-sm font-bold text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
-            <span className="flex items-center gap-2"><Icon name="scroll" className="size-5 text-lime" /> {UI_TX[lang].more}</span>
+            <span className="flex items-center gap-2"><Icon name="scroll" className="size-5 text-ink-3" /> {UI_TX[lang].more}</span>
             <Icon name="chevronDown" className="size-4 transition-transform group-open:rotate-180" />
           </summary>
           <div className="px-1 pb-1 sm:px-2 sm:pb-2">
@@ -673,7 +676,7 @@ export default async function PromoPage({ params }: { params: Params }) {
           } : undefined;
           return (
             <section id="payout" className="card mt-4 scroll-mt-20 p-6 hover:transform-none">
-              <h2 className="font-display text-xl font-semibold tracking-tight"><Icon name="coins" className="size-5 text-lime" /> {PT.title}</h2>
+              <h2 className="text-xl font-bold tracking-tight"><Icon name="coins" className="size-5 text-ink-3" /> {PT.title}</h2>
               <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold">
                 {po?.form
                   ? <span className={`rounded-md px-2 py-1 ${FORM_CLS[po.form]}`}>{FORM_BADGE[lang][po.form]}</span>
@@ -683,7 +686,7 @@ export default async function PromoPage({ params }: { params: Params }) {
               <p className="mt-3 text-sm leading-relaxed text-ink-2">{FORM_TEXT[lang][po?.form ?? "unknown"]}</p>
               {po && po.quotes.length > 0 && (
                 <div className="mt-4 rounded-xl border border-line bg-white/[0.02] p-4">
-                  <div className="text-xs font-bold uppercase tracking-wider text-ink-3">{PT.quote}</div>
+                  <div className="text-sm font-bold text-ink-3">{PT.quote}</div>
                   <ul className="mt-2 space-y-1.5 text-sm text-ink-2">
                     {po.quotes.map((q, i) => <li key={i} className="[overflow-wrap:anywhere]">“{q}”</li>)}
                   </ul>
@@ -691,26 +694,26 @@ export default async function PromoPage({ params }: { params: Params }) {
               )}
               {claimCal && (
                 <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-bold">
-                  <span className="font-semibold text-ink-2"><Icon name="clock" /> {PT.remind}</span>
-                  <a href={googleCalUrl(claimCal)} target="_blank" rel="noopener" className="inline-flex min-h-8 items-center gap-1 text-sky hover:underline"><Icon name="calendar" /> Google</a>
-                  <a href={icsHref([claimCal])} download={`claim-${slug.split("-")[0]}.ics`} className="inline-flex min-h-8 items-center gap-1 text-sky hover:underline"><Icon name="calendar" /> {R.calIcs}</a>
+                  <span className="font-bold text-ink-2"><Icon name="clock" /> {PT.remind}</span>
+                  <a href={googleCalUrl(claimCal)} target="_blank" rel="noopener" className="inline-flex min-h-8 items-center gap-1 font-bold text-ink-2 hover:text-ink hover:underline"><Icon name="calendar" /> Google</a>
+                  <a href={icsHref([claimCal])} download={`claim-${slug.split("-")[0]}.ics`} className="inline-flex min-h-8 items-center gap-1 font-bold text-ink-2 hover:text-ink hover:underline"><Icon name="calendar" /> {R.calIcs}</a>
                 </div>
               )}
-              <a href={withBase(`/${lang}/learn/rewards/`)} className="mt-4 block text-sm font-semibold text-lime hover:underline">{PT.more}</a>
+              <a href={withBase(`/${lang}/learn/rewards/`)} className="mt-4 block text-sm font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{PT.more}</a>
             </section>
           );
         })()}
 
         {/* plain-language explainer — written by AI strictly from the official rules (src/lib/faq.ts) */}
         {ex && (
-          <section id="how" className="card mt-4 scroll-mt-20 p-6 hover:transform-none ring-1 ring-sky/20">
-            <h2 className="font-display text-xl font-semibold tracking-tight"><Icon name="bulb" className="size-5 text-lime" /> {FQ.how}</h2>
-            <p className="mt-1 text-xs text-ink-3">{FQ.note(p.venue.name)}</p>
-            <p className="mt-4 text-[15px] leading-relaxed text-ink [overflow-wrap:anywhere]">{ex.summary}</p>
+          <section id="how" className="card mt-4 scroll-mt-20 p-6 hover:transform-none">
+            <h2 className="text-xl font-bold tracking-tight"><Icon name="bulb" className="size-5 text-ink-3" /> {FQ.how}</h2>
+            <p className="mt-1 text-sm text-ink-3">{FQ.note(p.venue.name)}</p>
+            <p className="mt-4 text-base leading-relaxed text-ink [overflow-wrap:anywhere]">{ex.summary}</p>
             <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3 [&>*]:min-w-0">
               {([["clock", FQ.when, ex.payout.when], ["gift", FQ.form, ex.payout.form], ["inbox", FQ.claim, ex.payout.how]] as const).map(([ic, k, v]) => (
                 <div key={k} className="rounded-xl border border-line bg-white/[0.02] p-4">
-                  <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-3"><Icon name={ic} /> {k}</div>
+                  <div className="flex items-center gap-1.5 text-sm font-bold text-ink-3"><Icon name={ic} /> {k}</div>
                   <p className="mt-2 text-sm leading-relaxed text-ink [overflow-wrap:anywhere]">{v}</p>
                 </div>
               ))}
@@ -721,7 +724,7 @@ export default async function PromoPage({ params }: { params: Params }) {
               const rest = ex.watch.filter((x) => !top.includes(x.replace(/^\s*[-–•]\s*/, "")));
               return rest.length > 0 && (
               <>
-                <h3 className="mt-6 text-xs font-bold uppercase tracking-wider text-ink-3"><Icon name="alert" /> {FQ.watch}</h3>
+                <h3 className="mt-6 text-sm font-bold text-ink-3"><Icon name="alert" /> {FQ.watch}</h3>
                 <ul className="mt-3 space-y-2 text-sm text-ink-2">
                   {rest.map((x, i) => <li key={i} className="flex gap-2"><span className="text-amber">•</span><span className="min-w-0 [overflow-wrap:anywhere]">{x}</span></li>)}
                 </ul>
@@ -735,16 +738,16 @@ export default async function PromoPage({ params }: { params: Params }) {
         {det && det.facts.length > 0 && (
           // audit 23.11 (texts): with the plain explainer above, these rule lines repeated the same steps a third time —
           // they stay one tap away instead of filling the page
-          <details open={!ex} className="card group mt-4 p-6 hover:transform-none ring-1 ring-lime/15">
+          <details open={!ex} className="card group mt-4 p-6 hover:transform-none">
             <summary className="cursor-pointer list-none">
-              <h2 className="inline font-display text-xl font-semibold tracking-tight"><Icon name="pin" className="size-5 text-lime" /> {R.keyTitle}</h2>
-              {ex && <span className="ml-2 text-sm font-semibold text-ink-3 group-open:hidden">{({ uk: "показати", en: "show", ru: "показать" } as const)[lang]} ▾</span>}
+              <h2 className="inline text-xl font-bold tracking-tight"><Icon name="pin" className="size-5 text-ink-3" /> {R.keyTitle}</h2>
+              {ex && <span className="ml-2 text-sm font-bold text-ink-3 group-open:hidden">{({ uk: "показати", en: "show", ru: "показать" } as const)[lang]} ▾</span>}
             </summary>
             <p className="mt-1 text-xs text-ink-3">{(det.translated ?? 0) > 0 && det.facts.some((f) => /[Ѐ-ӿ]/.test(f.text)) /* audit 04.12: English facts were labelled "машинний переклад" */ ? R.keySubTr : R.keySub}</p>
             <dl className="mt-4 divide-y divide-line">
               {factGroups(det.facts).map(([k, lines]) => (
                 <div key={k} className="grid grid-cols-1 gap-1 py-3 text-sm sm:grid-cols-[11rem_1fr] sm:gap-4">
-                  <dt className="flex items-start gap-1.5 font-semibold text-ink-3"><Icon name={FACT_ICON[k]} className="mt-0.5 size-[1.1em]" />{R.fact[k]}</dt>
+                  <dt className="flex items-start gap-1.5 font-bold text-ink-3"><Icon name={FACT_ICON[k]} className="mt-0.5 size-[1.1em]" />{R.fact[k]}</dt>
                   <dd className="min-w-0 text-ink [overflow-wrap:anywhere]">
                     {lines.length === 1 ? lines[0] : <ul className="space-y-1.5">{lines.map((x) => <li key={x} className="flex gap-2"><span className="text-ink-3">•</span><span>{x}</span></li>)}</ul>}
                   </dd>
@@ -757,12 +760,12 @@ export default async function PromoPage({ params }: { params: Params }) {
 
         <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] [&>*]:min-w-0">
           <section className="card p-6 hover:transform-none">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-ink-3">{t.detail.facts}</h2>
+            <h2 className="text-base font-bold text-ink">{t.detail.facts}</h2>
             <dl className="mt-4 divide-y divide-line">
               {facts.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)] gap-3 py-3 text-sm sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
-                  <dt className="font-semibold text-ink-3">{k}</dt>
-                  <dd className="min-w-0 font-semibold text-ink [overflow-wrap:anywhere]">{v}</dd>
+                  <dt className="font-bold text-ink-3">{k}</dt>
+                  <dd className="min-w-0 font-bold text-ink [overflow-wrap:anywhere]">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -770,7 +773,7 @@ export default async function PromoPage({ params }: { params: Params }) {
               <div className="mt-4 rounded-xl bg-white/[0.03] p-4 text-sm"><span className="font-bold text-ink-3">{t.card.actions}: </span>{m.actions}</div>
             )}
             {m.requires?.length ? (
-              <div className="mt-3 flex flex-wrap gap-2 text-xs font-bold text-ink-2">
+              <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold text-ink-2">
                 <span className="text-ink-3">{t.card.requires}:</span>
                 {m.requires.map((r) => <span key={r} className="rounded-md bg-white/5 px-2 py-1">{t.req[r] ?? r}</span>)}
               </div>
@@ -778,8 +781,8 @@ export default async function PromoPage({ params }: { params: Params }) {
           </section>
 
           <aside className="flex flex-col gap-4">
-            <div className={`card p-6 hover:transform-none ${isAggregator ? "ring-1 ring-amber/30" : "ring-1 ring-lime/20"}`}>
-              <div className={`text-sm font-bold ${isAggregator ? "text-amber" : "text-lime"}`}>{isAggregator ? <><Icon name="alert" /> {t.detail.aggregator}</> : <><Icon name="check" /> {t.detail.official}</>}</div>
+            <div className={`card p-6 hover:transform-none ${isAggregator ? "ring-1 ring-amber/30" : ""}`}>
+              <div className={`text-sm font-bold ${isAggregator ? "text-amber" : "text-ink-2"}`}>{isAggregator ? <><Icon name="alert" /> {t.detail.aggregator}</> : <><Icon name="check" /> {t.detail.official}</>}</div>
               <p className="mt-2 text-sm leading-relaxed text-ink-2">{p.category === "farming" ? ({ uk: "Дані DefiLlama — відкрита статистика пулів, не оголошення протоколу. Ставку й умови звіряйте на сайті протоколу.", en: "DefiLlama data — open pool statistics, not the protocol’s announcement. Check the rate and terms on the protocol’s site.", ru: "Данные DefiLlama — открытая статистика пулов, не объявление протокола. Ставку и условия сверяйте на сайте протокола." } as const)[lang] : isAggregator ? t.detail.aggregatorNote : t.detail.officialNote}</p>
             </div>
           </aside>
@@ -788,9 +791,9 @@ export default async function PromoPage({ params }: { params: Params }) {
         {/* full conditions & rules */}
         {p.category !== "farming" && <section id="rules" className="card mt-4 scroll-mt-20 p-6 hover:transform-none">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="font-display text-xl font-semibold tracking-tight"><Icon name="scroll" className="size-5 text-lime" /> {R.title}</h2>
-            <div className="flex flex-wrap gap-3 text-sm font-semibold">
-              {tr && <a href={tr} target="_blank" rel="noopener" className="text-lime hover:underline">{R.translate} ↗</a>}
+            <h2 className="text-xl font-bold tracking-tight"><Icon name="scroll" className="size-5 text-ink-3" /> {R.title}</h2>
+            <div className="flex flex-wrap gap-3 text-sm font-bold">
+              {tr && <a href={tr} target="_blank" rel="noopener" className="text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{R.translate} ↗</a>}
               <a href={p.url} target="_blank" rel="noopener" className="text-ink-2 hover:text-ink">{R.original(p.venue.name)} ↗</a>
             </div>
           </div>
@@ -810,12 +813,12 @@ export default async function PromoPage({ params }: { params: Params }) {
         {/* more questions — same AI explainer */}
         {faq.length > 0 && (
           <section id="faq" data-tour="promo-faq" className="card mt-4 scroll-mt-20 p-6 hover:transform-none">
-            <h2 className="font-display text-xl font-semibold tracking-tight"><Icon name="help" className="size-5 text-lime" /> {FQ.title}</h2>
+            <h2 className="text-xl font-bold tracking-tight"><Icon name="help" className="size-5 text-ink-3" /> {FQ.title}</h2>
             <div className="mt-4 divide-y divide-line">
               {faq.map((x, i) => (
                 <details key={i} className="group py-3" open={i === 0}>
-                  <summary className="cursor-pointer list-none text-sm font-semibold text-ink [overflow-wrap:anywhere] marker:hidden">
-                    <span className="mr-2 inline-block text-lime transition-transform group-open:rotate-90">›</span>{x.q}
+                  <summary className="cursor-pointer list-none text-sm font-bold text-ink [overflow-wrap:anywhere] marker:hidden">
+                    <span className="mr-2 inline-block text-ink-3 transition-transform group-open:rotate-90">›</span>{x.q}
                   </summary>
                   <p className="mt-2 pl-5 text-sm leading-relaxed text-ink-2 [overflow-wrap:anywhere]">{x.a}</p>
                 </details>
@@ -831,12 +834,12 @@ export default async function PromoPage({ params }: { params: Params }) {
         <div data-tour="promo-share" className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
           <Share href={`https://${SITE.domain}/${lang}/p/${slug}/`} title={p.title} label={t.detail.share} copyLabel={t.detail.copy} copiedLabel={t.detail.copied} />
           {/* audit 23.11: with no channel set the link opened Telegram's front page */}
-          {HAS_TG && <a href={SITE.contact} target="_blank" rel="noopener" className="text-sm font-semibold text-ink-3 hover:text-ink"><Icon name="flag" /> {t.detail.report}</a>}
+          {HAS_TG && <a href={SITE.contact} target="_blank" rel="noopener" className="text-sm font-bold text-ink-3 hover:text-ink"><Icon name="flag" /> {t.detail.report}</a>}
         </div>
 
         {related.length > 0 && (
           <section className="mt-14">
-            <h2 className="font-display text-2xl font-semibold tracking-tight">{t.detail.related}</h2>
+            <h2 className="text-2xl font-bold tracking-tight">{t.detail.related}</h2>
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r, i) => <PromoCard key={r.id} p={r} t={t} lang={lang} now={now} index={i} />)}
             </div>

@@ -51,8 +51,8 @@ export default async function EarnPage({ params }: { params: Params }) {
           <div data-tour="earn-venues" className="mt-5 flex flex-wrap gap-2">
             {ids.map((id) => (
               <span key={id} className="flex h-9 items-center gap-2 rounded-xl border border-line bg-white/[0.02] pl-1.5 pr-3 text-sm font-bold text-ink-2">
-                <span className={`size-1.5 rounded-full ${status[id]?.ok ? "bg-lime" : "bg-rose"}`} />
-                {exchanges[id].name}<span className="font-mono text-xs text-ink-3">{status[id]?.count ?? 0} {plural(status[id]?.count ?? 0, lang, "product")}</span>
+                <span className={`size-1.5 rounded-full ${status[id]?.ok ? "bg-ink-3" : "bg-rose" /* audit 07.12 (wave 3): only the error dot is coloured */}`} />
+                {exchanges[id].name}<span className="font-mono text-sm text-ink-3">{status[id]?.count ?? 0} {plural(status[id]?.count ?? 0, lang, "product")}</span>
               </span>
             ))}
           </div>

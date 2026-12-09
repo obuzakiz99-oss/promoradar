@@ -10,6 +10,7 @@ export type LearnId = (typeof LEARN_IDS)[number];
 export const LEARN_ICON: Record<LearnId, IconName> = { start: "sprout", how: "compass", rewards: "gift", safety: "shield", quiz: "target", glossary: "book" };
 
 /** Title block + chips to the other beginner pages. */
+/* audit 07.12 (wave 3): 14px chips. */
 export function LearnHeader({ lang, active, title, sub }: { lang: Locale; active: LearnId; title: string; sub: string }) {
   const L = LEARN[lang];
   return (
@@ -21,7 +22,7 @@ export function LearnHeader({ lang, active, title, sub }: { lang: Locale; active
       <nav className="scroll-x mt-6 flex gap-1.5 md:flex-wrap" aria-label={L.nav}>
         {LEARN_IDS.map((id) => (
           <Link key={id} href={`/${lang}/learn/${id}`} aria-current={id === active ? "page" : undefined}
-            className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold ${id === active ? "border-lime/50 bg-lime/15 text-lime" : "border-line bg-white/[0.02] text-ink-2 hover:text-ink"}`}>
+            className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-bold ${id === active ? "border-lime/50 bg-lime/15 text-lime" : "border-line bg-white/[0.02] text-ink-2 hover:text-ink"}`}>
             {L.cards[id][0]}
           </Link>
         ))}

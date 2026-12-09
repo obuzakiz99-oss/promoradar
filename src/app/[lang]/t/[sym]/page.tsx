@@ -82,7 +82,7 @@ export default async function TokenPage({ params }: { params: Params }) {
     // empty sections are not shown at all (owner 13.11)
     n ? (
       <section className="mt-10">
-        <h2 data-tour={tour} className="font-display text-2xl font-semibold tracking-tight">{title} <span className="font-mono text-base text-ink-3">{n}</span></h2>
+        <h2 data-tour={tour} className="text-2xl font-bold tracking-tight">{title} <span className="font-mono text-base text-ink-3">{n}</span></h2>
         {children}
       </section>
     ) : null
@@ -91,7 +91,7 @@ export default async function TokenPage({ params }: { params: Params }) {
   return (
     <>
       <main className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6">
-        <nav aria-label={T.back} className="text-sm font-semibold text-ink-3"><Link href={`/${lang}/t`} className="hover:text-ink">← {T.back}</Link></nav>
+        <nav aria-label={T.back} className="text-sm font-bold text-ink-3"><Link href={`/${lang}/t`} className="hover:text-ink">← {T.back}</Link></nav>
         <header data-tour="token-head" className="mt-6 flex flex-col gap-5 rounded-3xl border border-line bg-bg-2 p-6 sm:flex-row sm:items-center sm:p-10">
           <VenueLogo v={coinV} alts={coinLogos(tk.sym)} size={72} rounded="rounded-full" />
           <div className="flex-1">
@@ -101,9 +101,9 @@ export default async function TokenPage({ params }: { params: Params }) {
           </div>
           {tk.price !== undefined && !stable && (
             <div className="text-right">
-              <div className="text-xs font-bold uppercase tracking-wider text-ink-3">{T.price}</div>
+              {/* audit 07.12 (wave 3): 14px data, no caps labels; lime only on the APR numbers, gains in success green */}<div className="text-sm text-ink-3">{T.price}</div>
               <div className="font-mono text-2xl font-bold">{fmtPrice(tk.price, nfLocale(lang))}</div>
-              {tk.change !== undefined && <div className={`font-mono text-sm font-bold ${tk.change >= 0 ? "text-lime" : "text-rose"}`}>{tk.change >= 0 ? "+" : ""}{num(+tk.change.toFixed(1), lang, 1) /* audit 28.11: "-2.9%" on uk/ru */}% · {lang === "en" ? "24h" : lang === "ru" ? "24 ч" : "24 год"}</div>}
+              {tk.change !== undefined && <div className={`font-mono text-sm font-bold ${tk.change >= 0 ? "text-success" : "text-rose"}`}>{tk.change >= 0 ? "+" : ""}{num(+tk.change.toFixed(1), lang, 1) /* audit 28.11: "-2.9%" on uk/ru */}% · {lang === "en" ? "24h" : lang === "ru" ? "24 ч" : "24 год"}</div>}
             </div>
           )}
         </header>
@@ -130,11 +130,11 @@ export default async function TokenPage({ params }: { params: Params }) {
                 <VenueLogo v={venueOf(p.exchange)} size={32} rounded="rounded-lg" />
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-bold">{venueOf(p.exchange).name} · {p.name}</div>
-                  <div className="mt-0.5 flex flex-wrap gap-x-3 font-mono text-xs text-ink-3">
+                  <div className="mt-0.5 flex flex-wrap gap-x-3 font-mono text-sm text-ink-3">
                     {p.pools.map((x) => <span key={x.stake}>{T.stake} {x.stake}{x.apr ? ` · ${num(x.apr, lang, 1)}%` : ""}{x.newUsers ? ` · ${T.newUsers}` : ""}</span>)}
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-xs font-bold text-ink-2">{p.start > now ? `${T.starts} ${duration(p.start - now, t.time)}` : `${T.ends} ${duration(p.end - now, t.time)}`}</span>
+                <span className="shrink-0 font-mono text-sm font-bold text-ink-2">{p.start > now ? `${T.starts} ${duration(p.start - now, t.time)}` : `${T.ends} ${duration(p.end - now, t.time)}`}</span>
               </a>
             ))}
           </div>
@@ -147,7 +147,7 @@ export default async function TokenPage({ params }: { params: Params }) {
                 <VenueLogo v={venueOf(p.exchange)} size={32} rounded="rounded-lg" />
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-bold">{T.stake} {pool.stake} → {p.token}</div>
-                  <div className="mt-0.5 font-mono text-xs text-ink-3">{venueOf(p.exchange).name}{pool.maxStake ? ` · ${T.cap} ${pool.maxStake.toLocaleString(nfLocale(lang))} ${pool.stake}` : ""}{pool.newUsers ? ` · ${T.newUsers}` : ""} · {p.start > now ? `${T.starts} ${duration(p.start - now, t.time)}` : `${T.ends} ${duration(p.end - now, t.time)}`}</div>
+                  <div className="mt-0.5 font-mono text-sm text-ink-3">{venueOf(p.exchange).name}{pool.maxStake ? ` · ${T.cap} ${pool.maxStake.toLocaleString(nfLocale(lang))} ${pool.stake}` : ""}{pool.newUsers ? ` · ${T.newUsers}` : ""} · {p.start > now ? `${T.starts} ${duration(p.start - now, t.time)}` : `${T.ends} ${duration(p.end - now, t.time)}`}</div>
                 </div>
                 {pool.apr !== undefined && <span className="shrink-0 font-mono text-lg font-bold text-lime">{num(pool.apr, lang, 1)}%</span>}
               </a>
@@ -161,7 +161,7 @@ export default async function TokenPage({ params }: { params: Params }) {
               <a key={i} data-tour={i === 0 ? "token-earn" : undefined} href={o.url} target="_blank" rel="noopener" className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0 hover:bg-white/[0.03]">
                 <VenueLogo v={venueOf(o.exchange)} size={28} rounded="rounded-lg" />
                 <span className="text-sm font-bold">{venueOf(o.exchange).name}</span>
-                <span className="text-xs text-ink-3">{o.type === "fixed" ? T.fixed(o.days ?? 0) : o.type === "onchain" ? T.onchain : T.flexible}{o.newUsers ? ` · ${T.newUsers}` : ""}{o.maxAmount ? ` · ${T.cap} ${o.maxAmount.toLocaleString(nfLocale(lang))}` : ""}</span>
+                <span className="text-sm text-ink-3">{o.type === "fixed" ? T.fixed(o.days ?? 0) : o.type === "onchain" ? T.onchain : T.flexible}{o.newUsers ? ` · ${T.newUsers}` : ""}{o.maxAmount ? ` · ${T.cap} ${o.maxAmount.toLocaleString(nfLocale(lang))}` : ""}</span>
                 <span className="ml-auto font-mono text-lg font-bold text-lime">{num(o.apr, lang, 2)}%</span>
               </a>
             ))}
@@ -170,7 +170,7 @@ export default async function TokenPage({ params }: { params: Params }) {
 
         {related.length > 0 && (
           <section data-tour="token-related" className="mt-16">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-ink-3">{T.all}</h2>
+            <h2 className="text-base font-bold text-ink">{T.all}</h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {related.map((x) => (
                 <Link key={x.sym} href={`/${lang}/t/${x.sym}`} className="flex h-9 items-center gap-2 rounded-xl border border-line bg-white/[0.02] pl-1.5 pr-3 text-sm font-bold text-ink-2 hover:border-line-2 hover:text-ink">

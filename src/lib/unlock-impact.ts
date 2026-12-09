@@ -36,7 +36,8 @@ export const LEVEL_TXT: Record<L, [string, string, string, string]> = {
   en: ["Low", "Moderate", "Noticeable", "Strong"],
   ru: ["Слабое", "Умеренное", "Заметное", "Сильное"],
 };
-export const LEVEL_CLS = ["bg-lime/10 text-lime", "bg-white/5 text-ink-2", "bg-amber/15 text-amber", "bg-rose/15 text-rose"];
+// audit 07.12 (wave 3): low / moderate impact are neutral; amber = noticeable, rose = strong (risk to price)
+export const LEVEL_CLS = ["bg-white/5 text-ink-2", "bg-white/5 text-ink-2", "bg-amber/15 text-amber", "bg-rose/15 text-rose"];
 
 const WHO_TXT: Record<L, Record<Who, string>> = {
   uk: {

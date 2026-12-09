@@ -65,7 +65,7 @@ const uk = {
     calc: "Калькулятор прибутку", amount: "Сума, яку готові застейкати", coin: "Монета для стейку", any: "Будь-яка",
     perDay: "/день", total: "за весь пул", capped: "обмежено максимумом", yourProfit: "Ваш прибуток",
     sortApr: "За APR", sortProfit: "За прибутком", sortEnd: "Скоро кінець",
-    live: "Триває", upcoming: "Скоро", ended: "Завершено", endsIn: "До кінця", startsIn: "Старт через",
+    live: "Триває", upcoming: "Скоро", ended: "Завершено", endsIn: "Залишилось" /* audit 07.12 (wave 3): one deadline wording, «Залишилось 3 д» (rule 9) */, startsIn: "Старт через",
     stake: "Стейк", earn: "Отримуєте", apr: "APR", min: "Мін.", max: "Макс.", participants: "учасників", newUsers: "Особливі умови",
     go: "Стейкати", rules: "Умови", pool: "Фонд", priceRisk: "Ризик ціни", priceRiskNote: "Щоб стейкати, треба купити сам новий токен — його ціна може впасти сильніше, ніж ви заробите.",
     chg24: "за 24 год", ifPrice: "Якщо ціна зміниться як за 24 год", ifPriceNote: "Стрес-тест: нагороди перераховано за ціною токена після такої ж зміни, а до стейку додано зміну його вартості.",
@@ -89,7 +89,7 @@ const uk = {
   // audit 07.12: plain words (a beginner reads "Змагання" / "Фарм ліквідності" as nothing); one name per idea, as in NAMES
   cat: { airdrop: "Роздачі токенів", competition: "Треба торгувати", bonus: "Бонуси", earn: "Відсотки (Earn)", farming: "DeFi-пули (складно)", listing: "Нова монета на біржі", referral: "Запросити друзів", other: "Інше" } as Record<Category, string>,
   card: {
-    join: "Взяти участь", details: "Умови", pool: "Загальний фонд на всіх", endsIn: "Завершиться через", started: "Опубліковано", new: "Нове", sponsored: "Реклама", soon: "Старт",
+    join: "Взяти участь", details: "Умови", pool: "Загальний фонд на всіх", endsIn: "Залишилось", started: "Опубліковано", new: "Нове", sponsored: "Реклама", soon: "Старт",
     apr: "APR винагород", base: "базовий", tvl: "TVL", ongoing: "Постійна програма", actions: "Що зробити", via: "джерело", confirmed: "Підтверджено", hot: "Гаряче", open: "Відкрити", requires: "Потрібно",
   },
   req: { telegram: "Telegram", x: "X (Twitter)", email: "Email", discord: "Discord", kyc: "KYC", phone: "Телефон" } as Record<string, string>,
@@ -284,7 +284,7 @@ const ru: Dict = {
     calc: "Калькулятор прибыли", amount: "Сумма, которую готовы застейкать", coin: "Монета для стейка", any: "Любая",
     perDay: "/день", total: "за весь пул", capped: "ограничено максимумом", yourProfit: "Ваша прибыль",
     sortApr: "По APR", sortProfit: "По прибыли", sortEnd: "Скоро конец",
-    live: "Идёт", upcoming: "Скоро", ended: "Завершён", endsIn: "До конца", startsIn: "Старт через",
+    live: "Идёт", upcoming: "Скоро", ended: "Завершён", endsIn: "Осталось", startsIn: "Старт через",
     stake: "Стейк", earn: "Получаете", apr: "APR", min: "Мин.", max: "Макс.", participants: "участников", newUsers: "Особые условия",
     go: "Стейкать", rules: "Условия", pool: "Фонд", priceRisk: "Риск цены", priceRiskNote: "Чтобы стейкать, нужно купить сам новый токен — его цена может упасть сильнее, чем вы заработаете.",
     chg24: "за 24 ч", ifPrice: "Если цена изменится как за 24 ч", ifPriceNote: "Стресс-тест: награды пересчитаны по цене токена после такого же изменения, плюс изменение стоимости стейка.",
@@ -307,7 +307,7 @@ const ru: Dict = {
   filters: { all: "Все", search: "Поиск: токен, биржа, протокол…", sort: "Сортировать", newest: "Новые", ending: "Скоро завершатся", biggest: "Крупнейшая награда", venues: "Площадки", more: "Ещё", less: "Свернуть", reset: "Сбросить", empty: "Ничего не найдено. Попробуйте другие фильтры.", results: "результатов" },
   cat: { airdrop: "Раздачи токенов", competition: "Нужно торговать", bonus: "Бонусы", earn: "Проценты (Earn)", farming: "DeFi-пулы (сложно)", listing: "Новая монета на бирже", referral: "Пригласить друзей", other: "Другое" },
   card: {
-    join: "Участвовать", details: "Условия", pool: "Общий фонд на всех", endsIn: "Закончится через", started: "Опубликовано", new: "Новое", sponsored: "Реклама", soon: "Старт",
+    join: "Участвовать", details: "Условия", pool: "Общий фонд на всех", endsIn: "Осталось", started: "Опубликовано", new: "Новое", sponsored: "Реклама", soon: "Старт",
     apr: "APR наград", base: "базовый", tvl: "TVL", ongoing: "Постоянная программа", actions: "Что сделать", via: "источник", confirmed: "Подтверждено", hot: "Горячее", open: "Открыть", requires: "Нужно",
   },
   req: { telegram: "Telegram", x: "X (Twitter)", email: "Email", discord: "Discord", kyc: "KYC", phone: "Телефон" },

@@ -11,6 +11,7 @@ const T = {
   ru: { search: "Поиск", sort: "Сортировка", none: "Ничего не найдено — измените фильтр", shown: (a: number, b: number) => `${a} из ${b}` },
 } as const;
 
+/* audit 07.12 (wave 3): row count 14px */
 /**
  * Sort + filter + search over a server-rendered table (owner 13.11: fixed yield, unlocks). Rows stay server HTML;
  * each <tr data-row> carries data-s-<key> (number to sort by), data-f-<key> (filter value) and data-q (search text).
@@ -77,7 +78,7 @@ export function TableTools({ lang, sorts, filters = [], search = true, storeKey,
       <div data-tour="table-tools" className="flex flex-wrap items-center gap-2">
         {search && (
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={L.search} aria-label={L.search}
-            className="h-10 w-full rounded-xl border border-line bg-white/[0.03] px-3 text-sm font-medium text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none sm:w-56" />
+            className="h-10 w-full rounded-xl border border-line bg-white/[0.03] px-3 text-sm font-normal text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none sm:w-56" />
         )}
         {filters.filter((x) => x.options.length > 1).map((x) => (
           <div key={x.key} className="min-w-40">
@@ -85,7 +86,7 @@ export function TableTools({ lang, sorts, filters = [], search = true, storeKey,
               options={[{ value: "all", label: x.all }, ...x.options.map((o) => ({ value: o, label: o }))]} />
           </div>
         ))}
-        <span className="text-xs font-semibold text-ink-3 sm:ml-auto">{count ? L.shown(count[0], count[1]) : ""}</span>
+        <span className="text-sm text-ink-3 sm:ml-auto">{count ? L.shown(count[0], count[1]) : ""}</span>
         <div className="min-w-52">
           <Select label={L.sort} value={sort} onChange={setSort} align="right" className={ctl} options={sorts.map((s) => ({ value: s.key, label: s.label }))} />
         </div>

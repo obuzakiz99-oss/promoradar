@@ -217,14 +217,24 @@ async function cards(p) {
     const h = a.querySelector("h3 a");
     return {
       href: h?.getAttribute("href") ?? "", title: h?.textContent.trim() ?? "",
-      venue: a.querySelector(".text-sm.font-bold")?.textContent.trim() ?? "",
-      cat: a.querySelector("span.whitespace-nowrap")?.textContent.trim() ?? "",
-      pin: a.querySelector(":scope > span.absolute")?.textContent.trim() ?? null,
-      val: a.querySelector("div.mb-2")?.textContent.trim() ?? null,
+      // audit 07.12 (wave 3): one card = logo · exchange · title · one grey line · one figure; the category and today's pick
+      // are no longer printed on the card (one badge at most) — they are read from data-cat / data-pin, the «≈ $X» figure from [data-val]
+      venue: a.querySelector("[data-card=venue]")?.textContent.trim() ?? "",
+      cat: a.dataset.cat ?? "",
+      pin: a.dataset.pin ?? null,
+      val: a.querySelector("[data-val]")?.innerText.replace(/\s+/g, " ").trim() ?? null,
       save: a.querySelector('button[aria-label="Зберегти"], button[aria-label="Прибрати зі збережених"]')?.getAttribute("aria-pressed") ?? null,
       text: a.innerText,
     };
   }));
+}
+/** audit 07.12 (wave 3): save / hide sit under the card's «⋯» button — open it, then press the item */
+async function cardAct(p, i, label) {
+  const card = p.locator("article.card").nth(i);
+  const menu = card.locator("[data-card-menu] > button");
+  if ((await menu.getAttribute("aria-expanded")) !== "true") { await menu.click(); await p.waitForTimeout(80); }
+  await card.locator(`button[aria-label="${label}"]`).click();
+  if (await menu.count() && (await menu.getAttribute("aria-expanded")) === "true") { await p.keyboard.press("Escape"); await p.waitForTimeout(50); }
 }
 const moreBtn = (p) => p.locator("main button").filter({ hasText: /^(Ще · \d+|Показати ще \d+)/ });
 /** remaining cards announced by the "show more" button: "Ще · 254" (old) or "Показати ще 24 з 254" / "Показати ще 7" (new) */
@@ -604,11 +614,12 @@ S.home = async () => {
     // save + hide
     await go(p, "/uk/"); await feedReady(p);
     const c0 = (await cards(p))[3], c1 = (await cards(p))[4];
-    await p.locator("article.card").nth(3).locator('button[aria-label="Зберегти"]').click(); await p.waitForTimeout(150);
-    check(p, "☆ save toggles aria-pressed on the card", (await p.locator("article.card").nth(3).locator("button[aria-pressed]").last().getAttribute("aria-pressed")) === "true");
+    await cardAct(p, 3, "Зберегти"); await p.waitForTimeout(150);
+    check(p, "☆ save (in the «⋯» menu) toggles aria-pressed on the card", (await p.locator("article.card").nth(3).locator('[data-card-menu] button[aria-label="Прибрати зі збережених"]').getAttribute("aria-pressed")) === "true");
+    check(p, "a saved card shows ★ on its «⋯» button (name says «збережено»)", /збережено/.test((await p.locator("article.card").nth(3).locator("[data-card-menu] > button").getAttribute("aria-label")) ?? ""));
     const star = txt(await p.locator(`header a[href="${BP}/uk/my/"]`).innerText());
     check(p, "header ★ shows saved count 1", /1/.test(star), star);
-    await p.locator("article.card").nth(4).locator('button[aria-label="Приховати"]').click(); await p.waitForTimeout(250);
+    await cardAct(p, 4, "Приховати"); await p.waitForTimeout(250);
     const hrefsNow = (await cards(p)).map((x) => x.href);
     check(p, "hide removes the card from the feed", !hrefsNow.includes(c1.href), c1.href);
     const hidLine = await p.locator("main p").filter({ hasText: "Ви приховали: 1" }).count();
@@ -1019,7 +1030,7 @@ S.my = async () => {
     const cs = await cards(p);
     const pick = []; const ven = new Set();
     for (let i = 0; i < cs.length && pick.length < 7; i++) { const pr = promoOf(cs[i].href); if (!pr || ven.has(pr.venue.id) && pick.length < 5) continue; ven.add(pr.venue.id); pick.push(i); }
-    for (const i of pick) { await p.locator("article.card").nth(i).locator('button[aria-label="Зберегти"]').click(); await p.waitForTimeout(60); }
+    for (const i of pick) { await cardAct(p, i, "Зберегти"); await p.waitForTimeout(60); }
     const savedIds = await p.evaluate(() => JSON.parse(localStorage.getItem("pr:saved") || "[]"));
     check(p, "7 promos saved from the feed", savedIds.length === 7, `${savedIds.length}`);
     await go(p, "/uk/my/");
@@ -1366,17 +1377,26 @@ S.yield = async () => {
     const p = await newPage(c);
     await go(p, "/uk/dex/");
     for (const t of await p.locator('main button[aria-haspopup="listbox"]').all()) await checkMenuCoverage(p, t, `phone /dex/ «${txt(await t.innerText())}»`);
-    const pc = p.locator("main button[aria-expanded]").filter({ hasText: /Умови й ризики/ }).first();
-    if (await pc.count()) { await pc.tap(); await p.waitForTimeout(1500); const o = await overflow(p); check(p, "phone /dex/ open pool details: no overflow", o.sw <= 390, JSON.stringify(o)); }
+    // audit 07.12 (wave 3): on a phone every pool is one row (64–72px) that opens its details on tap
+    const pc = p.locator("main ul li > button[aria-expanded]:visible").first();
+    if (await pc.count()) {
+      const h = await pc.evaluate((b) => Math.round(b.getBoundingClientRect().height));
+      check(p, "phone /dex/ pool row is 64–80px tall", h >= 64 && h <= 80, `${h}px`);
+      await pc.tap(); await p.waitForTimeout(1500);
+      check(p, "phone /dex/ tap on a row opens its details (aria-expanded + panel)", (await pc.getAttribute("aria-expanded")) === "true" && (await p.locator(`[id="${await pc.getAttribute("aria-controls")}"]`).evaluate((d) => !d.hidden && d.innerText.length > 40)));
+      const o = await overflow(p); check(p, "phone /dex/ open pool details: no overflow", o.sw <= 390, JSON.stringify(o));
+    } else check(p, "phone /dex/ has pool rows", false);
     await go(p, "/uk/hedge/");
     await checkMenuCoverage(p, p.locator('main button[aria-haspopup="listbox"]').first(), "phone /hedge/ pool Select");
     await go(p, "/uk/earn/"); await go(p, "/uk/launchpools/");
-    const more = p.locator("main details > summary:visible").filter({ hasText: /Детальніше/ }).first();
+    const more = p.locator("main ul li > button[aria-expanded]:visible").first();
     if (await more.count()) {
       await more.tap(); await p.waitForTimeout(150);
-      check(p, "phone launchpools «Детальніше: плюси, мінуси, хедж» opens", await more.evaluate((s) => s.parentElement.open));
+      check(p, "phone launchpools row opens its details (pros / cons, «Умови та як взяти участь»)", (await more.getAttribute("aria-expanded")) === "true" && (await p.locator(`[id="${await more.getAttribute("aria-controls")}"] a`).filter({ hasText: "Умови та як взяти участь" }).count()) === 1);
       const o = await overflow(p); check(p, "phone launchpools details open: no overflow", o.sw <= 390, JSON.stringify(o));
-    } else info(p, "phone launchpools: no «Детальніше» details");
+      const squeezed = await p.$$eval("main ul li > button[aria-expanded]", (bs) => bs.filter((b) => b.getClientRects().length).map((b) => b.children[1].getBoundingClientRect().width).filter((w) => w < 90).length);
+      check(p, "phone launchpools: no row squeezes the name column (< 90px)", squeezed === 0, `${squeezed} rows`);
+    } else info(p, "phone launchpools: no pool rows");
     await p.close();
   });
 };
@@ -1638,7 +1658,7 @@ const LX = {
     st: { saved: "Сохранено", joined: "Участвую", done: "Завершено", skipped: "Пропустил" }, quizResult: "Вам подходит", quizAgain: "Пройти ещё раз", tNone: "Ничего не найдено" },
 };
 // Ukrainian UI words that must not show on /en/ or /ru/ pages (titles of promos are excluded from the scan)
-const UK_UI = ["Взяти участь", "Умови та як взяти участь", "Завершиться через", "Оцінка", "Максимум на 1 людину", "поріг від", "Опубліковано", "Показати ще", "Скинути", "Фільтри",
+const UK_UI = ["Взяти участь", "Умови та як взяти участь", "Залишилось" /* wave 3: was «Завершиться через» */, "Оцінка", "Максимум на 1 людину", "поріг від", "Опубліковано", "Показати ще", "Скинути", "Фільтри",
   "Нічого не знайдено", "Зберегти", "Приховати", "Країна", "Без вкладень", "Для нових", "Запросити друзів", "Треба торгувати", "Розіграші та інше", "Що зробити", "Ключові факти", "Умови та правила", "Поділитися"];
 // whole word: «Реферальна» must not match ru «Реферальная»
 const ukWord = (w) => new RegExp(`(^|[^а-яА-ЯіїєґІЇЄҐёЁ'’])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![а-яА-ЯіїєґІЇЄҐёЁ'’])`);
@@ -1665,9 +1685,9 @@ async function expandAllL(p, L) {
 async function cardsL(p, L) {
   return p.$$eval("article.card", (els, L) => els.map((a) => {
     const h = a.querySelector("h3 a");
-    return { href: h?.getAttribute("href") ?? "", title: h?.textContent.trim() ?? "", venue: a.querySelector(".text-sm.font-bold")?.textContent.trim() ?? "",
-      cat: a.querySelector("span.whitespace-nowrap")?.textContent.trim() ?? "", pin: a.querySelector(":scope > span.absolute")?.textContent.trim() ?? null,
-      val: a.querySelector("div.mb-2")?.textContent.trim() ?? null, save: a.querySelector(`button[aria-label="${L.save}"], button[aria-label="${L.unsave}"]`)?.getAttribute("aria-pressed") ?? null, text: a.innerText };
+    return { href: h?.getAttribute("href") ?? "", title: h?.textContent.trim() ?? "", venue: a.querySelector("[data-card=venue]")?.textContent.trim() ?? "",
+      cat: a.dataset.cat ?? "", pin: a.dataset.pin ?? null,
+      val: a.querySelector("[data-val]")?.innerText.replace(/\s+/g, " ").trim() ?? null, save: a.querySelector(`button[aria-label="${L.save}"], button[aria-label="${L.unsave}"]`)?.getAttribute("aria-pressed") ?? null, text: a.innerText };
   }), L);
 }
 async function allCardsL(p, L) { await expandAllL(p, L); return (await cardsL(p, L)).map((c) => ({ ...c, p: promoOf(c.href) })); }
@@ -1808,10 +1828,10 @@ S.i18n = async () => {
       await qb.click(); await p.waitForTimeout(150);
       await p.locator("main button.chip").filter({ hasText: L.reset }).first().click().catch(() => {}); await p.waitForTimeout(200);
       // save + hide
-      await p.locator("article.card").nth(3).locator(`button[aria-label="${L.save}"]`).click(); await p.waitForTimeout(150);
+      await cardAct(p, 3, L.save); await p.waitForTimeout(150);
       const c4 = (await cardsL(p, L))[3]; const c5 = (await cardsL(p, L))[4];
       check(p, `${lang} ☆ save on a card → aria-pressed + header ★ 1`, c4.save === "true" && /1/.test(txt(await p.locator(`header a[href="${BP}/${lang}/my/"]`).innerText().catch(() => ""))), `${c4.save}`);
-      await p.locator("article.card").nth(4).locator(`button[aria-label="${L.hide}"]`).click(); await p.waitForTimeout(250);
+      await cardAct(p, 4, L.hide); await p.waitForTimeout(250);
       check(p, `${lang} hide → card gone + «${L.hid}: 1» line`, !(await cardsL(p, L)).some((x) => x.href === c5.href) && (await p.locator("main p").filter({ hasText: `${L.hid}` }).count()) === 1);
       // promo page (first non-teaser card)
       const target = (await cardsL(p, L)).find((x) => !promoOf(x.href)?.meta?.thin) ?? cs[0];
@@ -1854,7 +1874,7 @@ S.i18n = async () => {
       await go(p, `/${lang}/my/`);
       check(p, `${lang} /my/ empty state «${L.myEmpty}…»`, (await p.locator("main").innerText()).includes(L.myEmpty) && (await p.locator("main ul > li.card").count()) === 0);
       await go(p, `/${lang}/`); await feedReadyL(p, L);
-      for (const i of [3, 4, 5]) { await p.locator("article.card").nth(i).locator(`button[aria-label="${L.save}"]`).click(); await p.waitForTimeout(80); }
+      for (const i of [3, 4, 5]) { await cardAct(p, i, L.save); await p.waitForTimeout(80); }
       await go(p, `/${lang}/my/`);
       const rows = p.locator("main ul > li.card");
       check(p, `${lang} /my/ lists the 3 saved promos`, (await rows.count()) === 3, `${await rows.count()}`);
@@ -2210,19 +2230,30 @@ S.keyboard = async () => {
     await resetFeed(p); await closeFilters(p);
     // save / hide on a card
     await go(p, "/uk/"); await feedReady(p);
-    n = await tabUntil(p, (x) => x.inCard && x.label === "Зберегти", 200);
-    check(p, "kbd: Tab reaches a card's ☆ button", n > 0, `${n} Tabs`);
+    // audit 07.12 (wave 3): ☆ and hide sit under the card's «⋯» button (a disclosure): Enter opens it and moves focus to
+    // «Зберегти», Esc closes it and gives focus back to «⋯»
+    n = await tabUntil(p, (x) => x.inCard && /^Ще дії/.test(x.label ?? ""), 200);
+    check(p, "kbd: Tab reaches a card's «⋯» button", n > 0, `${n} Tabs`);
     a = await active(p);
-    check(p, "kbd: card ☆ button shows a focus ring", !!a?.ring, JSON.stringify(a));
+    check(p, "kbd: card «⋯» button shows a focus ring and is 44×44", !!a?.ring && (await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.width >= 44 && r.height >= 44; })), JSON.stringify(a));
+    await p.keyboard.press("Enter"); await p.waitForTimeout(150);
+    a = await active(p);
+    check(p, "kbd: Enter on «⋯» opens the menu and focuses «Зберегти»", a?.inCard && a.label === "Зберегти", JSON.stringify(a));
+    await p.keyboard.press("Escape"); await p.waitForTimeout(100);
+    a = await active(p);
+    check(p, "kbd: Esc closes the menu and returns focus to «⋯»", /^Ще дії/.test(a?.label ?? "") && a?.expanded === "false", JSON.stringify(a));
+    await p.keyboard.press("Enter"); await p.waitForTimeout(150);
+    a = await active(p);
+    check(p, "kbd: card ☆ item shows a focus ring", !!a?.ring && a.label === "Зберегти", JSON.stringify(a));
     await p.keyboard.press("Enter"); await p.waitForTimeout(150);
     a = await active(p);
     const saved = await p.evaluate(() => JSON.parse(localStorage.getItem("pr:saved") || "[]").length);
     check(p, "kbd: Enter on ☆ saves (aria-pressed, storage) and keeps focus on it", a?.pressed === "true" && saved === 1 && a.label === "Прибрати зі збережених", JSON.stringify(a));
     await p.keyboard.press(" "); await p.waitForTimeout(150);
     check(p, "kbd: Space on ☆ un-saves", (await p.evaluate(() => JSON.parse(localStorage.getItem("pr:saved") || "[]").length)) === 0);
-    n = await tabUntil(p, (x) => x.inCard && x.label === "Приховати", 6, "Shift+Tab");
-    if (n < 0) n = await tabUntil(p, (x) => x.inCard && x.label === "Приховати", 6);
-    check(p, "kbd: the card's hide button is next to ☆ in Tab order", n > 0, `${n}`);
+    n = await tabUntil(p, (x) => x.inCard && x.label === "Приховати", 6);
+    if (n < 0) n = await tabUntil(p, (x) => x.inCard && x.label === "Приховати", 6, "Shift+Tab");
+    check(p, "kbd: the card's hide item is next to ☆ in Tab order (inside the open menu)", n > 0, `${n}`);
     const cardsBefore = await p.locator("article.card").count();
     await p.keyboard.press("Enter"); await p.waitForTimeout(250);
     a = await active(p);
@@ -2353,7 +2384,7 @@ S.promo10 = async () => {
         const steps = todo ? [...todo.querySelectorAll("ol > li")].map((li) => li.innerText.replace(/\s+/g, " ").replace(/^\d+\s*/, "").trim()) : [];
         const status = [...document.querySelectorAll("main header span.rounded-md")].map((s) => s.innerText.trim());
         const rules = document.querySelector("#rules")?.textContent.replace(/\s+/g, " ") ?? "";
-        const related = [...document.querySelectorAll("main article.card")].map((a) => ({ h: a.querySelector("h3 a")?.getAttribute("href"), val: a.querySelector("div.mb-2")?.innerText.replace(/\s+/g, " ").trim() ?? null, text: a.innerText.replace(/\s+/g, " ") }));
+        const related = [...document.querySelectorAll("main article.card")].map((a) => ({ h: a.querySelector("h3 a")?.getAttribute("href"), val: a.querySelector("[data-val]")?.innerText.replace(/\s+/g, " ").trim() ?? null, text: a.innerText.replace(/\s+/g, " ") }));
         return { facts, tiles, steps, status, rules, related, h1: document.querySelector("h1")?.innerText.trim() };
       });
       const v = pr.meta?.value, pu = pr.meta?.perUser?.usd, pool = pr.reward?.usd;

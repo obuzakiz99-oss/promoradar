@@ -25,6 +25,7 @@ const CAP_TX = {
 
 const GEN = { uk: { coin: "монет", venue: "ф'ючерсній біржі" }, en: { coin: "coins", venue: "a futures exchange" }, ru: { coin: "монет", venue: "фьючерсной бирже" } } as const;
 
+/* audit 07.12 (wave 3): 14px labels, no caps; neutral step numbers; net result 20px. */
 export function HedgeCalculator({ options, lang }: { options: HedgeOption[]; lang: Locale }) {
   const T = TOOLS[lang];
   const { usd, num } = fmtOf(nfLocale(lang));
@@ -63,7 +64,7 @@ export function HedgeCalculator({ options, lang }: { options: HedgeOption[]; lan
 
   const field = (k: keyof typeof v, label: string, step = "any") => (
     <label className="block">
-      <span className="text-xs font-semibold text-ink-3">{label}</span>
+      <span className="text-sm text-ink-3">{label}</span>
       <input type="number" step={step} min={LIM[k]?.[0]} max={LIM[k]?.[1]} value={v[k] as number} onChange={(e) => { if (k !== "capital" && k !== "leverage") setSel("custom"); setV((s) => ({ ...s, [k]: Number(e.target.value) })); }}
         className="mt-1 h-11 w-full rounded-xl border border-line bg-white/[0.03] px-3 font-mono text-sm text-ink focus:border-lime/50 focus:outline-none" />
     </label>
@@ -73,7 +74,7 @@ export function HedgeCalculator({ options, lang }: { options: HedgeOption[]; lan
     <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.1fr]">
       <div className="card p-5 hover:transform-none sm:p-6">
         <div data-tour="hedge-pick">
-          <span className="text-xs font-semibold text-ink-3">{T.pickPool}</span>
+          <span className="text-sm text-ink-3">{T.pickPool}</span>
           <div className="mt-1">
             <Select label={T.pickPool} value={sel} onChange={pick} className="h-11 rounded-xl border border-line bg-surface px-3 text-sm font-bold text-ink"
               menuClassName="w-full [&_li]:whitespace-normal [&_li]:py-1.5"
@@ -90,15 +91,15 @@ export function HedgeCalculator({ options, lang }: { options: HedgeOption[]; lan
           {field("mmr", T.mmr)}
           {field("fees", T.fees)}
         </div>
-        {capped && <p className="mt-3 rounded-lg bg-amber/10 px-3 py-2 text-xs font-semibold text-amber">{CT.cap(usd(preset!.maxUsd!))}</p>}
+        {capped && <p className="mt-3 rounded-lg bg-amber/10 px-3 py-2 text-sm font-bold text-amber">{CT.cap(usd(preset!.maxUsd!))}</p>}
       </div>
 
       <div className="space-y-4">
         <div data-tour="hedge-plan" className="card p-5 hover:transform-none sm:p-6">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-ink-3">{T.plan}</h2>
+          <h2 className="text-sm font-bold text-ink-3">{T.plan}</h2>
           <ol className="mt-3 space-y-2.5 text-sm">
             {[T.step1, T.step2, T.step3, T.step4, T.step5].map((s, i) => (
-              <li key={i} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-md bg-lime/10 font-mono text-xs font-bold text-lime">{i + 1}</span><span className="text-ink-2">{fill(s)}</span></li>
+              <li key={i} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-md bg-white/5 font-mono text-sm font-bold text-ink-2">{i + 1}</span><span className="text-ink-2">{fill(s)}</span></li>
             ))}
           </ol>
           {(() => {
@@ -107,7 +108,7 @@ export function HedgeCalculator({ options, lang }: { options: HedgeOption[]; lan
             return (
               <div data-tour="hedge-liq" className={`mt-4 rounded-xl px-4 py-3 text-sm ${risky ? "bg-rose/10" : "bg-white/[0.03]"}`}>
                 {T.liq}: <span className={`font-mono font-bold ${risky ? "text-rose" : "text-ink"}`}>${num(r.liq)}</span> <span className="text-ink-3">{T.liqUp.replace("{x}", `${up.toLocaleString(lc, { maximumFractionDigits: 0 })}%`)}</span>
-                {risky && <p className="mt-1 text-xs font-semibold text-rose">{CT.risky}</p>}
+                {risky && <p className="mt-1 text-sm font-bold text-rose">{CT.risky}</p>}
               </div>
             );
           })()}
@@ -117,7 +118,7 @@ export function HedgeCalculator({ options, lang }: { options: HedgeOption[]; lan
             {[[T.capitalTotal, usd(r.total)], [T.rewards, `+${usd(r.rewards)}`], [T.fundingTotal, `${r.funding >= 0 ? "+" : ""}${usd(r.funding)}`], [T.costs, `−${usd(r.costs)}`]].map(([k, x]) => (
               <div key={k} className="flex justify-between gap-4"><dt className="text-ink-3">{k}</dt><dd className="font-mono font-bold">{x}</dd></div>
             ))}
-            <div className="flex justify-between gap-4 border-t border-line pt-3 text-base"><dt className="font-bold">{T.net}</dt><dd className={`font-mono font-bold ${r.net >= 0 ? "text-lime" : "text-ink-3"}`}>{r.net >= 0 ? "+" : ""}{usd(r.net)}</dd></div>
+            <div className="flex justify-between gap-4 border-t border-line pt-3 text-base"><dt className="font-bold">{T.net}</dt><dd className={`font-mono text-lg font-bold ${r.net >= 0 ? "text-lime" : "text-ink-3"}`}>{r.net >= 0 ? "+" : ""}{usd(r.net)}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-ink-3">{T.netApr}</dt><dd className="font-mono font-bold">{r.netApr.toLocaleString(lc, { maximumFractionDigits: 1 })}%</dd></div>
           </dl>
         </div>

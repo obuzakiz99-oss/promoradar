@@ -96,7 +96,7 @@ export default async function ZeroFees({ params }: { params: Params }) {
         {live.length === 0 ? <p className="mt-10 text-ink-3">{T.none}</p> : groups.filter((g) => g.list.length).map((g) => (
           <section key={g.id} id={g.id} className="mt-12 scroll-mt-20">
             <div data-tour={`zerofees-${g.id}`}>
-              <h2 className="font-display text-2xl font-semibold tracking-tight">{g.title} <span className="font-mono text-base text-ink-3">{g.list.length}</span></h2>
+              <h2 className="text-2xl font-bold tracking-tight">{g.title} <span className="font-mono text-base text-ink-3">{g.list.length}</span></h2>
               <p className="mt-2 max-w-3xl text-ink-2">{g.sub}</p>
             </div>
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -108,7 +108,7 @@ export default async function ZeroFees({ params }: { params: Params }) {
         <section data-tour="zerofees-tips" className="card mt-14 max-w-3xl p-6 hover:transform-none">
           <h2 className="text-lg font-bold">{T.watch}</h2>
           <ul className="mt-3 space-y-2 text-ink-2">
-            {T.tips.map((x) => <li key={x} className="flex gap-2"><span className="text-lime" aria-hidden="true">•</span><span>{x}</span></li>)}
+            {T.tips.map((x) => <li key={x} className="flex gap-2"><span className="text-ink-3" aria-hidden="true">•</span>{/* audit 07.12 (wave 3): bullets neutral */}<span>{x}</span></li>)}
           </ul>
         </section>
         <p className="mt-8 text-xs text-ink-3">{t.footer.disclaimer}</p>

@@ -65,24 +65,24 @@ export default async function VenuePage({ params }: { params: Params }) {
   return (
     <>
       <main className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6">
-        <nav aria-label={t.detail.back} className="text-sm font-semibold text-ink-3"><Link href={`/${lang}#promos`} className="hover:text-ink">← {t.detail.back}</Link></nav>
+        <nav aria-label={t.detail.back} className="text-sm font-bold text-ink-3"><Link href={`/${lang}#promos`} className="hover:text-ink">← {t.detail.back}</Link></nav>
         <header data-tour="venue-head" className="relative mt-6 overflow-hidden rounded-3xl border border-line bg-bg-2 p-6 sm:p-10">
           <div className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full opacity-20 blur-3xl" style={{ background: v.color }} />
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
             <VenueLogo v={v} size={80} rounded="rounded-2xl" />
             <div className="flex-1">
-              <div className="text-xs font-bold uppercase tracking-wider text-ink-3">{t.kinds[v.kind]}</div>
+              {/* audit 07.12 (wave 3): no caps labels, 14px; lime only on the join button */}<div className="text-sm text-ink-3">{t.kinds[v.kind]}</div>
               <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-5xl">{v.name}</h1>
               <p className="mt-2 font-mono text-sm text-ink-2">{mine.length} {plural(mine.length, lang, "promo")} {t.venue.count.split(" ").slice(1).join(" ")}</p>
               <TourButton lang={lang} className="mt-1" />
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href={cfg.refUrl || cfg.site} target="_blank" rel={cfg.refUrl ? "sponsored noopener" : "noopener"} className="btn btn-primary h-12 px-6">{VENUES[id].kind === "cex" ? t.venue.join : ({ uk: `Відкрити ${VENUES[id].name}`, en: `Open ${VENUES[id].name}`, ru: `Открыть ${VENUES[id].name}` } as const)[lang]} ↗{cfg.refUrl && <span className="ml-1.5 rounded bg-white/10 px-1 py-0.5 text-xs font-bold uppercase tracking-wide text-ink-3" title={({ uk: "Реферальне посилання: ми можемо отримати комісію від біржі. Для вас умови ті самі.", en: "Referral link: we may earn a commission from the exchange. Your terms are the same.", ru: "Реферальная ссылка: мы можем получить комиссию от биржи. Для вас условия те же." } as const)[lang]}>{({ uk: "реф.", en: "ref", ru: "реф." } as const)[lang]}</span>}</a>
+              <a href={cfg.refUrl || cfg.site} target="_blank" rel={cfg.refUrl ? "sponsored noopener" : "noopener"} className="btn btn-primary h-12 px-6">{VENUES[id].kind === "cex" ? t.venue.join : ({ uk: `Відкрити ${VENUES[id].name}`, en: `Open ${VENUES[id].name}`, ru: `Открыть ${VENUES[id].name}` } as const)[lang]} ↗{cfg.refUrl && <span className="ml-1.5 rounded bg-black/10 px-1 py-0.5 text-sm font-bold text-on-accent" title={({ uk: "Реферальне посилання: ми можемо отримати комісію від біржі. Для вас умови ті самі.", en: "Referral link: we may earn a commission from the exchange. Your terms are the same.", ru: "Реферальная ссылка: мы можем получить комиссию от биржи. Для вас условия те же." } as const)[lang]}>{({ uk: "реф.", en: "ref", ru: "реф." } as const)[lang]}</span>}</a>
               {cfg.refUrl && <a href={cfg.site} target="_blank" rel="noopener" className="btn btn-ghost h-12 px-6">{t.venue.site} ↗</a>}
               {GUIDES[lang].some((g) => g.id === id || g.venue === id) && <Link href={`/${lang}/learn/guide/${GUIDES[lang].find((g) => g.id === id || g.venue === id)!.id}`} className="btn btn-ghost h-12 px-6">{LEARN[lang].cards.how[0]}</Link>}
             </div>
             {/* audit 23.11: signing up here instead of through the promo's own link lost a newcomer the MEXC 150 USDT bonus */}
-            {VENUES[id].kind === "cex" && mine.some((p) => p.meta?.forNew) && <p className="mt-3 max-w-xl text-sm font-semibold text-amber">{({ uk: "Новачкам: щоб отримати бонус, реєструйтеся за посиланням з акції нижче — після звичайної реєстрації він може не нарахуватися.", en: "New users: sign up through the link in the promo below to get the bonus — a plain sign-up may not qualify.", ru: "Новичкам: чтобы получить бонус, регистрируйтесь по ссылке из акции ниже — после обычной регистрации он может не начислиться." } as const)[lang]}</p>}
+            {VENUES[id].kind === "cex" && mine.some((p) => p.meta?.forNew) && <p className="mt-3 max-w-xl text-sm font-bold text-amber">{({ uk: "Новачкам: щоб отримати бонус, реєструйтеся за посиланням з акції нижче — після звичайної реєстрації він може не нарахуватися.", en: "New users: sign up through the link in the promo below to get the bonus — a plain sign-up may not qualify.", ru: "Новичкам: чтобы получить бонус, регистрируйтесь по ссылке из акции ниже — после обычной регистрации он может не начислиться." } as const)[lang]}</p>}
           </div>
         </header>
 
@@ -107,25 +107,25 @@ export default async function VenuePage({ params }: { params: Params }) {
           } as const)[lang];
           return host ? (
             <section className="mt-6 rounded-2xl border border-line bg-white/[0.02] p-5">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-ink-3">{TT.title}</h2>
+              <h2 className="text-base font-bold text-ink">{TT.title}</h2>
               <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-[8rem_1fr]">
-                <dt className="font-semibold text-ink-3">{TT.site}</dt><dd className="font-mono font-bold text-ink">{host}</dd>
-                {tgs.length > 0 && <><dt className="font-semibold text-ink-3">{TT.tg}</dt><dd className="font-mono font-bold text-ink">{tgs.map((c) => `@${c}`).join(", ")}</dd></>}
+                <dt className="font-bold text-ink-3">{TT.site}</dt><dd className="font-mono font-bold text-ink">{host}</dd>
+                {tgs.length > 0 && <><dt className="font-bold text-ink-3">{TT.tg}</dt><dd className="font-mono font-bold text-ink">{tgs.map((c) => `@${c}`).join(", ")}</dd></>}
               </dl>
-              <p className="mt-3 text-sm text-ink-2">{TT.warn} <Link href={`/${lang}/check/`} className="font-semibold text-lime underline-offset-2 hover:underline">{TT.check} →</Link></p>
+              <p className="mt-3 text-sm text-ink-2">{TT.warn} <Link href={`/${lang}/check/`} className="font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{TT.check} →</Link></p>
             </section>
           ) : null;
         })()}
 
         <section className="mt-10">
-          <h2 data-tour="venue-promos" className="mb-5 font-display text-2xl font-semibold tracking-tight">{t.venue.promos}</h2>
+          <h2 data-tour="venue-promos" className="mb-5 text-2xl font-bold tracking-tight">{t.venue.promos}</h2>
           {/* audit 2 (25.11): WhiteBIT (most used in Ukraine, linked in the footer) showed "Нічого не знайдено. Спробуйте інші фільтри." */}
           {mine.length === 0 ? (
             <div className="card p-6 text-sm leading-relaxed text-ink-2 hover:transform-none">
               {({
-                uk: <>Зараз у {v.name} немає активних акцій. Нові з'являються тут автоматично — підпишіться на <a className="font-semibold text-lime underline" href={SITE.telegram} target="_blank" rel="noopener">наш Telegram</a>, щоб не пропустити.</>,
-                en: <>{v.name} has no running promos right now. New ones appear here automatically — follow <a className="font-semibold text-lime underline" href={SITE.telegram} target="_blank" rel="noopener">our Telegram</a> so you don&apos;t miss them.</>,
-                ru: <>Сейчас у {v.name} нет активных акций. Новые появляются здесь автоматически — подпишитесь на <a className="font-semibold text-lime underline" href={SITE.telegram} target="_blank" rel="noopener">наш Telegram</a>, чтобы не пропустить.</>,
+                uk: <>Зараз у {v.name} немає активних акцій. Нові з'являються тут автоматично — підпишіться на <a className="font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink" href={SITE.telegram} target="_blank" rel="noopener">наш Telegram</a>, щоб не пропустити.</>,
+                en: <>{v.name} has no running promos right now. New ones appear here automatically — follow <a className="font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink" href={SITE.telegram} target="_blank" rel="noopener">our Telegram</a> so you don&apos;t miss them.</>,
+                ru: <>Сейчас у {v.name} нет активных акций. Новые появляются здесь автоматически — подпишитесь на <a className="font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink" href={SITE.telegram} target="_blank" rel="noopener">наш Telegram</a>, чтобы не пропустить.</>,
               } as const)[lang]}
             </div>
           ) : <PromoExplorer promos={mine} t={t} lang={lang} serverNow={fetchedAt} showKinds={false} />}
@@ -135,7 +135,7 @@ export default async function VenuePage({ params }: { params: Params }) {
         {VENUES[id].kind === "cex" && <VenueHowTo lang={lang} name={VENUES[id].name} live={mine.length} liveNew={mine.filter((p) => p.meta?.forNew).length} id={id} easy={mine.filter((p) => promoLevel(p) === "easy").length} />}
 
         <section data-tour="venue-others" className="mt-16">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-ink-3">{t.venue.all}</h2>
+          <h2 className="text-base font-bold text-ink">{t.venue.all}</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {others.map((k) => (
               <Link key={k} href={`/${lang}/v/${k}`} className="flex h-10 items-center gap-2 rounded-xl border border-line bg-white/[0.02] pl-1.5 pr-3 text-sm font-bold text-ink-2 hover:border-line-2 hover:text-ink">

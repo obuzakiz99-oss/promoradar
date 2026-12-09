@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return withOg(doc === "api" ? { alternates: alt(lang, `/${doc}`), title: API_DOC[lang].title, description: API_DOC[lang].sub } : { alternates: alt(lang, `/${doc}`), title: LEGAL[lang][doc as Exclude<DocId, "api">].title, description: DOC_DESC[doc as Exclude<DocId, "api">][lang] });
 }
 
-const linkify = (s: string) => s.split(/(https?:\/\/\S+)/).map((x, i) => (x.startsWith("http") ? <a key={i} href={x} target="_blank" rel="noopener" className="font-semibold text-lime hover:underline">{x.replace(/^https:\/\//, "")}</a> : x));
+const linkify = (s: string) => s.split(/(https?:\/\/\S+)/).map((x, i) => (x.startsWith("http") ? <a key={i} href={x} target="_blank" rel="noopener" className="font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{x.replace(/^https:\/\//, "")}</a> : x));
 
 export default async function DocPage({ params }: { params: Params }) {
   const { lang, doc } = await params;
@@ -45,18 +45,18 @@ export default async function DocPage({ params }: { params: Params }) {
             <p className="mt-3 text-ink-2 sm:text-lg">{API_DOC[lang].sub}</p>
             <div tabIndex={0} role="region" aria-label={({ uk: "Таблиця — гортайте вбік", en: "Table — scroll sideways", ru: "Таблица — листайте вбок" } as const)[lang]} className="mt-8 overflow-x-auto rounded-2xl border border-line">
               <table className="w-full text-left text-sm">
-                <thead className="bg-white/[0.03] text-xs font-bold uppercase tracking-wider text-ink-3"><tr>{API_DOC[lang].cols.map((c) => <th key={c} className="px-4 py-3">{c}</th>)}</tr></thead>
+                {/* audit 07.12 (wave 3): 14px table, no caps headers, links neutral (lime = main action only) */}<thead className="bg-white/[0.03] text-sm font-bold text-ink-3"><tr>{API_DOC[lang].cols.map((c) => <th key={c} className="px-4 py-3">{c}</th>)}</tr></thead>
                 <tbody className="divide-y divide-line">
                   {API_ENDPOINTS.map((e) => (
                     <tr key={e.path}>
-                      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs"><a href={withBase(e.path)} className="text-lime hover:underline">{e.path}</a></td>
+                      <td className="whitespace-nowrap px-4 py-3 font-mono text-sm"><a href={withBase(e.path)} className="text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{e.path}</a></td>
                       <td className="px-4 py-3 text-ink-2">{e.desc[lang]}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <pre tabIndex={0} role="region" aria-label={({ uk: "Код — гортайте вбік", en: "Code — scroll sideways", ru: "Код — листайте вбок" } as const)[lang]} className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white/[0.02] p-4 font-mono text-xs text-ink-2">{`curl ${base}/api/funding.json`}</pre>
+            <pre tabIndex={0} role="region" aria-label={({ uk: "Код — гортайте вбік", en: "Code — scroll sideways", ru: "Код — листайте вбок" } as const)[lang]} className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white/[0.02] p-4 font-mono text-sm text-ink-2">{`curl ${base}/api/funding.json`}</pre>
             <p className="mt-4 text-sm text-ink-3">{API_DOC[lang].note}</p>
           </>
         ) : (

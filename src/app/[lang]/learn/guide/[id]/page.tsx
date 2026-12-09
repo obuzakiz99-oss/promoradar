@@ -37,7 +37,7 @@ export default async function GuidePage({ params }: { params: Params }) {
         <Link href={`/${lang}/learn/how`} className="text-sm font-bold text-ink-3 hover:text-ink">← {L.cards.how[0]}</Link>
         <div className="mt-5 flex items-center gap-3">
           <VenueLogo v={v} size={44} />
-          <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${LEVEL_CLS[g.level]}`} title={LEVEL_TXT[lang][g.level][1]}>{LEVEL_TXT[lang][g.level][0]}</span>
+          {/* audit 07.12 (wave 3): level pills 14px, source link neutral */}<span className={`rounded-md px-2 py-0.5 text-sm font-bold ${LEVEL_CLS[g.level]}`} title={LEVEL_TXT[lang][g.level][1]}>{LEVEL_TXT[lang][g.level][0]}</span>
         </div>
         <h1 className="mt-4 max-w-4xl font-display text-3xl font-semibold tracking-tight sm:text-5xl">{g.title}</h1>
         <p className="mt-3 max-w-3xl text-ink-2 sm:text-lg">{g.sub}</p>
@@ -48,11 +48,11 @@ export default async function GuidePage({ params }: { params: Params }) {
         {g.sections?.map((s) => (
           <section key={s.title} className="mt-12">
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="font-display text-2xl font-semibold tracking-tight">{s.title}</h2>
-              <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${LEVEL_CLS[s.level]}`} title={LEVEL_TXT[lang][s.level][1]}>{LEVEL_TXT[lang][s.level][0]}</span>
+              <h2 className="text-2xl font-bold tracking-tight">{s.title}</h2>
+              <span className={`rounded-md px-2 py-0.5 text-sm font-bold ${LEVEL_CLS[s.level]}`} title={LEVEL_TXT[lang][s.level][1]}>{LEVEL_TXT[lang][s.level][0]}</span>
             </div>
             <div className="mt-5"><CheckSteps id={`guide-${g.id}-${s.title}`} lang={lang} cols={2} steps={s.steps} /></div>
-            <a href={s.url} target="_blank" rel="noopener" className="mt-4 inline-block text-sm font-bold text-lime hover:underline">{new URL(s.url).hostname.replace(/^www\./, "")} ↗</a>
+            <a href={s.url} target="_blank" rel="noopener" className="mt-4 inline-block text-sm font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{new URL(s.url).hostname.replace(/^www\./, "")} ↗</a>
           </section>
         ))}
 

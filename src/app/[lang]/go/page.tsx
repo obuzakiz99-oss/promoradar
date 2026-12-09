@@ -59,8 +59,8 @@ export default async function GoPage({ params }: { params: Params }) {
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {g.steps.map(([h, p, cta, href], i) => (
             <li key={href} className="flex flex-col rounded-2xl border border-line bg-white/[0.03] p-5">
-              <span aria-hidden className="text-3xl font-bold text-lime">{i + 1}</span>
-              <h2 className="mt-2 text-xl font-semibold">{h}</h2>
+              <span aria-hidden className="text-3xl font-bold text-ink-3">{i + 1}</span>{/* audit 07.12 (wave 3): step numbers neutral */}
+              <h2 className="mt-2 text-xl font-bold">{h}</h2>
               <p className="mt-2 flex-1 text-ink-2">{p}</p>
               <Link href={`/${lang}${href}`} className={`btn ${i === 0 ? "btn-primary" : "btn-ghost"} mt-5 h-12 px-5 text-base`}>{cta}</Link>
             </li>

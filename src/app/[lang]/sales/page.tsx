@@ -61,14 +61,15 @@ const X: Record<Locale, {
     raised: "Собирают", val: "Оценка проекта (FDV)", open: "Детали", src: "Список IDO / IEO: ICO Drops", cal: (n) => `Сейл ${n}`,
   },
 };
-const KIND_CLS: Record<Sale["kind"], string> = { exchange: "bg-lime/10 text-lime", wallet: "bg-amber/10 text-amber", launchpad: "bg-sky/10 text-sky" };
+// audit 07.12 (wave 3): colour = meaning — only wallet sales (attention) are tinted; 14px data; neutral steps and panels
+const KIND_CLS: Record<Sale["kind"], string> = { exchange: "bg-white/[0.06] text-ink", wallet: "bg-amber/10 text-amber", launchpad: "bg-white/[0.06] text-ink-2" };
 
 const PRE: Record<Locale, { title: (c: string, t: string) => string; sub: string; risk: string; kind: Record<PreIpoVenue["kind"], string> }> = {
   uk: { title: (c, t) => `Pre-IPO ${c} (${t}): де взяти`, sub: "Токени, прив'язані до акцій компанії до її виходу на біржу. Усі біржі, де вони є зараз: підписка за ціною розміщення, торгівля або промоакції з нагородою в цьому токені.", risk: "Це не самі акції компанії, а токен біржі, що відстежує їхню ціну: правила, ліміти й доступність для України залежать від біржі.", kind: { subscribe: "Підписка", trade: "Торгівля", promo: "Акція" } },
   en: { title: (c, t) => `Pre-IPO ${c} (${t}): where to get it`, sub: "Tokens tied to the company's shares before it goes public. Every exchange that has one now: subscription at the offer price, trading, or promos paid in this token.", risk: "These are not the company's shares but an exchange token tracking their price: rules, limits and availability depend on the exchange.", kind: { subscribe: "Subscription", trade: "Trading", promo: "Promo" } },
   ru: { title: (c, t) => `Pre-IPO ${c} (${t}): где взять`, sub: "Токены, привязанные к акциям компании до её выхода на биржу. Все биржи, где они есть сейчас: подписка по цене размещения, торговля или промоакции с наградой в этом токене.", risk: "Это не сами акции компании, а токен биржи, отслеживающий их цену: правила, лимиты и доступность зависят от биржи.", kind: { subscribe: "Подписка", trade: "Торговля", promo: "Акция" } },
 };
-const PI_CLS: Record<PreIpoVenue["kind"], string> = { subscribe: "bg-lime/15 text-lime", trade: "bg-sky/10 text-sky", promo: "bg-white/5 text-ink-2" };
+const PI_CLS: Record<PreIpoVenue["kind"], string> = { subscribe: "bg-white/[0.06] text-ink", trade: "bg-white/[0.06] text-ink-2", promo: "bg-white/5 text-ink-2" };
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { lang } = await params;
@@ -93,7 +94,7 @@ export default async function SalesPage({ params }: { params: Params }) {
         <div className="min-w-0 flex-1 basis-56">
           <div className="flex flex-wrap items-center gap-2">
             <span className="break-words font-bold">{s.name}</span>
-            <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${KIND_CLS[s.kind]}`}>{T.kind[s.kind]}</span>
+            <span className={`rounded-md px-2 py-0.5 text-sm font-bold ${KIND_CLS[s.kind]}`}>{T.kind[s.kind]}</span>
           </div>
           <div className="mt-0.5 text-sm text-ink-2">{whereL(s.where, lang)}{s.category ? <span className="text-ink-3"> · {catL(s.category, lang)}</span> : null}</div>
         </div>
@@ -102,7 +103,7 @@ export default async function SalesPage({ params }: { params: Params }) {
             {at ? `${s.status === "upcoming" ? T.starts : T.ends} ${duration(at - now, t.time)}` : <span className="font-sans font-normal text-ink-3">{T.noDate}</span>}
           </div>
           {(s.raised || s.valuation) && (
-            <div className="mt-0.5 font-mono text-xs text-ink-3">{/* audit 28.11 (texts): scraped "$21.5 M" printed raw on uk/ru */}{s.raised ? `${T.raised} ${dec(fmtLabel(s.raised, lang), lang)}` : ""}{s.raised && s.valuation ? " · " : ""}{s.valuation ? `${T.val} ${dec(fmtLabel(s.valuation, lang), lang)}` : ""}</div>
+            <div className="mt-0.5 font-mono text-sm text-ink-3">{/* audit 28.11 (texts): scraped "$21.5 M" printed raw on uk/ru */}{s.raised ? `${T.raised} ${dec(fmtLabel(s.raised, lang), lang)}` : ""}{s.raised && s.valuation ? " · " : ""}{s.valuation ? `${T.val} ${dec(fmtLabel(s.valuation, lang), lang)}` : ""}</div>
           )}
         </div>
         <div data-tour="sales-actions" className="flex items-center gap-2">
@@ -134,7 +135,7 @@ export default async function SalesPage({ params }: { params: Params }) {
         <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <ol data-tour="sales-how" className="card space-y-2.5 p-5 text-sm hover:transform-none">
             {T.how.map((h, i) => (
-              <li key={i} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-md bg-lime/10 font-mono text-xs font-bold text-lime">{i + 1}</span><span className="text-ink-2">{h}</span></li>
+              <li key={i} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-md bg-white/5 font-mono text-sm font-bold text-ink-2">{i + 1}</span><span className="text-ink-2">{h}</span></li>
             ))}
           </ol>
           <p data-tour="sales-risk" className="rounded-2xl border border-amber/30 bg-amber/[0.05] p-5 text-sm leading-relaxed text-ink-2"><Icon name="alert" className="text-amber" /> {T.risk}</p>
@@ -142,8 +143,8 @@ export default async function SalesPage({ params }: { params: Params }) {
 
         {/* pre-IPO tokens: one block per company, every exchange that has it (owner 13.11) */}
         {preIpo.map((g) => (
-          <section key={g.company} data-tour="sales-preipo" className="mt-10 rounded-2xl border border-lime/25 bg-lime/[0.04] p-5">
-            <h2 className="font-display text-2xl font-semibold tracking-tight">{PI.title(g.company, g.ticker)} <span className="font-mono text-base text-ink-3">· {g.venues.length} {({ uk: g.venues.length === 1 ? "біржа" : g.venues.length < 5 ? "біржі" : "бірж", en: g.venues.length === 1 ? "exchange" : "exchanges", ru: g.venues.length === 1 ? "биржа" : g.venues.length < 5 ? "биржи" : "бирж" } as const)[lang]}</span></h2>
+          <section key={g.company} data-tour="sales-preipo" className="mt-10 rounded-2xl border border-line bg-white/[0.02] p-5">
+            <h2 className="text-2xl font-bold tracking-tight">{PI.title(g.company, g.ticker)} <span className="font-mono text-base text-ink-3">· {g.venues.length} {({ uk: g.venues.length === 1 ? "біржа" : g.venues.length < 5 ? "біржі" : "бірж", en: g.venues.length === 1 ? "exchange" : "exchanges", ru: g.venues.length === 1 ? "биржа" : g.venues.length < 5 ? "биржи" : "бирж" } as const)[lang]}</span></h2>
             <p className="mt-1 max-w-3xl text-sm text-ink-2">{PI.sub}</p>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {g.venues.map((v) => (
@@ -151,22 +152,22 @@ export default async function SalesPage({ params }: { params: Params }) {
                   <a href={v.href} className="card flex h-full items-center gap-3 p-3.5">
                     <VenueLogo v={venueOf(v.venueId)} size={34} rounded="rounded-lg" />
                     <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-2"><span className="font-bold">{v.venue}</span><span className={`rounded-md px-1.5 py-0.5 text-xs font-bold ${PI_CLS[v.kind]}`}>{PI.kind[v.kind]}</span></span>
-                      <span className="mt-0.5 line-clamp-2 block break-words text-xs text-ink-3">{v.title}</span>
+                      <span className="flex flex-wrap items-center gap-2"><span className="font-bold">{v.venue}</span><span className={`rounded-md px-1.5 py-0.5 text-sm font-bold ${PI_CLS[v.kind]}`}>{PI.kind[v.kind]}</span></span>
+                      <span className="mt-0.5 line-clamp-2 block break-words text-sm text-ink-3">{v.title}</span>
                     </span>
-                    {v.n > 1 && <span className="shrink-0 font-mono text-xs text-ink-3">+{v.n - 1}</span>}
+                    {v.n > 1 && <span className="shrink-0 font-mono text-sm text-ink-3">+{v.n - 1}</span>}
                   </a>
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-ink-3"><Icon name="alert" className="text-amber" /> {PI.risk}</p>
+            <p className="mt-3 text-sm text-ink-3"><Icon name="alert" className="text-amber" /> {PI.risk}</p>
           </section>
         ))}
 
-        {!icoOk && <p className="mt-6 text-xs text-ink-3">{T.noIco}</p>}
+        {!icoOk && <p className="mt-6 text-sm text-ink-3">{T.noIco}</p>}
         {sales.length === 0 ? <p className="mt-10 rounded-2xl border border-dashed border-line-2 p-8 text-center text-ink-2">{T.none}</p> : groups.filter(([, l]) => l.length).map(([h, l]) => (
           <section key={h} className="mt-10">
-            <h2 data-tour="sales-group" className="font-display text-2xl font-semibold tracking-tight">{h} <span className="font-mono text-base text-ink-3">{l.length}</span></h2>
+            <h2 data-tour="sales-group" className="text-2xl font-bold tracking-tight">{h} <span className="font-mono text-base text-ink-3">{l.length}</span></h2>
             <ul className="mt-4 space-y-2">{l.map((s) => <Row key={s.id} s={s} />)}</ul>
           </section>
         ))}

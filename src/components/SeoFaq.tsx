@@ -108,7 +108,7 @@ export function SeoFaq({ lang, id }: { lang: Locale; id: Id }) {
   return (
     <section className="mt-16 max-w-3xl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <h2 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{H[lang].h}</h2>
+      <h2 className="text-xl font-bold tracking-tight sm:text-2xl">{H[lang].h}</h2>
       <div className="mt-4 space-y-3">
         {qa.map(([q, a]) => (
           <details key={q} className="card p-4 hover:transform-none">

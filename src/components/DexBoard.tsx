@@ -4,6 +4,8 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import type { Dict, Locale } from "@/lib/i18n";
 import type { DexPool } from "@/lib/dexpools";
 import { VenueLogo } from "./VenueLogo";
+import { OfferRow, RowTag } from "./OfferRow";
+import { ROW_LIST } from "./rowtext";
 import { Term } from "./Term";
 import { ProsCons } from "./ProsCons";
 import { compactUsd, num, dec, parseAmount, poolMetaText } from "@/lib/format";
@@ -17,6 +19,7 @@ import { ApyHistory } from "./ApyHistory";
 
 type Sort = "apy" | "tvl" | "reward";
 const PAGE = 40;
+const MO: Record<Locale, string> = { uk: "за місяць", en: "a month", ru: "в месяц" };
 const EXPLAIN: Record<Locale, string> = { uk: "Умови й ризики", en: "Terms & risks", ru: "Условия и риски" };
 const HX: Record<Locale, { title: string; leg: (c: string, sh: number, usd: string) => string; apy: string; none: (c: string) => string; note: string; short: string }> = {
   uk: { title: "Хедж ціни", leg: (c, sh, usd) => `Шорт ${c} на ${sh}% суми (${usd})`, apy: "APY з хеджем", none: (c) => `На ${c} немає ф'ючерса — ризик ціни не захеджувати`, note: "APY з хеджем рахується на весь капітал: внесок + маржа для шорту (плече 2x — ще половина суми шорту). Шорт ставиться один раз на вході: він знімає ризик падіння ціни, але не непостійну втрату, якщо ціни сильно розійдуться. Фандинг змінюється щогодини; винагороди в токені протоколу краще продавати одразу.", short: "з хеджем" },
@@ -116,21 +119,21 @@ export function DexBoard({ pools: initial, chains, categories, t, lang, fullUrl,
 
   const reset = () => { setCat("all"); setChain("all"); setStable(false); setNoIl(false); setMinTvl(TVL0); setQ(""); };
   const pcButton = (p: DexPool, pc: ReturnType<typeof dexPC>, open: boolean, cls = "") => (
-    <button type="button" onClick={() => setOpenId(open ? null : p.id)} aria-expanded={open} className={`btn btn-ghost h-10 gap-2 px-3 text-xs ${open ? "border-lime/50 text-ink" : ""} ${cls}`}>
+    <button type="button" onClick={() => setOpenId(open ? null : p.id)} aria-expanded={open} className={`btn btn-ghost h-11 gap-2 px-3 text-sm ${open ? "border-line-2 text-ink" : ""} ${cls}`}>
       {EXPLAIN[lang]}
       {/* secondary action (audit 12.11): the lime primary read as "go"; zero counts are not shown */}
-      <span>{pc.pros.length ? <span className="text-lime">{pcWords(lang, pc.pros.length, pc.cons.length).pros}</span> : null}{pc.pros.length && pc.cons.length ? " · " : null}{pc.cons.length ? <span className="text-rose">{pcWords(lang, pc.pros.length, pc.cons.length).cons}</span> : null}</span>
+      <span>{pc.pros.length ? <span className="text-ink-2">{pcWords(lang, pc.pros.length, pc.cons.length).pros}</span> : null}{pc.pros.length && pc.cons.length ? " · " : null}{pc.cons.length ? <span className="text-rose">{pcWords(lang, pc.pros.length, pc.cons.length).cons}</span> : null}</span>
     </button>
   );
   const detail = (p: DexPool, pc: ReturnType<typeof dexPC>) => (
     <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
     <div className="space-y-4">
     {/* the calculator, in detail */}
-    <div className="rounded-xl border border-lime/30 bg-lime/[0.05] p-4">
+    <div className="rounded-xl border border-line bg-white/[0.02] p-4">
       <div className="flex items-center gap-2 text-sm font-bold">{C.title(money(amount), pct(est(p)))} <Hint lang={lang}>{C.note}{p.il ? ` ${C.il}` : ""}</Hint></div>
       <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {([[C.d, 365], [C.w, 52], [C.mo.replace("/", ""), 12], [C.yr.replace("/", ""), 1]] as const).map(([k, n]) => (
-          <div key={k} className="rounded-lg bg-white/[0.04] px-3 py-2"><div className="text-xs font-bold uppercase tracking-wider text-ink-3">{k}</div><div className="font-mono text-base font-bold text-lime">+{money(perPeriod(amount, est(p), n))}</div></div>
+          <div key={k} className="rounded-lg bg-white/[0.04] px-3 py-2"><div className="text-sm font-normal text-ink-3">{k}</div><div className="text-base font-bold tabular-nums text-ink">+{money(perPeriod(amount, est(p), n))}</div></div>
         ))}
       </div>
     </div>
@@ -139,17 +142,17 @@ export function DexBoard({ pools: initial, chains, categories, t, lang, fullUrl,
       if (!hd) return null;
       const H = HX[lang];
       return (
-        <div className="rounded-xl border border-teal/30 bg-teal/[0.05] p-4">
+        <div className="rounded-xl border border-line bg-white/[0.02] p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-bold">{H.title} <Hint lang={lang}>{H.note}</Hint></div>
-            {hd.hedgedApy !== undefined && <div className="text-sm"><span className="text-ink-3">{H.apy}: </span><span className={`font-mono text-base font-bold ${hd.hedgedApy > 0 ? "text-teal" : "text-rose"}`}>{pct(hd.hedgedApy)}</span>
-              <span className="font-mono text-xs text-ink-3"> · {money((amount * hd.hedgedApy) / 100 / 12)}{C.mo}</span></div>}
+            {hd.hedgedApy !== undefined && <div className="text-sm"><span className="text-ink-3">{H.apy}: </span><span className={`text-base font-bold tabular-nums ${hd.hedgedApy > 0 ? "text-ink" : "text-rose"}`}>{pct(hd.hedgedApy)}</span>
+              <span className="text-sm tabular-nums text-ink-3"> · {money((amount * hd.hedgedApy) / 100 / 12)}{C.mo}</span></div>}
           </div>
           <div className="mt-2 space-y-2">
             {hd.legs.map((l) => (
               <div key={l.coin}>
-                {l.venue ? <div className="text-xs font-semibold text-ink-2">{H.leg(l.coin, Math.round(l.share * 100), money(amount * l.share))}</div>
-                  : <div className="text-xs font-semibold text-amber">{H.none(l.coin)}</div>}
+                {l.venue ? <div className="text-sm font-normal text-ink-2">{H.leg(l.coin, Math.round(l.share * 100), money(amount * l.share))}</div>
+                  : <div className="text-sm font-normal text-amber">{H.none(l.coin)}</div>}
                 <HedgeVenues coin={l.coin} hedge={hedge[l.coin]} lang={lang} className="mt-1" />
               </div>
             ))}
@@ -163,14 +166,14 @@ export function DexBoard({ pools: initial, chains, categories, t, lang, fullUrl,
       <ProsCons lang={lang} pc={pc} max={10} />
       <ApyHistory id={p.id} lang={lang} />
       <div className="mt-auto flex flex-wrap gap-2">
-        {p.url && <a href={p.url} target="_blank" rel="noopener" className="btn btn-primary h-10 px-4 text-sm">{GO[lang](p.project)} ↗</a>}
+        {p.url && <a href={p.url} target="_blank" rel="noopener" className="btn btn-primary h-11 px-4 text-sm">{GO[lang](p.project)} ↗</a>}
       </div>
     </div>
     </div>
   );
 
-  const sel = "h-10 rounded-xl border border-line bg-surface pl-3 pr-2.5 text-sm font-bold text-ink";
-  const toggle = (on: boolean) => `h-10 rounded-xl border px-3 text-sm font-bold transition-colors ${on ? "border-lime/60 bg-lime/10 text-ink" : "border-line bg-white/[0.02] text-ink-3 hover:text-ink"}`;
+  const sel = "h-11 rounded-xl border border-line bg-surface pl-3 pr-2.5 text-sm font-bold text-ink";
+  const toggle = (on: boolean) => `h-11 rounded-xl border px-3 text-sm font-bold transition-colors ${on ? "border-lime/60 bg-lime/10 text-ink" : "border-line bg-white/[0.02] text-ink-3 hover:text-ink"}`;
 
   return (
     <div>
@@ -184,21 +187,21 @@ export function DexBoard({ pools: initial, chains, categories, t, lang, fullUrl,
       {/* filters */}
       <div data-tour="dex-filters" className="relative z-30 -mx-4 mt-4 flex flex-wrap items-center gap-2 border-b border-line/60 bg-bg/85 px-4 py-3 backdrop-blur-xl lg:sticky lg:top-16 [@media(max-height:640px)]:relative sm:-mx-6 sm:px-6">
         <input value={q} onChange={(e) => setQ(e.target.value)} aria-label={A.searchPool} placeholder={A.searchPool}
-          className="h-10 w-full rounded-xl border border-line bg-white/[0.03] px-3 text-sm font-medium text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none sm:w-56" />
+          className="h-11 w-full rounded-xl border border-line bg-white/[0.03] px-3 text-sm font-normal text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none sm:w-56" />
         <Select label={A.chain} value={chain} onChange={setChain} className={sel}
           options={[{ value: "all", label: `${A.chain}: ${A.all}` }, ...chains.slice(0, 60).map((c) => ({ value: c, label: c }))]} />
         <Select label={A.minTvl} value={String(minTvl)} onChange={(v) => setMinTvl(Number(v))} className={sel}
           options={TVLS.map((v) => ({ value: String(v), label: `${A.minTvl} ${compactUsd(v, lang)}` }))} />
-        <label data-tour="dex-amount" className="flex h-10 items-center gap-2 rounded-xl border border-lime/40 bg-lime/[0.06] pl-3 pr-1 text-sm font-bold text-ink">
+        <label data-tour="dex-amount" className="flex h-11 items-center gap-2 rounded-xl border border-line-2 bg-white/[0.03] pl-3 pr-1 text-sm font-bold text-ink">
           {C.amount}
           <input value={amtText} onChange={(e) => setAmt(digits(e.target.value).slice(0, 10))} inputMode="decimal" placeholder="1000" aria-label={C.amount}
-            className="h-8 w-24 rounded-lg border border-line bg-surface px-2 font-mono text-sm text-ink focus:border-lime/50 focus:outline-none" />
+            className="h-9 w-24 rounded-lg border border-line bg-surface px-2 font-sans text-base tabular-nums text-ink focus:border-lime/50 focus:outline-none" />
         </label>
         <button className={toggle(stable)} onClick={() => setStable((x) => !x)} aria-pressed={stable}>{A.stable}</button>
         <button className={toggle(noIl)} onClick={() => setNoIl((x) => !x)} aria-pressed={noIl}>{A.noIl}</button>
-        <div data-tour="dex-sort" className="flex h-10 items-center rounded-xl border border-line bg-white/[0.02] p-1 sm:ml-auto">
+        <div data-tour="dex-sort" className="flex h-12 items-center gap-1 rounded-xl border border-line bg-white/[0.02] p-0.5 sm:ml-auto">
           {(["apy", "tvl", "reward"] as Sort[]).map((s) => (
-            <button key={s} onClick={() => setSort(s)} aria-pressed={sort === s} className={`h-full rounded-lg px-3 text-xs font-bold ${sort === s ? "bg-white/10 text-ink" : "text-ink-3 hover:text-ink"}`}>
+            <button key={s} onClick={() => setSort(s)} aria-pressed={sort === s} className={`h-full rounded-lg px-3 text-sm font-bold ${sort === s ? "bg-white/10 text-ink" : "text-ink-3 hover:text-ink"}`}>
               {s === "apy" ? A.sortApy : s === "tvl" ? A.sortTvl : A.sortReward}
             </button>
           ))}
@@ -208,50 +211,38 @@ export function DexBoard({ pools: initial, chains, categories, t, lang, fullUrl,
       {list.length === 0 && (
         <div className="mt-4 rounded-2xl border border-dashed border-line p-8 text-center">
           <p className="text-sm text-ink-2">{t.filters.empty}</p>
-          <button type="button" onClick={reset} className="btn btn-ghost mt-3 h-10 px-4 text-sm">{t.filters.reset}</button>
+          <button type="button" onClick={reset} className="btn btn-ghost mt-3 h-11 px-4 text-sm">{t.filters.reset}</button>
         </div>
       )}
 
-      {/* phone: cards (a 940px table is unreadable on a 390px screen) */}
+      {/* phone: rows (audit 07.12, wave 3) — logo · pool + one grey line · income a month on the typed amount; tap for details */}
       {list.length > 0 && (
-        <div className="mt-4 grid gap-3 sm:hidden">
+        <ul className={`mt-4 sm:hidden ${ROW_LIST}`}>
           {list.slice(0, limit).map((p, pi) => {
-            const pc = dexPC(lang, p);
             const open = openId === p.id;
             return (
-              <div key={p.id} data-tour={pi === 0 ? "dex-cols" : undefined} className="card p-4 hover:transform-none">
-                <div className="flex items-start gap-3">
-                  <VenueLogo v={logo(p)} size={32} rounded="rounded-lg" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-sm font-bold">
-                      {p.symbol}
-                      {p.stable && <span className="rounded bg-teal/10 px-1 font-sans text-xs text-teal">{A.stableTag}</span>}
-                      {p.il && <span className="whitespace-nowrap rounded bg-amber/10 px-1 font-sans text-xs text-amber"><Term k="il" lang={lang}>{A.il}</Term></span>}
-                    </div>
-                    <div className="break-words text-xs font-semibold text-ink-3">{p.project} · {p.chain}</div>
-                  </div>
-                  <div className="text-right"><div className={`font-mono text-lg font-bold ${p.apy >= 20 ? "text-lime" : "text-ink"}`}>{pct(p.apy)}</div>{(() => { const hd = dexHedge(p.symbol, p.apy, hedge); return hd?.hedgedApy !== undefined ? <div className="text-xs font-semibold text-teal">{HX[lang].short} {pct(hd.hedgedApy)}</div> : null; })()}</div>
-                </div>
-                <div className="mt-3 grid grid-cols-3 gap-2 font-mono text-xs">
-                  <div><div className="font-sans text-ink-3">{C.col(money(amount))}</div><span className="font-bold text-lime">{money(perPeriod(amount, est(p), 12))}</span>{C.mo}</div>
-                  <div><div className="font-sans text-ink-3">{A.colTvl}</div>{compactUsd(p.tvl, lang)}</div>
-                  <div><div className="font-sans text-ink-3">{A.colAvg}</div>{pct(p.apy30d)}</div>
-                </div>
-                <div data-tour={pi === 0 ? "dex-actions" : undefined} className="mt-3">{pcButton(p, pc, open, "w-full justify-center")}</div>
-                {open && <div className="mt-3">{detail(p, pc)}</div>}
-              </div>
+              <OfferRow key={p.id} id={`dex-${p.id}`} tour={pi === 0 ? "dex-cols" : undefined} actTour={pi === 0 ? "dex-actions" : undefined}
+                open={open} onToggle={() => setOpenId(open ? null : p.id)}
+                logo={<VenueLogo v={logo(p)} size={40} />} name={p.symbol}
+                badge={p.il ? <RowTag tone="amber">{A.il}</RowTag> : p.stable ? <RowTag>{A.stableTag}</RowTag> : undefined}
+                line={`APY ${pct(p.apy)} · ${p.project} · ${p.chain}`}
+                value={`+${money(perPeriod(amount, est(p), 12))}`} valueSub={MO[lang]}>
+                {/* what the desktop columns say (TVL, 30-day average, base + reward) — once, inside the details */}
+                <p className="mb-3 text-sm tabular-nums text-ink-2">TVL {compactUsd(p.tvl, lang)} · {A.colAvg} {pct(p.apy30d)}{p.apyBase !== undefined || p.apyReward !== undefined ? ` · ${A.colSplit} ${pct(p.apyBase ?? 0)} + ${pct(p.apyReward ?? 0)}` : ""}</p>
+                {detail(p, dexPC(lang, p))}
+              </OfferRow>
             );
           })}
-        </div>
+        </ul>
       )}
 
       {/* table */}
       <div className={`mt-4 overflow-x-auto rounded-2xl border border-line max-sm:hidden ${list.length === 0 ? "hidden" : ""}`}>
         <table className="w-full min-w-[940px] text-left text-sm">
-          <thead data-tour="dex-cols" className="bg-white/[0.03] text-xs font-bold uppercase tracking-wider text-ink-3">
+          <thead data-tour="dex-cols" className="bg-white/[0.03] text-sm font-bold text-ink-3">
             <tr>
               <th className="px-4 py-3">{A.colPool}</th><th className="px-4 py-3">{A.colChain}</th><th className="px-4 py-3 text-right"><Term k="tvl" lang={lang} align="right">{A.colTvl}</Term></th>
-              <th className="px-4 py-3 text-right"><Term k="apy" lang={lang} align="right">{A.colApy}</Term></th><th className="px-4 py-3 text-right text-lime">{C.col(money(amount))}</th><th className="px-4 py-3 text-right">{A.colSplit}</th><th className="px-4 py-3 text-right">{A.colAvg}</th><th className="px-4 py-3"><span className="sr-only">{({ uk: "Посилання", en: "Link", ru: "Ссылка" } as const)[lang]}</span></th>
+              <th className="px-4 py-3 text-right"><Term k="apy" lang={lang} align="right">{A.colApy}</Term></th><th className="px-4 py-3 text-right">{C.col(money(amount))}</th><th className="px-4 py-3 text-right">{A.colSplit}</th><th className="px-4 py-3 text-right">{A.colAvg}</th><th className="px-4 py-3"><span className="sr-only">{({ uk: "Посилання", en: "Link", ru: "Ссылка" } as const)[lang]}</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
@@ -263,28 +254,28 @@ export function DexBoard({ pools: initial, chains, categories, t, lang, fullUrl,
               <tr className={`hover:bg-white/[0.025] ${open ? "bg-white/[0.025]" : ""}`}>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <VenueLogo v={logo(p)} size={32} rounded="rounded-lg" />
+                    <VenueLogo v={logo(p)} size={40} />
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[13px] font-bold">
+                      <div className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
                         {p.symbol}
-                        {p.stable && <span className="rounded bg-teal/10 px-1 font-sans text-xs text-teal">{A.stableTag}</span>}
-                        {p.il && <span className="rounded bg-amber/10 px-1 font-sans text-xs text-amber"><Term k="il" lang={lang}>{A.il}</Term></span>}
+                        {p.stable && <RowTag>{A.stableTag}</RowTag>}
+                        {p.il && <span className="rounded-md bg-amber/15 px-1.5 py-0.5 text-xs font-bold text-amber"><Term k="il" lang={lang}>{A.il}</Term></span>}
                       </div>
-                      <div className="break-words text-xs font-semibold text-ink-3">{p.project}{p.meta ? ` · ${metaOf(p.meta, lang)}` : ""}</div>
+                      <div className="break-words text-sm font-normal text-ink-3">{p.project}{p.meta ? ` · ${metaOf(p.meta, lang)}` : ""}</div>
                     </div>
                   </div>
                 </td>
                 <td className="px-4 py-3 text-ink-2">{p.chain}</td>
-                <td className="px-4 py-3 text-right font-mono">{compactUsd(p.tvl, lang)}</td>
-                <td className={`px-4 py-3 text-right font-mono text-base font-bold ${p.apy >= 20 ? "text-lime" : "text-ink"}`}>{pct(p.apy)}{(() => { const hd = dexHedge(p.symbol, p.apy, hedge); return hd?.hedgedApy !== undefined ? <div className="text-xs font-semibold text-teal">{HX[lang].short} {pct(hd.hedgedApy)}</div> : null; })()}</td>
-                <td className="whitespace-nowrap px-4 py-3 text-right font-mono">
-                  <div className="font-bold text-lime">{money(perPeriod(amount, est(p), 12))}<span className="text-xs font-semibold text-ink-3">{C.mo}</span></div>
-                  <div className="text-xs text-ink-3">{money((amount * est(p)) / 100)}{C.yr}</div>
+                <td className="px-4 py-3 text-right tabular-nums">{compactUsd(p.tvl, lang)}</td>
+                <td className="px-4 py-3 text-right text-base font-bold tabular-nums text-ink">{pct(p.apy)}{(() => { const hd = dexHedge(p.symbol, p.apy, hedge); return hd?.hedgedApy !== undefined ? <div className="text-sm font-normal text-ink-3">{HX[lang].short} {pct(hd.hedgedApy)}</div> : null; })()}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">
+                  <div className="text-base font-bold text-lime">{money(perPeriod(amount, est(p), 12))}<span className="text-sm font-normal text-ink-3">{C.mo}</span></div>
+                  <div className="text-sm text-ink-3">{money((amount * est(p)) / 100)}{C.yr}</div>
                 </td>
-                <td className="px-4 py-3 text-right font-mono text-xs text-ink-2">
-                  {p.apyBase === undefined && p.apyReward === undefined ? <span className="text-ink-3">—</span> : <>{pct(p.apyBase ?? 0)} + <span className="text-success">{pct(p.apyReward ?? 0)}</span></>}
+                <td className="px-4 py-3 text-right text-sm tabular-nums text-ink-2">
+                  {p.apyBase === undefined && p.apyReward === undefined ? <span className="text-ink-3">—</span> : <>{pct(p.apyBase ?? 0)} + {pct(p.apyReward ?? 0)}</>}
                 </td>
-                <td className="px-4 py-3 text-right font-mono text-xs text-ink-3">{pct(p.apy30d)}</td>
+                <td className="px-4 py-3 text-right text-sm tabular-nums text-ink-3">{pct(p.apy30d)}</td>
                 <td data-tour={pi === 0 ? "dex-actions" : undefined} className="px-4 py-3 text-right">
                   <div className="flex justify-end">{pcButton(p, pc, open, "whitespace-nowrap")}</div>
                 </td>
@@ -302,9 +293,9 @@ export function DexBoard({ pools: initial, chains, categories, t, lang, fullUrl,
           </tbody>
         </table>
       </div>
-      <div data-tour="dex-more" className="mt-4 flex items-center justify-between gap-3 text-xs text-ink-3">
-        <span className="font-mono">{A.shown.charAt(0).toUpperCase()}{A.shown.slice(1)} {Math.min(limit, list.length)} {A.of} {total.toLocaleString(lang === "en" ? "en-US" : "uk-UA")}{minTvl > 0 ? ` · TVL ≥ ${compactUsd(minTvl, lang)}` : ""}</span>
-        {(list.length > limit || (!touched && total > list.length)) && <button onClick={() => setLimit((l) => l + PAGE)} className="btn btn-ghost h-10 px-5 text-sm">{A.more}</button>}
+      <div data-tour="dex-more" className="mt-4 flex items-center justify-between gap-3 text-sm text-ink-3">
+        <span className="tabular-nums">{A.shown.charAt(0).toUpperCase()}{A.shown.slice(1)} {Math.min(limit, list.length)} {A.of} {total.toLocaleString(lang === "en" ? "en-US" : "uk-UA")}{minTvl > 0 ? ` · TVL ≥ ${compactUsd(minTvl, lang)}` : ""}</span>
+        {(list.length > limit || (!touched && total > list.length)) && <button onClick={() => setLimit((l) => l + PAGE)} className="btn btn-ghost h-11 px-5 text-sm">{A.more}</button>}
       </div>
     </div>
   );

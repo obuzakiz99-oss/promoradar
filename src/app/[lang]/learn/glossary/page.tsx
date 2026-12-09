@@ -27,7 +27,7 @@ export default async function LearnGlossary({ params }: { params: Params }) {
         <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {terms.map(([k, [name, def]]) => (
             <div key={k} id={k} className="card scroll-mt-20 p-5 hover:transform-none">
-              <dt className="font-display text-lg font-semibold">{name}</dt>
+              <dt className="text-lg font-bold">{name}</dt>
               <dd className="mt-1.5 text-sm leading-relaxed text-ink-2">{def}</dd>
             </div>
           ))}

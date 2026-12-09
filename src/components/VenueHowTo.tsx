@@ -70,6 +70,7 @@ const EASY: Record<Locale, (v: string) => { h: string; b: string; earn: string; 
   ru: (v) => ({ h: "Что здесь может новичок", b: `Сейчас у ${v} нет простых акций для новичка — только соревнования для трейдеров. Проще всего на этой бирже — положить USDT в Earn: проценты каждый день, забрать можно в любой момент.`, earn: `Ставки Earn на ${v} →`, bonuses: "Простые бонусы на других биржах →" }),
 };
 
+/* audit 07.12 (wave 3): neutral panel, step numbers and article link — lime is for the main action only */
 export function VenueHowTo({ lang, name, live, liveNew, id, easy = 1 }: { lang: Locale; name: string; live: number; liveNew: number; id?: string; easy?: number }) {
   const T = TX[lang], faq = T.faq(name, live, liveNew), E = EASY[lang](name);
   return (
@@ -77,7 +78,7 @@ export function VenueHowTo({ lang, name, live, liveNew, id, easy = 1 }: { lang: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({ "@context": "https://schema.org", "@type": "FAQPage",
         mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }) }} />
       {id && easy === 0 && (
-        <div className="mb-6 rounded-2xl border border-lime/25 bg-lime/[0.04] p-5">
+        <div className="mb-6 rounded-2xl border border-line-2 bg-white/[0.03] p-5">
           <div className="font-bold text-ink">🌱 {E.h}</div>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">{E.b}</p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -86,14 +87,14 @@ export function VenueHowTo({ lang, name, live, liveNew, id, easy = 1 }: { lang: 
           </div>
         </div>
       )}
-      <h2 className="font-display text-2xl font-semibold tracking-tight">{T.h(name)}</h2>
+      <h2 className="text-2xl font-bold tracking-tight">{T.h(name)}</h2>
       {EXCHANGE_ARTICLES[lang].filter((a) => a.cta[0] === `/v/${id}`).map((a) => (
-        <a key={a.id} href={`/${lang}/learn/a/${a.id}/`} className="mt-3 inline-flex min-h-11 items-center font-bold text-lime hover:underline">{a.title} →</a>
+        <a key={a.id} href={`/${lang}/learn/a/${a.id}/`} className="mt-3 inline-flex min-h-11 items-center font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{a.title} →</a>
       ))}
       <ol className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
         {T.steps(name).map(([h, b], i) => (
           <li key={h} className="card flex gap-3 p-5 hover:transform-none">
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-lime/10 font-mono text-xs font-bold text-lime">{i + 1}</span>
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/5 font-mono text-sm font-bold text-ink-2">{i + 1}</span>
             <div className="min-w-0"><div className="font-bold text-ink">{h}</div><p className="mt-1 text-sm leading-relaxed text-ink-2">{b}</p></div>
           </li>
         ))}
@@ -102,7 +103,7 @@ export function VenueHowTo({ lang, name, live, liveNew, id, easy = 1 }: { lang: 
       <div className="mt-3 space-y-2">
         {faq.map(([q, a]) => (
           <details key={q} className="card p-4 hover:transform-none">
-            <summary className="cursor-pointer font-semibold text-ink">{q}</summary>
+            <summary className="cursor-pointer font-bold text-ink">{q}</summary>
             <p className="mt-2 text-sm leading-relaxed text-ink-2">{a}</p>
           </details>
         ))}

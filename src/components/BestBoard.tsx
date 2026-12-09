@@ -16,6 +16,7 @@ export interface PromoItem { key: string; venue: Venue; title: string; usd: numb
 const pct0 = (x: number) => `${x >= 100 ? Math.round(x) : x.toFixed(x >= 10 ? 1 : 2)}%`;
 const usd0 = (x: number) => (x >= 1e6 ? `$${(x / 1e6).toFixed(1)}M` : x >= 1e4 ? `$${Math.round(x / 1e3)}K` : `$${x.toFixed(x < 10 ? 2 : 0)}`);
 
+/* audit 07.12 (wave 3): 14px subtitles and presets; lime only on the money line and the active preset. */
 export function BestBoard({ lang, safe, pools, hedge, prices, exchanges, promos, now }: {
   lang: Locale; safe: SafeItem[]; pools: PoolProject[]; hedge: Record<string, Hedge>; prices: Record<string, number>;
   exchanges: Record<string, Venue>; promos: PromoItem[]; now: number;
@@ -42,7 +43,7 @@ export function BestBoard({ lang, safe, pools, hedge, prices, exchanges, promos,
 
   const Section = ({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) => (
     <section className="mt-10">
-      <h2 className="font-display text-2xl font-semibold tracking-tight">{title}</h2>
+      <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
       <p className="mt-1 text-sm text-ink-3">{sub}</p>
       <div className="mt-4 space-y-2">{children}</div>
     </section>
@@ -50,23 +51,23 @@ export function BestBoard({ lang, safe, pools, hedge, prices, exchanges, promos,
   const Row = ({ v, title, sub, right, rightSub, href }: { v: Venue; title: string; sub: string; right: string; rightSub?: string; href: string }) => (
     <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="card grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 p-4 sm:grid-cols-[auto_1fr_auto]" style={{ ["--tint" as string]: v.color }}>
       <VenueLogo v={v} size={40} />
-      <div className="min-w-0"><div className="font-bold [overflow-wrap:anywhere]">{title}</div><div className="text-xs font-semibold text-ink-3 [overflow-wrap:anywhere]">{sub}</div></div>
+      <div className="min-w-0"><div className="font-bold [overflow-wrap:anywhere]">{title}</div><div className="text-sm text-ink-3 [overflow-wrap:anywhere]">{sub}</div></div>
       {/* phones: the money line goes under the title (audit 14.11: the title was squeezed to ~60 px and broke mid-word) */}
-      <div className="col-start-2 sm:col-start-auto sm:text-right"><div className="font-mono text-xl font-bold text-ink">{right}</div>{rightSub && <div className="font-mono text-xs font-bold text-lime">{rightSub}</div>}</div>
+      <div className="col-start-2 sm:col-start-auto sm:text-right"><div className="font-mono text-xl font-bold text-ink">{right}</div>{rightSub && <div className="font-mono text-sm font-bold text-lime">{rightSub}</div>}</div>
     </a>
   );
 
   return (
     <div>
       <div className="card mt-8 flex flex-wrap items-center gap-4 p-5 hover:transform-none">
-        <label htmlFor="best-amt" className="text-sm font-semibold text-ink-2">{T.amount}</label>
+        <label htmlFor="best-amt" className="text-sm font-bold text-ink-2">{T.amount}</label>
         <div className="relative w-56">
-          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-display text-xl text-ink-3">$</span>
+          <span className="font-bold pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-xl text-ink-3">$</span>
           <input id="best-amt" inputMode="decimal" value={text} onChange={(e) => setText(e.target.value.replace(AMOUNT_CHARS, "").slice(0, 12)) /* audit 28.11: decimal comma kept */}
-            className="h-12 w-full rounded-xl border border-line-2 bg-bg/60 pl-8 pr-3 font-display text-2xl font-semibold text-ink focus:border-lime/60 focus:outline-none" />
+            className="h-12 w-full rounded-xl border border-line-2 bg-bg/60 pl-8 pr-3 text-2xl font-bold text-ink focus:border-lime/60 focus:outline-none" />
         </div>
         <div className="flex gap-2">
-          {[100, 1000, 10000].map((v) => <button key={v} onClick={() => setText(String(v))} className={`h-9 rounded-lg px-3 font-mono text-xs font-bold ${amount === v ? "bg-lime text-on-accent" : "bg-white/5 text-ink-2 hover:text-ink"}`}>${v.toLocaleString(nfLocale(lang))}</button>)}
+          {[100, 1000, 10000].map((v) => <button key={v} onClick={() => setText(String(v))} className={`h-9 rounded-lg px-3 font-mono text-sm font-bold ${amount === v ? "bg-lime text-on-accent" : "bg-white/5 text-ink-2 hover:text-ink"}`}>${v.toLocaleString(nfLocale(lang))}</button>)}
         </div>
       </div>
 

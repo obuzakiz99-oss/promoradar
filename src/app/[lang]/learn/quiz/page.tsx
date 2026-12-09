@@ -91,7 +91,7 @@ export default async function LearnQuiz({ params }: { params: Params }) {
             {({ uk: "Для досвідчених: готові варіанти без тесту, зокрема DeFi і хедж", en: "For experienced users: ready picks without the quiz, including DeFi and hedging", ru: "Для опытных: готовые варианты без теста, в том числе DeFi и хедж" } as const)[lang]}
           </summary>
           <div className="px-5 pb-6">
-            <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{TOOLS[lang].bestTitle}</h2>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{TOOLS[lang].bestTitle}</h2>
             <p className="mt-2 max-w-3xl text-ink-2">{({ uk: "Без тесту: готові варіанти на сьогодні — від найбезпечнішого до найдохіднішого.", en: "Without the quiz: today's ready picks — from safest to highest yield.", ru: "Без теста: готовые варианты на сегодня — от самого безопасного до самого доходного." } as const)[lang]}</p>
             <BestSection lang={lang} />
           </div>

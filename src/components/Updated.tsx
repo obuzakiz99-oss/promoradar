@@ -25,6 +25,7 @@ export const staleDate = (at: number, lang: Locale) =>
 /** "Дані від 4 груд., 18:10, оновлення затримується". */
 export const staleText = (at: number, lang: Locale) => STALE[lang](staleDate(at, lang));
 
+/* audit 07.12 (wave 3): fresh = neutral grey, stale = amber (attention); stays 12px freshness meta */
 /** "updated 12 min ago" — green while fresh (site rebuilds every 30 min), amber when the data is getting old. */
 export function Updated({ at, lang }: { at: number; lang: Locale }) {
   const [now, setNow] = useState<number | null>(null);
@@ -37,9 +38,9 @@ export function Updated({ at, lang }: { at: number; lang: Locale }) {
   const m = Math.max(0, Math.round((now - at) / 60_000));
   const fresh = m <= 45;
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${fresh ? "border-lime/25 bg-lime/[0.06] text-lime" : "border-amber/30 bg-amber/10 text-amber"}`}
+    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${fresh ? "border-line bg-white/[0.03] text-ink-2" : "border-amber/30 bg-amber/10 text-amber"}`}
       title={new Date(at).toLocaleString()}>
-      <span className={`size-1.5 shrink-0 rounded-full ${fresh ? "bg-lime" : "bg-amber"}`} />{m > STALE_MIN ? staleText(at, lang) : TXT[lang](m)}
+      <span className={`size-1.5 shrink-0 rounded-full ${fresh ? "bg-ink-3" : "bg-amber"}`} />{m > STALE_MIN ? staleText(at, lang) : TXT[lang](m)}
     </span>
   );
 }

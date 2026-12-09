@@ -15,7 +15,9 @@ export function thinPoints(pts: Array<[number, number]>, max = 160): Array<[numb
   return Array.from({ length: max }, (_, i) => k[Math.round(i * step)]);
 }
 
-const PALETTE = ["#c8ff3d", "#3de0c8", "#5ab8ff", "#ffb547", "#a38bff", "#ff6b8b", "#7ee787", "#f2c67c"];
+/* audit 07.12 (wave 3): colour = meaning — the first (primary) series is lime, the rest are greys (no teal / sky / violet,
+   and no amber / rose, which mean "attention" / "risk"). Toggle a series with ChartPicker to read it alone. */
+const PALETTE = ["#c8ff3d", "#eef2f6", "#a6b0bd", "#6b7685", "#d3d9e0", "#8a94a3", "#c2c9d2", "#59636f"];
 export const seriesColor = (i: number) => PALETTE[i % PALETTE.length];
 
 export function LineChart({ series, height = 220, unit = "%", locale = "uk-UA", signed = false, legend = true, kind = "pct" }: { series: Series[]; height?: number; unit?: string; locale?: string; signed?: boolean; legend?: boolean; kind?: "pct" | "num" | "usd" }) {
@@ -64,7 +66,7 @@ export function LineChart({ series, height = 220, unit = "%", locale = "uk-UA", 
       <div aria-hidden="true" className="mt-1 flex justify-between gap-2 pl-12 text-xs text-ink-3">
         {dates.map((t) => <span key={t}>{new Date(t).toLocaleString(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" })}</span>)}
       </div>
-      {legend && <figcaption className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-ink-2">
+      {legend && <figcaption className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-ink-2">
         {series.map((s) => {
           const last = s.points[s.points.length - 1]?.[1];
           return <span key={s.name} className="flex items-center gap-1.5"><span className="size-2.5 rounded-full" style={{ background: s.color }} />{s.name}{last !== undefined && <span className="font-mono text-ink-3">{fmt(last)}{unit}</span>}</span>;

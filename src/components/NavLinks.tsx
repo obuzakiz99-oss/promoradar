@@ -18,7 +18,7 @@ export function NavLinks({ items, phone = false }: { items: NavItem[]; phone?: b
       {items.map((it, i) => {
         const on = it.match.includes(cur);
         const base = phone
-          ? `${it.adv ? "adv " : ""}flex h-11 items-center rounded-xl px-3 text-sm font-semibold hover:bg-white/5 hover:text-ink`
+          ? `${it.adv ? "adv " : ""}flex h-11 items-center rounded-xl px-3 text-sm font-bold hover:bg-white/5 hover:text-ink`
           : `${it.wide ? `hidden ${it.wide}` : ""} ${it.adv ? "adv" : ""} relative rounded-lg px-1.5 py-2 hover:text-ink lg:px-2 xl:px-3`;
         return (
           <a key={i} href={it.href} aria-current={on ? "page" : undefined}

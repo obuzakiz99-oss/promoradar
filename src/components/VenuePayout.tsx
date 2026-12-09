@@ -27,6 +27,7 @@ const X: Record<Locale, {
 
 const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor((s.length - 1) / 2)]; };
 
+/* audit 07.12 (wave 3): sentence-case 14px labels, grey bullets; the source line stays a 12px footnote */
 /** "How <exchange> pays": verified facts (config/payout-facts.ts) + what the rules of its live promos say. */
 export function VenuePayout({ venueId, venueName, promos, lang }: { venueId: string; venueName: string; promos: Promo[]; lang: Locale }) {
   const T = X[lang];
@@ -41,20 +42,20 @@ export function VenuePayout({ venueId, venueName, promos, lang }: { venueId: str
   const said = ps.length - forms.unknown;
   return (
     <section id="payout" data-tour="venue-payout" className="card mt-6 scroll-mt-20 p-6 hover:transform-none">
-      <h2 className="font-display text-xl font-semibold tracking-tight">{T.title(venueName)}</h2>
+      <h2 className="text-xl font-bold tracking-tight">{T.title(venueName)}</h2>
       {F && (
         <div className="mt-4">
-          <div className="text-xs font-bold uppercase tracking-wider text-ink-3">{T.facts}</div>
+          <div className="text-sm font-bold text-ink-2">{T.facts}</div>
           <ul className="mt-2 space-y-2 text-sm leading-relaxed text-ink-2">
-            {F.facts[lang].map((f) => <li key={f} className="flex gap-2"><span className="text-lime">•</span><span className="min-w-0 [overflow-wrap:anywhere]">{f}</span></li>)}
+            {F.facts[lang].map((f) => <li key={f} className="flex gap-2"><span className="text-ink-3">•</span><span className="min-w-0 [overflow-wrap:anywhere]">{f}</span></li>)}
           </ul>
-          <a href={F.src} target="_blank" rel="noopener" className="mt-2 inline-block text-xs font-semibold text-ink-3 hover:text-ink">{T.src} ↗ · {T.checked} {F.checked.split("-").reverse().join(".")}</a>
+          <a href={F.src} target="_blank" rel="noopener" className="mt-2 inline-block text-xs text-ink-3 hover:text-ink">{T.src} ↗ · {T.checked} {F.checked.split("-").reverse().join(".")}</a>
         </div>
       )}
       {ps.length > 0 && (
         <div className="mt-5">
-          <div className="text-xs font-bold uppercase tracking-wider text-ink-3">{T.stats(ps.length)}</div>
-          <div className="mt-2 flex flex-wrap gap-2 text-xs font-bold">
+          <div className="text-sm font-bold text-ink-2">{T.stats(ps.length)}</div>
+          <div className="mt-2 flex flex-wrap gap-2 text-sm font-bold">
             {(["cash", "mixed", "voucher", "points"] as const).filter((k) => forms[k]).map((k) => (
               <span key={k} className={`rounded-md px-2 py-1 ${FORM_CLS[k]}`}>{FORM_BADGE[lang][k]}: {forms[k]}</span>
             ))}
@@ -66,7 +67,7 @@ export function VenuePayout({ venueId, venueName, promos, lang }: { venueId: str
           {!F && said === 0 && !days.length && <p className="mt-3 text-sm text-ink-3">{T.none}</p>}
         </div>
       )}
-      <a href={withBase(`/${lang}/learn/rewards/`)} className="mt-4 inline-block text-sm font-semibold text-lime hover:underline">{T.more}</a>
+      <a href={withBase(`/${lang}/learn/rewards/`)} className="mt-4 inline-block text-sm font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{T.more}</a>
     </section>
   );
 }

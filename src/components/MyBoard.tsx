@@ -93,10 +93,11 @@ export function MyBoard({ promos, lang }: { promos: MyPromo[]; lang: Locale }) {
   return (
     <div className="mt-8">
       <div data-tour="my-stats" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="card p-4 hover:transform-none"><div className="font-display text-3xl font-semibold text-lime">{money(total, "USD", lang)}</div><div className="mt-1 text-xs font-semibold text-ink-3">{T.totalEarned}</div></div>
-        <div className="card p-4 hover:transform-none"><div className="font-display text-3xl font-semibold">{activeN}</div><div className="mt-1 text-xs font-semibold text-ink-3">{T.status.joined} · {T.active}</div></div>
-        <button onClick={exportCsv} className="card p-4 text-left"><div className="font-display text-3xl font-semibold">⇩</div><div className="mt-1 text-xs font-semibold text-ink-3">{T.export}</div></button>
-        <button onClick={exportIcs} disabled={!withEnd.length} className="card p-4 text-left disabled:opacity-50"><div className="font-display text-3xl font-semibold">{withEnd.length}</div><div className="mt-1 text-xs font-semibold text-ink-3">{CAL_ALL[lang]}</div></button>
+        {/* audit 07.12 (wave 3): lime only on the earned total; tile labels 14px; deadline soon = rose */}
+        <div className="card p-4 hover:transform-none"><div className="text-3xl font-bold text-lime">{money(total, "USD", lang)}</div><div className="mt-1 text-sm text-ink-3">{T.totalEarned}</div></div>
+        <div className="card p-4 hover:transform-none"><div className="text-3xl font-bold">{activeN}</div><div className="mt-1 text-sm text-ink-3">{T.status.joined} · {T.active}</div></div>
+        <button onClick={exportCsv} className="card p-4 text-left"><div className="text-3xl font-bold">⇩</div><div className="mt-1 text-sm text-ink-3">{T.export}</div></button>
+        <button onClick={exportIcs} disabled={!withEnd.length} className="card p-4 text-left disabled:opacity-50"><div className="text-3xl font-bold">{withEnd.length}</div><div className="mt-1 text-sm text-ink-3">{CAL_ALL[lang]}</div></button>
       </div>
       <div data-tour="my-filters" className="mt-6 flex flex-wrap items-center gap-2">
         <div className="scroll-x -mx-1 flex min-w-0 flex-1 gap-2 px-1" role="tablist" aria-label={L.all}>
@@ -108,7 +109,7 @@ export function MyBoard({ promos, lang }: { promos: MyPromo[]; lang: Locale }) {
         </div>
         {rows.length > 5 && (
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={L.search} aria-label={L.search}
-            className="h-10 w-full rounded-xl border border-line bg-white/[0.03] px-3 text-sm font-medium text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none sm:w-56" />
+            className="h-10 w-full rounded-xl border border-line bg-white/[0.03] px-3 text-sm font-normal text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none sm:w-56" />
         )}
         {venues.length > 1 && (
           <div className="min-w-40">
@@ -127,21 +128,21 @@ export function MyBoard({ promos, lang }: { promos: MyPromo[]; lang: Locale }) {
           const left = p?.endsAt ? p.endsAt - now : undefined;
           const soon = left !== undefined && left > 0 && left < 2 * 86400_000;
           return (
-            <li key={id} data-tour={i === 0 ? "my-row" : undefined} className={`card grid gap-3 p-4 lg:grid-cols-[1.6fr_auto_auto_1fr_auto] lg:items-center ${soon && tr.status === "joined" ? "ring-1 ring-amber/50" : ""}`} style={{ ["--tint" as string]: p?.venue.color }}>
+            <li key={id} data-tour={i === 0 ? "my-row" : undefined} className={`card grid gap-3 p-4 lg:grid-cols-[1.6fr_auto_auto_1fr_auto] lg:items-center ${soon && tr.status === "joined" ? "ring-1 ring-rose/50" : ""}`} style={{ ["--tint" as string]: p?.venue.color }}>
               <div className="flex min-w-0 items-center gap-3">
                 {p && <VenueLogo v={p.venue} size={34} />}
                 <div className="min-w-0">
-                  {p ? <a href={p.href} className="break-words text-sm font-bold hover:text-lime">{p.title}</a> : <span className="text-sm font-bold text-ink-3">{tr.title ?? id}</span>}
-                  <div className="mt-0.5 text-xs font-semibold text-ink-3">
+                  {p ? <a href={p.href} className="break-words text-sm font-bold hover:text-ink-2">{p.title}</a> : <span className="text-sm font-bold text-ink-3">{tr.title ?? id}</span>}
+                  <div className="mt-0.5 text-sm text-ink-3">
                     {p ? p.venue.name : `${tr.venue ?? ""} · ${T.gone}`}
-                    {left !== undefined && left > 0 && <span className={soon ? " text-amber" : ""}> · {t.card.endsIn} {duration(left, t.time)}{soon ? ` · ${T.deadlineSoon}` : ""}</span>}
+                    {left !== undefined && left > 0 && <span className={soon ? " text-rose" : ""}> · {t.card.endsIn} {duration(left, t.time)}{soon ? ` · ${T.deadlineSoon}` : ""}</span>}
                   </div>
                 </div>
               </div>
               <Select label={T.status[tr.status]} value={tr.status} onChange={(v) => update(id, { status: v }, p)}
                 className="h-10 rounded-xl border border-line bg-surface pl-3 pr-2.5 text-sm font-bold text-ink"
                 options={(["saved", "joined", "done", "skipped"] as Status[]).map((s) => ({ value: s, label: T.status[s] }))} />
-              <label className="flex items-center gap-2 text-xs font-semibold text-ink-3">{T.earned}
+              <label className="flex items-center gap-2 text-sm text-ink-3">{T.earned}
                 <input inputMode="decimal" defaultValue={tr.earned ?? ""} onBlur={(e) => update(id, { earned: Number(e.target.value.replace(/[^\d.,-]/g, "").replace(",", ".")) || 0 }, p)}
                   className="h-10 w-24 rounded-xl border border-line bg-white/[0.03] px-3 font-mono text-sm text-ink focus:border-lime/50 focus:outline-none" />
               </label>

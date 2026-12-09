@@ -48,10 +48,11 @@ export function MobileTabBar({ lang, base }: { lang: L; base: string }) {
     <nav data-tour="nav" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden" aria-label={({ uk: "Розділи", en: "Sections", ru: "Разделы" } as const)[lang]}>
       {items.map((x) => (
         <a key={x.href} href={x.href} aria-current={x.on ? "page" : undefined} aria-label={x.aria}
-          className={`relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${x.on ? "text-lime" : "text-ink-3 hover:text-ink"}`}>
+          className={`relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-bold ${x.on ? "text-lime" : "text-ink-3 hover:text-ink"}`}>
           <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{x.icon}</svg>
           {x.label}
-          {x.badge ? <span aria-hidden="true" className="absolute right-[22%] top-1.5 grid min-w-4 place-items-center rounded-full bg-amber px-1 text-xs font-bold leading-4 text-on-accent">{x.badge}</span> : null}
+          {/* audit 07.12 (wave 3): the saved counter is not a warning — neutral, not amber; labels stay 12px (tab-bar captions, like iOS/Android; 14px wraps "Новачкам" in a 78px tab) */}
+          {x.badge ? <span aria-hidden="true" className="absolute right-[22%] top-1.5 grid min-w-4 place-items-center rounded-full bg-ink px-1 text-xs font-bold leading-4 text-bg">{x.badge}</span> : null}
         </a>
       ))}
     </nav>

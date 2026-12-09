@@ -22,14 +22,14 @@ export function EndedPromo({ e, lang, t, live, now }: { e: Ended; lang: Locale; 
   const same = live.filter((p) => p.venue.id === e.venue && (lang !== "uk" || geoAllowed(p, "ua"))).slice(0, 6);
   return (
     <main className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6">
-      <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink-3">
+      <nav className="flex flex-wrap items-center gap-2 text-sm font-bold text-ink-3">
         <Link href={`/${lang}#promos`} className="inline-flex min-h-10 items-center hover:text-ink">← {T.all}</Link>
       </nav>
       <header className="mt-6 flex flex-col gap-6 md:flex-row md:items-start">
-        <VenueLogo v={v} size={72} rounded="rounded-2xl" />
+        <VenueLogo v={v} size={56} />
         <div className="min-w-0 flex-1">
-          <span className="inline-flex rounded-md bg-white/5 px-2 py-0.5 text-xs font-bold text-ink-3">{T.badge}</span>
-          <h1 className="mt-2 break-words font-display text-3xl font-semibold tracking-tight text-ink-2 sm:text-4xl">{title}</h1>
+          <span className="inline-flex rounded-md bg-white/5 px-2 py-0.5 text-sm font-bold text-ink-3">{/* audit 07.12 (wave 3): 14px badge */}{T.badge}</span>
+          <h1 className="mt-2 break-words text-[1.5rem] font-bold leading-snug text-ink-2 sm:text-3xl">{title}</h1>
           <p className="mt-3 max-w-2xl text-ink-2">{T.lead}</p>
           <div className="mt-5 flex flex-wrap gap-3">
             {VENUES[e.venue] && <Link href={`/${lang}/v/${e.venue}`} className="btn btn-primary h-11 px-5">{T.venue(v.name)}</Link>}
@@ -38,12 +38,12 @@ export function EndedPromo({ e, lang, t, live, now }: { e: Ended; lang: Locale; 
         </div>
       </header>
       <section className="mt-12">
-        <h2 className="font-display text-2xl font-semibold tracking-tight">{T.more(v.name)}</h2>
+        <h2 className="text-2xl font-bold tracking-tight">{T.more(v.name)}</h2>
         {same.length ? (
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {same.map((p, i) => <PromoCard key={p.id} p={p} t={t} lang={lang} now={now} index={i} />)}
           </div>
-        ) : <p className="mt-3 text-ink-3">{T.none} <Link href={`/${lang}#promos`} className="font-semibold text-ink underline-offset-2 hover:underline">{T.all} →</Link></p>}
+        ) : <p className="mt-3 text-ink-3">{T.none} <Link href={`/${lang}#promos`} className="font-bold text-ink underline-offset-2 hover:underline">{T.all} →</Link></p>}
       </section>
     </main>
   );

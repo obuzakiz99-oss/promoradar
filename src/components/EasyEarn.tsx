@@ -6,6 +6,7 @@ import { VENUES, venueOf } from "@/config/site";
 import { num } from "@/lib/format";
 import { VenueLogo } from "./VenueLogo";
 import { AutoTerms } from "./AutoTerms";
+import { ROW_LIST, ROW_NUM } from "./rowtext";
 
 /**
  * "Найпростіший спосіб — USDT у гнучкий Earn" (owner 27.11: the beginners' tab should show the easiest things to do):
@@ -40,22 +41,26 @@ export function EasyEarn({ offers, lang }: { offers: EarnOffer[]; lang: Locale }
   const top = bestFlexUsdt(offers).slice(0, 3);
   if (!top.length) return null;
   const T = TX[lang];
+  // audit 07.12 (wave 3): rows, not boxes (rule 7); no emoji in the heading, no lime wash on the block (rule 1)
   return (
-    <section className="mt-12 rounded-2xl border border-lime/25 bg-lime/[0.04] p-5 sm:p-6">
-      <h2 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">💵 <AutoTerms text={T.h} lang={lang} /></h2>
+    <section className="mt-12 rounded-2xl border border-line bg-white/[0.02] p-5 sm:p-6">
+      <h2 className="font-sans text-xl font-bold tracking-tight sm:text-2xl"><AutoTerms text={T.h} lang={lang} /></h2>
       <p className="mt-1 max-w-2xl text-sm text-ink-2"><AutoTerms text={T.sub} lang={lang} /></p>
-      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <ul className={`mt-4 ${ROW_LIST}`}>
         {top.map((o) => (
-          <Link key={o.exchange} href={`/${lang}/earn/?ex=${o.exchange}`} className="card flex items-center gap-3 p-4">
-            <VenueLogo v={venueOf(o.exchange)} size={32} rounded="rounded-lg" />
-            <div className="min-w-0">
-              <div className="font-bold text-ink">{VENUES[o.exchange].name} · <span className="text-lime">{num(rateOn(o), lang)}%</span></div>
-              <div className="text-xs text-ink-3">{T.per(num(Math.round(earnYear(o, SUM) / 12 * 10) / 10, lang, 1)) /* audit 28.11: boosted tier counts */}</div>
-            </div>
-          </Link>
+          <li key={o.exchange}>
+            <Link href={`/${lang}/earn/?ex=${o.exchange}`} className="flex min-h-16 items-center gap-3 px-1 py-3 hover:bg-white/[0.025]">
+              <VenueLogo v={venueOf(o.exchange)} size={40} />
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold text-ink">{VENUES[o.exchange].name}</span>
+                <span className="mt-0.5 block text-sm text-ink-3">{T.per(num(Math.round(earnYear(o, SUM) / 12 * 10) / 10, lang, 1)) /* audit 28.11: boosted tier counts */}</span>
+              </span>
+              <span className={`shrink-0 text-lime ${ROW_NUM}`}>{num(rateOn(o), lang)}%</span>
+            </Link>
+          </li>
         ))}
-      </div>
-      <Link href={`/${lang}/earn/`} className="mt-4 inline-block text-sm font-bold text-lime hover:underline">{T.all}</Link>
+      </ul>
+      <Link href={`/${lang}/earn/`} className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-ink underline underline-offset-4 hover:text-ink-2">{T.all}</Link>
     </section>
   );
 }

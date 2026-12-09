@@ -7,10 +7,11 @@ export function Share({ title, label, copyLabel, copiedLabel, href }: { title: s
   const [url, setUrl] = useState(href ?? "");
   useEffect(() => setUrl(window.location.href.split("#")[0]), []);
   const enc = (s: string) => encodeURIComponent(s.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, ""));
-  const btn = "flex h-10 items-center gap-2 rounded-xl border border-line bg-white/[0.02] px-3.5 text-sm font-bold text-ink-2 transition-colors hover:border-line-2 hover:text-ink";
+  // audit 07.12 (wave 3): 44px tap targets with 8px gaps; plain sentence-case label, no caps
+  const btn = "flex h-11 items-center gap-2 rounded-xl border border-line bg-white/[0.02] px-3.5 text-sm font-bold text-ink-2 transition-colors hover:border-line-2 hover:text-ink";
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 text-xs font-bold uppercase tracking-wider text-ink-3">{label}</span>
+      <span className="mr-1 text-sm text-ink-3">{label}</span>
       <button
         type="button"
         className={btn}
@@ -28,7 +29,7 @@ export function Share({ title, label, copyLabel, copiedLabel, href }: { title: s
         {copied === true ? "✓ " + copiedLabel : copyLabel}
       </button>
       <a className={btn} target="_blank" rel="noopener" href={`https://t.me/share/url?url=${enc(url)}&text=${enc(title)}`}>Telegram</a>
-      {copied === "fail" && <input readOnly value={url} onFocus={(e) => e.currentTarget.select()} aria-label={copyLabel} className="h-10 w-full min-w-0 rounded-xl border border-amber/50 bg-surface px-3 font-mono text-xs text-ink sm:w-72" />}
+      {copied === "fail" && <input readOnly value={url} onFocus={(e) => e.currentTarget.select()} aria-label={copyLabel} className="h-11 w-full min-w-0 rounded-xl border border-amber/50 bg-surface px-3 font-mono text-sm text-ink sm:w-72" />}
       <a className={btn} target="_blank" rel="noopener" href={`https://x.com/intent/post?url=${enc(url)}&text=${enc(title)}`}>X</a>
     </div>
   );

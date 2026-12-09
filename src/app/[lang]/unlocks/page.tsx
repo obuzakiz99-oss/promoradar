@@ -19,6 +19,7 @@ import { UNLOCKS_TOUR } from "@/lib/tours/unlocks";
 import { tourOf } from "@/lib/tours/types";
 import { impactOf, impactText, LEVEL_CLS, LEVEL_TXT } from "@/lib/unlock-impact";
 import { coinLogos, coinMonogram } from "@/lib/coinlogo";
+import { leftText, ROW_LIST, ROW_NUM } from "@/components/rowtext";
 
 export const revalidate = 3600;
 type Params = Promise<{ lang: string }>;
@@ -104,7 +105,7 @@ export default async function UnlocksPage({ params }: { params: Params }) {
         <p className="mt-3 max-w-3xl text-ink-2 sm:text-lg">{T.sub}</p>
         <TourButton lang={lang} className="mt-3" />
         <details data-tour="unlocks-how" className="mt-2 max-w-3xl text-sm text-ink-3">
-          <summary className="cursor-pointer font-semibold text-ink-2 hover:text-ink">{({ uk: "Як читати таблицю", en: "How to read the table", ru: "Как читать таблицу" } as const)[lang]}</summary>
+          <summary className="cursor-pointer font-bold text-ink-2 hover:text-ink">{({ uk: "Як читати таблицю", en: "How to read the table", ru: "Как читать таблицу" } as const)[lang]}</summary>
           <p className="mt-2">{T.how}</p>
           <p className="mt-2">{T.impactNote}</p>
         </details>
@@ -113,33 +114,39 @@ export default async function UnlocksPage({ params }: { params: Params }) {
 
         {big.length > 0 && (
           <section data-tour="unlocks-big" className="mt-10">
-            <h2 className="font-display text-2xl font-semibold tracking-tight">{T.big}</h2>
+            <h2 className="font-sans text-2xl font-bold tracking-tight">{T.big}</h2>
             <p className="mt-1 text-sm text-ink-3">{T.bigSub}</p>
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {/* audit 07.12 (wave 3, rule 7): rows, not boxes — coin logo 40px · ticker + impact · one grey line · the amount */}
+            <ul className={`mt-4 lg:grid lg:grid-cols-3 lg:gap-x-8 lg:divide-y-0 ${ROW_LIST}`}>
               {big.map((u) => {
                 const href = tokenHref(u) ?? dropstabCoin(u.slug);
+                const lv = impactOf(u).level;
                 return (
-                  <a key={`${u.sym}${u.date}`} href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="card flex gap-3 p-4">
-                    <VenueLogo v={logo(u)} size={40} rounded="rounded-full" />
-                    <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="font-bold">{u.sym}</span>
-                        <span className={`rounded-md px-1.5 py-0.5 font-mono text-xs font-bold ${pressCls(u.pctCap)}`}>{num(u.pctCap, lang, 2)}% {T.ofCap}</span>
+                  <li key={`${u.sym}${u.date}`} className="lg:border-b lg:border-line">
+                    <a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="flex min-h-16 items-center gap-3 px-1 py-3 hover:bg-white/[0.025]">
+                      <VenueLogo v={logo(u)} alts={coinLogos(u.sym)} size={40} />
+                      <span className="min-w-0 flex-1">
+                        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                          <span className="font-bold text-ink">{u.sym}</span>
+                          <span title={impactText(u, lang)} className={`rounded-md px-1.5 py-0.5 text-xs font-bold leading-4 ${LEVEL_CLS[lv]}`}>{LEVEL_TXT[lang][lv]}</span>
+                        </span>
+                        <span className="mt-0.5 block truncate text-sm font-normal text-ink-3">{day(u.date, lang)} · {T.down} {leftText(Math.max(0, u.date - fetchedAt), t.time)}</span>
                       </span>
-                      <span className="mt-1 block text-sm text-ink-2">{day(u.date, lang)} · {T.down} {duration(Math.max(0, u.date - fetchedAt), t.time)} · <span className="font-mono">{compactUsd(u.usd, lang)}</span></span>
-                      <span className="mt-0.5 block break-words text-xs text-ink-3">{trs(u.sale)} · {T.type[u.type]}</span>
-                      <span className="mt-2 block text-xs"><span title={impactText(u, lang)} className={`cursor-help rounded-md px-1.5 py-0.5 font-bold ${LEVEL_CLS[impactOf(u).level]}`}>{LEVEL_TXT[lang][impactOf(u).level]}</span></span>
-                    </span>
-                  </a>
+                      <span className="shrink-0 text-right">
+                        <span className={`block text-ink ${ROW_NUM}`}>{compactUsd(u.usd, lang)}</span>
+                        <span title={T.ofCap} className="block text-sm font-normal tabular-nums text-ink-3">{num(u.pctCap, lang, 2)}%</span>
+                      </span>
+                    </a>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </section>
         )}
 
         {rows.length > 0 && (
           <section className="mt-12">
-            <h2 className="font-display text-2xl font-semibold tracking-tight">{T.all}</h2>
+            <h2 className="font-sans text-2xl font-bold tracking-tight">{T.all}</h2>
             <div className="mt-4">
             <TableTools lang={lang} storeKey="unlocks" sorts={[
               { key: "date", label: UT[lang].sDate }, { key: "usd", label: UT[lang].sUsd, desc: true }, { key: "press", label: UT[lang].sPress, desc: true },
@@ -148,35 +155,72 @@ export default async function UnlocksPage({ params }: { params: Params }) {
               { key: "kind", label: UT[lang].kind, all: UT[lang].anyKind, options: [...new Set(rows.map((u) => T.type[u.type]))] },
               { key: "who", label: UT[lang].who, all: UT[lang].anyWho, options: [...new Set(rows.map((u) => (u.sale ? trs(u.sale) : "")).filter(Boolean))].sort() },
             ]}>
-            <div data-tour="unlocks-table" className="overflow-x-auto rounded-2xl border border-line">
-              <table className="rt w-full min-w-[860px] text-left text-sm">
-                <thead className="bg-white/[0.03] text-xs font-bold uppercase tracking-wider text-ink-3">
+            {/* audit 07.12 (wave 3, rule 7): up to 1023px every unlock is one row (logo · ticker + impact · date · amount) that opens
+                 its details on tap (<details>, keyboard and screen readers get expanded / collapsed); wider screens keep the table.
+                 The rows stay <tr data-row> so TableTools still sorts, filters and searches them. */}
+            <div data-tour="unlocks-table" className="lg:overflow-x-auto lg:rounded-2xl lg:border lg:border-line">
+              <table className="w-full text-left text-sm max-lg:block lg:min-w-[860px]">
+                <thead className="bg-white/[0.03] text-sm font-bold text-ink-3 max-lg:hidden">
                   <tr>{[T.date, T.token, T.amount, T.pressure, T.who, T.kind, T.impact, ""].map((h, i) => <th key={i} className="relative px-4 py-3">{h || <span className="sr-only">{CAL[lang].col}</span>}</th>)}</tr>
                 </thead>
-                <tbody className="divide-y divide-line">
+                <tbody className={`max-lg:block ${ROW_LIST}`}>
                   {rows.map((u) => {
                     const href = tokenHref(u);
                     return (
-                      <tr key={`${u.sym}${u.date}`} className="hover:bg-white/[0.02]" data-row="" data-s-date={u.date} data-s-usd={u.usd} data-s-press={u.pctCap}
+                      <tr key={`${u.sym}${u.date}`} className="hover:bg-white/[0.02] max-lg:block" data-row="" data-s-date={u.date} data-s-usd={u.usd} data-s-press={u.pctCap}
                         data-f-impact={LEVEL_TXT[lang][impactOf(u).level]} data-f-kind={T.type[u.type]} data-f-who={u.sale ? trs(u.sale) : ""} data-q={`${u.sym} ${u.name ?? ""}`}>
-                        <td data-l={T.date} className="whitespace-nowrap px-4 py-3"><div className="font-mono font-bold">{day(u.date, lang)}</div><div className="text-xs text-ink-3">{T.down} {duration(Math.max(0, u.date - fetchedAt), t.time)}</div></td>
-                        <td data-l={T.token} className="px-4 py-3">
+                        <td className="p-0 lg:hidden max-lg:block">
+                          <details className="group">
+                            <summary className={`flex min-h-16 cursor-pointer list-none items-center gap-3 py-3 pl-1 [&::-webkit-details-marker]:hidden ${u.date > fetchedAt ? "pr-14" : "pr-1"}`}>
+                              <VenueLogo v={logo(u)} alts={coinLogos(u.sym)} size={40} />
+                              <span className="min-w-0 flex-1">
+                                <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                  <span className="font-bold text-ink">{u.sym}</span>
+                                  <span data-tour="unlocks-impact" className={`rounded-md px-1.5 py-0.5 text-xs font-bold leading-4 ${LEVEL_CLS[impactOf(u).level]}`}>{LEVEL_TXT[lang][impactOf(u).level]}</span>
+                                </span>
+                                <span className="mt-0.5 block truncate text-sm font-normal text-ink-3">{day(u.date, lang)} · {T.down} {leftText(Math.max(0, u.date - fetchedAt), t.time)}</span>
+                              </span>
+                              <span className="shrink-0 text-right">
+                                <span className={`block text-ink ${ROW_NUM}`}>{compactUsd(u.usd, lang)}</span>
+                                <span className="block text-sm font-normal tabular-nums text-ink-3">{num(u.pctCap, lang, 2)}%</span>
+                              </span>
+                              <svg className="size-5 shrink-0 text-ink-3 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>
+                            </summary>
+                            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 px-1 pb-4 text-sm">
+                              {u.name && u.name.toLowerCase() !== u.sym.toLowerCase() && <div className="col-span-2"><dt className="text-ink-3">{T.token}</dt><dd>{lang === "en" ? u.name : u.name.replace(/\(prev\.\s*/i, lang === "uk" ? "(раніше " : "(ранее ")}{u.unlockedPct ? ` · ${u.unlockedPct.toFixed(0)}% ${T.already}` : ""}</dd></div>}
+                              <div><dt className="text-ink-3">{T.amount}</dt><dd className="tabular-nums">{fmtNum(u.tokens, lang)} {u.sym} · {dec(u.pctSupply.toFixed(2), lang)}% {T.ofSupply}</dd></div>
+                              <div><dt className="text-ink-3">{T.pressure}</dt><dd className="tabular-nums">{num(u.pctCap, lang, 2)}% {T.ofCap}</dd></div>
+                              <div><dt className="text-ink-3">{T.who}</dt><dd>{u.sale ? trs(u.sale) : "—"}</dd></div>
+                              <div><dt className="text-ink-3">{T.kind}</dt><dd>{T.type[u.type]}</dd></div>
+                              <div className="col-span-2"><dt className="text-ink-3">{T.impact}</dt><dd>{LEVEL_TXT[lang][impactOf(u).level]} — {impactText(u, lang)}</dd></div>
+                              {href && <div className="col-span-2"><a href={href} className="inline-flex min-h-11 items-center font-bold text-ink underline underline-offset-4">{u.sym} →</a></div>}
+                            </dl>
+                          </details>
+                          {u.date > fetchedAt && <div data-tour="unlocks-cal" className="absolute right-1 top-2.5"><CalAdd lang={lang} file={`unlock-${u.sym}`} ev={{
+                            uid: `unlock-${u.sym}-${u.date}`, at: u.date,
+                            title: CAL[lang].title(u.sym, compactUsd(u.usd, lang), day(u.date, lang)),
+                            description: `${u.sale ? `${trs(u.sale)} · ` : ""}${num(u.pctCap, lang, 2)}% · ${LEVEL_TXT[lang][impactOf(u).level]}`,
+                            url: `https://${SITE.domain}/${lang}/${tokens.has(u.sym) ? `t/${u.sym}` : "unlocks"}/`,
+                          }} /></div>}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 max-lg:hidden"><div className="font-bold tabular-nums">{day(u.date, lang)}</div><div className="text-sm text-ink-3">{T.down} {duration(Math.max(0, u.date - fetchedAt), t.time)}</div></td>
+                        <td className="px-4 py-3 max-lg:hidden">
                           <div className="flex items-center gap-2.5">
-                            <VenueLogo v={logo(u)} alts={coinLogos(u.sym)} size={28} rounded="rounded-full" />
+                            <VenueLogo v={logo(u)} alts={coinLogos(u.sym)} size={40} />
                             <div className="min-w-0">
-                              {href ? <a href={href} className="font-bold hover:text-lime">{u.sym}</a> : <span className="font-bold">{u.sym}</span>}
-                              <div className="break-words text-xs text-ink-3">{/* audit 03.12 (texts): "Verona (prev. XION)" on uk/ru */}{u.name && u.name.toLowerCase() !== u.sym.toLowerCase() ? (lang === "en" ? u.name : u.name.replace(/\(prev\.\s*/i, lang === "uk" ? "(раніше " : "(ранее ")) : ""}{u.name && u.name.toLowerCase() !== u.sym.toLowerCase() && u.unlockedPct ? " · " : ""}{u.unlockedPct ? `${u.unlockedPct.toFixed(0)}% ${T.already}` : ""}</div>
+                              {href ? <a href={href} className="font-bold hover:underline">{u.sym}</a> : <span className="font-bold">{u.sym}</span>}
+                              <div className="break-words text-sm text-ink-3">{/* audit 03.12 (texts): "Verona (prev. XION)" on uk/ru */}{u.name && u.name.toLowerCase() !== u.sym.toLowerCase() ? (lang === "en" ? u.name : u.name.replace(/\(prev\.\s*/i, lang === "uk" ? "(раніше " : "(ранее ")) : ""}{u.name && u.name.toLowerCase() !== u.sym.toLowerCase() && u.unlockedPct ? " · " : ""}{u.unlockedPct ? `${u.unlockedPct.toFixed(0)}% ${T.already}` : ""}</div>
                             </div>
                           </div>
                         </td>
-                        <td data-l={T.amount} className="rt-wide px-4 py-3"><div className="font-mono font-bold">{compactUsd(u.usd, lang)}</div><div className="font-mono text-xs text-ink-3">{fmtNum(u.tokens, lang)} {u.sym} · {dec(u.pctSupply.toFixed(2), lang)}% {T.ofSupply}</div></td>
-                        <td data-l={T.pressure} className="px-4 py-3"><span className={`rounded-md px-2 py-1 font-mono text-xs font-bold ${pressCls(u.pctCap)}`}>{num(u.pctCap, lang, 2)}%</span></td>
-                        <td data-l={T.who} className="px-4 py-3 text-ink-2">{u.sale ? trs(u.sale) : "—"}</td>
-                        <td data-l={T.kind} className="px-4 py-3 text-ink-2">{T.type[u.type]}</td>
-                        <td data-l={T.impact} data-tour="unlocks-impact" className="px-4 py-3">
+                        <td className="px-4 py-3 max-lg:hidden"><div className="text-base font-bold tabular-nums">{compactUsd(u.usd, lang)}</div><div className="text-sm tabular-nums text-ink-3">{fmtNum(u.tokens, lang)} {u.sym} · {dec(u.pctSupply.toFixed(2), lang)}% {T.ofSupply}</div></td>
+                        <td className="px-4 py-3 max-lg:hidden"><span className={`rounded-md px-2 py-1 text-sm font-bold tabular-nums ${pressCls(u.pctCap)}`}>{num(u.pctCap, lang, 2)}%</span></td>
+                        <td className="px-4 py-3 text-ink-2 max-lg:hidden">{u.sale ? trs(u.sale) : "—"}</td>
+                        <td className="px-4 py-3 text-ink-2 max-lg:hidden">{T.type[u.type]}</td>
+                        <td data-tour="unlocks-impact" className="px-4 py-3 max-lg:hidden">
                           <span title={impactText(u, lang)} className={`cursor-help rounded-md px-2 py-0.5 text-xs font-bold ${LEVEL_CLS[impactOf(u).level]}`}>{LEVEL_TXT[lang][impactOf(u).level]}</span>
                         </td>
-                        <td data-tour={u.date > fetchedAt ? "unlocks-cal" : undefined} className="rt-act px-2 py-3 text-right">
+                        <td data-tour={u.date > fetchedAt ? "unlocks-cal" : undefined} className="px-2 py-3 text-right max-lg:hidden">
                           {u.date > fetchedAt && <CalAdd lang={lang} file={`unlock-${u.sym}`} ev={{
                             uid: `unlock-${u.sym}-${u.date}`, at: u.date,   // audit 23.11: the event is the unlock itself — not a reminder 1 h early
                             title: CAL[lang].title(u.sym, compactUsd(u.usd, lang), day(u.date, lang)),
@@ -195,7 +239,7 @@ export default async function UnlocksPage({ params }: { params: Params }) {
           </section>
         )}
 
-        <p data-tour="unlocks-src" className="mt-4 text-xs text-ink-3">
+        <p data-tour="unlocks-src" className="mt-4 text-sm text-ink-3">
           <a href={UNLOCK_SRC} target="_blank" rel="noopener" className="font-bold text-ink-2 hover:text-ink">{T.src} ↗</a> · {T.note}
         </p>
       </main>

@@ -9,6 +9,7 @@ import { RadarPicker, type RadarItem } from "./RadarPicker";
  * Telegram button and the tour link left the first screen (the tour link is under the promo list, Telegram in the footer),
  * the "every 30 min" badge and the freshness line are one line (LiveStatus). Desktop keeps the radar on the right.
  */
+/* audit 07.12 (wave 3): h1 without lime/gradient words. */
 export function Hero({ t, radar, radarVenues, venueBase, quiz, learn, live }: {
   t: Dict; radar: RadarItem[]; radarVenues: Record<string, Venue>; venueBase: string; quiz: string;
   learn?: { href: string; label: string }; live: { at: number; newDay: number; lang: Locale };
@@ -21,7 +22,7 @@ export function Hero({ t, radar, radarVenues, venueBase, quiz, learn, live }: {
         <h1 className="mt-3 font-display text-[1.625rem] font-semibold leading-[1.1] tracking-[-0.02em] min-[400px]:text-[1.75rem] sm:text-5xl md:mt-4 lg:text-[2.75rem]">
           {t.hero.title1}
           <br />
-          <span className="text-gradient">{t.hero.title2}</span>
+          <span>{t.hero.title2}</span>
         </h1>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg md:mt-4">{t.hero.sub}</p>
         <a href={quiz} className="btn btn-primary mt-4 h-12 px-5 text-base md:mt-6 md:px-6">

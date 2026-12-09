@@ -57,11 +57,12 @@ export function RadarPicker({ items: allItems, venues, labels, catLabels, venueB
         {[0.78, 0.44].map((s) => <div key={s} className="absolute rounded-full border border-line" style={{ inset: `${((1 - s) / 2) * 100}%` }} />)}
         <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-line" />
         <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-line" />
+        {/* audit 07.12 (wave 3): grey radar sweep; lime only rings the picked exchange; list text 14px */}
         {/* audit 19.11: the rotating square's 45° box (√2 × 400px) pushed the page 2px past a 1280px window — clip it to the circle */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
-          <div className="absolute inset-0 animate-sweep rounded-full" style={{ background: "conic-gradient(from 0deg, rgb(200 255 61 / 0.32), rgb(200 255 61 / 0.06) 18%, transparent 30%)" }} />
+          <div className="absolute inset-0 animate-sweep rounded-full" style={{ background: "conic-gradient(from 0deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.03) 18%, transparent 30%)" }} />
         </div>
-        <div className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime shadow-[0_0_24px_6px_rgb(200_255_61/0.5)]" />
+        <div className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink-2" />
         {ranked.map(([id, list], i) => {
           const [x, y] = pos[i];
           const v = venues[id];
@@ -72,7 +73,7 @@ export function RadarPicker({ items: allItems, venues, labels, catLabels, venueB
               className="group absolute -translate-x-1/2 -translate-y-1/2 transition-transform hover:scale-110 focus:outline-none focus-visible:scale-110 focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-lime" style={{ left: `${x}%`, top: `${y}%` }}>
               <span className="absolute inset-0 animate-ping-slow rounded-full" style={{ background: v.color, animationDelay: `${(i * 0.7) % 6}s`, opacity: 0.3 }} />
               <span className={`relative block rounded-full ring-4 transition ${on ? "ring-lime" : "ring-bg group-hover:ring-line-2"}`}><VenueLogo v={v} size={i < 5 ? 44 : 36} rounded="rounded-full" /></span>
-              <span className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-surface px-1 font-mono text-xs font-bold text-ink ring-1 ring-line-2">{list.length}</span>
+              <span className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-surface px-1 font-mono text-sm font-bold text-ink ring-1 ring-line-2">{list.length}</span>
             </button>
           );
         })}
@@ -86,15 +87,15 @@ export function RadarPicker({ items: allItems, venues, labels, catLabels, venueB
             <div className="flex items-center gap-2.5">
               <VenueLogo v={venues[cur[0]]} size={28} rounded="rounded-lg" />
               <span className="font-bold">{venues[cur[0]].name}</span>
-              <span className="text-xs text-ink-3">{cur[1].length} {plural(cur[1].length, langOf(labels.promos), "promo")}</span>
-              <a href={`${venueBase}${cur[0]}/`} className="ml-auto text-xs font-bold text-lime hover:underline">{labels.allOf} →</a>
+              <span className="text-sm text-ink-3">{cur[1].length} {plural(cur[1].length, langOf(labels.promos), "promo")}</span>
+              <a href={`${venueBase}${cur[0]}/`} className="ml-auto text-sm font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{labels.allOf} →</a>
             </div>
             <ul className="mt-3 space-y-1.5">
               {top.map((it) => (
                 <li key={it.id}>
                   <a href={it.href} className="flex items-baseline gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-white/[0.04]">
                     <span className="flex-1 break-words text-ink-2">{it.title}</span>
-                    {it.usd ? <span className="shrink-0 font-mono text-xs font-bold text-lime">{usdFmt(it.usd)}</span> : it.label ? <span className="shrink-0 font-mono text-xs font-bold text-lime">{it.label}</span> : null}
+                    {it.usd ? <span className="shrink-0 font-mono text-sm font-bold text-ink">{usdFmt(it.usd)}</span> : it.label ? <span className="shrink-0 font-mono text-sm font-bold text-ink">{it.label}</span> : null}
                   </a>
                 </li>
               ))}

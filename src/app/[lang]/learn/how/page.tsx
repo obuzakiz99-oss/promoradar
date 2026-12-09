@@ -38,16 +38,16 @@ export default async function LearnHow({ params }: { params: Params }) {
     <>
       <main className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6">
         <LearnHeader lang={lang} active="how" title={H.title} sub={H.sub} />
-        <div className="mt-8 rounded-2xl border border-lime/25 bg-lime/[0.05] p-5">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-lime">{LEARN[lang].guides}</h2>
+        {/* audit 07.12 (wave 3): neutral panel and links, 14px labels */}<div className="mt-8 rounded-2xl border border-line bg-white/[0.03] p-5">
+          <h2 className="text-base font-bold text-ink">{LEARN[lang].guides}</h2>
           {(["cex", "dex"] as const).map((kind) => {
             const list = GUIDES[lang].filter((g) => (venueOf(g.venue).kind === "cex") === (kind === "cex"));
             return (
               <div key={kind} className={kind === "dex" ? "adv mt-4" : "mt-3"}>
-                <div className="mb-2 text-xs font-bold text-ink-3">{kind === "cex" ? "CEX" : "DEX / DeFi"} · {list.length}</div>
+                <div className="mb-2 text-sm font-bold text-ink-3">{kind === "cex" ? "CEX" : "DEX / DeFi"} · {list.length}</div>
                 <div className="flex flex-wrap gap-2">
                   {list.map((g) => (
-                    <Link key={g.id} href={`/${lang}/learn/guide/${g.id}`} className="flex h-10 items-center gap-2 rounded-xl border border-line bg-white/[0.03] pl-1.5 pr-3.5 text-sm font-bold hover:border-lime/50">
+                    <Link key={g.id} href={`/${lang}/learn/guide/${g.id}`} className="flex h-10 items-center gap-2 rounded-xl border border-line bg-white/[0.03] pl-1.5 pr-3.5 text-sm font-bold hover:border-line-2">
                       <VenueLogo v={venueOf(g.venue)} size={26} rounded="rounded-lg" />{venueOf(g.venue).name}{list.filter((x) => x.venue === g.venue).length > 1 && g.id.includes("-") ? ` · ${g.id.split("-").slice(1).join(" ").toUpperCase()}` : ""}
                     </Link>
                   ))}
@@ -57,15 +57,15 @@ export default async function LearnHow({ params }: { params: Params }) {
           })}
         </div>
         <nav aria-label={({ uk: "Інструкції", en: "Guides", ru: "Инструкции" } as const)[lang]} className="mt-6 flex flex-wrap gap-2 text-sm font-bold">
-          {sections.map((s) => <a key={s.id} href={`#${s.id}`} className="text-lime hover:underline">#{s.title.split(" /")[0].split(" (")[0]}</a>)}
+          {sections.map((s) => <a key={s.id} href={`#${s.id}`} className="text-ink-2 underline decoration-line-2 underline-offset-4 hover:text-ink">#{s.title.split(" /")[0].split(" (")[0]}</a>)}
         </nav>
         {sections.map((s) => {
           const lvl = s.level as Level;
           return (
             <section key={s.id} id={s.id} className="mt-12 scroll-mt-20">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="font-display text-2xl font-semibold tracking-tight">{s.title}</h2>
-                <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${LEVEL_CLS[lvl]}`} title={LEVEL_TXT[lang][lvl][1]}>{LEVEL_TXT[lang][lvl][0]}</span>
+                <h2 className="text-2xl font-bold tracking-tight">{s.title}</h2>
+                <span className={`rounded-md px-2 py-0.5 text-sm font-bold ${LEVEL_CLS[lvl]}`} title={LEVEL_TXT[lang][lvl][1]}>{LEVEL_TXT[lang][lvl][0]}</span>
               </div>
               <div className="mt-5"><Steps steps={s.steps} id={`how-${s.id}`} lang={lang} /></div>
               <p className="mt-4 text-sm leading-relaxed text-ink-3">{s.watch}</p>
@@ -73,7 +73,7 @@ export default async function LearnHow({ params }: { params: Params }) {
           );
         })}
         <section className="mt-14">
-          <h2 className="font-display text-xl font-semibold tracking-tight">{H.links}</h2>
+          <h2 className="text-xl font-bold tracking-tight">{H.links}</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {Object.entries(PAGES).map(([id, url]) => {
               const v = venueOf(id);

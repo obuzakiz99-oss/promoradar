@@ -30,7 +30,7 @@ export default async function LearnSafety({ params }: { params: Params }) {
           {S.rules.map(([h, b], i) => (
             <div key={h} className="card p-5 hover:transform-none">
               <div className="flex items-start gap-3">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-teal/10 font-mono text-xs font-bold text-teal">{i + 1}</span>
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/5 font-mono text-sm font-bold text-ink-2">{/* audit 07.12 (wave 3): neutral step number */}{i + 1}</span>
                 <div>
                   <h3 className="font-bold leading-snug">{h}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{b}</p>
@@ -40,7 +40,7 @@ export default async function LearnSafety({ params }: { params: Params }) {
           ))}
         </div>
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-semibold tracking-tight">{TOOLS[lang].tools.check[0]}</h2>
+          <h2 className="text-2xl font-bold tracking-tight">{TOOLS[lang].tools.check[0]}</h2>
           <p className="mt-2 max-w-2xl text-ink-2">{TOOLS[lang].tools.check[1]}</p>
           <LinkCheck lang={lang} official={officialList()} />
         </section>

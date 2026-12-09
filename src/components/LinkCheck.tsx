@@ -52,8 +52,8 @@ function Result({ v, lang }: { v: Verdict; lang: L }) {
     </div>
   );
   switch (v.kind) {
-    case "official": return box("border-lime/40 bg-lime/[0.06] [&>div>svg]:text-lime", "checkCircle", T.official(v.venue, v.domain), v.http && T.http);
-    case "officialTg": return box("border-lime/40 bg-lime/[0.06] [&>div>svg]:text-lime", "checkCircle", T.officialTg(v.venue, v.channel));
+    case "official": return box("border-line-2 bg-white/[0.03] [&>div>svg]:text-ink", "checkCircle", T.official(v.venue, v.domain), v.http && T.http);
+    case "officialTg": return box("border-line-2 bg-white/[0.03] [&>div>svg]:text-ink", "checkCircle", T.officialTg(v.venue, v.channel));
     case "lookalike": return box("border-rose/50 bg-rose/[0.08] [&>div>svg]:text-rose", "shieldAlert", (v.venue === "?" ? ({ uk: "Підозріла адреса — схожа на підробку", en: "Suspicious address — looks like a fake", ru: "Подозрительный адрес — похоже на подделку" } as const)[lang] : T.look(v.venue, v.domain)), T.why[v.why], T.lookNote);
     case "unknownTg": if (/(support|help|admin|service|care|helpdesk|team)/i.test(v.channel) && /(binance|bybit|okx|bitget|kucoin|gate|mexc|htx|bingx|kraken|coinbase|whitebit)/i.test(v.channel))
       return box("border-rose/50 bg-rose/[0.08] [&>div>svg]:text-rose", "shieldAlert", ({ uk: `@${v.channel} — схоже на підробку`, en: `@${v.channel} looks like a fake`, ru: `@${v.channel} — похоже на подделку` } as const)[lang],
@@ -64,6 +64,7 @@ function Result({ v, lang }: { v: Verdict; lang: L }) {
   }
 }
 
+/* audit 07.12 (wave 3): official result neutral (rose stays for danger); grey icons and bullets. */
 export function LinkCheck({ lang, official }: { lang: L; official: Official }) {
   const T = X[lang];
   const [q, setQ] = useState("");
@@ -78,8 +79,8 @@ export function LinkCheck({ lang, official }: { lang: L; official: Official }) {
       </form>
       <div role="status" aria-live="polite">{v && <Result v={v} lang={lang} />}</div>
       <section className="card mt-8 p-6 hover:transform-none">
-        <h2 className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight"><Icon name="shield" className="size-5 text-lime" />{T.tips}</h2>
-        <ul className="mt-3 space-y-2 text-sm text-ink-2">{T.tip.map((t) => <li key={t} className="flex gap-2"><span className="text-lime">•</span>{t}</li>)}</ul>
+        <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight"><Icon name="shield" className="size-5 text-ink-3" />{T.tips}</h2>
+        <ul className="mt-3 space-y-2 text-sm text-ink-2">{T.tip.map((t) => <li key={t} className="flex gap-2"><span className="text-ink-3">•</span>{t}</li>)}</ul>
       </section>
     </div>
   );

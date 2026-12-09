@@ -29,7 +29,10 @@ export const readableInk = (bg: string | undefined, ink: string | undefined) => 
 
 /** Logo through our own cached proxy; the brand-coloured monogram shows until the image has actually loaded. */
 /** `alts`: more logo URLs tried in order when the previous one fails (coin icons come from several CDNs). */
-export function VenueLogo({ v, size = 36, rounded = "rounded-xl", alts = [] }: { v: Pick<Venue, "name" | "logo" | "color" | "ink" | "monogram">; size?: number; rounded?: string; alts?: string[] }) {
+// audit 07.12 (wave 3): one logo shape on the whole site — a circle (squares 56/72 on cards and the promo page, circles
+// 48 on earn/dex, rounded squares with a corner badge on launchpools read as five different things). `rounded` is kept
+// for old call sites but ignored; lists use 40px, the promo page header 56px.
+export function VenueLogo({ v, size = 40, alts = [] }: { v: Pick<Venue, "name" | "logo" | "color" | "ink" | "monogram">; size?: number; rounded?: string; alts?: string[] }) {
   const [state, setState] = useState<"loading" | "ok" | "fail">("loading");
   const [idx, setIdx] = useState(0);
   const list = [v.logo, ...alts].filter((x): x is string => !!x);
@@ -44,7 +47,7 @@ export function VenueLogo({ v, size = 36, rounded = "rounded-xl", alts = [] }: {
   const src = list[idx]; // direct CDN logo (works on static hosting too)
   return (
     <span
-      className={`relative grid shrink-0 place-items-center overflow-hidden font-display font-bold ring-1 ring-white/10 ${rounded}`}
+      className="relative grid shrink-0 place-items-center overflow-hidden rounded-full font-sans font-bold ring-1 ring-white/10"
       style={{ width: size, height: size, background: v.color, color: readableInk(v.color, v.ink), fontSize: Math.max(12, size * 0.32) }}
       aria-hidden="true"
     >

@@ -14,6 +14,7 @@ const TX: Record<Locale, { install: string; text: string; ios: string; later: st
  * Registers the service worker and, on a second visit, offers to install the site as an app
  * (Android Chrome: the browser's own install dialog; iPhone: a one-line hint). Not on desktop. Never shown again after "Not now".
  */
+/* audit 07.12 (wave 3): neutral border; 14px text. */
 export function InstallApp({ lang, base }: { lang: Locale; base: string }) {
   const [evt, setEvt] = useState<BIP | null>(null);
   const [ios, setIos] = useState(false);
@@ -42,9 +43,9 @@ export function InstallApp({ lang, base }: { lang: Locale; base: string }) {
   if (!show) return null;
   const T = TX[lang];
   return (
-    <div role="dialog" className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-sm sm:inset-x-auto sm:right-4 md:bottom-4 lg:hidden animate-fade-up rounded-2xl border border-lime/30 bg-surface/95 p-4 shadow-2xl backdrop-blur-xl">
-      <p className="text-sm font-semibold text-ink">{T.text}</p>
-      {ios && <p className="mt-1 text-xs text-ink-2">{T.ios}</p>}
+    <div role="dialog" className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-sm sm:inset-x-auto sm:right-4 md:bottom-4 lg:hidden animate-fade-up rounded-2xl border border-line-2 bg-surface/95 p-4 shadow-2xl backdrop-blur-xl">
+      <p className="text-sm font-bold text-ink">{T.text}</p>
+      {ios && <p className="mt-1 text-sm text-ink-2">{T.ios}</p>}
       <div className="mt-3 flex gap-2">
         {evt && <button type="button" className="btn btn-primary h-10 px-5 text-sm" onClick={async () => { await evt.prompt(); await evt.userChoice.catch(() => null); setShow(false); }}>{T.install}</button>}
         <button type="button" className="btn btn-ghost h-10 px-4 text-sm" onClick={no}>{T.later}</button>

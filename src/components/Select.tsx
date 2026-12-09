@@ -94,7 +94,7 @@ export function Select<V extends string>({ value, onChange, options, label, clas
             return (
               <li key={o.value} id={`${id}-${i}`} data-i={i} role="option" aria-selected={sel}
                 onPointerMove={() => setAct(i)} onClick={() => choose(i)}
-                className={`flex min-h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl px-3 text-sm font-bold ${i === act ? "bg-white/[0.07]" : ""} ${sel ? "text-lime" : i === act ? "text-ink" : "text-ink-2"}`}>
+                className={`flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl px-3 text-sm font-bold ${i === act ? "bg-white/[0.07]" : ""} ${sel || i === act ? "text-ink" : "text-ink-2"}`} /* audit 07.12 (wave 3): 44px rows; the selected option keeps one lime cue (the check), text stays ink */>
                 <span className="min-w-0 flex-1">{o.label}</span>
                 <svg className={`size-4 shrink-0 ${sel ? "text-lime" : "invisible"}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
               </li>

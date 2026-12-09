@@ -29,6 +29,7 @@ const rateOf = (it: QuizItem, amount: number) => {
   return it.apr && put > 0 ? (earnYear({ apr: it.apr, aprMax: it.aprMax, tierMax: it.tierMax }, put) / put) * 100 : it.apr;
 };
 
+/* audit 07.12 (wave 3): neutral hovers and links; result lines 14px; lime stays on progress and the APR */
 export function Quiz({ lang, items, startHref, earnHref }: { lang: Locale; items: QuizItem[]; startHref: string; earnHref: string }) {
   const Q = LEARN[lang].quiz;
   const [ans, setAns] = useState<Record<string, string>>({});
@@ -81,7 +82,7 @@ export function Quiz({ lang, items, startHref, earnHref }: { lang: Locale; items
         <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {q.opts.map(([v, label]) => (
             <button key={v} type="button" onClick={() => setAns((s) => ({ ...s, [q.id]: v }))}
-              className="flex h-14 items-center rounded-xl border border-line bg-white/[0.02] px-5 text-left font-semibold text-ink-2 transition hover:border-lime/50 hover:bg-lime/[0.06] hover:text-ink">
+              className="flex h-14 items-center rounded-xl border border-line bg-white/[0.02] px-5 text-left font-bold text-ink-2 transition hover:border-line-2 hover:bg-white/5 hover:text-ink">
               {label}
             </button>
           ))}
@@ -92,8 +93,8 @@ export function Quiz({ lang, items, startHref, earnHref }: { lang: Locale; items
 
   return (
     <div className="mt-8">
-      <h2 ref={head} tabIndex={-1} className="font-display text-2xl font-semibold tracking-tight focus:outline-none">{Q.result}</h2>
-      {ans.account === "no" && <a href={startHref} className="mt-3 inline-block text-sm font-bold text-lime hover:underline">{Q.noAccount}</a>}
+      <h2 ref={head} tabIndex={-1} className="text-2xl font-bold tracking-tight focus:outline-none">{Q.result}</h2>
+      {ans.account === "no" && <a href={startHref} className="mt-3 inline-block text-sm font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{Q.noAccount}</a>}
       {/* audit 07.12: when nothing fits, the honest default for any amount instead of "come back tomorrow" */}
       {picks.length === 0 ? (
         <a href={earnHref} className="card mt-5 flex flex-col gap-1 p-5 lg:max-w-[calc(50%-0.375rem)]">
@@ -113,7 +114,7 @@ export function Quiz({ lang, items, startHref, earnHref }: { lang: Locale; items
                 </div>
                 <div className="w-full pl-[58px] sm:w-auto sm:shrink-0 sm:pl-0 sm:text-right">
                   {r !== undefined && <div className="font-mono text-xl font-bold text-lime">{aprText(r, lang)}</div>}
-                  {m !== undefined && <div className="font-mono text-xs text-ink-2">≈ +{money(m)} {it.days && it.days < 30 ? Q.perDays.replace("{d}", String(it.days)) : Q.perMonth}</div>}
+                  {m !== undefined && <div className="font-mono text-sm text-ink-2">≈ +{money(m)} {it.days && it.days < 30 ? Q.perDays.replace("{d}", String(it.days)) : Q.perMonth}</div>}
                 </div>
               </a>
             );

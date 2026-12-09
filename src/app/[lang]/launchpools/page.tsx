@@ -93,11 +93,11 @@ export default async function Launchpools({ params }: { params: Params }) {
       <main>
         {/* hero */}
         <section className="relative mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6">
-          <div className="pointer-events-none absolute right-0 top-0 -z-10 size-[28rem] rounded-full bg-lime/10 blur-3xl" />
+          <div className="pointer-events-none absolute right-0 top-0 -z-10 size-[28rem] rounded-full bg-white/[0.04] blur-3xl" />{/* audit 07.12 (wave 3): no lime glow / rainbow title; 14px labels and table; lime only on focus */}
           <div data-tour="launchpools-tabs" className="mb-8"><YieldTabs lang={lang} active="lp" updated={fetchedAt} /></div>
           <h1 className="mt-5 max-w-3xl font-display text-[2.1rem] font-semibold leading-[1.06] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
-            <span className="text-gradient">Launchpool</span> Radar
-            <span className="mt-2 block text-[0.55em] font-medium leading-tight text-ink-2">{L.title}</span>
+            Launchpool Radar
+            <span className="mt-2 block text-[0.55em] font-normal leading-tight text-ink-2">{L.title}</span>
           </h1>
           <p className="mt-5 max-w-2xl text-ink-2 sm:text-lg">{L.sub}</p>
           <div className="mt-3"><TourButton lang={lang} /></div>
@@ -110,8 +110,8 @@ export default async function Launchpools({ params }: { params: Params }) {
             ].map(([v, l]) => (
               <div key={l} className="min-w-0 rounded-2xl border border-line bg-white/[0.02] px-2.5 py-2.5 sm:px-4 sm:py-3.5">
                 <dt className="sr-only">{l}</dt>
-                <dd className="font-display text-lg font-semibold tracking-tight sm:text-3xl">{v}</dd>
-                <dd className="mt-1 text-xs font-semibold text-ink-3 sm:text-sm">{l}</dd>
+                <dd className="text-lg font-bold tracking-tight sm:text-3xl">{v}</dd>
+                <dd className="mt-1 text-sm text-ink-3">{l}</dd>
               </div>
             ))}
           </dl>
@@ -151,7 +151,7 @@ export default async function Launchpools({ params }: { params: Params }) {
                     <a key={id} href={withBase(`/${lang}/v/${id}/`)} className="flex h-11 items-center gap-2.5 rounded-xl border border-line bg-white/[0.02] pl-1.5 pr-3.5 text-sm font-bold text-ink-2 hover:border-line-2 hover:text-ink">
                       <VenueLogo v={exchanges[id]} size={30} rounded="rounded-lg" />
                       {exchanges[id].name}
-                      {s.last ? <span className="font-mono text-xs font-medium text-ink-3">{L.lastAgo}: {shortDate(s.last, lang)}</span> : null}
+                      {s.last ? <span className="font-mono text-sm font-normal text-ink-3">{L.lastAgo}: {shortDate(s.last, lang)}</span> : null}
                     </a>
                   );
                 })}
@@ -168,7 +168,7 @@ export default async function Launchpools({ params }: { params: Params }) {
               <a key={id} href={LP_ANN[id]} target="_blank" rel="noopener" className="flex h-10 items-center gap-2 rounded-xl border border-line bg-white/[0.02] pl-1.5 pr-3 text-sm font-bold text-ink-2 hover:border-line-2 hover:text-ink">
                 <VenueLogo v={annVenues[id]} size={26} rounded="rounded-lg" />
                 {annVenues[id].name}
-                <span className="font-mono text-xs font-medium text-ink-3">{ann.filter((p) => p.venue.id === id).length || ""}</span>
+                <span className="font-mono text-sm font-normal text-ink-3">{ann.filter((p) => p.venue.id === id).length || ""}</span>
               </a>
             ))}
           </div>
@@ -177,30 +177,30 @@ export default async function Launchpools({ params }: { params: Params }) {
         {/* link to the analytics page */}
         <section className="adv mx-auto max-w-7xl px-4 pt-12 sm:px-6">
           <Link href={`/${lang}/history#after`} className="card flex items-center gap-4 p-5 sm:p-6">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-lime/10 text-lime"><Icon name="chart" className="size-6" /></span>
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/5 text-ink-2"><Icon name="chart" className="size-6" /></span>
             <span className="min-w-0">
               <span className="block font-bold">{PROX[lang].insTitle}</span>
               <span className="mt-0.5 block text-sm text-ink-2">{PROX[lang].listSub}</span>
             </span>
-            <span className="ml-auto text-lime">→</span>
+            <span className="ml-auto text-ink-3">→</span>
           </Link>
         </section>
 
         {/* exchange stats */}
         <section className="adv mx-auto max-w-7xl px-4 pt-16 sm:px-6">
-          <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{L.statsTitle}</h2>
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{L.statsTitle}</h2>
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((s, si) => (
               <div key={s.id} data-tour={si === 0 ? "launchpools-exstats" : undefined} className="card p-5 hover:transform-none" style={{ ["--tint" as string]: exchanges[s.id].color }}>
                 <div className="flex items-center gap-3">
                   <VenueLogo v={exchanges[s.id]} size={34} />
                   <span className="font-bold">{exchanges[s.id].name}</span>
-                  <span className={`ml-auto size-2 rounded-full ${s.ok ? "bg-lime" : "bg-rose"}`} />
+                  <span className={`ml-auto size-2 rounded-full ${s.ok ? "bg-ink-3" : "bg-rose"}`} />
                 </div>
                 <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
-                  <div><dd className="font-mono text-lg font-bold">{s.count}</dd><dt className="text-xs font-semibold leading-tight text-ink-3">{lang === "en" ? "" : `${plural(s.count, lang, "pool")} `}{L.statsCount}</dt></div>
-                  <div><dd className="font-mono text-lg font-bold">{s.avgDays ? s.avgDays.toFixed(0) : "—"}</dd><dt className="text-xs font-semibold leading-tight text-ink-3">{L.statsAvgDays}</dt></div>
-                  <div><dd className="font-mono text-lg font-bold">{s.last ? shortDate(s.last, lang) : "—"}</dd><dt className="text-xs font-semibold leading-tight text-ink-3">{L.statsLast}</dt></div>
+                  <div><dd className="font-mono text-lg font-bold">{s.count}</dd><dt className="text-sm leading-tight text-ink-3">{lang === "en" ? "" : `${plural(s.count, lang, "pool")} `}{L.statsCount}</dt></div>
+                  <div><dd className="font-mono text-lg font-bold">{s.avgDays ? s.avgDays.toFixed(0) : "—"}</dd><dt className="text-sm leading-tight text-ink-3">{L.statsAvgDays}</dt></div>
+                  <div><dd className="font-mono text-lg font-bold">{s.last ? shortDate(s.last, lang) : "—"}</dd><dt className="text-sm leading-tight text-ink-3">{L.statsLast}</dt></div>
                 </dl>
               </div>
             ))}
@@ -209,13 +209,13 @@ export default async function Launchpools({ params }: { params: Params }) {
 
         {/* archive */}
         <section className="adv mx-auto max-w-7xl px-4 pt-16 sm:px-6">
-          <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{L.archive}</h2>
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{L.archive}</h2>
           <p className="mt-1.5 text-sm text-ink-3">{L.archiveSub}</p>
           {(() => {
             const tableOf = (rows: typeof archive, first = false) => (
             <div tabIndex={0} role="region" aria-label={({ uk: "Таблиця — гортайте вбік", en: "Table — scroll sideways", ru: "Таблица — листайте вбок" } as const)[lang]} className="mt-6 overflow-x-auto rounded-2xl border border-line">
               <table className="w-full min-w-[760px] text-left text-sm">
-                <thead data-tour={first ? "launchpools-archive" : undefined} className="bg-white/[0.03] text-xs font-bold uppercase tracking-wider text-ink-3">
+                <thead data-tour={first ? "launchpools-archive" : undefined} className="bg-white/[0.03] text-sm font-bold text-ink-3">
                   <tr>{[L.colToken, L.colEx, L.colDate, L.colStake, L.colApr, L.colReward, L.colUsers].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr>
                 </thead>
                   <tbody className="divide-y divide-line">
@@ -229,12 +229,12 @@ export default async function Launchpools({ params }: { params: Params }) {
                             <span className="font-bold">{p.name}</span>
                           </div>
                         </td>
-                        <td className="px-4 py-3"><span className="flex items-center gap-2 font-semibold text-ink-2"><VenueLogo v={exchanges[p.exchange]} size={20} rounded="rounded-md" />{exchanges[p.exchange].name}</span></td>
-                        <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-ink-2">{period(p, lang)}</td>
+                        <td className="px-4 py-3"><span className="flex items-center gap-2 font-bold text-ink-2"><VenueLogo v={exchanges[p.exchange]} size={20} rounded="rounded-md" />{exchanges[p.exchange].name}</span></td>
+                        <td className="whitespace-nowrap px-4 py-3 font-mono text-sm text-ink-2">{period(p, lang)}</td>
                         <td className="px-4 py-3 text-ink-2">{[...new Set(p.pools.map((x) => x.stake))].join(", ")}</td>
-                        <td className="whitespace-nowrap px-4 py-3 font-mono font-bold">{aprs.length ? aprRange(Math.min(...aprs), Math.max(...aprs), lang) : <span className="font-sans text-xs font-semibold text-ink-3" title={NO_DATA[lang][1]}>{NO_DATA[lang][0]}</span>}</td>
+                        <td className="whitespace-nowrap px-4 py-3 font-mono font-bold">{aprs.length ? aprRange(Math.min(...aprs), Math.max(...aprs), lang) : <span className="font-sans text-sm font-bold text-ink-3" title={NO_DATA[lang][1]}>{NO_DATA[lang][0]}</span>}</td>
                         <td className="whitespace-nowrap px-4 py-3 font-mono">{p.rewardUsd ? compactUsd(p.rewardUsd, lang) : `${fmtNum(p.rewardTotal, lang)} ${p.token}`}</td>
-                        <td className="px-4 py-3 font-mono text-ink-2">{(() => { const n = p.participants ?? (p.pools.reduce((s, x) => s + (x.participants ?? 0), 0) || undefined); return n === undefined ? <span className="font-sans text-xs font-semibold text-ink-3" title={NO_DATA[lang][1]}>{NO_DATA[lang][0]}</span> : fmtNum(n, lang); })()}</td>
+                        <td className="px-4 py-3 font-mono text-ink-2">{(() => { const n = p.participants ?? (p.pools.reduce((s, x) => s + (x.participants ?? 0), 0) || undefined); return n === undefined ? <span className="font-sans text-sm font-bold text-ink-3" title={NO_DATA[lang][1]}>{NO_DATA[lang][0]}</span> : fmtNum(n, lang); })()}</td>
                       </tr>
                     );
                   })}
@@ -260,11 +260,11 @@ export default async function Launchpools({ params }: { params: Params }) {
 
         {/* how it works */}
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-          <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{L.howTitle}</h2>
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{L.howTitle}</h2>
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             {L.how.map(([h, b], i) => (
               <div key={h} className="card p-6 hover:transform-none">
-                <span className={`grid size-10 place-items-center rounded-xl font-mono text-sm font-bold ${i === 2 ? "bg-rose/10 text-rose" : "bg-lime/10 text-lime"}`}>{i === 2 ? "!" : i + 1}</span>
+                <span className={`grid size-10 place-items-center rounded-xl font-mono text-sm font-bold ${i === 2 ? "bg-rose/10 text-rose" : "bg-white/5 text-ink-2"}`}>{i === 2 ? "!" : i + 1}</span>
                 <h3 className="mt-4 text-lg font-bold">{h}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-2">{b}</p>
               </div>
