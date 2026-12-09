@@ -3,11 +3,17 @@
 import path from "node:path";
 import { createRequire } from "node:module";
 const sharp = createRequire(path.resolve("package.json"))("sharp");
-const CARD = {
-  n: 1, venue: "Biconomy", promise: "до 2 130 USDT",
-  rows: [["Грошима на рахунок", "0 USDT", "усю нагороду дають купонами"], ["Обсяг торгівлі", "38 000 USDT", "за всі рівні нагороди"], ["Ще треба", "депозит і друг", "від 200 USDT + 1 запрошення"]],
-  note: "Самі купони вивести не можна, лише прибуток від торгівлі. За правилами біржі, 4–10 грудня 2026.",
-};
+// Usage: node scripts/truth-card.mjs [n]  (default: the last card)
+const CARDS = [
+  { n: 1, venue: "Biconomy", promise: "до 2 130 USDT",
+    rows: [["Грошима на рахунок", "0 USDT", "усю нагороду дають купонами"], ["Обсяг торгівлі", "38 000 USDT", "за всі рівні нагороди"], ["Ще треба", "депозит і друг", "від 200 USDT + 1 запрошення"]],
+    note: "Самі купони вивести не можна, лише прибуток від торгівлі. За правилами біржі, 4–10 грудня 2026." },
+  // 09.12: read on ourbit.com/activity/xp-arena/task (phase 2, 9-16 Dec): pool 50,000 USDT shared by XP, 730K XP already issued; new-user tasks need deposit 100 + futures 10,000
+  { n: 2, venue: "Ourbit", promise: "3 000 000 USDT",
+    rows: [["Пул цього тижня", "50 000 USDT", "ділять усі учасники за очками"], ["Обсяг ф'ючерсів", "10 000 USDT", "і депозит 100 USDT для завдань"], ["Частина призів", "ваучери", "бонуси й бали замість грошей"]],
+    note: "3 млн — це всі етапи й змагання за 3 тижні разом. За сторінкою акції Ourbit, 9–16 грудня 2026." },
+];
+const CARD = CARDS.find((c) => c.n === Number(process.argv[2])) || CARDS.at(-1);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const wrap = (s, n) => { const l = [""]; for (const x of s.split(" ")) { if ((l.at(-1) + " " + x).trim().length > n) l.push(x); else l[l.length - 1] = (l.at(-1) + " " + x).trim(); } return l; };
 const W = 1080, H = 1350;
