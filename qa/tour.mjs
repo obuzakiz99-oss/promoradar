@@ -31,6 +31,8 @@ const BTN = { uk: "Як користуватися сторінкою", en: "How
 const DONE = /Зрозуміло|Got it|Понятно/;
 // audit 07.12 (wave 2): shorter tours — at most 5 steps, at most 3 points a step; the promo page's summary keeps its 4 lines
 const MAX_STEPS = 5, MAX_POINTS = 3, SUMMARY = /^(Коротко|In short)$/;
+// owner 09.12: the launchpools archive + exchange stats and the sales pre-IPO steps came back
+const MAX_FOR = { launchpools: 7, sales: 6 };
 const res = []; let fail = 0;
 const ok = (w, name, pass, info = "") => { res.push(`${pass ? "PASS" : "FAIL"} [${w}] ${name}${info ? ` — ${info}` : ""}`); if (!pass) fail++; };
 const note = (w, name, info = "") => res.push(`INFO [${w}] ${name}${info ? ` — ${info}` : ""}`);
@@ -110,7 +112,8 @@ async function walk(p, w, tag, shots) {
   }
   await sleep(300);
   ok(w, `${tag}: tour finished`, await card(p).count() === 0, seen.join(" → "));
-  ok(w, `${tag}: at most ${MAX_STEPS} steps`, total <= MAX_STEPS, `${total}`);
+  const lim = MAX_FOR[tag.split(/[\s:]/)[0]] ?? MAX_STEPS;
+  ok(w, `${tag}: at most ${lim} steps`, total <= lim, `${total}`);
   note(w, `${tag}: steps shown ${seen.length} of ${total}`, seen.length < total ? "skipped: element absent here" : "");
   return seen;
 }
