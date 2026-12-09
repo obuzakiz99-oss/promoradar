@@ -21,7 +21,13 @@ type Params = Promise<{ lang: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  return withOg({ alternates: alt(lang, "/bonuses"), title: TOOLS[lang].bonusTitle, description: TOOLS[lang].bonusSub });
+  // SEO 10.12 (Google suggestions): people search "біржа бонус за реєстрацію", "какая биржа дает бонус за регистрацию", "бонус без депозита"
+  const SEO = {
+    uk: ["Бонус за реєстрацію на біржі: де дають зараз", "Які криптобіржі зараз дають бонус за реєстрацію, де є бонус без депозиту і що треба зробити. Умови з офіційних оголошень простими словами."],
+    en: ["Crypto exchange sign-up bonuses right now", "Which crypto exchanges give a sign-up bonus right now, which need no deposit and what you must do. Terms from official announcements in plain words."],
+    ru: ["Бонус за регистрацию на бирже: где дают сейчас", "Какие криптобиржи сейчас дают бонус за регистрацию, где есть бонус без депозита и что нужно сделать. Условия из официальных объявлений простыми словами."],
+  } as const;
+  return withOg({ alternates: alt(lang, "/bonuses"), title: SEO[lang][0], description: SEO[lang][1] });
 }
 
 /** A promo counts as a new-user offer when it's a deposit/welcome bonus or explicitly targets newcomers. */

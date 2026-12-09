@@ -37,16 +37,17 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const t = getDict(lang);
   const n = VENUES[id].name;
   const description = ({
-    uk: `Бонуси ${n} зараз: бонус за реєстрацію, Earn, змагання й аірдропи. Умови українською, чи потрібен промокод і як забрати нагороду.`,
-    en: `${n} bonuses right now: sign-up bonus, Earn, contests and airdrops. Plain-language terms, whether you need a promo code and how to claim.`,
-    ru: `Бонусы ${n} сейчас: бонус за регистрацию, Earn, соревнования и аирдропы. Условия по-русски, нужен ли промокод и как забрать награду.`,
+    uk: `Бонус ${n} за реєстрацію, акції для нових користувачів, Earn і аірдропи. Чи потрібен промокод або реферальний код, чи є бонус без депозиту і як його забрати.`,
+    en: `${n} sign-up bonus, new-user promos, Earn and airdrops. Whether you need a promo or referral code, whether there is a no-deposit bonus and how to claim it.`,
+    ru: `Бонус ${n} за регистрацию, акции для новых пользователей, Earn и аирдропы. Нужен ли промокод или реферальный код, есть ли бонус без депозита и как его забрать.`,
   } as const)[lang];
   // audit 24.11 (SEO): people search "бонус Bybit", "Bybit bonus November 2026", "акции Bybit" — the month keeps it fresh
   const month = new Date().toLocaleDateString(lang === "uk" ? "uk-UA" : lang === "ru" ? "ru-RU" : "en-US", { month: "long", year: "numeric", timeZone: "UTC" }).replace(/ р\.$| г\.$/, "");
   const title = ({
-    uk: `Бонуси та акції ${n} — ${month}`,   // audit 2: ≤ 60 with " · PromoRadar"
-    en: `${n} bonus & promotions — ${month}`,
-    ru: `Бонусы и акции ${n} — ${month}`,
+    // SEO 10.12: Google suggestions are "<exchange> бонус за реєстрацію / промокод" for every exchange, in uk and ru alike
+    uk: `${n}: бонус за реєстрацію, промокод — ${month}`,
+    en: `${n} sign-up bonus & promo code — ${month}`,
+    ru: `${n}: бонус за регистрацию, промокод — ${month}`,
   } as const)[lang];
   void t;
   return withOg({ title, description, alternates: alt(lang, `/v/${id}`) });
