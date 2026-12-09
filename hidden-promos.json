@@ -1,5 +1,5 @@
 {
- "at": 1796803326664,
+ "at": 1796803734572,
  "items": [
   {
    "id": "tg:Kucoin_News/37498",
@@ -1210,6 +1210,15 @@
    "why": "region"
   },
   {
+   "id": "gate:103230",
+   "venue": "Gate",
+   "title": "NVDA Futures Trading Challenge: 3 USDT on Your First Trade, Up to 8,000 USDT in Rewards",
+   "url": "https://www.gate.com/announcements/article/103230",
+   "why": "small",
+   "perUserUsd": 8000,
+   "netUsd": 1
+  },
+  {
    "id": "tg:Bitget_Announcements/18671",
    "venue": "Bitget",
    "title": "Onchain Trading Competition #140",
@@ -1228,6 +1237,15 @@
    "netUsd": 0.73
   },
   {
+   "id": "gate:103229",
+   "venue": "Gate",
+   "title": "CFD Referral Rewards: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
+   "url": "https://www.gate.com/announcements/article/103229",
+   "why": "small",
+   "perUserUsd": 561997.5,
+   "netUsd": 4
+  },
+  {
    "id": "gate:103228",
    "venue": "Gate",
    "title": "Gate Web3 Gold & Silver Trading Showdown: Trade Gold and Silver to Share 3,000 USDT",
@@ -1235,6 +1253,15 @@
    "why": "small",
    "perUserUsd": 150,
    "netUsd": -4.99
+  },
+  {
+   "id": "gate:103226",
+   "venue": "Gate",
+   "title": "Futures Activity Program: Earn Daily Rewards and Unlock Extra AMZNG Bonuses",
+   "url": "https://www.gate.com/announcements/article/103226",
+   "why": "small",
+   "perUserUsd": 10,
+   "netUsd": -1.5
   },
   {
    "id": "tg:BingXAnnouncement/5456",
@@ -1264,21 +1291,21 @@
    "netUsd": 0.01
   },
   {
+   "id": "gate:103222",
+   "venue": "Gate",
+   "title": "Trenches Surprise Scratch Card Phase 2: Scratch Daily, 100% Win Rate, Share 20,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103222",
+   "why": "raffle",
+   "perUserUsd": 104.24040000000001,
+   "netUsd": 2.83
+  },
+  {
    "id": "tg:coinstore_global/10455",
    "venue": "Coinstore",
    "title": "Christmas rewards are still available — …with more than 100 USDT receives both",
    "url": "https://www.coinstore.com/launchpadDetail?activityId=244",
    "why": "small",
    "netUsd": 1.2
-  },
-  {
-   "id": "gate:103215",
-   "venue": "Gate",
-   "title": "Gate Live Streamer Growth & Incentive Program",
-   "url": "https://www.gate.com/announcements/article/103215",
-   "why": "social",
-   "perUserUsd": 200,
-   "netUsd": 10
   },
   {
    "id": "tg:Kucoin_News/37490",
@@ -1324,15 +1351,6 @@
    "netUsd": 6.67
   },
   {
-   "id": "gate:103208",
-   "venue": "Gate",
-   "title": "Trenches Hot Tokens Competition Phase 74: Trade ALM, LIANG and Other Hot Tokens to Share a 20,000 US..",
-   "url": "https://www.gate.com/announcements/article/103208",
-   "why": "small",
-   "perUserUsd": 10,
-   "netUsd": 0.66
-  },
-  {
    "id": "tg:HTXGlobalAnnouncementChannel/15990",
    "venue": "HTX",
    "title": "HTX Top 10 Trading Opportunities Campaign — Share Screenshots & Split $300",
@@ -1353,7 +1371,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1449.6000000000001,
+   "perUserUsd": 1448.6000000000001,
    "netUsd": -14.28
   },
   {
@@ -1453,7 +1471,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 399.01477797,
+   "perUserUsd": 408.86699471000003,
    "netUsd": -0.3
   },
   {
@@ -1619,7 +1637,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1217.615338706,
+   "perUserUsd": 1214.919113421,
    "netUsd": 0.11
   },
   {
@@ -1710,7 +1728,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8096.400000000001,
+   "perUserUsd": 8094.599999999999,
    "netUsd": 0.55
   },
   {
@@ -1985,7 +2003,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4822.42,
+   "perUserUsd": 4825.240000000001,
    "netUsd": 100
   },
   {
