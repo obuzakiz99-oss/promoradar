@@ -26,7 +26,7 @@ export function TokenIndex({ rows, labels }: { rows: TokenRow[]; labels: { searc
       <VenueLogo v={{ name: r.sym, logo: r.logo, color: "#2a3140", ink: "#e8ecf1", monogram: coinMonogram(r.sym) }} alts={coinLogos(r.sym)} size={34} rounded="rounded-full" />
       <div className="min-w-0">
         <div className="break-all font-bold">{r.sym}</div>
-        <div className="text-sm text-ink-3">
+        <div data-meta className="text-sm text-ink-3">
           {[r.promos ? `${r.promos} ${plural(r.promos, langOf(labels.promos), "promo")}` : "", r.lp ? `${r.lp} ${labels.lp}` : "", r.earnMax ? `${labels.earn} ${num(r.earnMax, langOf(labels.promos), 1)}%` : ""].filter(Boolean).join(" · ")}
         </div>
       </div>

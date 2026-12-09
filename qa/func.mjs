@@ -1067,7 +1067,7 @@ S.my = async () => {
       const opts = await selOptions(p, exT);
       const v = opts[1];
       await selPick(p, exT, v);
-      const names = await rows().evaluateAll((els) => els.map((e) => e.querySelector(".text-xs.font-semibold")?.textContent ?? ""));
+      const names = await rows().evaluateAll((els) => els.map((e) => e.querySelector("[data-venue]")?.textContent ?? ""));
       check(p, `/my/ exchange «${v}» filters rows`, names.length > 0 && names.every((x) => x.startsWith(v)), JSON.stringify(names.map((x) => x.slice(0, 25))));
       await selPick(p, exT, "Усі біржі");
     } else check(p, "/my/ exchange Select present", false);
@@ -1089,7 +1089,7 @@ S.my = async () => {
     let hs = await ends();
     check(p, "/my/ default sort «Скоро дедлайн» orders by deadline", firstBreak(hs.map(endOf), (a, b) => (a > b ? 1 : 0)) === -1, hs.map((h) => { const e = endOf(h); return e === Infinity ? "∞" : Math.round((e - Date.now()) / 3600e3) + "h"; }).join(","));
     await selPick(p, soT, "За біржею");
-    const vn = await rows().evaluateAll((els) => els.map((e) => (e.querySelector(".text-xs.font-semibold")?.textContent ?? "").split(" · ")[0]));
+    const vn = await rows().evaluateAll((els) => els.map((e) => (e.querySelector("[data-venue]")?.textContent ?? "").split(" · ")[0]));
     check(p, "/my/ sort «За біржею» alphabetical", firstBreak(vn, (a, b) => a.localeCompare(b)) === -1, vn.join(","));
     // earned + note persistence
     const earnIn = rows().nth(0).locator("input[inputmode=decimal]");
@@ -2553,7 +2553,7 @@ S.counters = async () => {
     check(p, `counters: /v/<venue>/ header count = feed, chip «Усі» = cards (${vpaths.length} venues)`, vbad.length === 0, vbad.slice(0, 6).join(" ; "));
     // /t/ index numbers = the token page sections
     await go(p, "/uk/t/");
-    const idx = await p.$$eval("main a.card[href*='/t/']", (as) => as.map((a) => ({ h: a.getAttribute("href"), sym: a.querySelector(".font-bold")?.innerText.trim(), meta: a.querySelector(".text-xs")?.innerText.trim() ?? "" })));
+    const idx = await p.$$eval("main a.card[href*='/t/']", (as) => as.map((a) => ({ h: a.getAttribute("href"), sym: a.querySelector(".font-bold")?.innerText.trim(), meta: a.querySelector("[data-meta]")?.innerText.trim() ?? "" })));
     const sample = idx.filter((x) => /акці|Launchpool/.test(x.meta)).slice(0, 12);
     const tbad = [];
     for (const t of sample) {

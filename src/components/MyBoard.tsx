@@ -133,7 +133,7 @@ export function MyBoard({ promos, lang }: { promos: MyPromo[]; lang: Locale }) {
                 {p && <VenueLogo v={p.venue} size={34} />}
                 <div className="min-w-0">
                   {p ? <a href={p.href} className="break-words text-sm font-bold hover:text-ink-2">{p.title}</a> : <span className="text-sm font-bold text-ink-3">{tr.title ?? id}</span>}
-                  <div className="mt-0.5 text-sm text-ink-3">
+                  <div data-venue className="mt-0.5 text-sm text-ink-3">
                     {p ? p.venue.name : `${tr.venue ?? ""} · ${T.gone}`}
                     {left !== undefined && left > 0 && <span className={soon ? " text-rose" : ""}> · {t.card.endsIn} {duration(left, t.time)}{soon ? ` · ${T.deadlineSoon}` : ""}</span>}
                   </div>
