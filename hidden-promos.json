@@ -1,5 +1,5 @@
 {
- "at": 1796820200934,
+ "at": 1796822057155,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -169,15 +169,16 @@
    "venue": "Bitget",
    "title": "Think you can predict where gold is heading? — Call XAUUSD UP or DOWN and earn a share of the prize pool",
    "url": "https://www.bitget.com/events/activities/new/5436f3c4af4055c0b0904a0987da0aa0?color=dark",
-   "why": "region"
+   "why": "ended",
+   "of": "2026-12-09T13:00"
   },
   {
-   "id": "bitget:12560603902194",
+   "id": "bitget:12560603902180",
    "venue": "Bitget",
-   "title": "CandyBomb x XAUT: Trade to share 20,000 USDT",
-   "url": "https://www.bitget.com/support/articles/12560603902194",
+   "title": "CFD Super Wednesday (Round 6): Call XAUUSD up or down — Share a prize pool of up to $10,000!",
+   "url": "https://www.bitget.com/support/articles/12560603902180",
    "why": "ended",
-   "of": "2026-12-09T12:00"
+   "of": "2026-12-09T13:00"
   },
   {
    "id": "tg:OKXAnnouncements/7452",
@@ -1179,8 +1180,8 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
    "why": "small",
-   "perUserUsd": 2995.2,
-   "netUsd": 0.43
+   "perUserUsd": 2936.3999999999996,
+   "netUsd": 0.41
   },
   {
    "id": "gate:103230",
@@ -1215,7 +1216,7 @@
    "title": "CFD Referral Rewards: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
    "url": "https://www.gate.com/announcements/article/103229",
    "why": "small",
-   "perUserUsd": 563944.5,
+   "perUserUsd": 564013.5,
    "netUsd": 4
   },
   {
@@ -1278,8 +1279,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 811.96402644,
-   "netUsd": -0.09
+   "perUserUsd": 786.66235857,
+   "netUsd": -0.11
   },
   {
    "id": "tg:coinstore_global/10455",
@@ -1353,8 +1354,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1485.8,
-   "netUsd": -14.26
+   "perUserUsd": 1490.1999999999998,
+   "netUsd": -14.25
   },
   {
    "id": "tg:OKXAnnouncements/7456",
@@ -1444,7 +1445,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 429.3596055292,
+   "perUserUsd": 426.4039405072,
    "netUsd": -0.29
   },
   {
@@ -1610,8 +1611,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1147.513481296,
-   "netUsd": 0.07
+   "perUserUsd": 1125.6740564875001,
+   "netUsd": 0.06
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1818,14 +1819,6 @@
    "netUsd": 7.5
   },
   {
-   "id": "bitget:12560603902180",
-   "venue": "Bitget",
-   "title": "CFD Super Wednesday (Round 6): Call XAUUSD up or down — Share a prize pool of up to $10,000!",
-   "url": "https://www.bitget.com/support/articles/12560603902180",
-   "why": "small",
-   "netUsd": 0.21
-  },
-  {
    "id": "tg:LBanknews/21018",
    "venue": "LBank",
    "title": "Join LBank’s Copy Trading Year-End Carnival to unlock rewards and compete for up to 6,000 USDT in cash prizes",
@@ -1952,7 +1945,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4949.93,
+   "perUserUsd": 4960.92,
    "netUsd": 100
   },
   {
