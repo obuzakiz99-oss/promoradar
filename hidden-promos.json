@@ -1,5 +1,5 @@
 {
- "at": 1796809337539,
+ "at": 1796811061709,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -366,6 +366,13 @@
    "url": "https://go.cex.io/t6oq",
    "why": "ended",
    "of": "2026-11-30T23:59"
+  },
+  {
+   "id": "tg:Toobit_announcements/6236",
+   "venue": "Toobit",
+   "title": "Your Trading Activity Could Unlock Bigger Rewards!",
+   "url": "https://t.me/Toobit_announcements/6236",
+   "why": "news"
   },
   {
    "id": "tg:Toobit_announcements/6235",
@@ -763,6 +770,14 @@
    "why": "news"
   },
   {
+   "id": "tg:HTXGlobalAnnouncementChannel/15910",
+   "venue": "HTX",
+   "title": "BTC — ETH Weekly Spot Trading Rewards #2 is here, with a 100,000 USDT appreciation prize pool up for grabs!",
+   "url": "https://www.htx.com/en-us/mars/web/activity-center?callId=179553230413561",
+   "why": "ended",
+   "of": "2026-12-09T10:00"
+  },
+  {
    "id": "tg:Bitget_Announcements/18509",
    "venue": "Bitget",
    "title": "Celebrate this season of gratitude with Bitget Super Earn Festival and enjoy up to 10% APR on USDT Simple…",
@@ -854,22 +869,6 @@
    "url": "https://t.me/MEXCofficialNews/38881",
    "why": "ended",
    "of": "2026-11-27T23:59"
-  },
-  {
-   "id": "tg:binance_announcements/9168",
-   "venue": "Binance",
-   "title": "During the Promotion Period, complete designated tasks on trading, referral, Earn, Square, and other…",
-   "url": "https://www.binance.com/en/support/announcement/detail/00326c1f822a43f1bb6f4ef15b24ade9?utm_source=EnglishTelegram&utm_medium=GlobalCommunity&utm_campaign=AnnouncementBot",
-   "why": "ended",
-   "of": "2026-12-08T23:59"
-  },
-  {
-   "id": "tg:MEXCofficialNews/38880",
-   "venue": "MEXC",
-   "title": "BTC Launchpad: Share 1.6 BTC at Up to 50% Off!",
-   "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
-   "why": "ended",
-   "of": "2026-11-27T08:00"
   },
   {
    "id": "binance:00326c1f822a43f1bb6f4ef15b24ade9",
@@ -1127,22 +1126,6 @@
    "why": "news"
   },
   {
-   "id": "bitget:12560603900036",
-   "venue": "Bitget",
-   "title": "Bitget Super Earn Festival - up to 10% APR on net deposits",
-   "url": "https://www.bitget.com/support/articles/12560603900036",
-   "why": "ended",
-   "of": "2026-12-08T16:00"
-  },
-  {
-   "id": "poloniex:65048535915034",
-   "venue": "Poloniex",
-   "title": "New TradFi Assets Trading Challenge: Trade to Share a $50,000 Prize Pool!",
-   "url": "https://www.poloniex.com/announcement/65048535915034",
-   "why": "ended",
-   "of": "2026-11-16T10:00"
-  },
-  {
    "id": "bybit:mena-exclucsive-vip-welcome-rewards-deposit-trade-for-up-to-1-750-usdt--art10376399e577",
    "venue": "Bybit",
    "title": "[MENA Exclucsive] VIP Welcome Rewards: Deposit & Trade to Earn Up to 1,750 USDT",
@@ -1164,22 +1147,36 @@
    "why": "region"
   },
   {
+   "id": "poloniex:75051043868931",
+   "venue": "Poloniex",
+   "title": "BTC — ETH Weekly Spot Trading Rewards #1: Trade Spot Daily to Share 100,000 USDT in Winter Rewards",
+   "url": "https://www.poloniex.com/announcement/75051043868931",
+   "why": "small",
+   "netUsd": 3.95
+  },
+  {
+   "id": "kucoin:364927",
+   "venue": "KuCoin",
+   "title": "Saturn (STRN) Listing Campaign — 483,333 STRN Giveaway",
+   "url": "https://www.kucoin.com/announcement/en-saturn-strn-listing-campaign-483333-strn-giveaway?lang=en_US",
+   "why": "raffle"
+  },
+  {
+   "id": "biconomy:65212027255193",
+   "venue": "Biconomy.com",
+   "title": "NVD Futures Carnival · Trade & Win Up to 2,130 USDT!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65212027255193--NVD-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+   "why": "small",
+   "netUsd": -0.11
+  },
+  {
    "id": "binance:42161ade98b0410aa927ec09f984810a",
    "venue": "Binance",
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
    "why": "small",
-   "perUserUsd": 2884.7999999999997,
-   "netUsd": 0.4
-  },
-  {
-   "id": "gate:103230",
-   "venue": "Gate",
-   "title": "NVDA Futures Trading Challenge: 3 USDT on Your First Trade, Up to 8,000 USDT in Rewards",
-   "url": "https://www.gate.com/announcements/article/103230",
-   "why": "small",
-   "perUserUsd": 8000,
-   "netUsd": 1
+   "perUserUsd": 2872.7999999999997,
+   "netUsd": 0.39
   },
   {
    "id": "tg:Bitget_Announcements/18671",
@@ -1200,15 +1197,6 @@
    "netUsd": 0.73
   },
   {
-   "id": "gate:103229",
-   "venue": "Gate",
-   "title": "CFD Referral Rewards: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
-   "url": "https://www.gate.com/announcements/article/103229",
-   "why": "small",
-   "perUserUsd": 564456,
-   "netUsd": 4
-  },
-  {
    "id": "gate:103228",
    "venue": "Gate",
    "title": "Gate Web3 Gold & Silver Trading Showdown: Trade Gold and Silver to Share 3,000 USDT",
@@ -1216,15 +1204,6 @@
    "why": "small",
    "perUserUsd": 150,
    "netUsd": -4.99
-  },
-  {
-   "id": "gate:103226",
-   "venue": "Gate",
-   "title": "Futures Activity Program: Earn Daily Rewards and Unlock Extra AMZNG Bonuses",
-   "url": "https://www.gate.com/announcements/article/103226",
-   "why": "small",
-   "perUserUsd": 10,
-   "netUsd": -1.5
   },
   {
    "id": "tg:BingXAnnouncement/5456",
@@ -1254,15 +1233,6 @@
    "netUsd": 0.01
   },
   {
-   "id": "gate:103222",
-   "venue": "Gate",
-   "title": "Trenches Surprise Scratch Card Phase 2: Scratch Daily, 100% Win Rate, Share 20,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103222",
-   "why": "raffle",
-   "perUserUsd": 104.5682,
-   "netUsd": 2.83
-  },
-  {
    "id": "biconomy:65199079201817",
    "venue": "Biconomy.com",
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
@@ -1278,6 +1248,24 @@
    "url": "https://www.coinstore.com/launchpadDetail?activityId=244",
    "why": "small",
    "netUsd": 1.2
+  },
+  {
+   "id": "bitget:12560603902761",
+   "venue": "Bitget",
+   "title": "Bitget Live Streamer Rewards: Up to 20% Commission, Biweekly Leaderboard Prizes and a Guaranteed Reward Pool",
+   "url": "https://www.bitget.com/support/articles/12560603902761",
+   "why": "social",
+   "perUserUsd": 20,
+   "netUsd": 1
+  },
+  {
+   "id": "gate:103215",
+   "venue": "Gate",
+   "title": "Gate Live Streamer Growth & Incentive Program",
+   "url": "https://www.gate.com/announcements/article/103215",
+   "why": "social",
+   "perUserUsd": 200,
+   "netUsd": 10
   },
   {
    "id": "tg:Kucoin_News/37490",
@@ -1334,7 +1322,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1450.8,
+   "perUserUsd": 1458.8,
    "netUsd": -14.27
   },
   {
@@ -1434,8 +1422,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 422.9556646482,
-   "netUsd": -0.29
+   "perUserUsd": 390.9852213269,
+   "netUsd": -0.3
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1600,7 +1588,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1175.8238467885,
+   "perUserUsd": 1171.779508861,
    "netUsd": 0.09
   },
   {
@@ -1684,13 +1672,6 @@
    "url": "https://www.lbank.com/event-new/10004105-bitcoinetfmania-luckydraw?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "raffle",
    "netUsd": 25
-  },
-  {
-   "id": "kucoin:363539",
-   "venue": "KuCoin",
-   "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
-   "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US",
-   "why": "raffle"
   },
   {
    "id": "xt:64994709495193",
@@ -1957,7 +1938,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4820.530000000001,
+   "perUserUsd": 4847.830000000001,
    "netUsd": 100
   },
   {
@@ -2027,15 +2008,6 @@
    "netUsd": 0.5
   },
   {
-   "id": "tg:Toobit_announcements/6236",
-   "venue": "Toobit",
-   "title": "Your Trading Activity Could Unlock Bigger Rewards!",
-   "url": "https://t.me/Toobit_announcements/6236",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 5
-  },
-  {
    "id": "tg:btsenews/5747",
    "venue": "BTSE",
    "title": "BTSE x botany.tech Trading Campaign is live!",
@@ -2067,15 +2039,6 @@
    "why": "raffle",
    "perUserUsd": 5000,
    "netUsd": 8.33
-  },
-  {
-   "id": "tg:HTXGlobalAnnouncementChannel/15910",
-   "venue": "HTX",
-   "title": "BTC — ETH Weekly Spot Trading Rewards #2 is here, with a 100,000 USDT appreciation prize pool up for grabs!",
-   "url": "https://www.htx.com/en-us/mars/web/activity-center?callId=179553230413561",
-   "why": "small",
-   "perUserUsd": 30000,
-   "netUsd": 0.95
   },
   {
    "id": "bydfi:17827791534773",
@@ -2152,6 +2115,14 @@
    "why": "small",
    "perUserUsd": 27,
    "netUsd": 4.37
+  },
+  {
+   "id": "mexc:17827791540208",
+   "venue": "MEXC",
+   "title": "MEXC Daily Renewal Initiative: Enjoy the Lowest BTC Fees & Share Up to $10M in Rewards",
+   "url": "https://www.mexc.com/announcements/article/mexc-daily-renewal-initiative-17827791540208",
+   "why": "duplicate",
+   "of": "tg:MEXCofficialNews/38979 (url)"
   },
   {
    "id": "bitget:12560603902590",
@@ -2347,6 +2318,13 @@
    "url": "https://www.bitrue.com/flexible-staking/btc-promotions/539?cn=399990",
    "why": "duplicate",
    "of": "tg:Bitrue_official/11356 (url)"
+  },
+  {
+   "id": "kucoin:363539",
+   "venue": "KuCoin",
+   "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
+   "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US",
+   "why": "raffle"
   },
   {
    "id": "biconomy:64994585274777",
