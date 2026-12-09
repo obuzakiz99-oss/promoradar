@@ -1,5 +1,5 @@
 {
- "at": 1796782235153,
+ "at": 1796784053620,
  "items": [
   {
    "id": "binance:dac02c6618d94057b46cceb12199a949",
@@ -960,14 +960,6 @@
    "why": "news"
   },
   {
-   "id": "tg:coinstore_global/10399",
-   "venue": "Coinstore",
-   "title": "Futures Trading Sprint Campaign is Underway",
-   "url": "https://www.coinstore.com/help/article/hc_33h1x9zx1h",
-   "why": "ended",
-   "of": "2026-12-03T06:00"
-  },
-  {
    "id": "mexc:17827791539918",
    "venue": "MEXC",
    "title": "Golden Gratitude Gala: Win 40 oz Gold Bar & BTC from a 10,000,000 USDT Prize Pool",
@@ -1245,13 +1237,6 @@
    "why": "region"
   },
   {
-   "id": "gate:103215",
-   "venue": "Gate",
-   "title": "Gate Live Streamer Growth & Incentive Program",
-   "url": "https://www.gate.com/announcements/article/103215",
-   "why": "social"
-  },
-  {
    "id": "tg:Kucoin_News/37490",
    "venue": "KuCoin",
    "title": "KuKu's cozy winter train is rolling, and the reward is the ticket",
@@ -1319,30 +1304,13 @@
    "why": "raffle"
   },
   {
-   "id": "gate:103205",
-   "venue": "Gate",
-   "title": "Gate Social Christmas Carnival: Hunt for Treasures",
-   "url": "https://www.gate.com/announcements/article/103205",
-   "why": "small",
-   "netUsd": 0.01
-  },
-  {
-   "id": "gate:103204",
-   "venue": "Gate",
-   "title": "ZEC & NEAR Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
-   "url": "https://www.gate.com/announcements/article/103204",
-   "why": "small",
-   "perUserUsd": 240,
-   "netUsd": 0
-  },
-  {
    "id": "biconomy:65168757902489",
    "venue": "Biconomy.com",
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1451.6,
-   "netUsd": -14.27
+   "perUserUsd": 1438.6,
+   "netUsd": -14.28
   },
   {
    "id": "gate:103202",
@@ -1360,15 +1328,6 @@
    "url": "https://web3.okx.com/ul/A9oz14?channelid=ACE505900",
    "why": "small",
    "netUsd": 0.5
-  },
-  {
-   "id": "gate:103196",
-   "venue": "Gate",
-   "title": "Futures Referral Rally: Invite New and Existing Friends to Trade and Share a 70,000 USDT Cash Prize..",
-   "url": "https://www.gate.com/announcements/article/103196",
-   "why": "small",
-   "perUserUsd": 1000,
-   "netUsd": -1.67
   },
   {
    "id": "tg:Bitget_Announcements/18644",
@@ -1459,7 +1418,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 560.3940881712,
+   "perUserUsd": 550.4926103475,
    "netUsd": -0.22
   },
   {
@@ -1558,15 +1517,6 @@
    "netUsd": 1.67
   },
   {
-   "id": "tg:MEXCofficialNews/38954",
-   "venue": "MEXC",
-   "title": "Got a MEXC Daily Scratch Card result? — You could win an extra 40 USDT!",
-   "url": "https://mexc.com/futures-activity/golden-age/2130?utm_source=community&utm_medium=tg&utm_campaign=goldbtcrush",
-   "why": "raffle",
-   "perUserUsd": 40,
-   "netUsd": 0.17
-  },
-  {
    "id": "tg:Kucoin_News/37437",
    "venue": "KuCoin",
    "title": "Community Weekly Activity: Referral Rush",
@@ -1650,7 +1600,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1247.0041943125,
+   "perUserUsd": 1231.096465131,
    "netUsd": 0.12
   },
   {
@@ -1749,8 +1699,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 8038.8,
-   "netUsd": 0.54
+   "perUserUsd": 7966.8,
+   "netUsd": 0.53
   },
   {
    "id": "kucoin:363539",
@@ -2024,7 +1974,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4755.7,
+   "perUserUsd": 4709.21,
    "netUsd": 100
   },
   {
@@ -2143,14 +2093,6 @@
    "why": "small",
    "perUserUsd": 30000,
    "netUsd": 0.95
-  },
-  {
-   "id": "tg:HTXGlobalAnnouncementChannel/15901",
-   "venue": "HTX",
-   "title": "HTX Thanksgiving \"Charity Fund Trading Challenge\" is warmly kicking off!",
-   "url": "https://t.me/HTXGlobalAnnouncementChannel/15901",
-   "why": "raffle",
-   "netUsd": 0.1
   },
   {
    "id": "bydfi:17827791534773",
@@ -2329,6 +2271,14 @@
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37483 (url)"
+  },
+  {
+   "id": "tg:MEXCofficialNews/38954",
+   "venue": "MEXC",
+   "title": "Got a MEXC Daily Scratch Card result? — You could win an extra 40 USDT!",
+   "url": "https://mexc.com/futures-activity/golden-age/2130?utm_source=community&utm_medium=tg&utm_campaign=goldbtcrush",
+   "why": "duplicate",
+   "of": "tg:MEXCofficialNews/38975 (url)"
   },
   {
    "id": "tg:coinstore_global/10441",
@@ -2520,9 +2470,8 @@
    "venue": "MEXC",
    "title": "Daily scratch cards, weekly spins and a 150,000 USDT grand prize await",
    "url": "https://mexc.com/futures-activity/golden-age/2130?utm_source=community&utm_medium=tg&utm_campaign=goldbtcrush",
-   "why": "raffle",
-   "perUserUsd": 150000,
-   "netUsd": 7500
+   "why": "duplicate",
+   "of": "tg:MEXCofficialNews/38975 (url)"
   },
   {
    "id": "tg:Kucoin_News/37378",
