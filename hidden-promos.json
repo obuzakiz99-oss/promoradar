@@ -1,5 +1,5 @@
 {
- "at": 1796784053620,
+ "at": 1796784324459,
  "items": [
   {
    "id": "binance:dac02c6618d94057b46cceb12199a949",
@@ -1237,6 +1237,15 @@
    "why": "region"
   },
   {
+   "id": "gate:103215",
+   "venue": "Gate",
+   "title": "Gate Live Streamer Growth & Incentive Program",
+   "url": "https://www.gate.com/announcements/article/103215",
+   "why": "social",
+   "perUserUsd": 200,
+   "netUsd": 10
+  },
+  {
    "id": "tg:Kucoin_News/37490",
    "venue": "KuCoin",
    "title": "KuKu's cozy winter train is rolling, and the reward is the ticket",
@@ -1304,12 +1313,29 @@
    "why": "raffle"
   },
   {
+   "id": "gate:103205",
+   "venue": "Gate",
+   "title": "Gate Social Christmas Carnival: Hunt for Treasures",
+   "url": "https://www.gate.com/announcements/article/103205",
+   "why": "small",
+   "netUsd": 0.01
+  },
+  {
+   "id": "gate:103204",
+   "venue": "Gate",
+   "title": "ZEC & NEAR Futures Trading Challenge: Register to Get 5 USDT, Up to 240 USDT Per Person",
+   "url": "https://www.gate.com/announcements/article/103204",
+   "why": "small",
+   "perUserUsd": 240,
+   "netUsd": 0
+  },
+  {
    "id": "biconomy:65168757902489",
    "venue": "Biconomy.com",
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1438.6,
+   "perUserUsd": 1436.4,
    "netUsd": -14.28
   },
   {
@@ -1418,8 +1444,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 550.4926103475,
-   "netUsd": -0.22
+   "perUserUsd": 534.0394083917,
+   "netUsd": -0.23
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1600,7 +1626,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1231.096465131,
+   "perUserUsd": 1232.4445777735,
    "netUsd": 0.12
   },
   {
@@ -1974,7 +2000,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4709.21,
+   "perUserUsd": 4711.650000000001,
    "netUsd": 100
   },
   {
