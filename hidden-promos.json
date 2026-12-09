@@ -1,6 +1,13 @@
 {
- "at": 1796795885644,
+ "at": 1796796421857,
  "items": [
+  {
+   "id": "tg:Kucoin_News/37498",
+   "venue": "KuCoin",
+   "title": "1.5M+ USDT in rewards lands Dec 10 in KuCoin PROOF: 'Tis The Season, Holiday Edition",
+   "url": "https://www.kucoin.com/competition/Futures_Arena?utm_source=futuresTG&utm_medium=futuresTG&transparentTitle=true&appNeedLang=true&loading=2",
+   "why": "teaser"
+  },
   {
    "id": "binance:dac02c6618d94057b46cceb12199a949",
    "venue": "Binance",
@@ -110,6 +117,14 @@
    "url": "https://mexc.com/launchpad/bitcoin/94?utm_source=community&utm_medium=tg&utm_campaign=better_launchpad2_btc",
    "why": "ended",
    "of": "2026-12-04T08:00"
+  },
+  {
+   "id": "tg:coinstore_global/10436",
+   "venue": "Coinstore",
+   "title": "We’ve added two rewards for qualifying subscribers, plus a little mystery for the top 10",
+   "url": "https://www.coinstore.com/launchpadDetail?activityId=244",
+   "why": "ended",
+   "of": "2026-12-09T06:00"
   },
   {
    "id": "hibt:18630227339151",
@@ -1241,6 +1256,15 @@
    "netUsd": 2.83
   },
   {
+   "id": "bitget:12560603902590",
+   "venue": "Bitget",
+   "title": "Onchain trading challenge round 140 (SOL)—trade for rewards, with the top 100 sharing 100,000 USDT",
+   "url": "https://www.bitget.com/support/articles/12560603902590",
+   "why": "small",
+   "perUserUsd": 5,
+   "netUsd": 0.67
+  },
+  {
    "id": "tg:coinstore_global/10455",
    "venue": "Coinstore",
    "title": "Christmas rewards are still available — …with more than 100 USDT receives both",
@@ -1325,20 +1349,12 @@
    "why": "raffle"
   },
   {
-   "id": "gate:103205",
-   "venue": "Gate",
-   "title": "Gate Social Christmas Carnival: Hunt for Treasures",
-   "url": "https://www.gate.com/announcements/article/103205",
-   "why": "small",
-   "netUsd": 0.01
-  },
-  {
    "id": "biconomy:65168757902489",
    "venue": "Biconomy.com",
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1437,
+   "perUserUsd": 1436.8,
    "netUsd": -14.28
   },
   {
@@ -1438,8 +1454,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 454.7783247184,
-   "netUsd": -0.27
+   "perUserUsd": 440.2463050269,
+   "netUsd": -0.28
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1456,15 +1472,6 @@
    "url": "https://www.lbank.com/event-new/10004140-quantum-luckydraw?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "raffle",
    "netUsd": 24.5
-  },
-  {
-   "id": "bitget:12560603902386",
-   "venue": "Bitget",
-   "title": "Onchain trading challenge round 139 (BSC)—register and trade to share 50,000 USDT",
-   "url": "https://www.bitget.com/support/articles/12560603902386",
-   "why": "small",
-   "perUserUsd": 600,
-   "netUsd": 2
   },
   {
    "id": "tg:Bitrue_official/11355",
@@ -1613,7 +1620,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1238.645895929,
+   "perUserUsd": 1238.9155184575,
    "netUsd": 0.12
   },
   {
@@ -1647,14 +1654,6 @@
    "title": "Start with your timeline, not just the APR",
    "url": "https://www.kucoin.com/earn",
    "why": "news"
-  },
-  {
-   "id": "tg:coinstore_global/10436",
-   "venue": "Coinstore",
-   "title": "We’ve added two rewards for qualifying subscribers, plus a little mystery for the top 10",
-   "url": "https://www.coinstore.com/launchpadDetail?activityId=244",
-   "why": "small",
-   "netUsd": 1.2
   },
   {
    "id": "tg:Toobit_announcements/6295",
@@ -1987,7 +1986,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4758.8,
+   "perUserUsd": 4755.12,
    "netUsd": 100
   },
   {
