@@ -10,10 +10,18 @@ const C = [
   ["q-1211-2fa", "Один захист, який ставлять першим", "Увімкніть 2FA через застосунок, не SMS. Нікому не кажіть код: підтримка його ніколи не питає."],
   ["q-1212-dates", "Три дати в кожній акції", "Коли закінчується реєстрація. Коли треба виконати завдання. Коли згорить ваучер. Це часто різні дні."],
   ["q-1213-network", "Не та мережа — мінус гроші", "Перед виведенням звірте мережу на обох сторонах. Спершу надішліть маленьку суму."],
+  // 09.12: week 14-20 Dec
+  ["q-1214-newuser", "«Лише для нових» — це хто?", "Часто «новий» — це без жодного депозиту чи угоди на біржі. Акаунт уже є? Бонус можуть не зарахувати."],
+  ["q-1215-apr", "100% APR — на скільки днів?", "Високий відсоток часто діє 3–7 днів і на малу суму. $100 під 100% за 7 днів — це близько $1,9."],
+  ["q-1216-contest", "Торгове змагання: спершу комісії", "10 000 USDT обсягу при комісії 0,1% — це 10 USDT витрат. Приз менший або лише для топ-10? Пропустіть."],
+  ["q-1217-airdrop", "Справжній аірдроп не просить грошей", "Просять підключити гаманець і підписати незрозуміле заради «безкоштовних токенів»? Це пастка."],
+  ["q-1218-support", "«Підтримка» написала першою?", "Справжня підтримка не пише в особисті й не просить код чи seed-фразу. Питайте лише в офіційному застосунку."],
+  ["q-1219-small", "Спершу маленька сума", "Нова біржа, перше виведення, нова мережа: спершу кілька доларів. Дійшло — тоді решту."],
+  ["q-1220-cap", "Ліміт на одну людину", "«Пул 1 000 000 USDT» не означає, що вам дадуть багато. Шукайте в правилах максимум на одного учасника."],
 ];
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const wrap = (s, n) => { const l = [""]; for (const x of s.split(" ")) { const t = (l.at(-1) + " " + x).trim(); if (t.length > n) l.push(x); else l[l.length - 1] = t; } return l; };
-for (const [f, t, b] of C) {
+for (const [f, t, b] of C.filter(([f]) => !process.argv[2] || f >= process.argv[2])) {
   const T = wrap(t, 18), y0 = 330 + T.length * 96 + 60;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" font-family="Segoe UI, Arial, sans-serif"><rect width="1080" height="1350" fill="#0b0d10"/><circle cx="900" cy="200" r="260" fill="none" stroke="#c8ff3d" stroke-opacity=".12" stroke-width="3"/><circle cx="900" cy="200" r="160" fill="none" stroke="#c8ff3d" stroke-opacity=".18" stroke-width="3"/><circle cx="90" cy="130" r="14" fill="#c8ff3d"/><text x="120" y="145" font-size="44" font-weight="700" fill="#e8ecf1">Promo<tspan fill="#c8ff3d">Radar</tspan></text>${T.map((l, i) => `<text x="90" y="${330 + i * 96}" font-size="86" font-weight="800" fill="#fff">${esc(l)}</text>`).join("")}${wrap(b, 32).map((l, i) => `<text x="90" y="${y0 + i * 74}" font-size="52" fill="#e8ecf1">${esc(l)}</text>`).join("")}<text x="90" y="1270" font-size="40" font-weight="700" fill="#e8ecf1">promoradar.xyz</text></svg>`;
   await sharp(Buffer.from(svg)).png().toFile(`social/${f}.png`);
