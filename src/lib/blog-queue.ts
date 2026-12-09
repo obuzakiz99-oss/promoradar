@@ -10,6 +10,10 @@ export const QUEUE_DATE: Record<string, string> = {
   "withdraw-network": "2026-12-11T08:00:00Z",
   "what-is-kyc": "2026-12-15T08:00:00Z",
   "fake-crypto-promos": "2026-12-18T08:00:00Z",
+  "exchange-fees": "2026-12-22T08:00:00Z",
+  "referral-links": "2026-12-25T08:00:00Z",
+  "protect-exchange-account": "2026-12-29T08:00:00Z",
+  "promo-dates": "2027-01-01T08:00:00Z",
 };
 
 const uk: Article[] = [
@@ -64,6 +68,59 @@ const uk: Article[] = [
       { h: "Якщо вже ввели дані", p: ["Пароль: одразу змініть його на офіційному сайті й увімкніть 2FA.", "Seed-фраза: створіть новий гаманець і перекажіть туди все, що лишилося. Стара фраза вже небезпечна.", "Підключили гаманець і підписали дозвіл: скасуйте дозволи та переведіть гроші на новий гаманець."] },
     ],
     faq: [["Чи бувають справжні безкоштовні роздачі?", "Так, але вони не просять seed-фразу й оплату наперед."], ["Акцію рекламує відома людина. Це надійно?", "Ні. Відео й голос можна підробити, а акаунт — зламати."], ["Куди скаржитися?", "У підтримку справжньої біржі та в сервіс, де побачили рекламу."]],
+  },
+  {
+    id: "exchange-fees",
+    title: "Комісії біржі: що ви насправді платите",
+    sub: "Мейкер, тейкер, спред і виведення: з чого складаються витрати і як їх порахувати до участі в акції.",
+    cta: ["/calc", "Порахувати комісію"],
+    sections: [
+      { h: "Де біржа бере гроші", p: ["Комісія за угоду: її беруть щоразу, коли ви купуєте або продаєте.", "Спред: різниця між ціною купівлі й продажу. Окремим рядком її не видно, але ви її платите.", "Комісія за виведення: її беруть, коли ви переказуєте монети з біржі."] },
+      { h: "Мейкер і тейкер", p: ["Тейкер купує або продає одразу, за ціною, яка вже є в стакані. Його комісія зазвичай вища.", "Мейкер ставить свою ціну й чекає. Його комісія зазвичай нижча.", "Звичайна кнопка «Купити зараз» робить вас тейкером."] },
+      { h: "Як порахувати", p: ["Комісія = обсяг × ставка. Обсяг рахується за кожну угоду: і купівля, і продаж.", "Умовний приклад: обсяг 10 000 USDT за ставки 0,1% коштує 10 USDT.", "Своє число шукайте на сторінці комісій біржі: ставка залежить від рівня акаунта і від того, спот це чи ф'ючерси."] },
+      { h: "Що це означає для акцій", p: ["Якщо акція вимагає обсяг торгівлі, спершу порахуйте комісію за цей обсяг.", "Якщо комісія більша за нагороду, акція вам не вигідна, навіть коли все виконано."] },
+    ],
+    faq: [["Чи бувають угоди без комісії?", "Так, біржі інколи роблять 0% на окремі пари. Але спред лишається."], ["Чому заплатив більше, ніж очікував?", "Найчастіше через спред або тому, що угода пройшла як тейкер."], ["Чи впливає токен біржі на комісію?", "На деяких біржах так: можна отримати знижку. Дивіться правила своєї біржі."]],
+  },
+  {
+    id: "referral-links",
+    title: "Реферальне посилання: що це й чи варто ним користуватися",
+    sub: "Що отримує той, хто дав посилання, що отримуєте ви, і на що дивитися, щоб не переплатити.",
+    cta: ["/bonuses", "Бонуси для новачків"],
+    sections: [
+      { h: "Що це таке", p: ["Реферальне посилання — це адреса біржі з кодом людини, яка вас запросила.", "Якщо ви зареєструєтесь за ним, ця людина отримує частку ваших комісій або разовий бонус."] },
+      { h: "Чи коштує це вам грошей", p: ["Зазвичай ні: комісії для вас такі самі.", "Інколи навпаки, ви отримуєте знижку на комісію або бонус новачка."] },
+      { h: "На що дивитися", p: ["Посилання має вести на офіційний сайт біржі. Звіряйте адресу.", "Бонус новачка часто дають і без реферального посилання. Порівняйте умови.", "Якщо хтось обіцяє гарантований прибуток за реєстрацію, це вже не реферальна програма, а обман."] },
+      { h: "Чесність", p: ["Сайт або блогер, який дає посилання, має про це сказати.", "На PromoRadar деякі посилання бірж реферальні. На умови акцій це не впливає."] },
+    ],
+    faq: [["Чи можна змінити того, хто мене запросив?", "Зазвичай ні: код прив'язується під час реєстрації."], ["Чи бачить той, хто запросив, мої угоди?", "Як правило, лише загальну суму комісій, без ваших даних і балансу."], ["Чи можна запросити самого себе?", "Ні. Біржі це забороняють і можуть заблокувати бонуси."]],
+  },
+  {
+    id: "protect-exchange-account",
+    title: "Як захистити акаунт на біржі: 5 налаштувань",
+    sub: "Що ввімкнути одразу після реєстрації, щоб ніхто не вивів ваші гроші.",
+    cta: ["/learn/safety", "Правила безпеки"],
+    sections: [
+      { h: "1. Окремий сильний пароль", p: ["Пароль від біржі не має повторювати пароль від пошти чи інших сайтів.", "Зручно зберігати паролі в менеджері паролів."] },
+      { h: "2. 2FA через застосунок", p: ["Увімкніть двофакторний захист через застосунок-автентифікатор, а не через SMS.", "Резервні коди запишіть і зберігайте не в телефоні."] },
+      { h: "3. Антифішинговий код", p: ["Багато бірж дозволяють задати слово, яке буде в кожному їхньому листі.", "Лист без цього слова — підробка."] },
+      { h: "4. Білий список адрес", p: ["Увімкніть виведення лише на адреси, які ви додали заздалегідь.", "Тоді навіть із вашим паролем гроші не виведуть на чужий гаманець одразу."] },
+      { h: "5. Захист пошти", p: ["Хто має доступ до пошти, може скинути пароль від біржі.", "Увімкніть 2FA і на пошті."] },
+    ],
+    faq: [["Що робити, якщо втратив телефон з 2FA?", "Відновіть доступ через резервні коди або підтримку на офіційному сайті біржі."], ["Чи можна давати комусь доступ до акаунта?", "Ні. Навіть «помічнику» чи «менеджеру»."], ["Як зрозуміти, що акаунт зламали?", "Листи про вхід, якого ви не робили, нові пристрої або зміна налаштувань. Одразу змініть пароль і напишіть у підтримку."]],
+  },
+  {
+    id: "promo-dates",
+    title: "Три дати в кожній акції біржі",
+    sub: "Коли реєструватися, до коли виконати завдання і коли згорить нагорода: як не пропустити жодну з них.",
+    cta: ["/calendar", "Календар акцій"],
+    sections: [
+      { h: "Дата реєстрації", p: ["Часто треба натиснути «Зареєструватися» або «Join» на сторінці акції.", "Якщо зробити це пізно, угоди до реєстрації можуть не зарахувати."] },
+      { h: "Період завдань", p: ["Це дні, коли рахуються ваші депозити, угоди чи обсяг.", "Інколи він закінчується раніше, ніж сама акція."] },
+      { h: "Строк нагороди", p: ["Нагороду можуть видати через кілька днів або тижнів після кінця акції.", "Ваучер або купон часто діє обмежений час. Якщо не використати, він згорає."] },
+      { h: "Як не заплутатися", p: ["Запишіть усі три дати окремо, щойно прочитаєте правила.", "Дивіться часовий пояс: біржі часто пишуть час за UTC."] },
+    ],
+    faq: [["Акція ще йде, а мені не зарахували угоди. Чому?", "Можливо, ви не натиснули «Зареєструватися» або угоди були до реєстрації."], ["Коли прийде нагорода?", "Дату виплати шукайте в правилах: зазвичай це кілька робочих днів після кінця акції."], ["Що таке UTC?", "Всесвітній час. Київ зазвичай на 2 години попереду, влітку на 3."]],
   },
 ];
 
@@ -120,6 +177,59 @@ const en: Article[] = [
     ],
     faq: [["Do real free giveaways exist?", "Yes, but they do not ask for a seed phrase or payment first."], ["A famous person advertises it. Is it safe?", "No. Video and voice can be faked, and an account can be hacked."], ["Where do I report it?", "To the real exchange's support and to the service where you saw the ad."]],
   },
+  {
+    id: "exchange-fees",
+    title: "Exchange fees: what you actually pay",
+    sub: "Maker, taker, spread and withdrawal: what your costs are made of and how to count them before joining a promo.",
+    cta: ["/calc", "Calculate the fee"],
+    sections: [
+      { h: "Where the exchange takes money", p: ["Trading fee: charged every time you buy or sell.", "Spread: the gap between the buy and sell price. You don’t see it as a separate line, but you pay it.", "Withdrawal fee: charged when you move coins off the exchange."] },
+      { h: "Maker and taker", p: ["A taker buys or sells right away at a price already in the order book. The fee is usually higher.", "A maker sets their own price and waits. The fee is usually lower.", "The usual “Buy now” button makes you a taker."] },
+      { h: "How to count it", p: ["Fee = volume × rate. Volume counts every trade: both buying and selling.", "A made-up example: 10,000 USDT of volume at a 0.1% rate costs 10 USDT.", "Find your own rate on the exchange’s fee page: it depends on your account level and on spot or futures."] },
+      { h: "What it means for promos", p: ["If a promo asks for trading volume, first count the fee for that volume.", "If the fee is bigger than the reward, the promo doesn’t pay off, even if you finish everything."] },
+    ],
+    faq: [["Are there trades with no fee?", "Yes, exchanges sometimes run 0% on some pairs. The spread is still there."], ["Why did I pay more than I expected?", "Most often because of the spread, or because the trade went through as a taker."], ["Does the exchange token lower fees?", "On some exchanges, yes. Check your exchange’s rules."]],
+  },
+  {
+    id: "referral-links",
+    title: "Referral links: what they are and whether to use them",
+    sub: "What the person who shared the link gets, what you get, and what to check so you don’t overpay.",
+    cta: ["/bonuses", "Bonuses for new users"],
+    sections: [
+      { h: "What it is", p: ["A referral link is the exchange address with the code of the person who invited you.", "If you sign up with it, that person gets a share of your fees or a one-time bonus."] },
+      { h: "Does it cost you money", p: ["Usually not: your fees stay the same.", "Sometimes it’s the other way round and you get a fee discount or a new-user bonus."] },
+      { h: "What to check", p: ["The link must lead to the official exchange site. Check the address.", "The new-user bonus is often given without a referral link too. Compare the terms.", "If someone promises guaranteed profit for signing up, it’s not a referral program but a scam."] },
+      { h: "Honesty", p: ["A site or blogger who shares links should say so.", "Some exchange links on PromoRadar are referral links. This doesn’t change the promo terms."] },
+    ],
+    faq: [["Can I change who invited me?", "Usually not: the code is tied to your account at sign-up."], ["Does the inviter see my trades?", "As a rule only the total of fees, without your data or balance."], ["Can I invite myself?", "No. Exchanges forbid it and can cancel bonuses."]],
+  },
+  {
+    id: "protect-exchange-account",
+    title: "How to protect your exchange account: 5 settings",
+    sub: "What to turn on right after you sign up so nobody can withdraw your money.",
+    cta: ["/learn/safety", "Safety rules"],
+    sections: [
+      { h: "1. A separate strong password", p: ["Your exchange password shouldn’t repeat your email password or any other.", "A password manager makes this easy."] },
+      { h: "2. 2FA with an app", p: ["Turn on two-factor protection with an authenticator app, not SMS.", "Write down the backup codes and keep them off your phone."] },
+      { h: "3. Anti-phishing code", p: ["Many exchanges let you set a word that appears in every email they send.", "An email without that word is fake."] },
+      { h: "4. Address whitelist", p: ["Allow withdrawals only to addresses you added in advance.", "Then even with your password, money can’t go straight to a stranger’s wallet."] },
+      { h: "5. Protect your email", p: ["Whoever controls your email can reset the exchange password.", "Turn on 2FA for your email too."] },
+    ],
+    faq: [["What if I lost the phone with 2FA?", "Restore access with backup codes or through support on the official exchange site."], ["Can I give someone access to my account?", "No. Not even a “helper” or “manager”."], ["How do I know my account was hacked?", "Login emails you didn’t cause, new devices or changed settings. Change the password at once and contact support."]],
+  },
+  {
+    id: "promo-dates",
+    title: "The three dates in every exchange promo",
+    sub: "When to register, when to finish the tasks and when the reward expires: how not to miss any of them.",
+    cta: ["/calendar", "Promo calendar"],
+    sections: [
+      { h: "Registration date", p: ["You often have to click “Register” or “Join” on the promo page.", "If you do it late, trades made before registering may not count."] },
+      { h: "Task period", p: ["These are the days when your deposits, trades or volume are counted.", "Sometimes it ends earlier than the promo itself."] },
+      { h: "Reward expiry", p: ["The reward may arrive days or weeks after the promo ends.", "A voucher or coupon is often valid for a limited time. If you don’t use it, it expires."] },
+      { h: "How not to get confused", p: ["Write down all three dates separately as soon as you read the rules.", "Check the time zone: exchanges usually give times in UTC."] },
+    ],
+    faq: [["The promo is still on, but my trades weren’t counted. Why?", "Maybe you didn’t click “Register”, or the trades were made before registering."], ["When will the reward arrive?", "Look for the payout date in the rules: usually a few working days after the promo ends."], ["What is UTC?", "World time. Kyiv is usually 2 hours ahead, 3 in summer."]],
+  },
 ];
 
 const ru: Article[] = [
@@ -174,6 +284,59 @@ const ru: Article[] = [
       { h: "Если уже ввели данные", p: ["Пароль: сразу смените его на официальном сайте и включите 2FA.", "Seed-фраза: создайте новый кошелёк и переведите туда всё, что осталось. Старая фраза уже небезопасна.", "Подключили кошелёк и подписали разрешение: отзовите разрешения и переведите деньги на новый кошелёк."] },
     ],
     faq: [["Бывают ли настоящие бесплатные раздачи?", "Да, но они не просят seed-фразу и оплату вперёд."], ["Акцию рекламирует известный человек. Это надёжно?", "Нет. Видео и голос можно подделать, а аккаунт — взломать."], ["Куда жаловаться?", "В поддержку настоящей биржи и в сервис, где увидели рекламу."]],
+  },
+  {
+    id: "exchange-fees",
+    title: "Комиссии биржи: что вы на самом деле платите",
+    sub: "Мейкер, тейкер, спред и вывод: из чего складываются расходы и как их посчитать до участия в акции.",
+    cta: ["/calc", "Посчитать комиссию"],
+    sections: [
+      { h: "Где биржа берёт деньги", p: ["Комиссия за сделку: её берут каждый раз, когда вы покупаете или продаёте.", "Спред: разница между ценой покупки и продажи. Отдельной строкой её не видно, но вы её платите.", "Комиссия за вывод: её берут, когда вы переводите монеты с биржи."] },
+      { h: "Мейкер и тейкер", p: ["Тейкер покупает или продаёт сразу, по цене, которая уже есть в стакане. Его комиссия обычно выше.", "Мейкер ставит свою цену и ждёт. Его комиссия обычно ниже.", "Обычная кнопка «Купить сейчас» делает вас тейкером."] },
+      { h: "Как посчитать", p: ["Комиссия = объём × ставка. Объём считается за каждую сделку: и покупку, и продажу.", "Условный пример: объём 10 000 USDT при ставке 0,1% стоит 10 USDT.", "Своё число ищите на странице комиссий биржи: ставка зависит от уровня аккаунта и от того, спот это или фьючерсы."] },
+      { h: "Что это значит для акций", p: ["Если акция требует объём торговли, сначала посчитайте комиссию за этот объём.", "Если комиссия больше награды, акция вам не выгодна, даже если всё выполнено."] },
+    ],
+    faq: [["Бывают ли сделки без комиссии?", "Да, биржи иногда делают 0% на отдельные пары. Но спред остаётся."], ["Почему заплатил больше, чем ожидал?", "Чаще всего из-за спреда или потому, что сделка прошла как тейкер."], ["Влияет ли токен биржи на комиссию?", "На некоторых биржах да: можно получить скидку. Смотрите правила своей биржи."]],
+  },
+  {
+    id: "referral-links",
+    title: "Реферальная ссылка: что это и стоит ли ей пользоваться",
+    sub: "Что получает тот, кто дал ссылку, что получаете вы и на что смотреть, чтобы не переплатить.",
+    cta: ["/bonuses", "Бонусы для новичков"],
+    sections: [
+      { h: "Что это такое", p: ["Реферальная ссылка — это адрес биржи с кодом человека, который вас пригласил.", "Если вы зарегистрируетесь по ней, этот человек получит часть ваших комиссий или разовый бонус."] },
+      { h: "Стоит ли это вам денег", p: ["Обычно нет: комиссии для вас такие же.", "Иногда наоборот, вы получаете скидку на комиссию или бонус новичка."] },
+      { h: "На что смотреть", p: ["Ссылка должна вести на официальный сайт биржи. Сверяйте адрес.", "Бонус новичка часто дают и без реферальной ссылки. Сравните условия.", "Если кто-то обещает гарантированную прибыль за регистрацию, это уже не реферальная программа, а обман."] },
+      { h: "Честность", p: ["Сайт или блогер, который даёт ссылку, должен об этом сказать.", "На PromoRadar некоторые ссылки бирж реферальные. На условия акций это не влияет."] },
+    ],
+    faq: [["Можно ли сменить того, кто меня пригласил?", "Обычно нет: код привязывается при регистрации."], ["Видит ли пригласивший мои сделки?", "Как правило, только общую сумму комиссий, без ваших данных и баланса."], ["Можно ли пригласить самого себя?", "Нет. Биржи это запрещают и могут отменить бонусы."]],
+  },
+  {
+    id: "protect-exchange-account",
+    title: "Как защитить аккаунт на бирже: 5 настроек",
+    sub: "Что включить сразу после регистрации, чтобы никто не вывел ваши деньги.",
+    cta: ["/learn/safety", "Правила безопасности"],
+    sections: [
+      { h: "1. Отдельный сильный пароль", p: ["Пароль от биржи не должен повторять пароль от почты или других сайтов.", "Удобно хранить пароли в менеджере паролей."] },
+      { h: "2. 2FA через приложение", p: ["Включите двухфакторную защиту через приложение-аутентификатор, а не через SMS.", "Резервные коды запишите и храните не в телефоне."] },
+      { h: "3. Антифишинговый код", p: ["Многие биржи позволяют задать слово, которое будет в каждом их письме.", "Письмо без этого слова — подделка."] },
+      { h: "4. Белый список адресов", p: ["Включите вывод только на адреса, которые вы добавили заранее.", "Тогда даже с вашим паролем деньги не выведут на чужой кошелёк сразу."] },
+      { h: "5. Защита почты", p: ["Кто имеет доступ к почте, может сбросить пароль от биржи.", "Включите 2FA и на почте."] },
+    ],
+    faq: [["Что делать, если потерял телефон с 2FA?", "Восстановите доступ через резервные коды или поддержку на официальном сайте биржи."], ["Можно ли давать кому-то доступ к аккаунту?", "Нет. Даже «помощнику» или «менеджеру»."], ["Как понять, что аккаунт взломали?", "Письма о входе, которого вы не делали, новые устройства или смена настроек. Сразу смените пароль и напишите в поддержку."]],
+  },
+  {
+    id: "promo-dates",
+    title: "Три даты в каждой акции биржи",
+    sub: "Когда регистрироваться, до какого числа выполнить задания и когда сгорит награда: как не пропустить ни одну.",
+    cta: ["/calendar", "Календарь акций"],
+    sections: [
+      { h: "Дата регистрации", p: ["Часто нужно нажать «Зарегистрироваться» или «Join» на странице акции.", "Если сделать это поздно, сделки до регистрации могут не засчитать."] },
+      { h: "Период заданий", p: ["Это дни, когда считаются ваши депозиты, сделки или объём.", "Иногда он заканчивается раньше самой акции."] },
+      { h: "Срок награды", p: ["Награду могут выдать через несколько дней или недель после конца акции.", "Ваучер или купон часто действует ограниченное время. Если не использовать, он сгорает."] },
+      { h: "Как не запутаться", p: ["Запишите все три даты отдельно, как только прочитаете правила.", "Смотрите часовой пояс: биржи часто пишут время по UTC."] },
+    ],
+    faq: [["Акция ещё идёт, а мне не засчитали сделки. Почему?", "Возможно, вы не нажали «Зарегистрироваться» или сделки были до регистрации."], ["Когда придёт награда?", "Дату выплаты ищите в правилах: обычно это несколько рабочих дней после конца акции."], ["Что такое UTC?", "Всемирное время. Киев обычно на 2 часа впереди, летом на 3."]],
   },
 ];
 
