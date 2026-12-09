@@ -106,3 +106,81 @@ V={
  ('Or withdraw *profit only*',emo('💸'),"[neutral] Or you can only withdraw the profit."),
  ('Did you *guess right?*',emo('💬'),"[curious] Did you guess right? Tell us in the comments!")]),
 }
+
+V.update({
+'xreferen':('G','outroen','en',[
+ ('Invite a friend, get *$50?*',rainemo('💵','🤝'),"[excited] Invite a friend, get fifty dollars? Sounds easy!"),
+ ('Your friend must *sign up*',big('📝','STEP 1'),"[neutral] First, your friend must sign up."),
+ ('Then *deposit* $100',big('🏦','STEP 2'),"[neutral] Then deposit a hundred dollars."),
+ ('Then *trade* $1,000',big('📈','STEP 3'),"[neutral] Then trade a thousand dollars."),
+ ('Most friends *stop* here',stamp('😴','$0'),"[sad] Most friends stop here. And you get nothing."),
+ ('Read the *friend part* first',emo('🔍'),"[warm] So read what your friend has to do first."),
+ ('Ever got a *referral* bonus?',emo('💬'),"[curious] Ever got a referral bonus? Tell us in the comments!")]),
+'xregionen':('N','outroen','en',[
+ ('Great bonus! *Can you* get it?',emo('🌍'),"[curious] A great bonus! But can you even get it?"),
+ ('Check the *country list*',note1('1','Not for: US, UK','and some others','#d8392b'),"[neutral] Check the country list first."),
+ ('Wrong country = *no bonus*',stamp('🚫','NO BONUS'),"[serious] Wrong country means no bonus."),
+ ('VPN? *Account can be closed*',big('⚠️','RISK',RE),"[worried] Using a VPN to get around it? Your account can be closed."),
+ ('*10 seconds* to check',emo('⏱️'),"[warm] It takes ten seconds to check."),
+ ('Which country *are you* in?',emo('💬'),"[curious] Which country are you in? Tell us below!")]),
+'xranken':('W','outroen','en',[
+ ('Rank these *3 bonuses!*',emo('🏆'),"[excited] Rank these three bonuses, best to worst!"),
+ ('A: *$10* cash, no deposit',big('🅰️','$10 CASH'),"[neutral] A: ten dollars in cash, no deposit."),
+ ('B: *$100* voucher, trade $20,000',big('🅱️','$100 VOUCHER',YE),"[neutral] B: a hundred dollar voucher, but you must trade twenty thousand."),
+ ('C: *1 in 1,000* chance at $1,000',big('🎰','1 / 1,000',BL),"[neutral] C: a one in a thousand chance to win a thousand dollars."),
+ ('Our pick: *A > C > B*',stamp('🤓','A > C > B'),"[warm] Our pick: A, then C, then B. Fees can eat the voucher."),
+ ('What is *your* order?',emo('💬'),"[curious] What is your order? Tell us in the comments!")]),
+'xraffleen':('P','outroen','en',[
+ ('*$100,000* lucky draw!',rainemo('🎟️','🤩'),"[excited] A hundred thousand dollar lucky draw!"),
+ ('*200* winners',big('🏅','200'),"[neutral] Two hundred winners."),
+ ('*100,000* people join',big('👥','100,000'),"[surprised] But a hundred thousand people join."),
+ ('Your chance: *1 in 500*',big('🎲','0.2%',RE),"[serious] Your chance is one in five hundred."),
+ ('Most get *nothing*',stamp('🫠','$0'),"[sad] Most people get nothing."),
+ ('Would you *still join?*',emo('💬'),"[curious] Would you still join? Tell us below!")]),
+'xexpireen':('M','outroen','en',[
+ ('You got a *$30* voucher!',rainemo('🎫','😃'),"[excited] You got a thirty dollar voucher!"),
+ ('*7 days* later...',big('📅','DAY 7'),"[neutral] Seven days later..."),
+ ('It is *gone*',stamp('💨','EXPIRED'),"[sad] It is gone. It expired."),
+ ('Vouchers have *end dates*',big('⏳','7–14 DAYS',YE,'example'),"[serious] Vouchers often last only a week or two."),
+ ('Use it or *forget it*',emo('🧠'),"[warm] Plan to use it, or don't bother."),
+ ('Lost a *voucher* before?',emo('💬'),"[curious] Ever lost a voucher like this? Tell us below!")]),
+})
+
+V.update({
+'xpointsen':('Y','outroen','en',[
+ ('You earned *5,000 points!*',rainemo('⭐','🤩'),"[excited] You earned five thousand points!"),
+ ('How much is that in *dollars?*',emo('🤔'),"[curious] But how much is that in dollars?"),
+ ('Often the rules *don’t say*',stamp('❓','UNKNOWN'),"[serious] Often the rules don't even say."),
+ ('Sometimes points = *$5*',big('⭐','≈ $5',YE,'example'),"[neutral] Sometimes five thousand points are worth about five dollars."),
+ ('Find the *rate* first',emo('🔍'),"[warm] So find the exchange rate before you chase points."),
+ ('Got points you *never used?*',emo('💬'),"[curious] Got points you never used? Tell us below!")]),
+'xlaunchen':('G','outroen','en',[
+ ('Free *new tokens* for staking!',rainemo('🪙','😍'),"[excited] Free new tokens, just for staking!"),
+ ('You lock *$1,000*',big('🔒','$1,000',BL),"[neutral] You lock a thousand dollars."),
+ ('You farm *$8* of a new token',big('🌱','+$8',LI,'example'),"[neutral] You farm eight dollars of a new token."),
+ ('At listing it drops *50%*',big('📉','−50%',RE,'example'),"[worried] At listing, the token drops fifty percent."),
+ ('Now it is *$4*',stamp('🫤','$4'),"[sad] Now it is worth four dollars."),
+ ('Ever farmed a *launchpool?*',emo('💬'),"[curious] Ever farmed a launchpool? Tell us below!")]),
+'xcopyen':('W','outroen','en',[
+ ('Copy a top trader, get *$20!*',rainemo('💵','😎'),"[excited] Copy a top trader and get a twenty dollar bonus!"),
+ ('He was *+300%* last month',big('📈','+300%',LI),"[neutral] He made three hundred percent last month."),
+ ('This month: *−40%*',big('📉','−40%',RE,'example'),"[worried] This month: minus forty percent."),
+ ('You copy *his losses* too',stamp('😬','LOSS'),"[serious] You copy his losses too."),
+ ('Past results *don’t repeat*',emo('🔁'),"[warm] Past results don't promise anything."),
+ ('Would you *copy* a trader?',emo('💬'),"[curious] Would you copy a trader? Tell us below!")]),
+'icard':('M','outro','uk',[
+ ('Поповнив біржу *карткою?*',emo('💳'),"[curious] Поповнив біржу карткою?"),
+ ('Бонус *$10*',rainemo('💵','🎁'),"[excited] Отримав бонус десять доларів!"),
+ ('Але комісія *2–3%*',big('🏦','2–3%',RE,'для прикладу'),"[worried] Але за поповнення карткою часто беруть два-три відсотки."),
+ ('$500 → мінус *$15*',big('🧾','−$15',RE),"[serious] П'ятсот доларів — і мінус п'ятнадцять."),
+ ('Бонус *з’їли*',stamp('😩','−$5'),"[sad] І весь бонус пішов на комісію."),
+ ('Спершу дивись *комісію*',emo('🔍'),"[warm] Тому спершу дивись комісію за поповнення."),
+ ('Ти як *поповнюєш?*',emo('💬'),"[curious] А ти як поповнюєш біржу? Пиши в коментарях!")]),
+'iquest':('P','outro','uk',[
+ ('Квест: *5 завдань* за токени',emo('🗺️'),"[excited] Квест: п'ять завдань — і ти отримаєш токени!"),
+ ('Підпишись, лайкни, *запроси*',big('✅','1·2·3'),"[neutral] Підпишись, лайкни, запроси друга."),
+ ('Година *часу*',big('⏰','1 ГОДИНА',BL),"[neutral] На це йде година часу."),
+ ('Нагорода: *$0.80*',big('🪙','$0.80',YE,'для прикладу'),"[surprised] А нагорода — вісімдесят центів."),
+ ('Твій час *дорожчий*',stamp('🤷','НЕ ВАРТО'),"[warm] Твій час коштує більше."),
+ ('Ти робив *квести?*',emo('💬'),"[curious] Ти робив такі квести? Пиши в коментарях!")]),
+})
