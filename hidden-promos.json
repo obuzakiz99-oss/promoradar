@@ -1,5 +1,5 @@
 {
- "at": 1796787721097,
+ "at": 1796789559237,
  "items": [
   {
    "id": "binance:dac02c6618d94057b46cceb12199a949",
@@ -56,6 +56,22 @@
    "of": "2026-12-08T08:00"
   },
   {
+   "id": "tg:coinstore_global/10444",
+   "venue": "Coinstore",
+   "title": "The deadline: Subscribe by Dec 9 at 12:00 (UTC+8). The campaign’s total staking capacity is 100,000 MNR",
+   "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
+   "why": "ended",
+   "of": "2026-12-09T04:00"
+  },
+  {
+   "id": "tg:coinstore_global/10441",
+   "venue": "Coinstore",
+   "title": "MNR Earn: 30-Day Fixed Staking at 10% APR",
+   "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
+   "why": "ended",
+   "of": "2026-12-09T04:00"
+  },
+  {
    "id": "tg:ourbitofficial/4305",
    "venue": "Ourbit",
    "title": "Captains Get an Exclusive 20% of the Team Prize",
@@ -110,6 +126,14 @@
    "url": "https://www.bitrue.com/zh-hant/black-friday-spot-futures?cn=399990",
    "why": "ended",
    "of": "2026-12-03T23:59"
+  },
+  {
+   "id": "tg:coinstore_global/10432",
+   "venue": "Coinstore",
+   "title": "On Coinstore Earn, the base rate and the campaign bonus are separate",
+   "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
+   "why": "ended",
+   "of": "2026-12-09T04:00"
   },
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/apac-trading-challenge-vip-concert-tickets-10000-usdg",
@@ -946,13 +970,6 @@
    "of": "2026-12-08T16:00"
   },
   {
-   "id": "tg:ourbitofficial/4262",
-   "venue": "Ourbit",
-   "title": "Trade NVDA / MU / SNDK / AMD / SOXL and unlock exclusive rewards!",
-   "url": "https://www.ourbit.com/activity/kol?id=7631997a0b5645ccbe2dc3c404bbbb71",
-   "why": "news"
-  },
-  {
    "id": "mexc:17827791539918",
    "venue": "MEXC",
    "title": "Golden Gratitude Gala: Win 40 oz Gold Bar & BTC from a 10,000,000 USDT Prize Pool",
@@ -1328,7 +1345,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1430.2,
+   "perUserUsd": 1436.8,
    "netUsd": -14.28
   },
   {
@@ -1437,7 +1454,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 453.99014737920004,
+   "perUserUsd": 450.4926104365,
    "netUsd": -0.27
   },
   {
@@ -1494,13 +1511,6 @@
    "title": "Community Weekly Activity: KuStar Spotlight",
    "url": "https://t.me/Kucoin_News/37461",
    "why": "social"
-  },
-  {
-   "id": "tg:ourbitofficial/4308",
-   "venue": "Ourbit",
-   "title": "Earn Golden Tickets through eligible Futures trading or valid referrals",
-   "url": "https://www.ourbit.com/activity/xp-arena/task",
-   "why": "raffle"
   },
   {
    "id": "tg:Kucoin_News/37460",
@@ -1619,8 +1629,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1212.222888136,
-   "netUsd": 0.11
+   "perUserUsd": 1268.843619121,
+   "netUsd": 0.13
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1718,8 +1728,8 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1",
    "why": "small",
-   "perUserUsd": 7965,
-   "netUsd": 0.53
+   "perUserUsd": 8015.400000000001,
+   "netUsd": 0.54
   },
   {
    "id": "kucoin:363539",
@@ -1993,7 +2003,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4715.490000000001,
+   "perUserUsd": 4753.05,
    "netUsd": 100
   },
   {
@@ -2234,14 +2244,6 @@
    "netUsd": 6.67
   },
   {
-   "id": "tg:coinstore_global/10449",
-   "venue": "Coinstore",
-   "title": "MNR Earn closes in less than 48 hours",
-   "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
-   "why": "duplicate",
-   "of": "tg:coinstore_global/10432 (recap)"
-  },
-  {
    "id": "tg:Bitget_Announcements/18636",
    "venue": "Bitget",
    "title": "Bitget Super Earn Festival – Buy Low, Sell High, Earn While You Wait!",
@@ -2264,6 +2266,14 @@
    "url": "https://support.hibt.com/hc/en-us/articles/18644353471119",
    "why": "duplicate",
    "of": "tg:HotsCoinAnnouncements/2862 (url)"
+  },
+  {
+   "id": "tg:ourbitofficial/4308",
+   "venue": "Ourbit",
+   "title": "Earn Golden Tickets through eligible Futures trading or valid referrals",
+   "url": "https://www.ourbit.com/activity/xp-arena/task",
+   "why": "duplicate",
+   "of": "tg:ourbitofficial/4328 (url)"
   },
   {
    "id": "tg:Kucoin_News/37457",
@@ -2300,14 +2310,6 @@
    "of": "tg:MEXCofficialNews/38975 (url)"
   },
   {
-   "id": "tg:coinstore_global/10441",
-   "venue": "Coinstore",
-   "title": "MNR Earn: 30-Day Fixed Staking at 10% APR",
-   "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
-   "why": "duplicate",
-   "of": "tg:coinstore_global/10444 (url)"
-  },
-  {
    "id": "biconomy:65041005359385",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – SI, FHE、QNTB & AGT Locked Products: Enjoy Up to 18.25% APR in Rewards!",
@@ -2338,7 +2340,7 @@
    "title": "Here’s the detail worth stopping for: one is an annualized staking rate",
    "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
    "why": "duplicate",
-   "of": "tg:coinstore_global/10432 (recap)"
+   "of": "tg:coinstore_global/10449 (url)"
   },
   {
    "id": "tg:Kucoin_News/37425",
@@ -2395,14 +2397,6 @@
    "url": "https://www.bitget.com/finance/savings?source1=earn&source2=savings",
    "why": "duplicate",
    "of": "tg:Bitget_Announcements/18652 (url)"
-  },
-  {
-   "id": "tg:coinstore_global/10432",
-   "venue": "Coinstore",
-   "title": "On Coinstore Earn, the base rate and the campaign bonus are separate",
-   "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
-   "why": "duplicate",
-   "of": "tg:coinstore_global/10444 (url)"
   },
   {
    "id": "tg:Kucoin_News/37399",
@@ -2466,7 +2460,15 @@
    "title": "30-Day Fixed Staking — 10% APR",
    "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
    "why": "duplicate",
-   "of": "tg:coinstore_global/10444 (url)"
+   "of": "tg:coinstore_global/10449 (url)"
+  },
+  {
+   "id": "tg:ourbitofficial/4292",
+   "venue": "Ourbit",
+   "title": "Team up for a shot at million-dollar prizes",
+   "url": "https://www.ourbit.com/activity/xp-arena/task",
+   "why": "duplicate",
+   "of": "tg:ourbitofficial/4328 (url)"
   },
   {
    "id": "tg:coinwofficialchannel/8179",
