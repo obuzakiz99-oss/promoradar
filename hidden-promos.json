@@ -1,5 +1,5 @@
 {
- "at": 1796807401061,
+ "at": 1796808935685,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -880,21 +880,6 @@
    "of": "2026-12-08T23:59"
   },
   {
-   "id": "tg:Kucoin_News/37298",
-   "venue": "KuCoin",
-   "title": "Celebrate World Science Day with KuCoin and grab your chance to claim a 100 USDT Futures Bonus from a…",
-   "url": "https://www.kucoin.com/campaigns/World_Science_Day?utm_source=World_Science_Day&utm_medium=Community&utm_campaign=World_Science_Day",
-   "why": "ended",
-   "of": "2026-12-03T23:59"
-  },
-  {
-   "id": "tg:Bitrue_official/11300",
-   "venue": "Bitrue",
-   "title": "Grab 7% APR in $ACU with no lock-up",
-   "url": "https://www.bitrue.com/flexible-staking/acu?cn=399990",
-   "why": "news"
-  },
-  {
    "id": "mexc:17827791539942",
    "venue": "MEXC",
    "title": "MEXC Earn Thanksgiving Season: iPhone Duo Giveaway & 60,000 USDT Prize Pool",
@@ -1184,7 +1169,7 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
    "why": "small",
-   "perUserUsd": 2888.4,
+   "perUserUsd": 2899.2000000000003,
    "netUsd": 0.4
   },
   {
@@ -1220,7 +1205,7 @@
    "title": "CFD Referral Rewards: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
    "url": "https://www.gate.com/announcements/article/103229",
    "why": "small",
-   "perUserUsd": 563886,
+   "perUserUsd": 564498,
    "netUsd": 4
   },
   {
@@ -1274,7 +1259,7 @@
    "title": "Trenches Surprise Scratch Card Phase 2: Scratch Daily, 100% Win Rate, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103222",
    "why": "raffle",
-   "perUserUsd": 104.24040000000001,
+   "perUserUsd": 104.0765,
    "netUsd": 2.83
   },
   {
@@ -1283,7 +1268,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 2.17
+   "perUserUsd": 858.7547820899999,
+   "netUsd": -0.07
   },
   {
    "id": "tg:coinstore_global/10455",
@@ -1319,15 +1305,6 @@
    "netUsd": 3.13
   },
   {
-   "id": "tg:Kucoin_News/37484",
-   "venue": "KuCoin",
-   "title": "Consider this your personal invite to kick off the holidays in the green",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.33
-  },
-  {
    "id": "tg:Kucoin_News/37483",
    "venue": "KuCoin",
    "title": "Grab your referral link",
@@ -1357,8 +1334,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1456,
-   "netUsd": -14.27
+   "perUserUsd": 1449.6000000000001,
+   "netUsd": -14.28
   },
   {
    "id": "tg:OKXAnnouncements/7456",
@@ -1457,7 +1434,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 419.01477795219995,
+   "perUserUsd": 411.330048895,
    "netUsd": -0.29
   },
   {
@@ -1623,8 +1600,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1198.741761711,
-   "netUsd": 0.1
+   "perUserUsd": 1176.632714374,
+   "netUsd": 0.09
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1980,7 +1957,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4841.990000000001,
+   "perUserUsd": 4826.93,
    "netUsd": 100
   },
   {
@@ -2186,6 +2163,14 @@
    "netUsd": 2
   },
   {
+   "id": "tg:Kucoin_News/37484",
+   "venue": "KuCoin",
+   "title": "Consider this your personal invite to kick off the holidays in the green",
+   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37312 (recap)"
+  },
+  {
    "id": "tg:Bitget_Announcements/18652",
    "venue": "Bitget",
    "title": "Bitget Super Earn Festival – Hold Your rTokens, Earn Extra Interest!",
@@ -2198,9 +2183,8 @@
    "venue": "KuCoin",
    "title": "Here’s your backstage pass to the rewards",
    "url": "https://www.kucoin.com/campaigns/CyberRock?utm_source=CyberRock&utm_medium=Community&utm_campaign=CyberRock",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37312 (recap)"
   },
   {
    "id": "tg:Kucoin_News/37467",
@@ -2255,9 +2239,8 @@
    "venue": "KuCoin",
    "title": "Sign up on KuCoin and complete the campaign task for a chance to receive 100 USDT in rewards from the…",
    "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.33
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37312 (recap)"
   },
   {
    "id": "tg:Kucoin_News/37452",
@@ -2339,7 +2322,7 @@
    "title": "The holiday decorations aren’t finished yet, and neither are the rewards!",
    "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37484 (url)"
+   "of": "tg:Kucoin_News/37312 (recap)"
   },
   {
    "id": "tg:Kucoin_News/37412",
@@ -2462,6 +2445,14 @@
    "of": "tg:coinwofficialchannel/8181 (url)"
   },
   {
+   "id": "tg:Kucoin_News/37386",
+   "venue": "KuCoin",
+   "title": "Trade over 300 USDT in Futures for a chance to win a 100 USDT Futures Trial Fund from our 20,000 USDT…",
+   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37312 (recap)"
+  },
+  {
    "id": "tg:Kucoin_News/37385",
    "venue": "KuCoin",
    "title": "One move can kick off a winning streak! Team up with your friends, keep the momentum going, and unlock exciting Futures rewards along the way.",
@@ -2502,15 +2493,6 @@
    "of": "biconomy:65131002272409 (series)"
   },
   {
-   "id": "tg:Kucoin_News/37375",
-   "venue": "KuCoin",
-   "title": "Trade Friday is on! — Complete over 300 USDT in Futures trading volume for a chance to share 20,000 USDT in…",
-   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.18
-  },
-  {
    "id": "tg:coinwofficialchannel/8178",
    "venue": "CoinW",
    "title": "Up to 8% APR — with eligible yields paid in gold-backed XAUT",
@@ -2532,7 +2514,7 @@
    "title": "Ribbon untied — Rewards unlocked!",
    "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37484 (url)"
+   "of": "tg:Kucoin_News/37312 (recap)"
   },
   {
    "id": "tg:Kucoin_News/37365",
@@ -2571,6 +2553,14 @@
    "url": "https://www.coinw.com/event/tethers-ark?utm_source=TG&utm_medium=EN&utm_campaign=nw&utm_id=tether94",
    "why": "duplicate",
    "of": "tg:coinwofficialchannel/8180 (url)"
+  },
+  {
+   "id": "tg:Kucoin_News/37312",
+   "venue": "KuCoin",
+   "title": "Unwrap a 100 USDT Futures Bonus from a massive 20,000 USDT prize pool!",
+   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37434 (url)"
   },
   {
    "id": "kucoin:359317",
