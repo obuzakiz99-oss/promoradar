@@ -1,5 +1,5 @@
 {
- "at": 1796816975617,
+ "at": 1796818388489,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -170,6 +170,14 @@
    "title": "Think you can predict where gold is heading? — Call XAUUSD UP or DOWN and earn a share of the prize pool",
    "url": "https://www.bitget.com/events/activities/new/5436f3c4af4055c0b0904a0987da0aa0?color=dark",
    "why": "region"
+  },
+  {
+   "id": "bitget:12560603902194",
+   "venue": "Bitget",
+   "title": "CandyBomb x XAUT: Trade to share 20,000 USDT",
+   "url": "https://www.bitget.com/support/articles/12560603902194",
+   "why": "ended",
+   "of": "2026-12-09T12:00"
   },
   {
    "id": "tg:OKXAnnouncements/7452",
@@ -821,27 +829,6 @@
    "of": "2026-11-30T23:59"
   },
   {
-   "id": "tg:BingXAnnouncement/5413",
-   "venue": "BingX",
-   "title": "Earn up to 800 USDT in rewards!",
-   "url": "https://bingx.com/activity/general/8757069362?themeType=2&ch=Telegram",
-   "why": "news"
-  },
-  {
-   "id": "tg:Toobit_announcements/6188",
-   "venue": "Toobit",
-   "title": "Take your Futures Bot trading strategy to the next level and compete for amazing rewards on Toobit!",
-   "url": "https://t.me/Toobit_announcements/6188",
-   "why": "news"
-  },
-  {
-   "id": "tg:Toobit_announcements/6187",
-   "venue": "Toobit",
-   "title": "Your First Move Could Bring Rewards!",
-   "url": "https://t.me/Toobit_announcements/6187",
-   "why": "news"
-  },
-  {
    "id": "bitbase:5832222775326",
    "venue": "Bitbase",
    "title": "BITBASE Points Thanksgiving Rewards Coming Soon: Share 16,683 HYPE!",
@@ -1118,12 +1105,13 @@
    "why": "region"
   },
   {
-   "id": "tg:MEXCofficialNews/38980",
-   "venue": "MEXC",
-   "title": "Total Prize Pool: $1,000",
-   "url": "https://www.mexc.com/events/star/Midterm-Market-Rush?utm_source=community&utm_medium=tg&utm_campaign=midterm_rush",
-   "why": "small",
-   "netUsd": 0.03
+   "id": "tg:Kucoin_News/37506",
+   "venue": "KuCoin",
+   "title": "Good trades, great company, and rewards worth celebrating, kufam!",
+   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 3.23
   },
   {
    "id": "gate:103237",
@@ -1176,7 +1164,7 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
    "why": "small",
-   "perUserUsd": 2906.3999999999996,
+   "perUserUsd": 2908.8,
    "netUsd": 0.4
   },
   {
@@ -1212,7 +1200,7 @@
    "title": "CFD Referral Rewards: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
    "url": "https://www.gate.com/announcements/article/103229",
    "why": "small",
-   "perUserUsd": 563649,
+   "perUserUsd": 563061,
    "netUsd": 4
   },
   {
@@ -1266,7 +1254,7 @@
    "title": "Trenches Surprise Scratch Card Phase 2: Scratch Daily, 100% Win Rate, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103222",
    "why": "raffle",
-   "perUserUsd": 102.92920000000001,
+   "perUserUsd": 103.0931,
    "netUsd": 2.83
   },
   {
@@ -1275,8 +1263,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 830.21819778,
-   "netUsd": -0.08
+   "perUserUsd": 816.46980291,
+   "netUsd": -0.09
   },
   {
    "id": "tg:coinstore_global/10455",
@@ -1441,7 +1429,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 415.6650242606,
+   "perUserUsd": 421.0837434676,
    "netUsd": -0.29
   },
   {
@@ -1607,7 +1595,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1143.4691433685002,
+   "perUserUsd": 1138.6159378554999,
    "netUsd": 0.07
   },
   {
@@ -1789,14 +1777,6 @@
    "perUserUsd": 1999
   },
   {
-   "id": "bitget:12560603902194",
-   "venue": "Bitget",
-   "title": "CandyBomb x XAUT: Trade to share 20,000 USDT",
-   "url": "https://www.bitget.com/support/articles/12560603902194",
-   "why": "small",
-   "netUsd": 0.42
-  },
-  {
    "id": "tg:HTXGlobalAnnouncementChannel/15957",
    "venue": "HTX",
    "title": "Borrow USDC on HTX Collateral Swap from 3.7% and deploy it into on-chain lending opportunities up to 7.2% APR",
@@ -1957,7 +1937,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4850.95,
+   "perUserUsd": 4862.25,
    "netUsd": 100
   },
   {
@@ -2181,8 +2161,9 @@
    "venue": "KuCoin",
    "title": "Your crypto adventure — Your rewards",
    "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37506 (url)"
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 3.33
   },
   {
    "id": "tg:Kucoin_News/37469",
@@ -2253,8 +2234,9 @@
    "venue": "KuCoin",
    "title": "Every crypto win deserves a toast, kufam!",
    "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37506 (url)"
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 2.95
   },
   {
    "id": "tg:Kucoin_News/37441",
@@ -2301,8 +2283,9 @@
    "venue": "KuCoin",
    "title": "Register via campaign page",
    "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37506 (url)"
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 2.95
   },
   {
    "id": "tg:coinstore_global/10438",
@@ -2382,14 +2365,6 @@
    "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?utm_source=global_StablecoinYieldBoost_2&appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37496 (url)"
-  },
-  {
-   "id": "tg:Kucoin_News/37393",
-   "venue": "KuCoin",
-   "title": "Travel the future, trade for the rewards, kufam!",
-   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37506 (url)"
   },
   {
    "id": "biconomy:64963346982297",
