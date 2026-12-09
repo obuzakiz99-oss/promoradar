@@ -1,5 +1,5 @@
 {
- "at": 1796836698539,
+ "at": 1796838515534,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -1158,8 +1158,8 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
    "why": "small",
-   "perUserUsd": 2830.8,
-   "netUsd": 0.38
+   "perUserUsd": 2800.8,
+   "netUsd": 0.37
   },
   {
    "id": "tg:Bitget_Announcements/18671",
@@ -1221,7 +1221,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 805.95632448,
+   "perUserUsd": 798.44669703,
    "netUsd": -0.1
   },
   {
@@ -1305,8 +1305,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1502.3999999999999,
-   "netUsd": -14.25
+   "perUserUsd": 1489.4,
+   "netUsd": -14.26
   },
   {
    "id": "tg:OKXAnnouncements/7456",
@@ -1362,7 +1362,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.68
+   "netUsd": 0.67
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1396,8 +1396,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 435.3694577406,
-   "netUsd": -0.28
+   "perUserUsd": 451.47783211049995,
+   "netUsd": -0.27
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1562,8 +1562,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1184.4517677004999,
-   "netUsd": 0.09
+   "perUserUsd": 1155.602157151,
+   "netUsd": 0.08
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1896,7 +1896,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5095.34,
+   "perUserUsd": 5068.18,
    "netUsd": 100
   },
   {
