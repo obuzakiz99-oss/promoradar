@@ -1,5 +1,5 @@
 {
- "at": 1796903748662,
+ "at": 1796905593622,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -298,6 +298,20 @@
    "url": "https://www.mexc.com/campaigns/BlueFriday?utm_source=community&utm_medium=tg&utm_campaign=Branding_Thx",
    "why": "ended",
    "of": "2026-12-05T23:59"
+  },
+  {
+   "id": "tg:Bitrue_official/11322",
+   "venue": "Bitrue",
+   "title": "Enjoy zero trading fees and share 200,000 USDT in rewards!",
+   "url": "https://www.bitrue.com/land/Futures-Trading-NewListing6-EVENT-Sep?CN=550011&cn=399990",
+   "why": "news"
+  },
+  {
+   "id": "tg:Bybit_Announcements/10211",
+   "venue": "Bybit",
+   "title": "Light the last Arena — This is your final chance at the Lucky Wednesday grand prize",
+   "url": "https://t.me/Bybit_Announcements/10211",
+   "why": "news"
   },
   {
    "id": "tg:ourbitofficial/4281",
@@ -700,13 +714,6 @@
    "why": "region"
   },
   {
-   "id": "tg:LBanknews/20966",
-   "venue": "LBank",
-   "title": "30,000 USDT in prime bonus rewards!",
-   "url": "https://www.lbank.com/event-new/10004046-prime-bonus?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "news"
-  },
-  {
    "id": "binance:aa7c0612eea342c8ba65af4b56d31d6f",
    "venue": "Binance",
    "title": "APAC-Exclusive: Buy Crypto with KHQR/Bank Transfers to Receive Binance Pay Vouchers",
@@ -955,6 +962,14 @@
    "why": "region"
   },
   {
+   "id": "tg:Kucoin_News/37536",
+   "venue": "KuCoin",
+   "title": "KuKu has your mission coordinates ready — Complete the requirements and secure your chance to win!",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
+   "why": "raffle",
+   "perUserUsd": 100
+  },
+  {
    "id": "gate:103261",
    "venue": "Gate",
    "title": "Gate Square × Baola Posting Challenge: Earn 10 USDT Daily, Share 20,000 USDT in Rewards",
@@ -1043,7 +1058,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1787.6,
+   "perUserUsd": 1788,
    "netUsd": 0.33
   },
   {
@@ -1113,7 +1128,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 128.464,
+   "perUserUsd": 128.352,
    "netUsd": 0.3
   },
   {
@@ -1131,8 +1146,8 @@
    "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
    "url": "https://www.gate.com/announcements/article/103246",
    "why": "small",
-   "perUserUsd": 12657.086399999998,
-   "netUsd": 3.14
+   "perUserUsd": 12682.5216,
+   "netUsd": 3.15
   },
   {
    "id": "mexc:17827791540240",
@@ -1140,7 +1155,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.12
+   "netUsd": 4.13
   },
   {
    "id": "gate:103243",
@@ -1278,8 +1293,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 884.51858088,
-   "netUsd": -0.06
+   "perUserUsd": 848.93450004,
+   "netUsd": -0.08
   },
   {
    "id": "bitget:12560603902761",
@@ -1318,7 +1333,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1474.2,
+   "perUserUsd": 1481.4,
    "netUsd": -14.26
   },
   {
@@ -1401,7 +1416,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 383.0541868512,
+   "perUserUsd": 387.48768438419995,
    "netUsd": -0.31
   },
   {
@@ -1567,7 +1582,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1122.9778312025,
+   "perUserUsd": 1124.5955663734999,
    "netUsd": 0.06
   },
   {
@@ -1801,7 +1816,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4821.95,
+   "perUserUsd": 4821.780000000001,
    "netUsd": 100
   },
   {
@@ -1861,13 +1876,6 @@
    "why": "small",
    "perUserUsd": 15,
    "netUsd": 0.5
-  },
-  {
-   "id": "tg:Bybit_Announcements/10211",
-   "venue": "Bybit",
-   "title": "Light the last Arena — This is your final chance at the Lucky Wednesday grand prize",
-   "url": "https://t.me/Bybit_Announcements/10211",
-   "why": "raffle"
   },
   {
    "id": "binance:bbbab645bfef4e0b95fabc91a5567213",
