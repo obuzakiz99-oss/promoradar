@@ -11,7 +11,7 @@ const POST_DATE: Record<string, string> = {
   "crypto-exchange-promotions": "2026-12-04T09:00:00Z",
   "is-promo-worth-it": "2026-12-04T08:00:00Z",
   "before-you-register": "2026-12-04T07:00:00Z",
-  "which-exchange-signup-bonus": "2026-12-10T07:00:00Z",
+  "which-exchange-signup-bonus": "2026-12-10T00:00:00Z",
 };
 
 const uk: Article[] = [
