@@ -1,5 +1,5 @@
 {
- "at": 1796900100331,
+ "at": 1796900893507,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -322,6 +322,13 @@
    "url": "https://www.bitget.com/launchhub/trading-club/234064",
    "why": "ended",
    "of": "2026-12-02T15:59"
+  },
+  {
+   "id": "tg:Kucoin_News/37370",
+   "venue": "KuCoin",
+   "title": "Stablecoin Yield Boost is back with its 2.0! Earn up to 7% APR with KCUSD",
+   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?utm_source=global_StablecoinYieldBoost_2&appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "news"
   },
   {
    "id": "tg:Bitget_Announcements/18542",
@@ -948,6 +955,14 @@
    "why": "region"
   },
   {
+   "id": "tg:Phemex_Announcements/8143",
+   "venue": "Phemex",
+   "title": "CPI Prediction Challenge — 5 Winners × $10 Trading Bonus!",
+   "url": "https://t.me/Phemex_Announcements/8143",
+   "why": "social",
+   "netUsd": 0
+  },
+  {
    "id": "tg:Phemex_Announcements/8142",
    "venue": "Phemex",
    "title": "Fewer Tabs — More Lucky Draw Tickets!",
@@ -985,7 +1000,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1781.2,
+   "perUserUsd": 1780.8,
    "netUsd": 0.33
   },
   {
@@ -1055,7 +1070,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 127.84,
+   "perUserUsd": 127.6,
    "netUsd": 0.3
   },
   {
@@ -1073,7 +1088,7 @@
    "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
    "url": "https://www.gate.com/announcements/article/103246",
    "why": "small",
-   "perUserUsd": 12638.606399999999,
+   "perUserUsd": 12637.2624,
    "netUsd": 3.13
   },
   {
@@ -1220,7 +1235,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 908.89598691,
+   "perUserUsd": 899.9999667,
    "netUsd": -0.05
   },
   {
@@ -1260,7 +1275,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1467,
+   "perUserUsd": 1467.6,
    "netUsd": -14.27
   },
   {
@@ -1294,14 +1309,6 @@
    "title": "Keywords: Hibt Spot Campaign, Bitcoin, ETH, Short Liquidations, Post-Quantum Security, Federal Reserve",
    "url": "https://t.me/HotsCoinAnnouncements/2858",
    "why": "news"
-  },
-  {
-   "id": "bitget:12560603902493",
-   "venue": "Bitget",
-   "title": "Candybomb Carnival (Episode 20): Trade to share 110,000 USDT",
-   "url": "https://www.bitget.com/support/articles/12560603902493",
-   "why": "small",
-   "netUsd": 2.29
   },
   {
    "id": "bitget:12560603902488",
@@ -1351,8 +1358,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 386.60098487759996,
-   "netUsd": -0.31
+   "perUserUsd": 392.3645316705,
+   "netUsd": -0.3
   },
   {
    "id": "tg:LBanknews/21059",
@@ -1517,7 +1524,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1072.558418373,
+   "perUserUsd": 1087.9269024975,
    "netUsd": 0.04
   },
   {
@@ -1751,7 +1758,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4787.0199999999995,
+   "perUserUsd": 4791.89,
    "netUsd": 100
   },
   {
@@ -2160,6 +2167,14 @@
    "of": "tg:Kucoin_News/37529 (url)"
   },
   {
+   "id": "bitget:12560603902250",
+   "venue": "Bitget",
+   "title": "Candybomb Carnival (Episode 19): Trade to share 110,000 USDT",
+   "url": "https://www.bitget.com/support/articles/12560603902250",
+   "why": "duplicate",
+   "of": "bitget:12560603902865 (event)"
+  },
+  {
    "id": "tg:Kucoin_News/37413",
    "venue": "KuCoin",
    "title": "Join the holiday campaign, complete the task, and stand a chance to receive a 100 USDT Futures Bonus from…",
@@ -2334,14 +2349,6 @@
    "url": "https://www.coinw.com/event/tethers-ark?utm_source=TG&utm_medium=EN&utm_campaign=nw&utm_id=tether94",
    "why": "duplicate",
    "of": "tg:coinwofficialchannel/8180 (url)"
-  },
-  {
-   "id": "tg:Kucoin_News/37370",
-   "venue": "KuCoin",
-   "title": "Stablecoin Yield Boost is back with its 2.0! Earn up to 7% APR with KCUSD",
-   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?utm_source=global_StablecoinYieldBoost_2&appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37496 (url)"
   },
   {
    "id": "tg:Kucoin_News/37365",
