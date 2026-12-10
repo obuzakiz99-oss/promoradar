@@ -1,5 +1,5 @@
 {
- "at": 1796894617833,
+ "at": 1796896432694,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -712,14 +712,6 @@
    "why": "news"
   },
   {
-   "id": "tg:MEXCofficialNews/38887",
-   "venue": "MEXC",
-   "title": "BTC Launchpad: Subscription Closing Soon",
-   "url": "https://www.mexc.com/launchpad/bitcoin/93?utm_source=community&utm_medium=tg&utm_campaign=btc-launchpad",
-   "why": "ended",
-   "of": "2026-11-27T08:00"
-  },
-  {
    "id": "binance:aa7c0612eea342c8ba65af4b56d31d6f",
    "venue": "Binance",
    "title": "APAC-Exclusive: Buy Crypto with KHQR/Bank Transfers to Receive Binance Pay Vouchers",
@@ -975,12 +967,21 @@
    "why": "region"
   },
   {
+   "id": "tg:Kucoin_News/37531",
+   "venue": "KuCoin",
+   "title": "CyberRock is here to shake things up, and your next trading move could put you in line for some serious rewards.",
+   "url": "https://www.kucoin.com/campaigns/CyberRock?utm_source=CyberRock&utm_medium=Community&utm_campaign=CyberRock",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 3.23
+  },
+  {
    "id": "binance:ed219baf24d3420cac0e15f53d87f4c8",
    "venue": "Binance",
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1779.2,
+   "perUserUsd": 1778,
    "netUsd": 0.33
   },
   {
@@ -1050,7 +1051,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 127.96799999999999,
+   "perUserUsd": 128.064,
    "netUsd": 0.3
   },
   {
@@ -1068,7 +1069,7 @@
    "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
    "url": "https://www.gate.com/announcements/article/103246",
    "why": "small",
-   "perUserUsd": 12586.6944,
+   "perUserUsd": 12594.456,
    "netUsd": 3.12
   },
   {
@@ -1111,15 +1112,6 @@
    "url": "https://www.lbank.com/event-new/10004111-stocks-luckydraw?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "raffle",
    "netUsd": 25
-  },
-  {
-   "id": "tg:Kucoin_News/37509",
-   "venue": "KuCoin",
-   "title": "Sign up and complete a Futures trade of more than 200 USDT for a chance to win a 100 USDT",
-   "url": "https://www.kucoin.com/campaigns/CyberRock?utm_source=CyberRock&utm_medium=Community&utm_campaign=CyberRock",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.23
   },
   {
    "id": "tg:LBanknews/21093",
@@ -1224,8 +1216,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 889.71755373,
-   "netUsd": -0.06
+   "perUserUsd": 892.14374106,
+   "netUsd": -0.05
   },
   {
    "id": "bitget:12560603902761",
@@ -1264,7 +1256,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1475.2,
+   "perUserUsd": 1470.2,
    "netUsd": -14.26
   },
   {
@@ -1355,7 +1347,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 408.86699471000003,
+   "perUserUsd": 393.6453198467,
    "netUsd": -0.3
   },
   {
@@ -1521,8 +1513,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1094.66746571,
-   "netUsd": 0.05
+   "perUserUsd": 1086.8484123835,
+   "netUsd": 0.04
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1755,7 +1747,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4777.68,
+   "perUserUsd": 4781.39,
    "netUsd": 100
   },
   {
@@ -1956,6 +1948,15 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.33
+  },
+  {
+   "id": "tg:Kucoin_News/37509",
+   "venue": "KuCoin",
+   "title": "Sign up and complete a Futures trade of more than 200 USDT for a chance to win a 100 USDT",
+   "url": "https://www.kucoin.com/campaigns/CyberRock?utm_source=CyberRock&utm_medium=Community&utm_campaign=CyberRock",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 3.23
   },
   {
    "id": "tg:Bitget_Announcements/18691",
