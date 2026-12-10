@@ -1,5 +1,5 @@
 {
- "at": 1796918383181,
+ "at": 1796920223891,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -125,6 +125,14 @@
    "url": "https://mexc.com/launchpad/bitcoin/94?utm_source=community&utm_medium=tg&utm_campaign=better_launchpad2_btc",
    "why": "ended",
    "of": "2026-12-04T08:00"
+  },
+  {
+   "id": "bitget:12560603902250",
+   "venue": "Bitget",
+   "title": "Candybomb Carnival (Episode 19): Trade to share 110,000 USDT",
+   "url": "https://www.bitget.com/support/articles/12560603902250",
+   "why": "ended",
+   "of": "2026-12-10T16:00"
   },
   {
    "id": "tg:coinstore_global/10436",
@@ -880,14 +888,6 @@
    "of": "2026-12-03T08:00"
   },
   {
-   "id": "bitget:12560603900389",
-   "venue": "Bitget",
-   "title": "Apply for a Bitget Wallet Card for a chance to win the 500 USDC grand prize",
-   "url": "https://www.bitget.com/support/articles/12560603900389",
-   "why": "ended",
-   "of": "2026-12-10T15:59"
-  },
-  {
    "id": "zoomex:64403337588121",
    "venue": "Zoomex",
    "title": "Copy Trading Loss-Protection Voucher Rules",
@@ -1021,6 +1021,13 @@
    "why": "raffle"
   },
   {
+   "id": "gate:103258",
+   "venue": "Gate",
+   "title": "Fed Hike 48-Hour Stock Challenge : Trade U.S. Stocks Every Draw Wins",
+   "url": "https://www.gate.com/announcements/article/103258",
+   "why": "raffle"
+  },
+  {
    "id": "binance:2c2312d75ef946fd896d391214480012",
    "venue": "Binance",
    "title": "Binance Treats: Hit Targets on Binance Futures and Share 100,000 USDC Rewards!",
@@ -1052,7 +1059,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1770,
+   "perUserUsd": 1780,
    "netUsd": 0.33
   },
   {
@@ -1122,7 +1129,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 127.584,
+   "perUserUsd": 127.36000000000001,
    "netUsd": 0.3
   },
   {
@@ -1140,7 +1147,7 @@
    "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
    "url": "https://www.gate.com/announcements/article/103246",
    "why": "small",
-   "perUserUsd": 12513.9504,
+   "perUserUsd": 12517.612799999999,
    "netUsd": 3.1
   },
   {
@@ -1149,7 +1156,16 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.22
+   "netUsd": 4.2
+  },
+  {
+   "id": "gate:103243",
+   "venue": "Gate",
+   "title": "Cash-In Thursday: Invite Friends to Win Up to $2,000 in SOL Plus Up to 500 USDT in Cash",
+   "url": "https://www.gate.com/announcements/article/103243",
+   "why": "small",
+   "perUserUsd": 500,
+   "netUsd": -0.17
   },
   {
    "id": "tg:Kucoin_News/37516",
@@ -1206,13 +1222,6 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.23
-  },
-  {
-   "id": "gate:103237",
-   "venue": "Gate",
-   "title": "Gate Simple Earn Update: Switch to Daily Interest Payouts for Flexible-Term Products",
-   "url": "https://www.gate.com/announcements/article/103237",
-   "why": "news"
   },
   {
    "id": "tg:Bitget_Announcements/18680",
@@ -1285,8 +1294,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 893.41460109,
-   "netUsd": -0.05
+   "perUserUsd": 882.20792628,
+   "netUsd": -0.06
   },
   {
    "id": "bitget:12560603902761",
@@ -1325,7 +1334,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1453.6,
+   "perUserUsd": 1468.8,
    "netUsd": -14.27
   },
   {
@@ -1366,7 +1375,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.66
+   "netUsd": 0.67
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1408,8 +1417,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 351.1822656973,
-   "netUsd": -0.32
+   "perUserUsd": 331.7241376358,
+   "netUsd": -0.33
   },
   {
    "id": "tg:LBanknews/21059",
@@ -1574,8 +1583,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1148.052726353,
-   "netUsd": 0.07
+   "perUserUsd": 1186.0695028715002,
+   "netUsd": 0.09
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1808,7 +1817,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4727.43,
+   "perUserUsd": 4765.04,
    "netUsd": 100
   },
   {
@@ -2207,14 +2216,6 @@
    "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37529 (url)"
-  },
-  {
-   "id": "bitget:12560603902250",
-   "venue": "Bitget",
-   "title": "Candybomb Carnival (Episode 19): Trade to share 110,000 USDT",
-   "url": "https://www.bitget.com/support/articles/12560603902250",
-   "why": "small",
-   "netUsd": 2.29
   },
   {
    "id": "tg:Kucoin_News/37413",
