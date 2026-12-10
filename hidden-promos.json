@@ -1,5 +1,5 @@
 {
- "at": 1796888965114,
+ "at": 1796889221645,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -1037,6 +1037,15 @@
    "netUsd": -0.11
   },
   {
+   "id": "gate:103250",
+   "venue": "Gate",
+   "title": "Stock Futures Protection Program: Triple Rewards Are Here, Claim 500,000 USDT in Position Airdrops",
+   "url": "https://www.gate.com/announcements/article/103250",
+   "why": "small",
+   "perUserUsd": 1110,
+   "netUsd": 3.95
+  },
+  {
    "id": "biconomy:65244206758297",
    "venue": "Biconomy.com",
    "title": "XRP Trading Competition — Share 10,000 XRP!",
@@ -1060,7 +1069,7 @@
    "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
    "url": "https://www.gate.com/announcements/article/103246",
    "why": "small",
-   "perUserUsd": 12621.772799999999,
+   "perUserUsd": 12617.1696,
    "netUsd": 3.13
   },
   {
@@ -1070,6 +1079,15 @@
    "url": "https://www.kucoin.com/campaigns/BoostEarn_11_U?utm_source=global_BoostEarn_11_U&appNeedLang=true&loading=2&transparentTitle=true",
    "why": "small",
    "netUsd": 1.25
+  },
+  {
+   "id": "gate:103243",
+   "venue": "Gate",
+   "title": "Cash-In Thursday: Invite Friends to Win Up to $2,000 in SOL Plus Up to 500 USDT in Cash",
+   "url": "https://www.gate.com/announcements/article/103243",
+   "why": "small",
+   "perUserUsd": 500,
+   "netUsd": -0.17
   },
   {
    "id": "tg:Kucoin_News/37516",
@@ -1216,15 +1234,6 @@
    "why": "small",
    "perUserUsd": 10000,
    "netUsd": 0.73
-  },
-  {
-   "id": "gate:103228",
-   "venue": "Gate",
-   "title": "Gate Web3 Gold & Silver Trading Showdown: Trade Gold and Silver to Share 3,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103228",
-   "why": "small",
-   "perUserUsd": 150,
-   "netUsd": -4.99
   },
   {
    "id": "tg:BingXAnnouncement/5456",
@@ -1381,7 +1390,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 375.6157632125,
+   "perUserUsd": 383.0541868512,
    "netUsd": -0.31
   },
   {
@@ -1555,7 +1564,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1111.923307534,
+   "perUserUsd": 1114.0802877620001,
    "netUsd": 0.06
   },
   {
@@ -1789,7 +1798,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4855.0199999999995,
+   "perUserUsd": 4853.530000000001,
    "netUsd": 100
   },
   {
