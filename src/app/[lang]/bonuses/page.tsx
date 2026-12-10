@@ -35,9 +35,12 @@ const NOT_NEW = /\b(appreciation|merchants?|vip|institutional|market makers?|aff
 // audit 27.11 (sections): Gate "Exclusively for returning CFD traders" (meta.audience) showed "до $962 новачку"
 // beginner walkthrough 27.11: half the page was not a welcome bonus (Coinstore dip buy, MEXC gold bar, futures CandyBomb,
 // referral) — only offers marked for new users stay, and futures / margin / referral ones go
-const NOT_BEGINNER = /\b(futures?|perps?|perpetual|margin|leverage|buy the dip|dip|lucky draw|gold bar|referr\w*|invite\w*|candybomb|web3)\b/i;
+// audit 10.12: "future" alone ("…the future of trading") is not futures — only the plural / "future(s) trade"
+const NOT_BEGINNER = /\b(futures|future (trades?|trading|contracts?)|perps?|perpetual|margin|leverage|buy the dip|dip|lucky draw|gold bar|referr\w*|invite\w*|candybomb|web3)\b/i;
 const isNewUser = (p: Promo) => !p.meta?.geo?.only && !p.meta?.audience && p.category !== "competition" && !NOT_NEW.test(p.titleOrig ?? p.title)
-  && !NOT_BEGINNER.test(p.titleOrig ?? p.title) && (
+  && !NOT_BEGINNER.test(p.titleOrig ?? p.title)
+  // audit 10.12: KuCoin "100 USDT for a first Futures trade ≥ $200" was listed — the futures condition sat in the rules, not the title
+  && !p.meta?.futures && !NOT_BEGINNER.test(p.meta?.minEntry?.text ?? "") && (
   !!p.meta?.forNew
   || (p.venue.kind === "cex" && /\b(new users?|newcomers?|welcome|first[- ](deposit|trade|convert)|sign[- ]?up|starter|start (your|the)( \w+)? journey|new to)\b/i.test(p.titleOrig ?? p.title)));
 /** What one newcomer can get: the per-person amount from the rules (a prize pool is not a bonus). */

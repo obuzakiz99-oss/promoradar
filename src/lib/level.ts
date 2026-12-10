@@ -180,9 +180,9 @@ export function plainProfit(apr: number, lang: Locale, amount = 100, days?: numb
   const v = m >= 10 ? m.toFixed(0) : m >= 1 ? m.toFixed(1) : m.toFixed(2);
   const vl = lang === "en" ? v : v.replace(".", ",");   // decimal comma in uk/ru (audit 2)
   if (short && days! < 1) {
-    const h = Math.max(1, Math.round(days! * 24));
+    const h = Math.max(1, Math.floor(days! * 24));   // audit 10.12: rounded down like «Залишилось N» on the same row (was «4 год» next to «за 5 год.»)
     return { uk: `$${amount} → ≈ +$${vl} за ${h} год.`, en: `$${amount} → ≈ +$${v} in ${h} h`, ru: `$${amount} → ≈ +$${vl} за ${h} ч` }[lang];
   }
-  if (short) { const n = Math.round(days!); return { uk: `$${amount} → ≈ +$${vl} за ${n} дн.`, en: `$${amount} → ≈ +$${v} in ${n} ${n === 1 ? "day" : "days"}`, ru: `$${amount} → ≈ +$${vl} за ${n} дн.` }[lang]; }
+  if (short) { const n = Math.max(1, Math.floor(days!)); return { uk: `$${amount} → ≈ +$${vl} за ${n} дн.`, en: `$${amount} → ≈ +$${v} in ${n} ${n === 1 ? "day" : "days"}`, ru: `$${amount} → ≈ +$${vl} за ${n} дн.` }[lang]; }
   return { uk: `$${amount} → ≈ +$${vl} за місяць`, en: `$${amount} → ≈ +$${v} a month`, ru: `$${amount} → ≈ +$${vl} в месяц` }[lang];
 }

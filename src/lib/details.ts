@@ -249,6 +249,8 @@ function minEntryOf(lines: string[]): MinEntry | undefined {
       // …and "any amount exceeding 200 USDT will only earn…" / "the first 200 USDT" anywhere in the line (the regex keyword
       // "exceeding" itself sits before the number, so the lead above misses it)
       if (new RegExp(`\\b(first|up to|maximum|capped at|exceed\\w*|above|over)\\s*\\$?\\s?${m[2].replace(/[.,]/g, "[.,]?")}\\b`, "i").test(line) && /\b(first|only (applicable|effective)|will only|exceed\w*|cap)\b/i.test(line)) continue;
+      // audit 10.12: Gate "trades with a cumulative net loss of at least $100" showed «наторгувати від $100» — a loss is not an entry amount
+      if (/\b(net |realized |realised |cumulative )*loss(es)?\s+(of\s+)?(at least|≥|more than|over|above|exceeding)?\s*\$?\s*$/i.test(line.slice(Math.max(0, m.index! - 50), m.index!))) continue;
       // the word right before the amount decides the kind ("net deposit of at least 1,000 USDT, plus … trading volume")
       const near = line.slice(Math.max(0, m.index! - 40), m.index!);
       const kind = KIND_RE.find(([, re]) => re.test(near))?.[0] ?? (line.includes("|") ? hdrKind : undefined) ?? KIND_RE.find(([, re]) => re.test(clause))?.[0];

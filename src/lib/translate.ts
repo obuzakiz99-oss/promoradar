@@ -36,7 +36,10 @@ function polish(t: string, lang: string): string {
 // audit 04.12 (texts): a machine translation came back with Hebrew letters inside a Ukrainian word — "підпиולкуються"
 // (Bitget rNVDA Simple Earn). A translation with a script the source does not have is broken: not shown, translated again.
 const ODD_SCRIPT = /[\p{Script=Hebrew}\p{Script=Arabic}\p{Script=Thai}\p{Script=Devanagari}\p{Script=Armenian}\p{Script=Georgian}\p{Script=Greek}]/u;
-const badMt = (src: string, t: string | undefined) => !!t && ODD_SCRIPT.test(t) && !ODD_SCRIPT.test(src);
+// audit 10.12: …and Latin letters inside a Cyrillic word — "Bitget БиDual Investment" (ru), "Коjен користувач" (uk). Tickers glued
+// in front of a word ("USDTСпот") stay: only a Cyrillic letter followed by a Latin one, or a lowercase Latin one followed by Cyrillic
+const MIXED_WORD = /[\p{Script=Cyrillic}][A-Za-z]|[a-z][\p{Script=Cyrillic}]/u;
+const badMt = (src: string, t: string | undefined) => !!t && ((ODD_SCRIPT.test(t) && !ODD_SCRIPT.test(src)) || (MIXED_WORD.test(t) && !MIXED_WORD.test(src)));
 
 export type TLang = "uk" | "ru";
 const LANGS: TLang[] = ["uk", "ru"];

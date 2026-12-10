@@ -194,6 +194,8 @@ function BlockView({ b }: { b: Block }) {
 // audit 27.11 (texts): "🔗👉 Дізнатися більше", "🛒👉 Внести зараз", a lone "👉" or "👉 https://…" — dead calls to action
 // from the post (no link here); rules cells kept "3,000 USDT" under "150 000 USDT"
 const CTA_LINE = /^[\s\p{Extended_Pictographic}\u{FE0F}\u{200D}→➡]*[\p{Extended_Pictographic}→➡][\s\p{Extended_Pictographic}\u{FE0F}\u{200D}→➡]*(https?:\/\/\S+|[^\d\n]{0,45})$/u;
+// …and a longer emoji line (up to 90, no digits) that is only a call to action, in any language
+const CTA_VERB = /^[\s\p{Extended_Pictographic}\u{FE0F}\u{200D}→➡]*[\p{Extended_Pictographic}→➡][\s\p{Extended_Pictographic}\u{FE0F}\u{200D}→➡]*(дізнайтеся|дізнатися|переходьте|переходите|перейдіть|перейдите|приєднуйтесь|приєднуйтеся|присоединяйтесь|узнайте|зареєструйтеся|зарегистрируйтесь|join|learn more|find out|check out|sign up|register|head to|go to|explore)(?![\p{L}])[^\d\n]{0,90}$/iu;
 function Rules({ blocks: all, more, lang }: { blocks: Block[]; more: string; lang: string }) {
   // audit 02.12 (texts): en rules (and untranslated uk/ru lines) kept "NOW LIVE on #BitrueFutures!", "with #MEXC Earn Plus" —
   // fixWording strips the sigil only from translations; here every shown line loses it (a "#4" campaign number stays)
@@ -202,7 +204,10 @@ function Rules({ blocks: all, more, lang }: { blocks: Block[]; more: string; lan
   const english = (x: string) => (x.match(/[A-Za-z]/g)?.length ?? 0) > 10 + 3 * (x.match(/[Ѐ-ӿ]/g)?.length ?? 0);
   const L = (x: string) => { const y = x.replace(/(^|[\s(«"])#(?=[A-Za-z][\w]{2,30}\b)/g, "$1"); return english(y) ? y : localNums(y, lang); };
   // audit 04.12 (texts): a Binance post showed a bare "**********" separator line
-  const blocks = all.filter((b) => b.t === "tr" || ((!CTA_LINE.test(b.x.trim()) || /[:：]$/.test(b.x.trim())) && !/^[\s*\-=_~•·.]{3,}$/.test(b.x)))
+  // audit 10.12 (texts): the 45-character cap let "👉 Переходите на Hibt и продолжайте зарабатывать!" (46, ru) through while uk/en dropped
+  // it, and a CTA ending with ":" stayed as the LAST line with nothing after it ("🔥 Приєднуйтесь до кампанії:")
+  const cta = (x: string) => CTA_LINE.test(x) || CTA_VERB.test(x);
+  const blocks = all.filter((b, i) => b.t === "tr" || ((!cta(b.x.trim()) || (/[:：]$/.test(b.x.trim()) && !!all[i + 1] && all[i + 1].t !== "h")) && !/^[\s*\-=_~•·.]{3,}$/.test(b.x)))
     .map((b) => ({ ...b, x: b.t === "h" ? L(b.x).replace(/\s+\|\s+/g, " — ") : L(b.x), cells: b.cells?.map(L) }));
   const groups: Array<Block | Block[]> = [];
   for (const b of blocks) {
