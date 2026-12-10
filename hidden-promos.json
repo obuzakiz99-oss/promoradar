@@ -1,5 +1,5 @@
 {
- "at": 1796876349795,
+ "at": 1796877523436,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -1180,8 +1180,8 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
    "why": "small",
-   "perUserUsd": 2811.6,
-   "netUsd": 0.37
+   "perUserUsd": 2834.3999999999996,
+   "netUsd": 0.38
   },
   {
    "id": "gate:103230",
@@ -1216,7 +1216,7 @@
    "title": "CFD Referral Rewards: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
    "url": "https://www.gate.com/announcements/article/103229",
    "why": "small",
-   "perUserUsd": 565386,
+   "perUserUsd": 565852.5,
    "netUsd": 4
   },
   {
@@ -1252,7 +1252,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 834.1463106,
+   "perUserUsd": 832.64438511,
    "netUsd": -0.08
   },
   {
@@ -1410,8 +1410,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 420.689654798,
-   "netUsd": -0.29
+   "perUserUsd": 432.0689651327,
+   "netUsd": -0.28
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1576,7 +1576,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1127.8310367155,
+   "perUserUsd": 1125.943679016,
    "netUsd": 0.06
   },
   {
@@ -1877,7 +1877,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4896.72,
+   "perUserUsd": 4895.05,
    "netUsd": 100
   },
   {
