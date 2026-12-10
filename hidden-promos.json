@@ -1,5 +1,5 @@
 {
- "at": 1796906486299,
+ "at": 1796907427706,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -1059,7 +1059,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1791.6,
+   "perUserUsd": 1790.4,
    "netUsd": 0.34
   },
   {
@@ -1124,6 +1124,15 @@
    "netUsd": 3.95
   },
   {
+   "id": "biconomy:65244206758297",
+   "venue": "Biconomy.com",
+   "title": "XRP Trading Competition — Share 10,000 XRP!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
+   "why": "small",
+   "perUserUsd": 127.952,
+   "netUsd": 0.3
+  },
+  {
    "id": "xt:65242168585369",
    "venue": "XT.com",
    "title": "ENA — ZEC — EDEN : Trade to Unlock Up to 176 USDT in Rewards",
@@ -1138,7 +1147,7 @@
    "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
    "url": "https://www.gate.com/announcements/article/103246",
    "why": "small",
-   "perUserUsd": 12647.039999999999,
+   "perUserUsd": 12659.1696,
    "netUsd": 3.14
   },
   {
@@ -1147,7 +1156,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.13
+   "netUsd": 4.15
   },
   {
    "id": "gate:103243",
@@ -1285,8 +1294,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 849.85876188,
-   "netUsd": -0.08
+   "perUserUsd": 861.52756761,
+   "netUsd": -0.07
   },
   {
    "id": "bitget:12560603902761",
@@ -1325,7 +1334,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1484,
+   "perUserUsd": 1480.6,
    "netUsd": -14.26
   },
   {
@@ -1408,8 +1417,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 387.78325088639997,
-   "netUsd": -0.31
+   "perUserUsd": 395.96059078059994,
+   "netUsd": -0.3
   },
   {
    "id": "tg:LBanknews/21059",
@@ -1574,7 +1583,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1121.3600960315,
+   "perUserUsd": 1128.3702817725,
    "netUsd": 0.06
   },
   {
@@ -1808,7 +1817,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4828.72,
+   "perUserUsd": 4820.9400000000005,
    "netUsd": 100
   },
   {
@@ -1910,14 +1919,6 @@
    "url": "https://www.toobit.com/activities/c/TradFi-trading-event",
    "why": "small",
    "netUsd": 8
-  },
-  {
-   "id": "tg:coinstore_global/10409",
-   "venue": "Coinstore",
-   "title": "Win iPhone 18 Pro, Switch 2, Apple Watch, AirPods 5",
-   "url": "https://www.coinstore.com/help/article/hc_ji5wdvitjz",
-   "why": "raffle",
-   "netUsd": 125
   },
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/500k-holiday-deposit-sweepstakes",
