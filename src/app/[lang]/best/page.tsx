@@ -1,9 +1,10 @@
 import { isLocale } from "@/lib/i18n";
 import { withBase } from "@/lib/base";
+import { REDIRECT_META } from "@/lib/redirect-meta";
 
 // 14.11: "Best now" is part of the quiz page (/learn/quiz/#ready) — old links land there.
 // A static page (GitHub Pages has no server redirects): meta refresh + script, with a plain link as the fallback.
-export const metadata = { robots: { index: false } };
+export const metadata = REDIRECT_META;   // audit 10.12: shared stub meta (no inherited canonical/hreflang/og:url)
 
 export default async function Best({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: l } = await params;
