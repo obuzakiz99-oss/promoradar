@@ -11,7 +11,7 @@ export interface Article { id: string; title: string; sub: string; cta: [string,
 const uk: Article[] = [
   {
     id: "what-is-launchpool",
-    title: "Що таке Launchpool і як на ньому заробити",
+    title: "Лаунчпул (Launchpool): що це і як на ньому заробити",
     sub: "Launchpool простими словами: як біржі роздають нові токени за стейкінг, скільки реально можна отримати і де ризики.",
     cta: ["/launchpools", "Відкрити всі Launchpool зараз"],
     sections: [
@@ -26,6 +26,10 @@ const uk: Article[] = [
       { h: "Головні ризики", p: [
         "Ціна монети, яку ви стейкаєте, може впасти за ці дні — і з'їсти всю нагороду. Найменший ризик — у пулах зі стейблкоїнами (USDT, USDC).",
         "Новий токен після лістингу часто дешевшає, тому нагороду зазвичай продають одразу. Для участі майже завжди потрібна верифікація (KYC), а деякі пули недоступні для окремих країн.",
+      ] },
+      { h: "Лаунчпул і лаунчпад: у чому різниця", p: [
+        "Лаунчпул (Launchpool): ви блокуєте монети, які вже маєте, і отримуєте новий токен безкоштовно. Ваші монети повертаються.",
+        "Лаунчпад (Launchpad): ви купуєте новий токен за фіксованою ціною до лістингу. Це покупка: після лістингу ціна може бути і вищою, і нижчою.",
       ] },
       { h: "Як взяти участь — коротко", p: [
         "Зареєструйтеся на біржі й пройдіть верифікацію → купіть монету пулу (або візьміть стейблкоїн, якщо є такий пул) → відкрийте сторінку Launchpool і натисніть «Stake» → після завершення заберіть монети й нагороду.",
@@ -187,7 +191,7 @@ const uk: Article[] = [
 const en: Article[] = [
   {
     id: "what-is-launchpool",
-    title: "What is a Launchpool and how to earn from it",
+    title: "What is a Launchpool and how to earn from it (vs Launchpad)",
     sub: "Launchpool in plain words: how exchanges hand out new tokens for staking, what you can really get, and the risks.",
     cta: ["/launchpools", "See all live Launchpools"],
     sections: [
@@ -202,6 +206,10 @@ const en: Article[] = [
       { h: "Main risks", p: [
         "The coin you stake can drop in price during those days and wipe out the reward. Stablecoin pools (USDT, USDC) carry the least risk.",
         "New tokens often fall after listing, so rewards are usually sold right away. Identity verification (KYC) is almost always required, and some pools exclude certain countries.",
+      ] },
+      { h: "Launchpool vs Launchpad", p: [
+        "Launchpool: you lock coins you already have and get a new token for free. Your coins come back.",
+        "Launchpad: you buy a new token at a fixed price before listing. It is a purchase: after listing the price can be higher or lower.",
       ] },
       { h: "How to join — in short", p: [
         "Sign up and verify → buy the pool's coin (or use a stablecoin if there is such a pool) → open the Launchpool page and press 'Stake' → when it ends, take back your coins and the reward.",
@@ -363,7 +371,7 @@ const en: Article[] = [
 const ru: Article[] = [
   {
     id: "what-is-launchpool",
-    title: "Что такое Launchpool и как на нём заработать",
+    title: "Лаунчпул (Launchpool): что это и как на нём заработать",
     sub: "Launchpool простыми словами: как биржи раздают новые токены за стейкинг, сколько реально можно получить и в чём риски.",
     cta: ["/launchpools", "Открыть все Launchpool сейчас"],
     sections: [
@@ -378,6 +386,10 @@ const ru: Article[] = [
       { h: "Главные риски", p: [
         "Цена монеты, которую вы стейкаете, может упасть за эти дни — и съесть всю награду. Меньше всего риска — в пулах со стейблкоинами (USDT, USDC).",
         "Новый токен после листинга часто дешевеет, поэтому награду обычно продают сразу. Для участия почти всегда нужна верификация (KYC), а некоторые пулы недоступны для отдельных стран.",
+      ] },
+      { h: "Лаунчпул и лаунчпад: в чём разница", p: [
+        "Лаунчпул (Launchpool): вы блокируете монеты, которые уже есть, и получаете новый токен бесплатно. Ваши монеты возвращаются.",
+        "Лаунчпад (Launchpad): вы покупаете новый токен по фиксированной цене до листинга. Это покупка: после листинга цена может быть и выше, и ниже.",
       ] },
       { h: "Как участвовать — коротко", p: [
         "Зарегистрируйтесь на бирже и пройдите верификацию → купите монету пула (или возьмите стейблкоин, если есть такой пул) → откройте страницу Launchpool и нажмите «Stake» → после окончания заберите монеты и награду.",

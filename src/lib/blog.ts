@@ -11,6 +11,7 @@ const POST_DATE: Record<string, string> = {
   "crypto-exchange-promotions": "2026-12-04T09:00:00Z",
   "is-promo-worth-it": "2026-12-04T08:00:00Z",
   "before-you-register": "2026-12-04T07:00:00Z",
+  "which-exchange-signup-bonus": "2026-12-10T07:00:00Z",
 };
 
 const uk: Article[] = [
@@ -108,6 +109,20 @@ const uk: Article[] = [
       ["Скільки грошей класти на початку?", "Стільки, скільки готові втратити. Для першої спроби досить мінімальної суми, яка вистачить на комісію виведення."],
       ["Як дізнатися, що підтримка справжня?", "Пишіть їй самі через офіційний застосунок. Справжня підтримка не пише першою й не просить паролів."],
     ],
+  },
+  {
+    id: "which-exchange-signup-bonus",
+    title: "Яка біржа дає бонус за реєстрацію і як вибрати",
+    sub: "Які бувають бонуси за реєстрацію, як порівняти їх між біржами і на що дивитися, щоб бонус справді щось дав.",
+    cta: ["/bonuses", "Бонуси за реєстрацію зараз"],
+    sections: [
+      { h: "Хто дає бонус за реєстрацію", p: ["Майже всі великі біржі мають акції для нових користувачів: Binance, Bybit, OKX, Bitget, MEXC, Gate, BingX, KuCoin та інші.", "Але умови змінюються щотижня. Тому «найкращу біржу для бонусу» треба дивитися на сьогодні, а не з рейтингу річної давнини. Актуальний список — на нашій сторінці бонусів."] },
+      { h: "Які бувають бонуси", p: ["Гроші (USDT) на рахунок: найкращий варіант, їх зазвичай можна вивести.", "Ваучер або купон на ф'ючерси: вивести його не можна, лише прибуток від торгівлі ним.", "Знижка на комісію: зменшує витрати, але грошей не дає.", "Токени або участь у розіграші: результат залежить від удачі чи ціни токена."] },
+      { h: "Як порівняти дві біржі", p: ["1. У чому нагорода: гроші, ваучер чи купон.", "2. Що треба зробити: депозит, обсяг торгівлі, запрошення друга.", "3. Скільки це коштує: обсяг × комісія. Якщо витрати більші за бонус, він невигідний.", "4. Чи доступна акція у вашій країні і чи потрібна верифікація.", "5. До якої дати треба виконати умови і коли згорить нагорода."] },
+      { h: "Бонус без депозиту", p: ["Буває, але рідко: за верифікацію, перше завдання чи вхід у застосунок. Зазвичай це невелика сума або ваучер.", "Якщо обіцяють велику суму «просто за реєстрацію», уважно читайте правила. А якщо просять заплатити, щоб отримати приз, — це обман."] },
+      { h: "Як не втратити бонус", p: ["Реєструйтеся лише на офіційному сайті й одразу ввімкніть 2FA.", "Натисніть «Взяти участь» на сторінці акції, якщо така кнопка є.", "Не виводьте депозит раніше, ніж дозволяють правила: бонус можуть забрати."] },
+    ],
+    faq: [["Чи можна взяти бонус новачка на кількох біржах?", "Так, на кожній біржі окремо. А на одній біржі — лише раз на людину."], ["Що вигідніше: великий бонус чи малий?", "Той, де нагорода — гроші, а умови дешеві. Великий ваучер з дорогим обсягом торгівлі часто дає менше, ніж малий бонус у USDT."], ["Чи потрібен промокод?", "Інколи так. Його вводять під час реєстрації, а пізніше зазвичай уже не додати."]],
   },
 ];
 
@@ -207,6 +222,20 @@ const en: Article[] = [
       ["How do I know that support is real?", "Contact it yourself through the official app. Real support does not write first and does not ask for passwords."],
     ],
   },
+  {
+    id: "which-exchange-signup-bonus",
+    title: "Which exchange gives a sign-up bonus and how to choose",
+    sub: "What kinds of sign-up bonuses there are, how to compare them between exchanges and what to check so the bonus really pays.",
+    cta: ["/bonuses", "Sign-up bonuses right now"],
+    sections: [
+      { h: "Who gives a sign-up bonus", p: ["Almost every big exchange runs new-user promos: Binance, Bybit, OKX, Bitget, MEXC, Gate, BingX, KuCoin and others.", "But the terms change every week. So the “best exchange for a bonus” has to be checked for today, not taken from an old ranking. The current list is on our bonuses page."] },
+      { h: "Kinds of bonuses", p: ["Cash (USDT) in your account: the best kind, usually withdrawable.", "A futures voucher or coupon: you can’t withdraw it, only the profit made with it.", "A fee discount: lowers your costs but gives no money.", "Tokens or a prize draw: the result depends on luck or the token price."] },
+      { h: "How to compare two exchanges", p: ["1. What the reward is: cash, a voucher or a coupon.", "2. What you must do: a deposit, trading volume, inviting a friend.", "3. What it costs: volume × fee. If the costs are bigger than the bonus, it doesn’t pay.", "4. Whether the promo is open in your country and needs KYC.", "5. The deadline for the tasks and when the reward expires."] },
+      { h: "No-deposit bonus", p: ["It exists but is rare: for verification, a first task or logging into the app. Usually it’s a small amount or a voucher.", "If a big sum is promised “just for signing up”, read the rules carefully. And if you’re asked to pay to get a prize, it’s a scam."] },
+      { h: "How not to lose the bonus", p: ["Sign up only on the official site and turn on 2FA right away.", "Press “Join” on the promo page if there is such a button.", "Don’t withdraw the deposit earlier than the rules allow: the bonus may be taken back."] },
+    ],
+    faq: [["Can I take a newcomer bonus on several exchanges?", "Yes, on each exchange separately. On one exchange it’s once per person."], ["What pays more: a big bonus or a small one?", "The one paid in cash with cheap conditions. A big voucher that needs expensive trading volume often gives less than a small USDT bonus."], ["Do I need a promo code?", "Sometimes. It’s entered during sign-up and usually can’t be added later."]],
+  },
 ];
 
 const ru: Article[] = [
@@ -304,6 +333,20 @@ const ru: Article[] = [
       ["Сколько денег класть в начале?", "Столько, сколько готовы потерять. Для первой попытки хватит минимальной суммы, которой достаточно на комиссию вывода."],
       ["Как узнать, что поддержка настоящая?", "Пишите ей сами через официальное приложение. Настоящая поддержка не пишет первой и не просит паролей."],
     ],
+  },
+  {
+    id: "which-exchange-signup-bonus",
+    title: "Какая биржа даёт бонус за регистрацию и как выбрать",
+    sub: "Какие бывают бонусы за регистрацию, как сравнить их между биржами и на что смотреть, чтобы бонус действительно что-то дал.",
+    cta: ["/bonuses", "Бонусы за регистрацию сейчас"],
+    sections: [
+      { h: "Кто даёт бонус за регистрацию", p: ["Почти все крупные биржи проводят акции для новых пользователей: Binance, Bybit, OKX, Bitget, MEXC, Gate, BingX, KuCoin и другие.", "Но условия меняются каждую неделю. Поэтому «лучшую биржу для бонуса» нужно смотреть на сегодня, а не по старому рейтингу. Актуальный список — на нашей странице бонусов."] },
+      { h: "Какие бывают бонусы", p: ["Деньги (USDT) на счёт: лучший вариант, их обычно можно вывести.", "Ваучер или купон на фьючерсы: вывести его нельзя, только прибыль от торговли им.", "Скидка на комиссию: уменьшает расходы, но денег не даёт.", "Токены или участие в розыгрыше: результат зависит от удачи или цены токена."] },
+      { h: "Как сравнить две биржи", p: ["1. В чём награда: деньги, ваучер или купон.", "2. Что нужно сделать: депозит, объём торговли, приглашение друга.", "3. Сколько это стоит: объём × комиссия. Если расходы больше бонуса, он невыгоден.", "4. Доступна ли акция в вашей стране и нужна ли верификация.", "5. До какой даты нужно выполнить условия и когда сгорит награда."] },
+      { h: "Бонус без депозита", p: ["Бывает, но редко: за верификацию, первое задание или вход в приложение. Обычно это небольшая сумма или ваучер.", "Если обещают большую сумму «просто за регистрацию», внимательно читайте правила. А если просят заплатить, чтобы получить приз, — это обман."] },
+      { h: "Как не потерять бонус", p: ["Регистрируйтесь только на официальном сайте и сразу включите 2FA.", "Нажмите «Участвовать» на странице акции, если такая кнопка есть.", "Не выводите депозит раньше, чем позволяют правила: бонус могут забрать."] },
+    ],
+    faq: [["Можно ли взять бонус новичка на нескольких биржах?", "Да, на каждой бирже отдельно. А на одной бирже — только один раз на человека."], ["Что выгоднее: большой бонус или маленький?", "Тот, где награда — деньги, а условия дешёвые. Большой ваучер с дорогим объёмом торговли часто даёт меньше, чем маленький бонус в USDT."], ["Нужен ли промокод?", "Иногда да. Его вводят при регистрации, а позже обычно уже не добавить."]],
   },
 ];
 
