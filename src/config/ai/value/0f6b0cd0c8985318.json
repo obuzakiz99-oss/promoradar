@@ -1,0 +1,1 @@
+{"id":"binance:2c2312d75ef946fd896d391214480012","h":"zt7TfIblWw4XfZOJ","v":1,"at":1796898921563,"data":{"isPromo":true,"socialOnly":false,"mech":"first_n","act":{"kind":"trade_futures","usd":500},"typical":{"amount":0.8,"unit":"USDC"},"max":{"amount":300,"unit":"USDC"},"pool":{"amount":100000,"unit":"USDC"},"days":14}}
