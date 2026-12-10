@@ -42,7 +42,7 @@ type TraitPromo = {
   category: Category; title: string; titleOrig?: string;
   meta?: {
     rawTitle?: string; futures?: boolean; noDeposit?: boolean; minEntry?: { amount: number; unit: string; kind: string; text?: string };
-    perUser?: { text?: string }; payout?: { form?: string }; value?: { mech?: string; basis?: string; need?: number; act?: string };
+    perUser?: { text?: string }; payout?: { form?: string }; audience?: boolean; value?: { mech?: string; basis?: string; need?: number; act?: string };
   };
 };
 export interface Traits {
@@ -99,7 +99,9 @@ export function promoTraits(p: TraitPromo, steps: string[] = [], rules: string[]
   const all = `${must} \n ${ruleTxt}`;
   const v = m.value;
   return {
-    futures: !!m.futures || v?.act === "trade_futures" || T_FUT.test(head) || futuresIn(all),
+    // audit 10.12 (accuracy): Binance KOL / Sub-Affiliate programmes showed «ф'ючерси з плечем — можна втратити депозит» — the
+    // futures volume there is the referred users', the partner trades nothing; the rules text does not count for them
+    futures: !!m.futures || v?.act === "trade_futures" || T_FUT.test(head) || (p.category !== "referral" && !m.audience && futuresIn(all)),
     dual: T_DUAL.test(all),
     copy: T_COPY.test(all),
     transfer: T_TRANSFER.test(all),

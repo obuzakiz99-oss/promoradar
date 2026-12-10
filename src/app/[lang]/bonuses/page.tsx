@@ -40,7 +40,9 @@ const NOT_BEGINNER = /\b(futures|future (trades?|trading|contracts?)|perps?|perp
 const isNewUser = (p: Promo) => !p.meta?.geo?.only && !p.meta?.audience && p.category !== "competition" && !NOT_NEW.test(p.titleOrig ?? p.title)
   && !NOT_BEGINNER.test(p.titleOrig ?? p.title)
   // audit 10.12: KuCoin "100 USDT for a first Futures trade ≥ $200" was listed — the futures condition sat in the rules, not the title
-  && !p.meta?.futures && !NOT_BEGINNER.test(p.meta?.minEntry?.text ?? "") && (
+  && !p.meta?.futures && !NOT_BEGINNER.test(p.meta?.minEntry?.text ?? "")
+  // audit 10.12 (2): KuCoin "Travel the future, trade…" — "100 USDT Futures Airdrop" was only in the per-user text
+  && !NOT_BEGINNER.test(p.meta?.perUser?.text ?? "") && (
   !!p.meta?.forNew
   || (p.venue.kind === "cex" && /\b(new users?|newcomers?|welcome|first[- ](deposit|trade|convert)|sign[- ]?up|starter|start (your|the)( \w+)? journey|new to)\b/i.test(p.titleOrig ?? p.title)));
 /** What one newcomer can get: the per-person amount from the rules (a prize pool is not a bonus). */

@@ -126,7 +126,8 @@ export function money(n: number, unit: string, lang: string): string {
 }
 
 /** Exchange headlines without emoji (audit 12.11): lists show the text, the icons come from our own set. */
-export const noEmoji = (s: string) => s.replace(/[\u{1F000}-\u{1FAFF}☀-➿⭐️‍]/gu, "").replace(/\s{2,}/g, " ").trim();
+// audit 10.12: keycap numbers "1️⃣" left "1 ⃣" — the whole keycap goes
+export const noEmoji = (s: string) => s.replace(/[0-9#*]️?⃣/gu, "").replace(/⃣/gu, "").replace(/[\u{1F000}-\u{1FAFF}☀-➿⭐️‍]/gu, "").replace(/\s{2,}/g, " ").trim();
 
 /** "ВАША ХВИЛЯ АІРДРОПІВ ПОЧИНАЄТЬСЯ ЗАРАЗ!" → "Ваша хвиля аірдропів починається зараз!" (any script); short Latin
  *  all-caps words stay as they are, they are tickers (USDT, BTC, KCS). Normal headlines are returned unchanged. */
@@ -185,6 +186,12 @@ const WORDING: Record<string, Array<[RegExp, string]>> = {
     [/(^|[^а-яіїєґ'])підпишіться на (?=(гнучк|строков|фіксован|продукт))/g, "$1вкладіть кошти в "],
     // audit 03.12 (texts): "ф'ючерсну airdrop-позицію на 100 USDT" — an English half inside a Ukrainian compound word
     [/(^|[^A-Za-z])[Aa]irdrop-(?=[а-яіїєґ])/g, "$1аірдроп-"],
+    // audit 10.12 (texts): "ф'ючерсний airdrop на 100 USDT", "• Airdrop для нових користувачів" — a bare English word in a
+    // Ukrainian sentence; names ("BTC Airdrop", «Airdrop+») stay
+    [/([а-яіїєґ'ʼ] )airdrop(?![A-Za-z+\-])/g, "$1аірдроп"], [/(^|[^A-Za-z0-9+] ?)airdrop(?= [а-яіїєґ])/gm, "$1аірдроп"],
+    [/(^|[•.!?:]\s*)Airdrop(?= [а-яіїєґ])/gm, "$1Аірдроп"],
+    // audit 10.12 (texts): "Ваша щоденна торгівля у Futures може…" — names ("Futures Arena") stay
+    [/(торгівл[яіюе]|торгівлею) (у|в|на) Futures\b(?! ?[A-Z+])/g, "$1 ф'ючерсами"], [/ (у|в) Futures\b(?! ?[A-Z+])/g, " на ф'ючерсах"],
   ],
   ru: [
     [/(^|[^а-яё])Подпишите(?=[^а-яё])/g, "$1Внесите"], [/(^|[^а-яё])подпишите(?=[^а-яё])/g, "$1внесите"],
@@ -193,6 +200,11 @@ const WORDING: Record<string, Array<[RegExp, string]>> = {
     [/(^|[^а-яё])Подпишитесь на (?=(гибк|срочн|фиксирован|продукт))/g, "$1Вложите средства в "],
     [/(^|[^а-яё])подпишитесь на (?=(гибк|срочн|фиксирован|продукт))/g, "$1вложите средства в "],
     [/(^|[^A-Za-z])[Aa]irdrop-(?=[а-яё])/g, "$1аирдроп-"],   // audit 03.12 (texts): "airdrop-позицию"
+    // audit 10.12 (texts): "фьючерсный airdrop на 100 USDT", "получить airdrop на фьючерсы" — names ("BTC Airdrop", «Airdrop+») stay
+    [/([а-яё] )airdrop(?![A-Za-z+\-])/g, "$1аирдроп"], [/(^|[^A-Za-z0-9+] ?)airdrop(?= [а-яё])/gm, "$1аирдроп"],
+    [/(^|[•.!?:]\s*)Airdrop(?= [а-яё])/gm, "$1Аирдроп"],
+    // audit 10.12 (texts): "first come, first served" came out as slang "кто первый — того и тапки"
+    [/того и тапки/g, "тот и получит"],
   ],
 };
 export function fixWording(s: string, lang: string): string {

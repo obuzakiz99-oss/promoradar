@@ -27,7 +27,14 @@ const CAT_L: Record<"uk" | "ru", Record<string, string>> = {
   ru: { "blockchain service": "блокчейн-сервис", blockchain: "блокчейн", meme: "мемкоин", lending: "кредитование", "ai agents": "AI-агенты", "artificial intelligence": "искусственный интеллект", game: "игра", gaming: "игры", stablecoin: "стейблкоин", infrastructure: "инфраструктура", defi: "DeFi", exchange: "биржа", wallet: "кошелёк", social: "соцсеть", payments: "платежи" },
 };
 const whereL = (s: string, lang: Locale) => (lang === "en" ? s : WHERE_L[lang].reduce((a, [re, to]) => a.replace(re, to), s));
-const catL = (s: string, lang: Locale) => (lang === "en" ? s : s.split(/\s*,\s*/).map((c) => CAT_L[lang][c.replace(/…$/, "").toLowerCase()] ?? c).join(", "));
+// audit 10.12 (texts): ICO Drops cuts long names ("Artificial Intellig…") — a cut name is looked up by its start
+const catOne = (c: string, lang: "uk" | "ru") => {
+  const k = c.replace(/…$/, "").toLowerCase().trim();
+  if (CAT_L[lang][k]) return CAT_L[lang][k];
+  const pre = c.endsWith("…") && k.length >= 4 ? Object.keys(CAT_L[lang]).find((x) => x.startsWith(k)) : undefined;
+  return pre ? CAT_L[lang][pre] : c;
+};
+const catL = (s: string, lang: Locale) => (lang === "en" ? s : s.split(/\s*,\s*/).map((c) => catOne(c, lang)).join(", "));
 
 export const revalidate = 3600;
 type Params = Promise<{ lang: string }>;

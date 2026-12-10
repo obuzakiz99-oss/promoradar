@@ -150,7 +150,12 @@ export function factsOf(blocks: Block[]): Fact[] {
     if (/\b(and|or|for|to|of|with|the|a|an|in|on|by|from|at|as|along)$/i.test(b.x.trim())) continue;
     // audit 04.12 (texts): facts kept emoji and bare links — "Як взяти участь👉 Приєднатися зараз: https://www.ourbit.com/activity/…";
     // emoji and URLs are dropped, a line left with nothing but "Join Now:" is skipped
+    // audit 10.12: "Bitget digest ➩ Big update, New Bitget Community Alert "Product Community Fan Club | Join Now" became the
+    // "how to join" fact of another event — an arrow-bullet headline or a "Title | Join Now" link is not a rule line
+    if (/^\s*[➩➔➜➤►▶→⇒]/u.test(b.x) || /\|\s*(join|register|claim|trade|learn more|details?)\b[^|]{0,15}$/i.test(b.x)) continue;
     const text = b.x.replace(/^\s*\(?\d{1,2}[.)]\s+(?=\S)/, "")   // full line — never cut; raw source numbering dropped (audit 14.11)
+      // audit 10.12: keycap numbers "2️⃣" lost only their FE0F below and showed as "2 ⃣" — the whole keycap is dropped
+      .replace(/[0-9#*]️?⃣\s*/gu, "").replace(/⃣/gu, "")
       .replace(/https?:\/\/\S+|\b(?:www\.|bit\.ly\/)\S+/gi, "").replace(/[\u{1F000}-\u{1FAFF}☀-➿⭐️‍]/gu, " ")
       .replace(/\s+([:,.!])/g, "$1").replace(/\s{2,}/g, " ").replace(/[\s:–—-]+$/, "").trim();
     if (text.length < 25) continue;
@@ -414,12 +419,28 @@ export function tiersOf(blocks: Block[]): Tier[] {
     if (i > 0 && blocks[i - 1].t === "tr") groups[groups.length - 1].push(b);
     else groups.push([b]);
   });
-  for (const g of groups) {
+  for (const g0 of groups) {
+    // audit 10.12 (sections): LBank Gold Carnival "31st–50th · 2 USDT (min 50,000)" … "1st · 150 USDT (min 5,000,000)" became
+    // sure tiers "≥$50 000 → $2" and the calculator said "до порогу не вистачає $40 000" — a ranking table is not tiers
+    if (g0.some((b) => (b.cells ?? []).some((c) => RANK_CELL.test(c.trim())))) continue;
+    // audit 10.12 (accuracy): Bitget Dual "Average subscription amount (USDT) | Dual Investment trading bonus (USDT)" with
+    // bare cells "≥3000 | 100" gave no tiers, the calculator showed "до 10 000 USDT" for any amount — the header's unit is used
+    const g = headerUnits(g0);
     const t = tableTiers(g);
     // personal tiers: thresholds a person can reach, same reward unit, reward grows with the threshold
     if (t.length >= 2 && t.every((x) => x.min <= 5_000_000 && x.unit === t[0].unit) && t.every((x, i) => i === 0 || x.amount > t[i - 1].amount)) return t;
   }
   return [];
+}
+
+const RANK_CELL = /^(rank(ing)?|place|position|top \d+|no\.\s?\d+|#\d+|\d{1,3}(st|nd|rd|th)( place)?|\d{1,3}(st|nd|rd|th)?\s*[-–—~]\s*\d{1,3}(st|nd|rd|th)?( place)?)$|\b(rank(ing)?|leaderboard)\b/i;
+/** "Amount (USDT)" in the header row → bare numbers in that column ("≥3000", "100") get the unit. */
+function headerUnits(rows: Block[]): Block[] {
+  const head = rows[0]?.cells;
+  if (!head || rows.length < 3) return rows;
+  const units = head.map((c) => c.match(/\((USDT|USDC|USD|[A-Z][A-Z0-9]{1,9})\)/)?.[1]);
+  if (!units.some(Boolean)) return rows;
+  return rows.map((b, i) => i === 0 || !b.cells ? b : { ...b, cells: b.cells.map((c, j) => (units[j] && /^\s*(≥|>=|>)?\s*\d[\d,]*(\.\d+)?\s*$/.test(c) ? `${c.trim()} ${units[j]}` : c)) });
 }
 
 function tableTiers(rows: Block[]): Tier[] {

@@ -138,7 +138,8 @@ export function DexBoard({ pools: initial, chains, categories, t, lang, fullUrl,
       </div>
     </div>
     {(() => {
-      const hd = dexHedge(p.symbol, p.apy, hedge);
+      // audit 10.12: the hedge used today's spike APY while income used the 30-day basis — MPLX-WSOL 97,5% / 31,8% 30d showed «з хеджем 75,9%»
+      const hd = dexHedge(p.symbol, est(p), hedge);
       if (!hd) return null;
       const H = HX[lang];
       return (
@@ -146,7 +147,7 @@ export function DexBoard({ pools: initial, chains, categories, t, lang, fullUrl,
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-bold">{H.title} <Hint lang={lang}>{H.note}</Hint></div>
             {hd.hedgedApy !== undefined && <div className="text-sm"><span className="text-ink-3">{H.apy}: </span><span className={`text-base font-bold tabular-nums ${hd.hedgedApy > 0 ? "text-ink" : "text-rose"}`}>{pct(hd.hedgedApy)}</span>
-              <span className="text-sm tabular-nums text-ink-3"> · {money((amount * hd.hedgedApy) / 100 / 12)}{C.mo}</span></div>}
+              <span className="text-sm tabular-nums text-ink-3"> · {money(perPeriod(amount, hd.hedgedApy, 12))}{C.mo}</span></div>}
           </div>
           <div className="mt-2 space-y-2">
             {hd.legs.map((l) => (
@@ -267,7 +268,7 @@ export function DexBoard({ pools: initial, chains, categories, t, lang, fullUrl,
                 </td>
                 <td className="px-4 py-3 text-ink-2">{p.chain}</td>
                 <td className="px-4 py-3 text-right tabular-nums">{compactUsd(p.tvl, lang)}</td>
-                <td className="px-4 py-3 text-right text-base font-bold tabular-nums text-ink">{pct(p.apy)}{(() => { const hd = dexHedge(p.symbol, p.apy, hedge); return hd?.hedgedApy !== undefined ? <div className="text-sm font-normal text-ink-3">{HX[lang].short} {pct(hd.hedgedApy)}</div> : null; })()}</td>
+                <td className="px-4 py-3 text-right text-base font-bold tabular-nums text-ink">{pct(p.apy)}{(() => { const hd = dexHedge(p.symbol, est(p), hedge); return hd?.hedgedApy !== undefined ? <div className="text-sm font-normal text-ink-3">{HX[lang].short} {pct(hd.hedgedApy)}</div> : null; })()}</td>
                 <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">
                   <div className="text-base font-bold text-lime">{money(perPeriod(amount, est(p), 12))}<span className="text-sm font-normal text-ink-3">{C.mo}</span></div>
                   <div className="text-sm text-ink-3">{money((amount * est(p)) / 100)}{C.yr}</div>

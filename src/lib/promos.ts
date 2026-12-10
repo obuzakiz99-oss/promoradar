@@ -28,7 +28,7 @@ import type { Promo, Venue } from "./types";
  */
 function isDigest(p: Promo, d?: PromoDetails): boolean {
   if (!p.id.startsWith("tg:") || !d) return false;
-  const bullets = d.blocks.slice(0, 15).filter((b) => b.x.length <= 90 && /^\s*(?:[•▪◦·\-–]|\p{Extended_Pictographic}|\p{Emoji_Presentation})/u.test(b.x));
+  const bullets = d.blocks.slice(0, 15).filter((b) => b.x.length <= 90 && /^\s*(?:[•▪◦·\-–➩➔➜➤►▶→⇒]|\p{Extended_Pictographic}|\p{Emoji_Presentation})/u.test(b.x));
   if (bullets.length < 3) return false;
   // …and this card's title IS one of those bullets (a post whose details are bullet points under its own headline keeps its pool)
   const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -192,7 +192,7 @@ async function getPromosLive(): Promise<Collected> {
         // audit 02.12 (accuracy): MEXC "Earn Plus 13% APR Promotion Extended Until Dec 31, 2026" had no end — "Until" is capitalised in titles ("Canton Carnival: final week — Ends Nov 30, 18:00 (UTC+8)")
         const txt = [p.titleOrig ?? p.title, ...d.blocks.slice(0, 40).map((b) => b.x)].join(" ");
         const y0 = new Date(p.publishedAt || now).getUTCFullYear();
-        const range = txt.match(new RegExp(String.raw`\b(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?(?:,? \d{1,2}(?::\d{2}\s?(?:[AaPp][Mm])?|\s?[AaPp][Mm]))?(?:\s*\(?(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\)?)?\s*(?:[-–—~～]|to|until|through)\s*(?:(${M})[a-z]*\.? )?(\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`))
+        const range = txt.match(new RegExp(String.raw`\b(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?(?:,? \d{1,2}(?::\d{2}\s?(?:[AaPp][Mm])?|\s?[AaPp][Mm]))?(?:\s*\(?(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\)?)?\s*(?:[-–—~～]|to|until|through)\s*(?:(${M})[a-z]*\.?\s?)?(\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`))
           ?? txt.match(new RegExp(String.raw`\b(?:[Uu]ntil|[Tt]ill|[Tt]hrough|[Ee]nds?(?: on)?|[Ee]nding(?: on)?)\s+()()()(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`));
         // weekly audit 26.11: the end time and the offset count ("Dec 8, 14:00 (UTC+8)" showed 08:00 UTC instead of 06:00),
         // and a verification / payout period is not the campaign end (Bitbase "May 5 to May 18" verification)
@@ -210,6 +210,16 @@ async function getPromosLive(): Promise<Collected> {
           if (ampm) h = (h % 12) + (/pm/i.test(ampm) ? 12 : 0);
           const end = Date.UTC(yEnd, mEnd, dEnd, h, mi) - (off ? +off[1] * 3600_000 : 0);
           if (mEnd >= 0 && dEnd >= 1 && dEnd <= 31 && Number.isFinite(end) && (!p.endsAt || end > p.endsAt)) { p.endsAt = end; meta.datesFromRules = true; }
+        }
+        // audit 10.12 (accuracy): Phemex "Quiz 1 · Date: December 3, 2026 · Start Time: 12:00 UTC · Duration: ~30 minutes" had no
+        // end and stayed «Триває» for 10 days — a single "Date:" line (no range) is a one-day event, it ends with that day (UTC)
+        // (also "December 8 – December22" — no space before the end day — now matches the range above)
+        if (!range && !p.endsAt) {
+          const one = txt.match(new RegExp(String.raw`(?<![A-Za-z] )\b(?:[Ee]vent )?[Dd]ate\s*[:：]\s*(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?(?![\d:]*\s*(?:[-–—~～]|to\b|until\b|through\b))`));
+          if (one && mon(one[1]) >= 0 && +one[2] >= 1 && +one[2] <= 31) {
+            const end = Date.UTC(+(one[3] || y0), mon(one[1]), +one[2], 23, 59);
+            if (Number.isFinite(end)) { p.endsAt = end; meta.datesFromRules = true; }
+          }
         }
       }
       // audit 23.11: BTSE "… closes tomorrow" had no end date, so it could never expire on the site
@@ -289,6 +299,13 @@ async function getPromosLive(): Promise<Collected> {
       }
       // audit 23.11 (round 5): MEXC "up to 20% APR" (base 5%), KuCoin Dual "up to 250%" were calculated as flat rates
       if (meta.aprPct !== undefined && /\bup to\b[^.%]{0,25}\d+(\.\d+)?\s?%|\bmax(imum)?\b[^.%]{0,15}\d+(\.\d+)?\s?%/i.test(p.titleOrig ?? p.title)) meta.aprUpTo = true;
+      // audit 10.12 (accuracy): HTX "Earn up to 20% APY with subsidies", KuCoin BoostEarn "U: Up to 30%" said "up to" only in the
+      // post text — the page showed a sure "20% річних на вашу суму"; an "up to N%" line in the first rules lines counts too
+      // (for an earn post without a parsed rate the AI rate is shown, so the flag is set from the post alone)
+      if (!meta.aprUpTo && (meta.aprPct !== undefined || p.category === "earn")) {
+        const ups = d.blocks.slice(0, 15).flatMap((b) => [...b.x.matchAll(/\bup to\s*:?\s*(\d+(?:\.\d+)?)\s?%/gi)].map((x) => Number(x[1])));
+        if (ups.length && (meta.aprPct === undefined || ups.some((n) => Math.abs(n - meta.aprPct!) < 0.01))) meta.aprUpTo = true;
+      }
       // audit 23.11: OKX "8% APR paid over 3 months" was counted only until the promo's end (17 days)
       const over = (p.titleOrig ?? p.title).match(/\bpaid over (\d{1,2}) (month|week|day)s?\b/i);
       if (over && meta.aprPct !== undefined) meta.aprDays = +over[1] * ({ month: 30, week: 7, day: 1 } as Record<string, number>)[over[2].toLowerCase()];
@@ -392,12 +409,17 @@ async function getPromosLive(): Promise<Collected> {
     if (!p.sponsored && (localFiat || geo.noUA || (geo.only && !/^(EU|EEA|Europe|CEE|CIS|CIS & CEE|Ukraine)$/i.test(geo.only)))) {
       hidden.push({ id: p.id, venue: p.venue.name, title: p.title, url: p.url, why: "region" }); continue;
     }
-    if (/\b(new ?users?|newcomers?|new traders?|first[- ]time|welcome (offer|bonus|rewards?|gift)|sign[- ]?up bonus|newbies?|new to [A-Z]\w*)\b/i.test(p.meta?.rawTitle ?? p.titleOrig ?? p.title)
+    // audit 10.12 (accuracy): Bitget Dual Investment rANT — "Promotion 1: first-subscription bonus (never subscribed before)" made
+    // the whole promo «Лише нові», "Promotion 2 … up to 10,000 USDT" is for everyone; with ≥ 2 numbered parts a rules line
+    // about new users is about one part only
+    const parts = new Set((d?.blocks ?? []).slice(0, 40).flatMap((b) => [...b.x.matchAll(/\b(promotion|event|activity|offer) ?(\d)\b/gi)].map((m) => m[2])));
+    const multiPart = parts.size >= 2;
+    if (/\b(new ?users?|newcomers?|new traders?|first[- ]time|welcome (offer|bonus|rewards?|gift)|sign[- ]?up bonus|newbies?|new to [A-Z]\w*|register (for )?a new account)\b/i.test(p.meta?.rawTitle ?? p.titleOrig ?? p.title)
       || d?.facts.some((f) => f.k === "who" && /\bonly\b[^.]{0,40}\bnew\b|\bnew users? only\b/i.test(f.text) && !/\bonly the first [\d,.]+\s*(k|m)?\s*(new|[A-Z])/i.test(f.text))   // "only the first 50,000 new USDT per user" is a cap (26.11)
       // audit 25.11 (deep): "only for users who have never used XT Earn", "new futures users only" sat in the rules, not the title
       // audit 04.12 (accuracy): KuCoin "Dual Investment for VIP users" got "Лише нові" from a "New users only" badge on another
       // product in the linked Earn grid — rules text does not override a title that names another audience
-      || !/\bV?VIP\b|\bmerchants?\b|\baffiliates?\b|\bbrokers?\b|\binstitution(al|s)?\b/i.test(p.meta?.rawTitle ?? p.titleOrig ?? p.title) && (d?.blocks ?? []).slice(0, 25).some((b) => /\bnew (futures |spot |earn )?users? only\b|\bonly (for |available to |open to )?new (futures |spot )?(users|traders|customers)\b|\bexclusive(ly)? (for|to) new (users|traders)\b|\b(users|those) who have never (previously |before )?(used|traded|deposited|registered|subscribed|participated|purchased)\b|\bnew[- ]users?[- ]exclusive\b|\bnew users? can (unlock|claim|get|receive|enjoy|earn)\b|\bregister (for )?a new [A-Z]\w*(\.com)? account\b/i.test(b.x)   // audit 04.12 (accuracy): Bitrue "Our new user exclusive earn", KuCoin "New users can unlock a 100 USDT Futures Airdrop" showed «Усі користувачі»
+      || !multiPart && !/\bV?VIP\b|\bmerchants?\b|\baffiliates?\b|\bbrokers?\b|\binstitution(al|s)?\b/i.test(p.meta?.rawTitle ?? p.titleOrig ?? p.title) && (d?.blocks ?? []).slice(0, 25).some((b) => /\bnew (futures |spot |earn )?users? only\b|\bonly (for |available to |open to )?new (futures |spot )?(users|traders|customers)\b|\bexclusive(ly)? (for|to) new (users|traders)\b|\b(users|those) who have never (previously |before )?(used|traded|deposited|registered|subscribed|participated|purchased)\b|\bnew[- ]users?[- ]exclusive\b|\bnew users? can (unlock|claim|get|receive|enjoy|earn)\b|\bregister (for )?a new ([A-Z]\w*(\.com)? )?account\b/i.test(b.x)   // audit 04.12 (accuracy): Bitrue "Our new user exclusive earn", KuCoin "New users can unlock a 100 USDT Futures Airdrop" showed «Усі користувачі»
         // weekly audit 26.11: HTX MAPO — "Events 1–2: new users only" is one part of a campaign open to everyone
         && !/\b(event|task|part|activity|section|phase|bonus|reward) ?(\d|[ivx]+\b|one|two|three)/i.test(b.x))
         // audit 10.12: Bitget CandyBomb STRN has a "(new users only)" pool next to a "(all users)" pool — one pool is not the whole promo
@@ -523,7 +545,7 @@ async function getPromosLive(): Promise<Collected> {
   }
   const consider = (p: Promo) => {
     const handAdded = !!manualDetails[p.id] || MANUAL.some((m) => m.id === p.id);
-    const a = facts[p.id];
+    const a = facts[p.id] ? { ...facts[p.id] } : undefined;   // a copy: the pool may be corrected below (audit 10.12)
     // audit 18.11: Claude read the full rules, the regexes only guessed from a sentence — its per-person cap and pool win
     // (OKX "up to 350K USDC in DeFi incentives" was a pool printed as "max per person", a 400 USDT prize as the pool)
     // for APR products `max` is the stake cap, not a reward; "% COMMISSION" / POINTS / XP are not money
@@ -537,6 +559,16 @@ async function getPromosLive(): Promise<Collected> {
         m.perUser = { amount: rewardCap.amount, unit: rewardCap.unit, usd: usdOf(rewardCap, px), text: prize ? p.titleOrig ?? p.title : "" };
       } else if (!rewardCap && m.perUser && a.pool && m.perUser.unit.toUpperCase() === a.pool.unit.toUpperCase() && m.perUser.amount >= a.pool.amount * 0.99) {
         delete m.perUser;
+      }
+      // audit 10.12: MEXC "Airdrop+: Saturn (STRN) Listing with $42,200 in STRN" — the assessment read the pool as 42 200 STRN;
+      // a "$N in / worth of TOKEN" headline is N dollars paid in that token
+      const usdIn = (p.titleOrig ?? p.title).match(/\$\s?(\d[\d,.]*)\s*([KM])?\s+(?:in|worth of)\s+([A-Z][A-Z0-9]{1,9})\b/);
+      if (usdIn && a.pool && a.pool.unit.toUpperCase() === usdIn[3].toUpperCase()) {
+        const n = Number(usdIn[1].replace(/,/g, "")) * (usdIn[2] === "M" ? 1e6 : usdIn[2] === "K" ? 1e3 : 1);
+        if (n > 0 && Math.abs(n - a.pool.amount) <= 0.01 * n) {
+          if (p.reward && same(p.reward, a.pool)) p.reward = { amount: n, unit: "USD", usd: n, label: `$${compact(n)}` };
+          a.pool = undefined;
+        }
       }
       if (coin(a.pool) && a.pool && (!p.reward || !same(p.reward, a.pool)) && !isDigest(p, details[p.id])) p.reward = { amount: a.pool.amount, unit: a.pool.unit, usd: usdOf(a.pool, px), label: `${compact(a.pool.amount)} ${a.pool.unit}` };
       p.meta = m;

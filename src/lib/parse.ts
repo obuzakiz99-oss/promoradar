@@ -14,7 +14,8 @@ export function isPromo(title: string): boolean {
 }
 
 // audit 03.12 (accuracy): Toobit "More Friends, More Rewards" (inviting friends) and KuCoin "Calling all KuCoin Affiliates" were filed as Earn
-const REFERRAL = /(referral|invit(e|ing) (your )?friends|bring (your )?friends|affiliate|refer )/i;
+// audit 10.12 (accuracy): Binance "KOL Introduction Program Season 3: Introduce KOLs and Earn" was an airdrop ("season 3")
+const REFERRAL = /(referral|invit(e|ing) (your )?friends|bring (your )?friends|affiliate|refer |\bKOLs? introduction|\bintroduc(e|ing) (KOLs?|creators|influencers|partners))/i;
 export const isReferral = (t: string) => REFERRAL.test(t);
 /**
  * audit 27.11 (evening): Ourbit "Create a Team and Earn Up to 130,000 USDT as Captain" (a futures team showdown) was filed

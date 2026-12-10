@@ -119,7 +119,8 @@ export function headlineOf(p: Promo, m: M, lang: Locale, t: Traits = promoTraits
 /** One line per step: the first sentence, without the date tail the "Until" line already gives. */
 function shortStep(x: string): string {
   // asides in brackets (time-zone conversions, examples) stay in the full steps below
-  const s = x.replace(/\s*\([^()]*\)/g, "").replace(/\s+/g, " ").trim();
+  // audit 10.12 (accuracy): "з 2026/11/26 20:00 до 2026/12/16 20:00" lost its "(UTC+8)" — a bracket naming the time zone stays
+  const s = x.replace(/\s*\([^()]*\)/g, (b) => (/\b(UTC|GMT)\b|за київським|по киевскому|Kyiv|Київ|Киев/i.test(b) ? b : "")).replace(/\s+/g, " ").trim();
   const first = s.split(/(?<=[.!?])\s+(?=[A-ZА-ЯІЇЄҐ0-9«"(])/u)[0] ?? s;
   const cut = first.length > 100 ? `${first.slice(0, 92).replace(/[\s,;:—–-]+\S*$/, "")}…` : first;
   return cut.replace(/[.;:]$/, "");
