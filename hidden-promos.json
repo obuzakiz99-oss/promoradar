@@ -1,5 +1,5 @@
 {
- "at": 1796897794332,
+ "at": 1796898964622,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -700,13 +700,6 @@
    "why": "news"
   },
   {
-   "id": "tg:MEXCofficialNews/38890",
-   "venue": "MEXC",
-   "title": "Turn on Futures Earn once and your USDT earns up to 20% APR, with no lock-up",
-   "url": "https://mexc.com/earn/futures-auto-earn?utm_source=community&utm_medium=tg&utm_campaign=futures_auto_earn",
-   "why": "news"
-  },
-  {
    "id": "binance:aa7c0612eea342c8ba65af4b56d31d6f",
    "venue": "Binance",
    "title": "APAC-Exclusive: Buy Crypto with KHQR/Bank Transfers to Receive Binance Pay Vouchers",
@@ -967,7 +960,8 @@
    "title": "Binance Treats: Hit Targets on Binance Futures and Share 100,000 USDC Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/2c2312d75ef946fd896d391214480012",
    "why": "small",
-   "netUsd": 0.47
+   "perUserUsd": 300,
+   "netUsd": 0.03
   },
   {
    "id": "tg:Kucoin_News/37531",
@@ -984,7 +978,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1775.6,
+   "perUserUsd": 1780,
    "netUsd": 0.33
   },
   {
@@ -1054,7 +1048,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 127.744,
+   "perUserUsd": 127.93599999999999,
    "netUsd": 0.3
   },
   {
@@ -1072,8 +1066,16 @@
    "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
    "url": "https://www.gate.com/announcements/article/103246",
    "why": "small",
-   "perUserUsd": 12607.627199999999,
+   "perUserUsd": 12617.0352,
    "netUsd": 3.13
+  },
+  {
+   "id": "mexc:17827791540240",
+   "venue": "MEXC",
+   "title": "CT Launchpool: Share 720,000 CT",
+   "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
+   "why": "small",
+   "netUsd": 4.19
   },
   {
    "id": "gate:103243",
@@ -1211,7 +1213,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 893.41460109,
+   "perUserUsd": 904.6212759,
    "netUsd": -0.05
   },
   {
@@ -1251,7 +1253,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1463.4,
+   "perUserUsd": 1468.3999999999999,
    "netUsd": -14.27
   },
   {
@@ -1342,7 +1344,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 390.59113265729997,
+   "perUserUsd": 391.77339866610004,
    "netUsd": -0.3
   },
   {
@@ -1508,7 +1510,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1072.558418373,
+   "perUserUsd": 1071.7495507875,
    "netUsd": 0.04
   },
   {
@@ -1742,7 +1744,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4777.86,
+   "perUserUsd": 4787.12,
    "netUsd": 100
   },
   {
@@ -1908,15 +1910,6 @@
    "url": "https://announcements.bybit.com/en-US/article/fiat-to-crypto-frenzy-complete-simple-tasks-for-a-chance-to-win-a-share-of-80-000-usdt--art9bfd4ee5f492/",
    "why": "raffle",
    "netUsd": 5.33
-  },
-  {
-   "id": "bybit:welcome-to-bybit-earn-27-usdt-art8c8354c6faec",
-   "venue": "Bybit",
-   "title": "Start Your Bybit Journey and Earn Up to 20 USDT!",
-   "url": "https://announcements.bybit.com/en-US/article/welcome-to-bybit-earn-27-usdt-art8c8354c6faec/",
-   "why": "small",
-   "perUserUsd": 27,
-   "netUsd": 4.37
   },
   {
    "id": "tg:Kucoin_News/37521",
