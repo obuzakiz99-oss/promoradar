@@ -1,5 +1,5 @@
 {
- "at": 1796873297351,
+ "at": 1796875121217,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -369,6 +369,13 @@
    "url": "https://t.me/Bybit_Announcements/10208",
    "why": "ended",
    "of": "2026-12-01T23:59"
+  },
+  {
+   "id": "tg:MEXCofficialNews/38908",
+   "venue": "MEXC",
+   "title": "How your Futures Earn APR stacks",
+   "url": "https://www.mexc.com/earn/futures-auto-earn?utm_source=community&utm_medium=tg&utm_campaign=futures_auto_earn",
+   "why": "news"
   },
   {
    "id": "binance:acde0dccdaad45268b091f363dc6988c",
@@ -1079,6 +1086,15 @@
    "why": "region"
   },
   {
+   "id": "gate:103243",
+   "venue": "Gate",
+   "title": "Cash-In Thursday: Invite Friends to Win Up to $2,000 in SOL Plus Up to 500 USDT in Cash",
+   "url": "https://www.gate.com/announcements/article/103243",
+   "why": "small",
+   "perUserUsd": 10,
+   "netUsd": 0.4
+  },
+  {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
    "venue": "HTX",
    "title": "Winter Rewards Are Here! — Enjoy a 5,000 USDT prize pool every day for 14 consecutive days!",
@@ -1177,8 +1193,8 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
    "why": "small",
-   "perUserUsd": 2848.8,
-   "netUsd": 0.39
+   "perUserUsd": 2803.2,
+   "netUsd": 0.37
   },
   {
    "id": "gate:103230",
@@ -1213,7 +1229,7 @@
    "title": "CFD Referral Rewards: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
    "url": "https://www.gate.com/announcements/article/103229",
    "why": "small",
-   "perUserUsd": 565719,
+   "perUserUsd": 564588,
    "netUsd": 4
   },
   {
@@ -1226,15 +1242,6 @@
    "netUsd": -4.99
   },
   {
-   "id": "gate:103226",
-   "venue": "Gate",
-   "title": "Futures Activity Program: Earn Daily Rewards and Unlock Extra AMZNG Bonuses",
-   "url": "https://www.gate.com/announcements/article/103226",
-   "why": "small",
-   "perUserUsd": 10,
-   "netUsd": -1.5
-  },
-  {
    "id": "tg:BingXAnnouncement/5456",
    "venue": "BingX",
    "title": "10 winners each grab a 50 USDT position voucher",
@@ -1242,15 +1249,6 @@
    "why": "social",
    "perUserUsd": 50,
    "netUsd": 0.25
-  },
-  {
-   "id": "gate:103225",
-   "venue": "Gate",
-   "title": "Gate ETF Rewards for Returning Traders: 10 USDT on Your First Trade Back, Up to 120 USDT Total",
-   "url": "https://www.gate.com/announcements/article/103225",
-   "why": "small",
-   "perUserUsd": 120,
-   "netUsd": 0.2
   },
   {
    "id": "tg:Bitget_Announcements/18670",
@@ -1267,7 +1265,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 836.4569652,
+   "perUserUsd": 834.49290879,
    "netUsd": -0.08
   },
   {
@@ -1334,8 +1332,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1492.8000000000002,
-   "netUsd": -14.25
+   "perUserUsd": 1489.6000000000001,
+   "netUsd": -14.26
   },
   {
    "id": "tg:OKXAnnouncements/7456",
@@ -1425,8 +1423,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 456.650245899,
-   "netUsd": -0.27
+   "perUserUsd": 430.7389158728,
+   "netUsd": -0.28
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1591,7 +1589,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1142.121030726,
+   "perUserUsd": 1143.4691433685002,
    "netUsd": 0.07
   },
   {
@@ -1892,7 +1890,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4908.96,
+   "perUserUsd": 4891.990000000001,
    "netUsd": 100
   },
   {
@@ -2472,14 +2470,6 @@
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37483 (url)"
-  },
-  {
-   "id": "tg:MEXCofficialNews/38908",
-   "venue": "MEXC",
-   "title": "How your Futures Earn APR stacks",
-   "url": "https://www.mexc.com/earn/futures-auto-earn?utm_source=community&utm_medium=tg&utm_campaign=futures_auto_earn",
-   "why": "duplicate",
-   "of": "tg:MEXCofficialNews/38932 (url)"
   },
   {
    "id": "bitget:12560603901858",
