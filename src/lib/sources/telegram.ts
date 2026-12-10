@@ -42,11 +42,23 @@ function pickTitle(text: string): string {
   if (!AMOUNT.test(text.slice(0, 500))) return "";
   for (const l of postLines(text).slice(1, 4)) {
     if (/https?:\/\/|^(more )?details\b|^\d+[.)]\s|^(prize|note|tip)\s*:|^(connect|copy|click|tap|visit|go to|follow|log ?in|sign in|scan|download|open)\b/i.test(l)) continue;
+    // audit 10.12: KuCoin 37439 was titled "Campaign Period: 3 Dec - 17 Dec" — a dates label line is never the name
+    if (/^(campaign|event|activity|promotion|promo|registration|subscription)\s+(period|time|duration|dates?)\s*[:：]/i.test(l)) continue;
+    // audit 10.12: …and its real offer sat in "How to claim your 100 USDT: 1️⃣ Register a new KuCoin account 2️⃣ Complete…"
+    const how = l.match(/^how to (claim|get|earn|unlock|win)\s+(?:your\s+)?(\$?\d[\d,.]*\s*[kmb]?\s*(?:usdt|usdc|usd)?)\s*[:：]\s*(.+)$/i);
+    if (how) {
+      const steps = how[3].split(/\s*\d️?⃣\s*/u).map((s) => s.replace(/[.;,]\s*$/, "").trim()).filter(Boolean);
+      if (steps.length) return cleanTitle(cap(`${how[1][0].toUpperCase()}${how[1].slice(1).toLowerCase()} ${how[2].trim()} bonus: ${steps.map((s, i) => (i ? s.replace(/^\w/, (c) => c.toLowerCase()) : s)).join(", ")}`));
+    }
     let t = cleanTitle(cap(l.replace(/[:：]\s*$/, "")));
     // audit 26.11: MEXC "Maximum reward: $5,000 worth of XAUT." — a bare label line; name the programme from the lines above
-    if (/^(maximum|max\.?|total|top) (reward|prize|bonus)\b/i.test(t)) {
+    if (/^(maximum|max\.?|total|top) (reward|prize|bonus)|^total prize pool\b/i.test(t)) {
       const name = text.slice(0, text.indexOf(l)).match(/\b((?:[A-Z][\w-]*\s){1,4}(?:Plan|Program|Programme|Campaign|Event|Festival|Carnival|Coverage))\b/);
       if (name) t = cap(`${name[1].replace(/^(Our|The|This|Your)\s+/, "")}: ${t.replace(/^(\w+(?: \w+)?)\s*:\s*/, "$1 ").replace(/^\w/, (c) => c.toLowerCase())}`);
+      // audit 10.12: MEXC 38980 was titled "Total Prize Pool: $1,000" — with no programme name above, the post's own headline
+      // ("TradFi Hub | $1,000 Champion Hunt") names the event better than the label
+      else if (AMOUNT.test(h) && !CHATTER.test(h)) return cleanTitle(h.replace(/\s*\|\s*/g, ": "));
+      else continue;
     }
     if (t.length >= 20 && titleOk(t)) return t;
   }
@@ -61,7 +73,7 @@ function pickTitle(text: string): string {
 const STORE = () => path.join(process.cwd(), "data", "telegram.json");
 const BACK_MS = 14 * 86400_000;
 type TgStore = { v?: number; backfilled: Record<string, number>; promos: Record<string, Promo> };
-const TG_VER = 8;   // 8: plural promo words in headlines, "Maximum reward:" label lines named (26.11)  7: re-read 14 days with the fixed footer cut  6: footer cut, campaign links (audit 2)  5: raw headline kept for the AI  4: tidy headlines (25.11)  3: referral landing pages are never the campaign link (23.11)   // bump when post parsing changes → stored promos are re-read from Telegram
+const TG_VER = 9;   // 9: dates-label and "How to claim" lines, "Total Prize Pool" labels (audit 10.12)  8: plural promo words in headlines, "Maximum reward:" label lines named (26.11)  7: re-read 14 days with the fixed footer cut  6: footer cut, campaign links (audit 2)  5: raw headline kept for the AI  4: tidy headlines (25.11)  3: referral landing pages are never the campaign link (23.11)   // bump when post parsing changes → stored promos are re-read from Telegram
 let STORE_MEM: TgStore | null = null;
 function loadStore(): TgStore {
   if (STORE_MEM) return STORE_MEM;

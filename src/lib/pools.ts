@@ -323,6 +323,9 @@ async function getPoolsLive(): Promise<PoolsData> {
   const hedge = await hedges(active.flatMap((p) => [p.token, ...p.pools.map((x) => x.stake)])).catch(() => ({}));
   // KuCoin's archive APR doesn't reproduce from its own numbers (e.g. 310% shown vs 217% implied) — don't show it for ended pools
   for (const p of projects) if (p.exchange === "kucoin" && p.status === "ended") for (const x of p.pools) x.apr = undefined;
+  // audit 10.12: MEXC sends apr 0 for an upcoming pool whose APR isn't announced yet — the board showed "APR 0%", "$100 → +$0,00"
+  // and "low yield" for MEXC CT; 0 (or less) on a pool that isn't over means "not announced", not a real 0%
+  for (const p of projects) if (p.status !== "ended") for (const x of p.pools) { if (!(x.apr! > 0)) x.apr = undefined; if (!(x.aprStart! > 0)) x.aprStart = undefined; }
   const totals: Record<string, number> = {};
   for (const k of keys) totals[k] = Math.max(TOTALS[k] ?? 0, projects.filter((p) => p.exchange === k).length);
   return { projects, prices: px, changes: chg, hedge, totals, status, fetchedAt: now };

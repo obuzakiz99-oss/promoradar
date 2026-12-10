@@ -255,7 +255,7 @@ export function poolPC(lang: Locale, p: PoolProject, pool: Pool, ctx: {
   if (pool.maxStake && ctx.price && pool.maxStake * ctx.price < 1000) cons.push(f("smallMax", usd(pool.maxStake * ctx.price, lang)));
   if (pool.newUsers) cons.push(f("special"));
   if (p.status === "live" && left < 48) cons.push(f("endsSoon", left < 24 ? `${Math.max(1, Math.round(left))} ${({ uk: "год", en: "h", ru: "ч" } as const)[lang]}` : ({ uk: "2 дні", en: "2 days", ru: "2 дня" } as const)[lang]));
-  if (stableStake && apr < 5) cons.push(f("lowApr"));
+  if (stableStake && pool.apr !== undefined && apr < 5) cons.push(f("lowApr"));   // audit 10.12: an APR not announced yet isn't "low yield"
   return { pros, cons };
 }
 
