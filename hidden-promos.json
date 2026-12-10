@@ -1,5 +1,5 @@
 {
- "at": 1796913836975,
+ "at": 1796914735499,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -1051,7 +1051,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1798.8,
+   "perUserUsd": 1790.4,
    "netUsd": 0.34
   },
   {
@@ -1121,8 +1121,8 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 129.536,
-   "netUsd": 0.31
+   "perUserUsd": 128.768,
+   "netUsd": 0.3
   },
   {
    "id": "xt:65242168585369",
@@ -1139,7 +1139,7 @@
    "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
    "url": "https://www.gate.com/announcements/article/103246",
    "why": "small",
-   "perUserUsd": 12607.963199999998,
+   "perUserUsd": 12618.6816,
    "netUsd": 3.13
   },
   {
@@ -1286,7 +1286,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 875.27596248,
+   "perUserUsd": 874.12063518,
    "netUsd": -0.06
   },
   {
@@ -1326,7 +1326,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1476.8000000000002,
+   "perUserUsd": 1470,
    "netUsd": -14.26
   },
   {
@@ -1367,7 +1367,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.68
+   "netUsd": 0.67
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1409,8 +1409,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 326.69950709840003,
-   "netUsd": -0.34
+   "perUserUsd": 337.7832509309,
+   "netUsd": -0.33
   },
   {
    "id": "tg:LBanknews/21059",
@@ -1575,7 +1575,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1121.8993410885,
+   "perUserUsd": 1123.786698788,
    "netUsd": 0.06
   },
   {
@@ -1809,7 +1809,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4828.01,
+   "perUserUsd": 4801.6900000000005,
    "netUsd": 100
   },
   {
@@ -2081,6 +2081,14 @@
    "of": "tg:Kucoin_News/37441 (recap)"
   },
   {
+   "id": "biconomy:65131002272409",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – CRWDB, PIEVERSE、ESP & SHIB Locked Products: Enjoy Up to 24.33% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65131002272409-Biconomy-com-Earn-CRWDB-PIEVERSE-ESP-SHIB-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
+   "why": "duplicate",
+   "of": "biconomy:65259473387545 (series)"
+  },
+  {
    "id": "tg:Bitget_Announcements/18636",
    "venue": "Bitget",
    "title": "Bitget Super Earn Festival – Buy Low, Sell High, Earn While You Wait!",
@@ -2159,7 +2167,7 @@
    "title": "Biconomy.com Earn – SI, FHE、QNTB & AGT Locked Products: Enjoy Up to 18.25% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65041005359385-Biconomy-com-Earn-SI-FHE-QNTB-AGT-Locked-Products-Enjoy-Up-to-18-25-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65131002272409 (series)"
+   "of": "biconomy:65259473387545 (series)"
   },
   {
    "id": "tg:Kucoin_News/37433",
@@ -2263,7 +2271,7 @@
    "title": "Biconomy.com Earn – MON, XTP、XLM & MEME Locked Products: Enjoy Up to 18.25% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64994585274777-Biconomy-com-Earn-MON-XTP-XLM-MEME-Locked-Products-Enjoy-Up-to-18-25-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65131002272409 (series)"
+   "of": "biconomy:65259473387545 (series)"
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15960",
