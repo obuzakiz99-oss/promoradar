@@ -1,5 +1,5 @@
 {
- "at": 1796878164029,
+ "at": 1796879976484,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -781,13 +781,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bitrue_official/11304",
-   "venue": "Bitrue",
-   "title": "Bitcoin reclaims $61,000! — Stake XRP, Bitcoin and Ethereum for up to 12% APY now on Bitrue!",
-   "url": "https://www.bitrue.com/flexible-staking?cn=399990",
-   "why": "news"
-  },
-  {
    "id": "bitbase:5832222775326",
    "venue": "Bitbase",
    "title": "BITBASE Points Thanksgiving Rewards Coming Soon: Share 16,683 HYPE!",
@@ -1181,7 +1174,7 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
    "why": "small",
-   "perUserUsd": 2840.4,
+   "perUserUsd": 2830.8,
    "netUsd": 0.38
   },
   {
@@ -1217,17 +1210,8 @@
    "title": "CFD Referral Rewards: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
    "url": "https://www.gate.com/announcements/article/103229",
    "why": "small",
-   "perUserUsd": 567321,
+   "perUserUsd": 567073.5,
    "netUsd": 4
-  },
-  {
-   "id": "gate:103228",
-   "venue": "Gate",
-   "title": "Gate Web3 Gold & Silver Trading Showdown: Trade Gold and Silver to Share 3,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103228",
-   "why": "small",
-   "perUserUsd": 150,
-   "netUsd": -4.99
   },
   {
    "id": "tg:BingXAnnouncement/5456",
@@ -1253,8 +1237,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 832.64438511,
-   "netUsd": -0.08
+   "perUserUsd": 850.78302372,
+   "netUsd": -0.07
   },
   {
    "id": "bitget:12560603902761",
@@ -1320,8 +1304,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1494.4,
-   "netUsd": -14.25
+   "perUserUsd": 1487,
+   "netUsd": -14.26
   },
   {
    "id": "tg:OKXAnnouncements/7456",
@@ -1377,7 +1361,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.68
+   "netUsd": 0.67
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1411,7 +1395,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 434.0394084807,
+   "perUserUsd": 443.2512311326,
    "netUsd": -0.28
   },
   {
@@ -1577,7 +1561,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1136.9982026845,
+   "perUserUsd": 1137.5374477415,
    "netUsd": 0.07
   },
   {
@@ -1878,7 +1862,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4898.2,
+   "perUserUsd": 4880.88,
    "netUsd": 100
   },
   {
