@@ -184,3 +184,18 @@ V.update({
  ('Твій час *дорожчий*',stamp('🤷','НЕ ВАРТО'),"[warm] Твій час коштує більше."),
  ('Ти робив *квести?*',emo('💬'),"[curious] Ти робив такі квести? Пиши в коментарях!")]),
 })
+V.update({
+'xfuturesen':('N','outroen','en',[
+ ('*$50* futures bonus!',rainemo('💵','🤩'),"[excited] You got a fifty dollar futures bonus!"),
+ ('Only with *20x* leverage',big('⚡','20x',LI),"[curious] But it only works with leverage. Say, twenty times."),
+ ('Price moves *−5%*',big('📉','−5%',RE,'example'),"[worried] Then the price moves five percent against you."),
+ ('Bonus *gone*',stamp('💥','WIPED OUT'),"[sad] And the whole bonus is gone in one minute."),
+ ('It was never *cash*',emo('🧐'),"[serious] A futures bonus is not cash. It is a ticket to take risk."),
+ ('Would you *trade* it?',emo('💬'),"[curious] Would you use a futures bonus? Tell us below!")]),
+'xscamen':('L','outroen','en',[
+ ('DM: *You won* 5,000 USDT!',rainemo('💰','😲'),"[excited] A message: you won five thousand USDT!"),
+ ('Just pay a *$50 fee*',big('💸','$50',RE),"[curious] To get it, just pay a fifty dollar fee first."),
+ ('Exchanges *never* ask this',stamp('🚫','SCAM'),"[serious] Real exchanges never ask you to pay for a prize."),
+ ('Check the *official* site',emo('🔍'),"[warm] Check every promo on the exchange's official site."),
+ ('Got a DM *like this?*',emo('💬'),"[curious] Did you ever get a message like this? Tell us below!")]),
+})
