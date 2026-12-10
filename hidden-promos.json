@@ -1,5 +1,5 @@
 {
- "at": 1796860691505,
+ "at": 1796862322786,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -14,6 +14,14 @@
    "title": "1.5M+ USDT in rewards lands Dec 10 in KuCoin PROOF: 'Tis The Season, Holiday Edition",
    "url": "https://www.kucoin.com/competition/Futures_Arena?utm_source=futuresTG&utm_medium=futuresTG&transparentTitle=true&appNeedLang=true&loading=2",
    "why": "teaser"
+  },
+  {
+   "id": "tg:coinstore_global/10455",
+   "venue": "Coinstore",
+   "title": "Christmas rewards are still available — …with more than 100 USDT receives both",
+   "url": "https://www.coinstore.com/launchpadDetail?activityId=244",
+   "why": "ended",
+   "of": "2026-12-09T23:59"
   },
   {
    "id": "binance:dac02c6618d94057b46cceb12199a949",
@@ -142,6 +150,14 @@
    "of": "2026-12-05T16:00"
   },
   {
+   "id": "tg:HTXGlobalAnnouncementChannel/15961",
+   "venue": "HTX",
+   "title": "HTX People's Experience Officer – Weekly Wednesday Chat! Join us tomorrow at 9:00 AM UTC to discuss this week's campaigns: 1. Futures Points Contest #6 – Trade Hot…",
+   "url": "https://t.me/HTXGlobalAnnouncementChannel/15961",
+   "why": "ended",
+   "of": "2026-12-09T23:59"
+  },
+  {
    "id": "tg:Bitrue_official/11334",
    "venue": "Bitrue",
    "title": "$40K in leaderboard prizes",
@@ -163,6 +179,14 @@
    "title": "The APAC Trading Challenge: VIP concert suite tickets in Singapore, Kraken VIP invites, and $10,000 USDG to…",
    "url": "https://blog.kraken.com/product/promotions/apac-trading-challenge-vip-concert-tickets-10000-usdg",
    "why": "region"
+  },
+  {
+   "id": "tg:MEXCofficialNews/38941",
+   "venue": "MEXC",
+   "title": "Opportunity Compass Season 4 Weekly Quiz #1 is live!",
+   "url": "https://www.mexc.com/campaigns/opportunitycompass?utm_source=community&utm_medium=tg",
+   "why": "ended",
+   "of": "2026-12-09T23:59"
   },
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -195,6 +219,14 @@
    "url": "https://support.hibt.com/hc/en-us/articles/18613929902351-Hibt-Launches-Trade-CLAUDIA-Share-a-50-000-CLAUDIA-Reward-Pool-Campaign",
    "why": "ended",
    "of": "2026-12-04T16:00"
+  },
+  {
+   "id": "biconomy:64945127488409",
+   "venue": "Biconomy.com",
+   "title": "TokenSpark — Biconomy × SOXXB: Share 100 SOXXB!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64945127488409--TokenSpark-Biconomy-SOXXB-Share-100-SOXXB",
+   "why": "ended",
+   "of": "2026-12-09T23:59"
   },
   {
    "id": "hibt:18610694666767",
@@ -896,6 +928,14 @@
    "of": "2026-11-27T23:59"
   },
   {
+   "id": "binance:dc7d8cf6785c4962828648ddcee55137",
+   "venue": "Binance",
+   "title": "Deposit Fiat or Buy Crypto/bStocks to Share $45,000 in Anthropic bStocks (ANTB) Token Vouchers!",
+   "url": "https://www.binance.com/en/support/announcement/detail/dc7d8cf6785c4962828648ddcee55137",
+   "why": "ended",
+   "of": "2026-12-09T23:59"
+  },
+  {
    "id": "binance:f4434fb5be2340a29beefd8f4c2502cd",
    "venue": "Binance",
    "title": "Binance Pay: Spend, Deposit, and Share Up to $140,000 Worth of Rewards This Black Friday!",
@@ -1151,7 +1191,7 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a",
    "why": "small",
-   "perUserUsd": 2866.8,
+   "perUserUsd": 2858.4,
    "netUsd": 0.39
   },
   {
@@ -1187,7 +1227,7 @@
    "title": "CFD Referral Rewards: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
    "url": "https://www.gate.com/announcements/article/103229",
    "why": "small",
-   "perUserUsd": 570402,
+   "perUserUsd": 568633.5,
    "netUsd": 4
   },
   {
@@ -1241,7 +1281,7 @@
    "title": "Trenches Surprise Scratch Card Phase 2: Scratch Daily, 100% Win Rate, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103222",
    "why": "raffle",
-   "perUserUsd": 103.257,
+   "perUserUsd": 102.2736,
    "netUsd": 2.83
   },
   {
@@ -1250,16 +1290,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 835.64823609,
-   "netUsd": -0.08
-  },
-  {
-   "id": "tg:coinstore_global/10455",
-   "venue": "Coinstore",
-   "title": "Christmas rewards are still available — …with more than 100 USDT receives both",
-   "url": "https://www.coinstore.com/launchpadDetail?activityId=244",
-   "why": "small",
-   "netUsd": 1.2
+   "perUserUsd": 813.58148466,
+   "netUsd": -0.09
   },
   {
    "id": "bitget:12560603902761",
@@ -1325,8 +1357,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1512,
-   "netUsd": -14.24
+   "perUserUsd": 1499,
+   "netUsd": -14.25
   },
   {
    "id": "tg:OKXAnnouncements/7456",
@@ -1416,8 +1448,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 449.6551720136,
-   "netUsd": -0.28
+   "perUserUsd": 459.9014774232,
+   "netUsd": -0.27
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1582,7 +1614,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1162.612342892,
+   "perUserUsd": 1164.4997005915,
    "netUsd": 0.08
   },
   {
@@ -1677,13 +1709,6 @@
    "netUsd": -0.12
   },
   {
-   "id": "tg:HTXGlobalAnnouncementChannel/15961",
-   "venue": "HTX",
-   "title": "HTX People's Experience Officer – Weekly Wednesday Chat! Join us tomorrow at 9:00 AM UTC to discuss this week's campaigns: 1. Futures Points Contest #6 – Trade Hot…",
-   "url": "https://t.me/HTXGlobalAnnouncementChannel/15961",
-   "why": "news"
-  },
-  {
    "id": "tg:HTXGlobalAnnouncementChannel/15960",
    "venue": "HTX",
    "title": "Share the rewards with friends",
@@ -1738,14 +1763,6 @@
    "title": "Can both Madrid clubs win away tonight? 🇪🇸",
    "url": "https://www.lbank.com/futures/prediction/event/lal-rso-rea-2026-12-02?qcode=9i4kb&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=prediction-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "news"
-  },
-  {
-   "id": "tg:MEXCofficialNews/38941",
-   "venue": "MEXC",
-   "title": "Opportunity Compass Season 4 Weekly Quiz #1 is live!",
-   "url": "https://www.mexc.com/campaigns/opportunitycompass?utm_source=community&utm_medium=tg",
-   "why": "raffle",
-   "netUsd": 0.03
   },
   {
    "id": "tg:Phemex_Announcements/8093",
@@ -1916,7 +1933,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 5041.59,
+   "perUserUsd": 5009.39,
    "netUsd": 100
   },
   {
@@ -2033,15 +2050,6 @@
    "title": "Win €500,000 this holiday season: every euro you deposit is an entry",
    "url": "https://blog.kraken.com/product/promotions/500k-holiday-deposit-sweepstakes",
    "why": "raffle"
-  },
-  {
-   "id": "binance:dc7d8cf6785c4962828648ddcee55137",
-   "venue": "Binance",
-   "title": "Deposit Fiat or Buy Crypto/bStocks to Share $45,000 in Anthropic bStocks (ANTB) Token Vouchers!",
-   "url": "https://www.binance.com/en/support/announcement/detail/dc7d8cf6785c4962828648ddcee55137",
-   "why": "small",
-   "perUserUsd": 3,
-   "netUsd": 1.05
   },
   {
    "id": "bybit:fast-track-your-onboarding-as-a-verified-bybit-p2p-merchant--artefc35670d74e",
