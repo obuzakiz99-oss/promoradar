@@ -1,5 +1,5 @@
 {
- "at": 1796875712326,
+ "at": 1796876009228,
  "items": [
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
@@ -788,13 +788,6 @@
    "why": "news"
   },
   {
-   "id": "tg:BingXAnnouncement/5416",
-   "venue": "BingX",
-   "title": "BingXTradFi Giveaway — Thanksgiving is coming, and 10 winners each grab a 50 USDT position voucher",
-   "url": "https://t.me/BingXAnnouncement/5416",
-   "why": "news"
-  },
-  {
    "id": "bitbase:5832222775326",
    "venue": "Bitbase",
    "title": "BITBASE Points Thanksgiving Rewards Coming Soon: Share 16,683 HYPE!",
@@ -1077,8 +1070,16 @@
    "title": "Cash-In Thursday: Invite Friends to Win Up to $2,000 in SOL Plus Up to 500 USDT in Cash",
    "url": "https://www.gate.com/announcements/article/103243",
    "why": "small",
-   "perUserUsd": 10,
-   "netUsd": 0.4
+   "perUserUsd": 500,
+   "netUsd": -0.17
+  },
+  {
+   "id": "tg:Kucoin_News/37516",
+   "venue": "KuCoin",
+   "title": "Prove Your Season, Multiply Your Points, and Share the Rewards with a lineup of trading competitions, daily…",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?utm_source=futuresTG&appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "raffle",
+   "netUsd": 175
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1086,7 +1087,7 @@
    "title": "Winter Rewards Are Here! — Enjoy a 5,000 USDT prize pool every day for 14 consecutive days!",
    "url": "https://www.htx.com/en-us/mars/activity-center?callId=179674078971242",
    "why": "small",
-   "netUsd": 0.15
+   "netUsd": 4.95
   },
   {
    "id": "tg:LBanknews/21094",
@@ -1215,7 +1216,7 @@
    "title": "CFD Referral Rewards: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
    "url": "https://www.gate.com/announcements/article/103229",
    "why": "small",
-   "perUserUsd": 565078.5,
+   "perUserUsd": 565186.5,
    "netUsd": 4
   },
   {
@@ -1251,7 +1252,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 828.71627229,
+   "perUserUsd": 825.48135585,
    "netUsd": -0.09
   },
   {
@@ -1318,7 +1319,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1489,
+   "perUserUsd": 1482.1999999999998,
    "netUsd": -14.26
   },
   {
@@ -1375,7 +1376,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.68
+   "netUsd": 0.67
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1409,8 +1410,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 398.4236449656,
-   "netUsd": -0.3
+   "perUserUsd": 420.1477828773,
+   "netUsd": -0.29
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1575,7 +1576,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1148.59197141,
+   "perUserUsd": 1131.8753746430002,
    "netUsd": 0.07
   },
   {
@@ -1876,7 +1877,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live!",
    "url": "https://t.me/Phemex_Announcements/8069",
    "why": "raffle",
-   "perUserUsd": 4888.18,
+   "perUserUsd": 4880.240000000001,
    "netUsd": 100
   },
   {
