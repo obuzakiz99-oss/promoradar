@@ -1,5 +1,5 @@
 {
- "at": 1796974569572,
+ "at": 1796974852377,
  "items": [
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16009",
@@ -953,31 +953,13 @@
    "netUsd": 3.33
   },
   {
-   "id": "gate:103271",
-   "venue": "Gate",
-   "title": "Semiconductor Trading Challenge: Trade SOXL & SOXS to Share 65,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103271",
-   "why": "small",
-   "perUserUsd": 50,
-   "netUsd": -2.28
-  },
-  {
    "id": "tg:OKXAnnouncements/7464",
    "venue": "OKX",
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 631.8,
+   "perUserUsd": 629.32,
    "netUsd": 0.4
-  },
-  {
-   "id": "gate:103267",
-   "venue": "Gate",
-   "title": "Trenches 7-Day Check-in Sprint Phase 6: Check In Daily on Robinhood Chain, Share 20,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103267",
-   "why": "small",
-   "perUserUsd": 99,
-   "netUsd": -1.3
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1064,6 +1046,15 @@
    "netUsd": 4.9
   },
   {
+   "id": "gate:103261",
+   "venue": "Gate",
+   "title": "Gate Square × Baola Posting Challenge: Earn 10 USDT Daily, Share 20,000 USDT in Rewards",
+   "url": "https://www.gate.com/announcements/article/103261",
+   "why": "social",
+   "perUserUsd": 70,
+   "netUsd": 1
+  },
+  {
    "id": "tg:Phemex_Announcements/8143",
    "venue": "Phemex",
    "title": "CPI Prediction Challenge — 5 Winners × $10 Trading Bonus!",
@@ -1102,13 +1093,6 @@
    "venue": "Phemex",
    "title": "Fewer Tabs — More Lucky Draw Tickets!",
    "url": "https://t.me/Phemex_Announcements/8142",
-   "why": "raffle"
-  },
-  {
-   "id": "gate:103258",
-   "venue": "Gate",
-   "title": "Gate Fed Hike 48-Hour Stock Challenge: Every Draw Wins",
-   "url": "https://www.gate.com/announcements/article/103258",
    "why": "raffle"
   },
   {
@@ -1172,6 +1156,15 @@
    "netUsd": 2.5
   },
   {
+   "id": "gate:103253",
+   "venue": "Gate",
+   "title": "New ETF Airdrop: Trade AVGO3L/3S to Share 60,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103253",
+   "why": "small",
+   "perUserUsd": 710,
+   "netUsd": -0.5
+  },
+  {
    "id": "tg:Kucoin_News/37527",
    "venue": "KuCoin",
    "title": "Your next friend could help you reach the 5-referral milestone",
@@ -1181,12 +1174,21 @@
    "netUsd": 2
   },
   {
+   "id": "gate:103251",
+   "venue": "Gate",
+   "title": "Gate Web3 SCOR Trading Challenge: Share 2,000 USDC in Season 3",
+   "url": "https://www.gate.com/announcements/article/103251",
+   "why": "small",
+   "perUserUsd": 150,
+   "netUsd": -0.03
+  },
+  {
    "id": "biconomy:65244206758297",
    "venue": "Biconomy.com",
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 124.608,
+   "perUserUsd": 124.656,
    "netUsd": 0.28
   },
   {
@@ -1333,7 +1335,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 917.3298762000001,
+   "perUserUsd": 911.89983789,
    "netUsd": -0.04
   },
   {
@@ -1373,7 +1375,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1407.6000000000001,
+   "perUserUsd": 1404.4,
    "netUsd": -14.3
   },
   {
@@ -1456,7 +1458,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 635.8620683996,
+   "perUserUsd": 631.034482197,
    "netUsd": -0.18
   },
   {
@@ -1605,7 +1607,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1122.168963617,
+   "perUserUsd": 1121.090473503,
    "netUsd": 0.06
   },
   {
@@ -1805,7 +1807,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4664.43,
+   "perUserUsd": 4662.16,
    "netUsd": 100
   },
   {
