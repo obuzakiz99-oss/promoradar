@@ -1,6 +1,14 @@
 {
- "at": 1796945846263,
+ "at": 1796947690521,
  "items": [
+  {
+   "id": "binance:5f78eecf431e460b91b104804a8fef7e",
+   "venue": "Binance",
+   "title": "Binance Academy Bitcoin Page: Complete Quiz to Earn BTC Rewards This December 2026!",
+   "url": "https://www.binance.com/en/support/announcement/detail/5f78eecf431e460b91b104804a8fef7e",
+   "why": "ended",
+   "of": "2026-12-01T00:00"
+  },
   {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
    "venue": "Binance",
@@ -151,6 +159,14 @@
    "of": "2026-12-09T06:00"
   },
   {
+   "id": "biconomy:64999699779097",
+   "venue": "Biconomy.com",
+   "title": "MEME Trading Competition — Share 5,800,000 MEME!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/64999699779097--MEME-Trading-Competition-Share-5-800-000-MEME",
+   "why": "ended",
+   "of": "2026-12-10T23:59"
+  },
+  {
    "id": "hibt:18630227339151",
    "venue": "Hibt",
    "title": "Hibt Launches \"Trade SI – Share a 35,000 SI Reward Pool\" Campaign",
@@ -173,6 +189,14 @@
    "url": "https://www.bitrue.com/zh-hant/black-friday-spot-futures?cn=399990",
    "why": "ended",
    "of": "2026-12-03T23:59"
+  },
+  {
+   "id": "tg:coinwofficialchannel/8183",
+   "venue": "CoinW",
+   "title": "Join now and grab your exclusive community bonus",
+   "url": "https://www.coinw.com/event/futures-protection-program?utm_source=MKT&utm_medium=GroupMember&utm_campaign=futuresprotection&utm_id=001",
+   "why": "ended",
+   "of": "2026-12-10T23:59"
   },
   {
    "id": "tg:coinstore_global/10432",
@@ -243,6 +267,14 @@
    "title": "South Asia Convert Go: Swap and Earn Up to 150 USDT",
    "url": "https://announcements.bybit.com/en-US/article/south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16/",
    "why": "region"
+  },
+  {
+   "id": "tg:Bybit_Announcements/10221",
+   "venue": "Bybit",
+   "title": "Eight years of Bybit — Eight days to share your story and earn rewards!",
+   "url": "https://t.me/Bybit_Announcements/10221",
+   "why": "ended",
+   "of": "2026-12-10T23:59"
   },
   {
    "id": "tg:Bybit_Announcements/10220",
@@ -449,6 +481,14 @@
    "url": "https://mexc.com/futures-activity/golden-age/2130?utm_source=community&utm_medium=tg&utm_campaign=goldbtcrush",
    "why": "ended",
    "of": "2026-11-30T23:59"
+  },
+  {
+   "id": "tg:coinstore_global/10415",
+   "venue": "Coinstore",
+   "title": "Coinstore mnr apex trading competition — $25,000 up for grabs!",
+   "url": "https://www.coinstore.com/help/article/hc_umux572z5f?ts=1796003465225",
+   "why": "ended",
+   "of": "2026-12-10T23:59"
   },
   {
    "id": "binance:acde0dccdaad45268b091f363dc6988c",
@@ -872,14 +912,6 @@
    "why": "region"
   },
   {
-   "id": "binance:81e5668f2453429593002ad515a06b4c",
-   "venue": "Binance",
-   "title": "Anthropic IPO xStocks Campaign Available on Binance Wallet",
-   "url": "https://www.binance.com/en/support/announcement/detail/81e5668f2453429593002ad515a06b4c",
-   "why": "ended",
-   "of": "2026-11-18T14:00"
-  },
-  {
    "id": "kucoin:357101",
    "venue": "KuCoin",
    "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
@@ -1059,7 +1091,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1766.4,
+   "perUserUsd": 1762,
    "netUsd": 0.32
   },
   {
@@ -1129,7 +1161,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 125.19999999999999,
+   "perUserUsd": 124.656,
    "netUsd": 0.28
   },
   {
@@ -1147,8 +1179,8 @@
    "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
    "url": "https://www.gate.com/announcements/article/103246",
    "why": "small",
-   "perUserUsd": 12327.7056,
-   "netUsd": 3.06
+   "perUserUsd": 12274.416,
+   "netUsd": 3.04
   },
   {
    "id": "mexc:17827791540240",
@@ -1156,7 +1188,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.22
+   "netUsd": 4.19
   },
   {
    "id": "gate:103243",
@@ -1294,7 +1326,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 861.0654366900001,
+   "perUserUsd": 858.98584755,
    "netUsd": -0.07
   },
   {
@@ -1334,7 +1366,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1437.6,
+   "perUserUsd": 1437.4,
    "netUsd": -14.28
   },
   {
@@ -1375,7 +1407,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.65
+   "netUsd": 0.64
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1417,8 +1449,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 664.0886693597,
-   "netUsd": -0.17
+   "perUserUsd": 626.8472900825,
+   "netUsd": -0.19
   },
   {
    "id": "tg:LBanknews/21059",
@@ -1575,7 +1607,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1133.2234872855,
+   "perUserUsd": 1130.257639472,
    "netUsd": 0.07
   },
   {
@@ -1669,15 +1701,6 @@
    "netUsd": 0.01
   },
   {
-   "id": "tg:coinwofficialchannel/8183",
-   "venue": "CoinW",
-   "title": "Join now and grab your exclusive community bonus",
-   "url": "https://www.coinw.com/event/futures-protection-program?utm_source=MKT&utm_medium=GroupMember&utm_campaign=futuresprotection&utm_id=001",
-   "why": "small",
-   "perUserUsd": 20,
-   "netUsd": 2.4
-  },
-  {
    "id": "tg:Bitget_Announcements/18601",
    "venue": "Bitget",
    "title": "Learn more and join the campaign",
@@ -1766,22 +1789,6 @@
    "netUsd": 0.6
   },
   {
-   "id": "tg:Bybit_Announcements/10221",
-   "venue": "Bybit",
-   "title": "Eight years of Bybit — Eight days to share your story and earn rewards!",
-   "url": "https://t.me/Bybit_Announcements/10221",
-   "why": "social",
-   "perUserUsd": 8,
-   "netUsd": 0.01
-  },
-  {
-   "id": "bybit:pieces-of-8-share-your-bybit-story-8-days-of-daily-usdt-rewards--art2ec9520ff618",
-   "venue": "Bybit",
-   "title": "Pieces of 8: Share Your Bybit Story",
-   "url": "https://announcements.bybit.com/en-US/article/pieces-of-8-share-your-bybit-story-8-days-of-daily-usdt-rewards--art2ec9520ff618/",
-   "why": "social"
-  },
-  {
    "id": "tg:Kucoin_News/37387",
    "venue": "KuCoin",
    "title": "Predict to share rewards worth up to 13,000 USDT!",
@@ -1809,7 +1816,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4712.6,
+   "perUserUsd": 4685.530000000001,
    "netUsd": 100
   },
   {
