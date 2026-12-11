@@ -28,7 +28,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return withOg(doc === "api" ? { alternates: alt(lang, `/${doc}`), title: API_DOC[lang].title, description: API_DOC[lang].sub } : { alternates: alt(lang, `/${doc}`), title: LEGAL[lang][doc as Exclude<DocId, "api">].title, description: DOC_DESC[doc as Exclude<DocId, "api">][lang] });
 }
 
-const linkify = (s: string) => s.split(/(https?:\/\/\S+)/).map((x, i) => (x.startsWith("http") ? <a key={i} href={x} target="_blank" rel="noopener" className="font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{x.replace(/^https:\/\//, "")}</a> : x));
+// audit 11.12: Cloudflare "Email Obfuscation" rewrote hello@promoradar.xyz in the served HTML into "[email protected]" + its own
+// script, so React's hydration failed on /privacy/ (error #418, all 3 languages). The "@" in its own <span> keeps the visible text
+// and copy-paste the same, but the address is no longer one text run that Cloudflare matches.
+const mail = (x: string, k: number) => { const [u, d] = x.split("@"); return <span key={k} className="font-bold text-ink">{u}<span>@</span>{d}</span>; };
+const linkify = (s: string) => s.split(/(https?:\/\/\S+|[\w.+-]+@[\w-]+\.[\w.]+)/).map((x, i) => (x.startsWith("http") ? <a key={i} href={x} target="_blank" rel="noopener" className="font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{x.replace(/^https:\/\//, "")}</a> : /^[\w.+-]+@/.test(x) ? mail(x, i) : x));
 
 export default async function DocPage({ params }: { params: Params }) {
   const { lang, doc } = await params;
