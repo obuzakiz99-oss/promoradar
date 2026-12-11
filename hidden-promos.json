@@ -1,5 +1,5 @@
 {
- "at": 1796990149268,
+ "at": 1796991984522,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -321,6 +321,27 @@
    "title": "Our 8th anniversary campaign is coming!",
    "url": "https://t.me/Bybit_Announcements/10220",
    "why": "teaser"
+  },
+  {
+   "id": "tg:LBanknews/21009",
+   "venue": "LBank",
+   "title": "New users: $10 Futures Bonus after qualifying tasks",
+   "url": "https://www.lbank.com/event-new/10004085-Cyber-Season?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=Platform-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "news"
+  },
+  {
+   "id": "tg:Phemex_Announcements/8081",
+   "venue": "Phemex",
+   "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
+   "url": "https://t.me/Phemex_Announcements/8081",
+   "why": "news"
+  },
+  {
+   "id": "tg:Kucoin_News/37385",
+   "venue": "KuCoin",
+   "title": "One move can kick off a winning streak! Team up with your friends, keep the momentum going, and unlock exciting Futures rewards along the way.",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
+   "why": "news"
   },
   {
    "id": "tg:MEXCofficialNews/38926",
@@ -720,13 +741,6 @@
    "why": "news"
   },
   {
-   "id": "tg:HTXGlobalAnnouncementChannel/15921",
-   "venue": "HTX",
-   "title": "SmartEarn 14-Day Boost is LIVE! — Up to 12% APY",
-   "url": "https://t.me/HTXGlobalAnnouncementChannel/15921",
-   "why": "news"
-  },
-  {
    "id": "kraken:https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
    "venue": "Kraken",
    "title": "Compete for up to $100,000 in the xStocks Trading Challenge on Kraken Pro",
@@ -966,6 +980,14 @@
    "why": "region"
   },
   {
+   "id": "tg:Bitget_Announcements/18734",
+   "venue": "Bitget",
+   "title": "Last 24 Hours: Share Your Bitget AI Experience & Win!",
+   "url": "https://www.bitget.com/campaigns/0a2717c1f8294aa09eecb05731e14e7a",
+   "why": "small",
+   "netUsd": 0.05
+  },
+  {
    "id": "hotcoin:stardrop-predict",
    "venue": "Hotcoin",
    "title": "Stardrop x $PREDICT — Catch the Football Fever, Earn Stars & Share a $10,000 Airdrop!",
@@ -1013,24 +1035,6 @@
    "why": "social"
   },
   {
-   "id": "gate:103274",
-   "venue": "Gate",
-   "title": "Stock Newcomer Triple Rewards: Transfer, Trade & Share 37,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103274",
-   "why": "small",
-   "perUserUsd": 12,
-   "netUsd": 0.67
-  },
-  {
-   "id": "gate:103273",
-   "venue": "Gate",
-   "title": "Convert Rewards Boost: 2 USDT for Your First Trade, Up to 100 USDT for Check-Ins",
-   "url": "https://www.gate.com/announcements/article/103273",
-   "why": "small",
-   "perUserUsd": 80,
-   "netUsd": 0.5
-  },
-  {
    "id": "biconomy:65284779877017",
    "venue": "Biconomy.com",
    "title": "Futures League S8 — 50,000 USDT Prize Pool & More, Plus Up to 8% APY!",
@@ -1040,22 +1044,13 @@
    "netUsd": 1.79
   },
   {
-   "id": "gate:103271",
-   "venue": "Gate",
-   "title": "Semiconductor Trading Challenge: Trade SOXL & SOXS to Share 65,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103271",
-   "why": "small",
-   "perUserUsd": 210,
-   "netUsd": -4
-  },
-  {
    "id": "gate:103270",
    "venue": "Gate",
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 80.34,
-   "netUsd": 0.55
+   "perUserUsd": 80.85000000000001,
+   "netUsd": 0.56
   },
   {
    "id": "hibt:18734352782607",
@@ -1063,7 +1058,7 @@
    "title": "Hibt Launches \"Trade PREDICT – Share a 800 PREDICT Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18734352782607-Hibt-Launches-Trade-PREDICT-Share-a-800-PREDICT-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 87.46000000000001,
+   "perUserUsd": 93,
    "netUsd": -0.06
   },
   {
@@ -1072,17 +1067,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 614.7,
-   "netUsd": 0.37
-  },
-  {
-   "id": "gate:103267",
-   "venue": "Gate",
-   "title": "Trenches 7-Day Check-in Sprint Phase 6: Check In Daily on Robinhood Chain, Share 20,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103267",
-   "why": "small",
-   "perUserUsd": 99,
-   "netUsd": -1.3
+   "perUserUsd": 630,
+   "netUsd": 0.4
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1122,7 +1108,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 921.0361226182999,
+   "perUserUsd": 926.5000505753001,
    "netUsd": -0.04
   },
   {
@@ -1167,6 +1153,15 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 4.9
+  },
+  {
+   "id": "gate:103261",
+   "venue": "Gate",
+   "title": "Gate Square × Baola Posting Challenge: Earn 10 USDT Daily, Share 20,000 USDT in Rewards",
+   "url": "https://www.gate.com/announcements/article/103261",
+   "why": "social",
+   "perUserUsd": 70,
+   "netUsd": 1
   },
   {
    "id": "tg:Phemex_Announcements/8143",
@@ -1241,8 +1236,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1771.2,
-   "netUsd": 0.33
+   "perUserUsd": 1766,
+   "netUsd": 0.32
   },
   {
    "id": "tg:Kucoin_News/37529",
@@ -1284,7 +1279,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 124.89599999999999,
+   "perUserUsd": 124.56,
    "netUsd": 0.28
   },
   {
@@ -1302,7 +1297,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.27
+   "netUsd": 4.24
   },
   {
    "id": "tg:Kucoin_News/37516",
@@ -1431,8 +1426,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 919.98712899,
-   "netUsd": -0.04
+   "perUserUsd": 939.1655621699999,
+   "netUsd": -0.03
   },
   {
    "id": "bitget:12560603902761",
@@ -1471,7 +1466,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1420,
+   "perUserUsd": 1416,
    "netUsd": -14.29
   },
   {
@@ -1554,7 +1549,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 508.6699502862,
+   "perUserUsd": 509.2118222069,
    "netUsd": -0.25
   },
   {
@@ -1879,23 +1874,6 @@
    "title": "Buy USDT with Pix Now Available!",
    "url": "https://www.kucoin.com/announcement/en-Buy-USDT-with-Pix-Now-Available-Enjoy-Zero-Fees?lang=en_US",
    "why": "news"
-  },
-  {
-   "id": "tg:LBanknews/21009",
-   "venue": "LBank",
-   "title": "New users: $10 Futures Bonus after qualifying tasks",
-   "url": "https://www.lbank.com/event-new/10004085-Cyber-Season?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=Platform-activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "small",
-   "netUsd": 4
-  },
-  {
-   "id": "tg:Phemex_Announcements/8081",
-   "venue": "Phemex",
-   "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
-   "url": "https://t.me/Phemex_Announcements/8081",
-   "why": "raffle",
-   "perUserUsd": 4685.96,
-   "netUsd": 100
   },
   {
    "id": "tg:Bitget_Announcements/18568",
@@ -2454,14 +2432,6 @@
    "url": "https://www.coinw.com/module/cwl-mining-season?preview=true&utm_source=community&utm_campaign=cwl&utm_content=announcement&utm_term=warmup",
    "why": "duplicate",
    "of": "tg:coinwofficialchannel/8181 (url)"
-  },
-  {
-   "id": "tg:Kucoin_News/37385",
-   "venue": "KuCoin",
-   "title": "One move can kick off a winning streak! Team up with your friends, keep the momentum going, and unlock exciting Futures rewards along the way.",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37441 (recap)"
   },
   {
    "id": "tg:coinwofficialchannel/8178",
