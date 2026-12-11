@@ -1,5 +1,5 @@
 {
- "at": 1797001733401,
+ "at": 1797002968531,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -755,6 +755,13 @@
    "why": "news"
   },
   {
+   "id": "okx:okx-nvda-trade-to-earn-trade-to-share-100-000-usdt",
+   "venue": "OKX",
+   "title": "OKX × NVDA Perpetual Trade-to-Earn: Trade to Share 100,000 USDT",
+   "url": "https://www.okx.com/help/okx-nvda-trade-to-earn-trade-to-share-100-000-usdt",
+   "why": "news"
+  },
+  {
    "id": "kraken:https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
    "venue": "Kraken",
    "title": "Compete for up to $100,000 in the xStocks Trading Challenge on Kraken Pro",
@@ -928,6 +935,13 @@
    "of": "2026-12-03T08:00"
   },
   {
+   "id": "okx:okx-anthropicusdt-trade-to-earn-trade-to-share-200-000-usdt",
+   "venue": "OKX",
+   "title": "OKX × ANTHROPICUSDT Trade to Earn: Trade to Share 200,000 USDT",
+   "url": "https://www.okx.com/help/okx-anthropicusdt-trade-to-earn-trade-to-share-200-000-usdt",
+   "why": "news"
+  },
+  {
    "id": "zoomex:64403337588121",
    "venue": "Zoomex",
    "title": "Copy Trading Loss-Protection Voucher Rules",
@@ -1066,6 +1080,24 @@
    "why": "social"
   },
   {
+   "id": "gate:103274",
+   "venue": "Gate",
+   "title": "Stock Newcomer Triple Rewards: Transfer, Trade & Share 37,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103274",
+   "why": "small",
+   "perUserUsd": 12,
+   "netUsd": 0.67
+  },
+  {
+   "id": "gate:103273",
+   "venue": "Gate",
+   "title": "Convert Rewards Boost: 2 USDT for Your First Trade, Up to 100 USDT for Check-Ins",
+   "url": "https://www.gate.com/announcements/article/103273",
+   "why": "small",
+   "perUserUsd": 80,
+   "netUsd": 0.5
+  },
+  {
    "id": "biconomy:65284779877017",
    "venue": "Biconomy.com",
    "title": "Futures League S8 — 50,000 USDT Prize Pool & More, Plus Up to 8% APY!",
@@ -1075,13 +1107,22 @@
    "netUsd": 1.79
   },
   {
+   "id": "gate:103271",
+   "venue": "Gate",
+   "title": "Semiconductor Trading Challenge: Trade SOXL & SOXS to Share 65,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103271",
+   "why": "small",
+   "perUserUsd": 210,
+   "netUsd": -4
+  },
+  {
    "id": "gate:103270",
    "venue": "Gate",
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 76.77000000000001,
-   "netUsd": 0.48
+   "perUserUsd": 77.04,
+   "netUsd": 0.49
   },
   {
    "id": "hibt:18734352782607",
@@ -1089,17 +1130,17 @@
    "title": "Hibt Launches \"Trade PREDICT – Share a 800 PREDICT Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18734352782607-Hibt-Launches-Trade-PREDICT-Share-a-800-PREDICT-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 76.5,
+   "perUserUsd": 82.71,
    "netUsd": -0.06
   },
   {
-   "id": "tg:OKXAnnouncements/7464",
-   "venue": "OKX",
-   "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
-   "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
+   "id": "gate:103267",
+   "venue": "Gate",
+   "title": "Trenches 7-Day Check-in Sprint Phase 6: Check In Daily on Robinhood Chain, Share 20,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103267",
    "why": "small",
-   "perUserUsd": 617.17,
-   "netUsd": 0.37
+   "perUserUsd": 99,
+   "netUsd": -1.3
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1139,17 +1180,8 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 922.2199736756501,
-   "netUsd": -0.04
-  },
-  {
-   "id": "gate:103265",
-   "venue": "Gate",
-   "title": "New User Challenge Phase 2: Invite Friends to Unlock Six Stages and Share $500,000 in Chest Rewards",
-   "url": "https://www.gate.com/announcements/article/103265",
-   "why": "raffle",
-   "perUserUsd": 1000,
-   "netUsd": 8.33
+   "perUserUsd": 943.7114236398501,
+   "netUsd": -0.03
   },
   {
    "id": "tg:HotsCoinAnnouncements/2872",
@@ -1258,8 +1290,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1742.8,
-   "netUsd": 0.31
+   "perUserUsd": 1751.6,
+   "netUsd": 0.32
   },
   {
    "id": "tg:Kucoin_News/37529",
@@ -1301,7 +1333,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 122.01599999999999,
+   "perUserUsd": 121.984,
    "netUsd": 0.26
   },
   {
@@ -1319,7 +1351,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.06
+   "netUsd": 4.08
   },
   {
    "id": "tg:Kucoin_News/37516",
@@ -1336,6 +1368,14 @@
    "url": "https://www.htx.com/en-us/mars/activity-center?callId=179674078971242",
    "why": "small",
    "netUsd": 4.95
+  },
+  {
+   "id": "okx:okx-zeta-trade-to-earn-trade-to-share-3-000-000-zeta",
+   "venue": "OKX",
+   "title": "OKX × ZETA Trade to Earn: Trade to Share 3,000,000 ZETA",
+   "url": "https://www.okx.com/help/okx-zeta-trade-to-earn-trade-to-share-3-000-000-zeta",
+   "why": "small",
+   "netUsd": 1.09
   },
   {
    "id": "tg:LBanknews/21094",
@@ -1448,8 +1488,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 937.31703849,
-   "netUsd": -0.03
+   "perUserUsd": 929.92294377,
+   "netUsd": -0.04
   },
   {
    "id": "bitget:12560603902761",
@@ -1488,8 +1528,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1387,
-   "netUsd": -14.31
+   "perUserUsd": 1393.3999999999999,
+   "netUsd": -14.3
   },
   {
    "id": "tg:OKXAnnouncements/7456",
@@ -1571,7 +1611,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 490.4433493172,
+   "perUserUsd": 504.6798025065,
    "netUsd": -0.25
   },
   {
