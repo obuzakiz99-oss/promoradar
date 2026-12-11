@@ -415,7 +415,7 @@ export const MANUAL: Array<{
   {
     id: "aster:usd1-rwa-boost-phase-1", venue: "aster", category: "earn",
     title: "Aster USD1 RWA Boost: trade & hold RWA perps for a share of 125M WLFI + 6.25M USD1",
-    url: "https://docs.asterdex.com/usd1-rwa-boost-phase-1/usd1-rwa-boost-phase-1", from: "2026-08-31T00:00:00Z", until: "2026-12-31T23:59:00Z", reward: "6,250,000 USD1",
+    url: "https://docs.asterdex.com/usd1-rwa-boost-phase-1/usd1-rwa-boost-phase-1", from: "2026-08-31T00:00:00Z", until: "2026-12-31T23:59:00Z", reward: "6,250,000 USD1 + 125,000,000 WLFI",   // audit 11.12: two pools, both named
     rules: [
       "Campaign period: August 31 – December 31, 2026. Weekly epochs (Monday 00:00 – Sunday 23:59 UTC); total rewards 125M WLFI and 6.25M USD1, split equally across epochs.",
       "Trading Points (from taker volume on eligible pairs, with a daily multiplier based on your open-interest-to-volume ratio) share the USD1 pool. Open Interest Points (positions snapshotted every 5 minutes) share the WLFI pool.",
