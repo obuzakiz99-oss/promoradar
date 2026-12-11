@@ -1,5 +1,5 @@
 {
- "at": 1796984159489,
+ "at": 1796984660633,
  "items": [
   {
    "id": "xt:65290618686361",
@@ -338,6 +338,13 @@
    "url": "https://www.bitrue.com/zh-hant/black-friday-spot-futures?cn=399990",
    "why": "ended",
    "of": "2026-12-03T08:00"
+  },
+  {
+   "id": "tg:BingXAnnouncement/5429",
+   "venue": "BingX",
+   "title": "BingX CFD Net Deposit Cashback Campaign is officially LIVE!",
+   "url": "https://bingx.com/activity/general/1794940528?ch=Telegram",
+   "why": "news"
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15949",
@@ -1018,7 +1025,7 @@
    "title": "Hibt Launches \"Trade PREDICT – Share a 800 PREDICT Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18734352782607-Hibt-Launches-Trade-PREDICT-Share-a-800-PREDICT-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 69.21000000000001,
+   "perUserUsd": 77.03999999999999,
    "netUsd": -0.06
   },
   {
@@ -1027,7 +1034,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 621.23,
+   "perUserUsd": 622.13,
    "netUsd": 0.38
   },
   {
@@ -1077,8 +1084,8 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 905.9192552706,
-   "netUsd": -0.05
+   "perUserUsd": 916.5739147867499,
+   "netUsd": -0.04
   },
   {
    "id": "gate:103265",
@@ -1196,7 +1203,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1776.4,
+   "perUserUsd": 1772.4,
    "netUsd": 0.33
   },
   {
@@ -1239,7 +1246,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 125.392,
+   "perUserUsd": 125.056,
    "netUsd": 0.28
   },
   {
@@ -1257,7 +1264,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.12
+   "netUsd": 4.11
   },
   {
    "id": "tg:Kucoin_News/37516",
@@ -1386,8 +1393,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 953.9537516099999,
-   "netUsd": -0.02
+   "perUserUsd": 943.3247404499999,
+   "netUsd": -0.03
   },
   {
    "id": "bitget:12560603902761",
@@ -1426,7 +1433,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1421.4,
+   "perUserUsd": 1419.6,
    "netUsd": -14.29
   },
   {
@@ -1509,7 +1516,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 733.3990141256,
+   "perUserUsd": 730.7389156058,
    "netUsd": -0.13
   },
   {
@@ -1849,7 +1856,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4697.0199999999995,
+   "perUserUsd": 4681.7,
    "netUsd": 100
   },
   {
@@ -2076,7 +2083,7 @@
    "title": "Bitget Super Earn Festival – Hold Your rTokens, Earn Extra Interest!",
    "url": "https://www.bitget.com/finance/savings?source1=earn&source2=savings",
    "why": "duplicate",
-   "of": "bitget:12560603902591 (event)"
+   "of": "tg:Bitget_Announcements/18729 (url)"
   },
   {
    "id": "tg:HotsCoinAnnouncements/2862",
@@ -2320,7 +2327,7 @@
    "title": "Bitget Super Earn Festival – Earn While Holding rTokens!",
    "url": "https://www.bitget.com/finance/savings?source1=earn&source2=savings",
    "why": "duplicate",
-   "of": "tg:Bitget_Announcements/18652 (url)"
+   "of": "tg:Bitget_Announcements/18729 (url)"
   },
   {
    "id": "tg:Kucoin_News/37399",
