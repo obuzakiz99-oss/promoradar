@@ -17,7 +17,9 @@ const H = 3600_000;
 // sources that normally always have promos — 0 for them means a parser or an endpoint broke
 const CORE = ["binance", "bybit", "gate", "kucoin", "biconomy", "defillama", "tg:kucoin_news", "tg:bitget_announcements", "tg:bitrue_official", "tg:LBankNews", "tg:HTXGlobalAnnouncementChannel"];
 // known and explained (see memory 24.11): blocked to GitHub's servers / bot protection
-const KNOWN_DOWN = new Set(["airdrops"]);
+// lbank (11.12): BoostHub launchpool/pageList now answers 401 "Authentication required" — LBank closed it to the public;
+// LBank promos still come from tg:LBankNews, only the pools table loses LBank.
+const KNOWN_DOWN = new Set(["airdrops", "lbank"]);
 
 const problems = [], notes = [];
 const bad = (s) => problems.push(s);

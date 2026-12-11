@@ -100,7 +100,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const named = base.toLowerCase().includes(p.venue.name.toLowerCase()) ? base : `${p.venue.name}: ${base}`;
   const cap = (x: string, n: number) => (x.length > n ? `${x.slice(0, n - 2).replace(/[\s,.:;—–-]+\S*$/, "")}…` : x);
   // audit 2 (25.11): 243 titles ran past 60 characters with " · PromoRadar" (13) added by the layout template
-  const title = p.venue.kind === "airdrop" ? `${cap(head, 38)} Airdrop` : cap(named, 47);
+  // audit 11.12: "MEXC: Daily Combo Prediction Challenge: отримайте частку з 100 000 USDT" was cut to the English event name only
+  // ("MEXC: Daily Combo Prediction Challenge…") — on uk/ru a cut that drops every Cyrillic word gets more room (Google still shows ~60)
+  const CYR = /[а-яіїєґё]/i;
+  const short = cap(named, 47);
+  const title = p.venue.kind === "airdrop" ? `${cap(head, 38)} Airdrop`
+    : lang !== "en" && !CYR.test(short) && CYR.test(named) ? cap(named, 64) : short;
   // audit 23.11 (SEO): 9 Biconomy pages shared one description — the promo's own headline makes each unique
   // audit 05.12: an untranslated headline opened the uk/ru description in English ("SUI Trading Competition — Share 15,000 SUI!
   // Biconomy.com · Соревнование…") — without a translation it is left out whenever the amount / deadline make the text unique
