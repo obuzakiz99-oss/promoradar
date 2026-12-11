@@ -1,6 +1,13 @@
 {
- "at": 1796986485668,
+ "at": 1796987272949,
  "items": [
+  {
+   "id": "binance:ad32a6578c5a4620971da82736466e42",
+   "venue": "Binance",
+   "title": "South Asia Exclusive Referral Rumble: Invite Friends, Climb the Leaderboard and Share a 15,000 USDC Prize Pool",
+   "url": "https://www.binance.com/en/support/announcement/detail/ad32a6578c5a4620971da82736466e42",
+   "why": "region"
+  },
   {
    "id": "xt:65290618686361",
    "venue": "XT.com",
@@ -1027,12 +1034,21 @@
    "netUsd": -4
   },
   {
+   "id": "gate:103270",
+   "venue": "Gate",
+   "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
+   "url": "https://www.gate.com/announcements/article/103270",
+   "why": "small",
+   "perUserUsd": 80.07,
+   "netUsd": 0.54
+  },
+  {
    "id": "hibt:18734352782607",
    "venue": "Hibt",
    "title": "Hibt Launches \"Trade PREDICT – Share a 800 PREDICT Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18734352782607-Hibt-Launches-Trade-PREDICT-Share-a-800-PREDICT-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 82.17999999999999,
+   "perUserUsd": 78.24,
    "netUsd": -0.06
   },
   {
@@ -1041,8 +1057,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 626.85,
-   "netUsd": 0.39
+   "perUserUsd": 628.2,
+   "netUsd": 0.4
   },
   {
    "id": "gate:103267",
@@ -1210,7 +1226,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1778.8,
+   "perUserUsd": 1772.8,
    "netUsd": 0.33
   },
   {
@@ -1253,7 +1269,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 125.07199999999999,
+   "perUserUsd": 124.64,
    "netUsd": 0.28
   },
   {
@@ -1271,7 +1287,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.11
+   "netUsd": 4.13
   },
   {
    "id": "tg:Kucoin_News/37516",
@@ -1400,8 +1416,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 943.9024041,
-   "netUsd": -0.03
+   "perUserUsd": 977.5224285300001,
+   "netUsd": -0.01
   },
   {
    "id": "bitget:12560603902761",
@@ -1440,7 +1456,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1420.2,
+   "perUserUsd": 1416.8,
    "netUsd": -14.29
   },
   {
@@ -1523,8 +1539,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 657.142856558,
-   "netUsd": -0.17
+   "perUserUsd": 638.2758615009,
+   "netUsd": -0.18
   },
   {
    "id": "tg:LBanknews/21059",
@@ -1863,7 +1879,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4692.85,
+   "perUserUsd": 4680.01,
    "netUsd": 100
   },
   {
@@ -2016,6 +2032,14 @@
    "url": "https://www.bitget.com/campaigns/802f8e2deaac4cc8b966f957f7943010",
    "why": "duplicate",
    "of": "bitget:12560603902591 (event)"
+  },
+  {
+   "id": "tg:Kucoin_News/37500",
+   "venue": "KuCoin",
+   "title": "Next time your friends ask, “What’s happening?” send them your KuCoin referral link!",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37441 (recap)"
   },
   {
    "id": "mexc:17827791540208",
