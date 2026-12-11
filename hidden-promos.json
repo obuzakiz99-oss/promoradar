@@ -1,5 +1,5 @@
 {
- "at": 1797005295804,
+ "at": 1797005900101,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -306,6 +306,13 @@
    "title": "South Asia Convert Go: Swap and Earn Up to 150 USDT",
    "url": "https://announcements.bybit.com/en-US/article/south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16/",
    "why": "region"
+  },
+  {
+   "id": "tg:LBanknews/21014",
+   "venue": "LBank",
+   "title": "Three ways to earn during Gold Carnival Week",
+   "url": "https://www.lbank.com/event-new/10004095-Gold-Carnival-Week?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=Platform-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "news"
   },
   {
    "id": "tg:Bybit_Announcements/10221",
@@ -1116,7 +1123,7 @@
    "title": "Hibt Launches \"Trade PREDICT – Share a 800 PREDICT Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18734352782607-Hibt-Launches-Trade-PREDICT-Share-a-800-PREDICT-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 83.82,
+   "perUserUsd": 83.97,
    "netUsd": -0.06
   },
   {
@@ -1125,8 +1132,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 611.1,
-   "netUsd": 0.36
+   "perUserUsd": 614.25,
+   "netUsd": 0.37
   },
   {
    "id": "gate:103267",
@@ -1175,7 +1182,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 960.5585348406,
+   "perUserUsd": 969.8472123675,
    "netUsd": -0.02
   },
   {
@@ -1285,8 +1292,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1761.6,
-   "netUsd": 0.32
+   "perUserUsd": 1768,
+   "netUsd": 0.33
   },
   {
    "id": "tg:Kucoin_News/37529",
@@ -1328,7 +1335,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 123.088,
+   "perUserUsd": 123.072,
    "netUsd": 0.27
   },
   {
@@ -1346,7 +1353,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.09
+   "netUsd": 4.12
   },
   {
    "id": "tg:Kucoin_News/37516",
@@ -1515,7 +1522,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1410.2,
+   "perUserUsd": 1414.8,
    "netUsd": -14.29
   },
   {
@@ -1598,7 +1605,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 525.4679798279,
+   "perUserUsd": 523.4975364799,
    "netUsd": -0.24
   },
   {
