@@ -1,5 +1,5 @@
 {
- "at": 1796981008067,
+ "at": 1796982831648,
  "items": [
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16009",
@@ -322,6 +322,13 @@
    "url": "https://www.bitrue.com/zh-hant/black-friday-spot-futures?cn=399990",
    "why": "ended",
    "of": "2026-12-03T08:00"
+  },
+  {
+   "id": "tg:HTXGlobalAnnouncementChannel/15949",
+   "venue": "HTX",
+   "title": "Spot Tokenized Stocks \"Trade to Earn\" #1 kicks off Dec 2, 12:00 UTC!",
+   "url": "https://t.me/HTXGlobalAnnouncementChannel/15949",
+   "why": "news"
   },
   {
    "id": "tg:Bitget_Announcements/18571",
@@ -930,6 +937,22 @@
    "why": "region"
   },
   {
+   "id": "gate:103279",
+   "venue": "Gate",
+   "title": "Gate Square Verified Creator Incentive Program: Return to Creating and Earn Up to 30 USDT",
+   "url": "https://www.gate.com/announcements/article/103279",
+   "why": "social",
+   "perUserUsd": 30,
+   "netUsd": 5
+  },
+  {
+   "id": "gate:103278",
+   "venue": "Gate",
+   "title": "Master Grid Bots in One Minute, Episode 20: Exclusive Lucky Draw for New Bot Users",
+   "url": "https://www.gate.com/announcements/article/103278",
+   "why": "raffle"
+  },
+  {
    "id": "tg:MEXCofficialNews/38997",
    "venue": "MEXC",
    "title": "$1,000 Giveaway — Share Your Fee Savings & Win!",
@@ -946,6 +969,24 @@
    "why": "social"
   },
   {
+   "id": "gate:103274",
+   "venue": "Gate",
+   "title": "Stock Newcomer Triple Rewards: Transfer, Trade & Share 37,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103274",
+   "why": "small",
+   "perUserUsd": 12,
+   "netUsd": 0.67
+  },
+  {
+   "id": "gate:103273",
+   "venue": "Gate",
+   "title": "Convert Rewards Boost: 2 USDT for Your First Trade, Up to 100 USDT for Check-Ins",
+   "url": "https://www.gate.com/announcements/article/103273",
+   "why": "small",
+   "perUserUsd": 80,
+   "netUsd": 0.5
+  },
+  {
    "id": "biconomy:65284779877017",
    "venue": "Biconomy.com",
    "title": "Futures League S8 — 50,000 USDT Prize Pool & More, Plus Up to 8% APY!",
@@ -953,6 +994,15 @@
    "why": "small",
    "perUserUsd": 110,
    "netUsd": 1.79
+  },
+  {
+   "id": "gate:103271",
+   "venue": "Gate",
+   "title": "Semiconductor Trading Challenge: Trade SOXL & SOXS to Share 65,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103271",
+   "why": "small",
+   "perUserUsd": 210,
+   "netUsd": -4
   },
   {
    "id": "hibt:18734352782607",
@@ -968,8 +1018,17 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 620.78,
-   "netUsd": 0.38
+   "perUserUsd": 625.95,
+   "netUsd": 0.39
+  },
+  {
+   "id": "gate:103267",
+   "venue": "Gate",
+   "title": "Trenches 7-Day Check-in Sprint Phase 6: Check In Daily on Robinhood Chain, Share 20,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103267",
+   "why": "small",
+   "perUserUsd": 99,
+   "netUsd": -1.3
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1009,7 +1068,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 898.4518870626999,
+   "perUserUsd": 899.45360718815,
    "netUsd": -0.05
   },
   {
@@ -1054,15 +1113,6 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 4.9
-  },
-  {
-   "id": "gate:103261",
-   "venue": "Gate",
-   "title": "Gate Square × Baola Posting Challenge: Earn 10 USDT Daily, Share 20,000 USDT in Rewards",
-   "url": "https://www.gate.com/announcements/article/103261",
-   "why": "social",
-   "perUserUsd": 70,
-   "netUsd": 1
   },
   {
    "id": "tg:Phemex_Announcements/8143",
@@ -1137,8 +1187,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1760,
-   "netUsd": 0.32
+   "perUserUsd": 1771.6,
+   "netUsd": 0.33
   },
   {
    "id": "tg:Kucoin_News/37529",
@@ -1166,15 +1216,6 @@
    "netUsd": 2.5
   },
   {
-   "id": "gate:103253",
-   "venue": "Gate",
-   "title": "New ETF Airdrop: Trade AVGO3L/3S to Share 60,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103253",
-   "why": "small",
-   "perUserUsd": 710,
-   "netUsd": -0.5
-  },
-  {
    "id": "tg:Kucoin_News/37527",
    "venue": "KuCoin",
    "title": "Your next friend could help you reach the 5-referral milestone",
@@ -1189,7 +1230,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 124.56,
+   "perUserUsd": 125.10400000000001,
    "netUsd": 0.28
   },
   {
@@ -1207,7 +1248,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.1
+   "netUsd": 4.09
   },
   {
    "id": "tg:Kucoin_News/37516",
@@ -1336,8 +1377,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 909.82024875,
-   "netUsd": -0.05
+   "perUserUsd": 930.3850746900001,
+   "netUsd": -0.03
   },
   {
    "id": "bitget:12560603902761",
@@ -1376,8 +1417,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1409,
-   "netUsd": -14.3
+   "perUserUsd": 1420.4,
+   "netUsd": -14.29
   },
   {
    "id": "tg:OKXAnnouncements/7456",
@@ -1417,7 +1458,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.64
+   "netUsd": 0.65
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1459,8 +1500,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 589.0147778009,
-   "netUsd": -0.21
+   "perUserUsd": 785.6157628476001,
+   "netUsd": -0.11
   },
   {
    "id": "tg:LBanknews/21059",
@@ -1608,7 +1649,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1081.725584342,
+   "perUserUsd": 1085.2306772125,
    "netUsd": 0.04
   },
   {
@@ -1808,7 +1849,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4662.13,
+   "perUserUsd": 4683.1900000000005,
    "netUsd": 100
   },
   {
