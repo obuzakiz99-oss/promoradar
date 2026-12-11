@@ -1,5 +1,5 @@
 {
- "at": 1796947690521,
+ "at": 1796949509023,
  "items": [
   {
    "id": "binance:5f78eecf431e460b91b104804a8fef7e",
@@ -1091,8 +1091,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1762,
-   "netUsd": 0.32
+   "perUserUsd": 1768.4,
+   "netUsd": 0.33
   },
   {
    "id": "tg:Kucoin_News/37529",
@@ -1161,7 +1161,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 124.656,
+   "perUserUsd": 124.688,
    "netUsd": 0.28
   },
   {
@@ -1179,7 +1179,7 @@
    "title": "Gate Launchpool Project #389: XAUT (Tether Gold). Stake BTC, ETH, or XAUT to Claim Airdrops",
    "url": "https://www.gate.com/announcements/article/103246",
    "why": "small",
-   "perUserUsd": 12274.416,
+   "perUserUsd": 12257.4816,
    "netUsd": 3.04
   },
   {
@@ -1326,7 +1326,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 858.98584755,
+   "perUserUsd": 852.51601467,
    "netUsd": -0.07
   },
   {
@@ -1366,7 +1366,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1437.4,
+   "perUserUsd": 1438.6,
    "netUsd": -14.28
   },
   {
@@ -1449,8 +1449,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 626.8472900825,
-   "netUsd": -0.19
+   "perUserUsd": 634.0394083026999,
+   "netUsd": -0.18
   },
   {
    "id": "tg:LBanknews/21059",
@@ -1607,8 +1607,8 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1130.257639472,
-   "netUsd": 0.07
+   "perUserUsd": 1159.6464950785,
+   "netUsd": 0.08
   },
   {
    "id": "tg:KCEX_announcements/5844",
@@ -1816,7 +1816,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4685.530000000001,
+   "perUserUsd": 4695.54,
    "netUsd": 100
   },
   {
