@@ -1,5 +1,5 @@
 {
- "at": 1796995641037,
+ "at": 1796997456257,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -314,6 +314,13 @@
    "url": "https://t.me/Bybit_Announcements/10221",
    "why": "ended",
    "of": "2026-12-10T23:59"
+  },
+  {
+   "id": "tg:coinwofficialchannel/8179",
+   "venue": "CoinW",
+   "title": "Community partners: earn up to 20,000 CWL in additional rewards!",
+   "url": "https://www.coinw.com/module/cwl-mining-season?preview=true&utm_source=community&utm_campaign=cwl&utm_content=announcement&utm_term=warmup",
+   "why": "news"
   },
   {
    "id": "tg:Bybit_Announcements/10220",
@@ -1107,8 +1114,8 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 80.13000000000001,
-   "netUsd": 0.55
+   "perUserUsd": 80.88000000000001,
+   "netUsd": 0.56
   },
   {
    "id": "hibt:18734352782607",
@@ -1116,7 +1123,7 @@
    "title": "Hibt Launches \"Trade PREDICT – Share a 800 PREDICT Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18734352782607-Hibt-Launches-Trade-PREDICT-Share-a-800-PREDICT-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 82.47,
+   "perUserUsd": 78.47,
    "netUsd": -0.06
   },
   {
@@ -1125,8 +1132,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 636.97,
-   "netUsd": 0.42
+   "perUserUsd": 642.15,
+   "netUsd": 0.43
   },
   {
    "id": "gate:103267",
@@ -1175,7 +1182,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 932.510371328,
+   "perUserUsd": 937.0636446255,
    "netUsd": -0.03
   },
   {
@@ -1285,8 +1292,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1767.2,
-   "netUsd": 0.32
+   "perUserUsd": 1768.4,
+   "netUsd": 0.33
   },
   {
    "id": "tg:Kucoin_News/37529",
@@ -1328,8 +1335,8 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 124.016,
-   "netUsd": 0.28
+   "perUserUsd": 123.21600000000001,
+   "netUsd": 0.27
   },
   {
    "id": "xt:65242168585369",
@@ -1346,7 +1353,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.24
+   "netUsd": 4.19
   },
   {
    "id": "tg:Kucoin_News/37516",
@@ -1475,7 +1482,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 948.5237133,
+   "perUserUsd": 945.0577314,
    "netUsd": -0.03
   },
   {
@@ -1515,7 +1522,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1415.1999999999998,
+   "perUserUsd": 1412,
    "netUsd": -14.29
   },
   {
@@ -1598,8 +1605,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 515.1231522508999,
-   "netUsd": -0.24
+   "perUserUsd": 508.47290595140004,
+   "netUsd": -0.25
   },
   {
    "id": "tg:LBanknews/21059",
@@ -2028,6 +2035,14 @@
    "netUsd": 0.33
   },
   {
+   "id": "biconomy:65259473387545",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – JST, FIRO & COINX Locked Products: Enjoy Up to 12.17% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65259473387545-Biconomy-com-Earn-JST-FIRO-COINX-Locked-Products-Enjoy-Up-to-12-17-APR-in-Rewards",
+   "why": "duplicate",
+   "of": "biconomy:65296313836825 (series)"
+  },
+  {
    "id": "tg:Kucoin_News/37521",
    "venue": "KuCoin",
    "title": "BoostEarn Phase 11 is live — Put idle USDT or U to work with a 30,000 U reward pool!",
@@ -2184,7 +2199,7 @@
    "title": "Biconomy.com Earn – CRWDB, PIEVERSE、ESP & SHIB Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65131002272409-Biconomy-com-Earn-CRWDB-PIEVERSE-ESP-SHIB-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65259473387545 (series)"
+   "of": "biconomy:65296313836825 (series)"
   },
   {
    "id": "tg:Bitget_Announcements/18636",
@@ -2273,7 +2288,7 @@
    "title": "Biconomy.com Earn – SI, FHE、QNTB & AGT Locked Products: Enjoy Up to 18.25% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65041005359385-Biconomy-com-Earn-SI-FHE-QNTB-AGT-Locked-Products-Enjoy-Up-to-18-25-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65259473387545 (series)"
+   "of": "biconomy:65296313836825 (series)"
   },
   {
    "id": "tg:Kucoin_News/37433",
@@ -2369,7 +2384,7 @@
    "title": "Biconomy.com Earn – MON, XTP、XLM & MEME Locked Products: Enjoy Up to 18.25% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64994585274777-Biconomy-com-Earn-MON-XTP-XLM-MEME-Locked-Products-Enjoy-Up-to-18-25-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65259473387545 (series)"
+   "of": "biconomy:65296313836825 (series)"
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15960",
@@ -2459,14 +2474,6 @@
    "url": "https://www.ourbit.com/activity/xp-arena/task",
    "why": "duplicate",
    "of": "tg:ourbitofficial/4342 (url)"
-  },
-  {
-   "id": "tg:coinwofficialchannel/8179",
-   "venue": "CoinW",
-   "title": "Community partners: earn up to 20,000 CWL in additional rewards!",
-   "url": "https://www.coinw.com/module/cwl-mining-season?preview=true&utm_source=community&utm_campaign=cwl&utm_content=announcement&utm_term=warmup",
-   "why": "duplicate",
-   "of": "tg:coinwofficialchannel/8181 (url)"
   },
   {
    "id": "tg:coinwofficialchannel/8178",
