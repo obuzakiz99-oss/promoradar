@@ -1,5 +1,5 @@
 {
- "at": 1796971857533,
+ "at": 1796972952428,
  "items": [
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16009",
@@ -703,13 +703,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bybit_Announcements/10199",
-   "venue": "Bybit",
-   "title": "We're excited to invite you to participate in the Bybit P2P Merchant Leaderboard, where top-performing…",
-   "url": "https://t.me/Bybit_Announcements/10199",
-   "why": "news"
-  },
-  {
    "id": "kraken:https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
    "venue": "Kraken",
    "title": "Compete for up to $100,000 in the xStocks Trading Challenge on Kraken Pro",
@@ -964,13 +957,22 @@
    "why": "region"
   },
   {
+   "id": "gate:103271",
+   "venue": "Gate",
+   "title": "Semiconductor Trading Challenge: Trade SOXL & SOXS to Share 65,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103271",
+   "why": "small",
+   "perUserUsd": 50,
+   "netUsd": -2.28
+  },
+  {
    "id": "tg:OKXAnnouncements/7464",
    "venue": "OKX",
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 641.03,
-   "netUsd": 0.42
+   "perUserUsd": 634.95,
+   "netUsd": 0.41
   },
   {
    "id": "gate:103267",
@@ -1019,7 +1021,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 902.4587675645,
+   "perUserUsd": 896.9948396074999,
    "netUsd": -0.05
   },
   {
@@ -1144,7 +1146,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1762.4,
+   "perUserUsd": 1759.6,
    "netUsd": 0.32
   },
   {
@@ -1196,7 +1198,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 125.52,
+   "perUserUsd": 125.168,
    "netUsd": 0.28
   },
   {
@@ -1214,7 +1216,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.07
+   "netUsd": 4.04
   },
   {
    "id": "tg:Kucoin_News/37516",
@@ -1343,7 +1345,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 903.23488314,
+   "perUserUsd": 902.42615403,
    "netUsd": -0.05
   },
   {
@@ -1383,7 +1385,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1408.3999999999999,
+   "perUserUsd": 1402.3999999999999,
    "netUsd": -14.3
   },
   {
@@ -1466,7 +1468,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 600.2955659682,
+   "perUserUsd": 605.3694575892999,
    "netUsd": -0.2
   },
   {
@@ -1624,7 +1626,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1149.6704615239998,
+   "perUserUsd": 1141.581785669,
    "netUsd": 0.07
   },
   {
@@ -1824,7 +1826,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4691.36,
+   "perUserUsd": 4680.830000000001,
    "netUsd": 100
   },
   {
@@ -1909,14 +1911,6 @@
    "url": "https://www.btse.com/en/events/botanytech?utm_source=x_twitter&utm_medium=2&utm_campaign=btse-x-botany",
    "why": "small",
    "netUsd": 0.1
-  },
-  {
-   "id": "tg:Toobit_announcements/6215",
-   "venue": "Toobit",
-   "title": "Now it's your chance to get in on the action and compete for a share of 80,000 USDT in rewards!",
-   "url": "https://www.toobit.com/activities/c/TradFi-trading-event",
-   "why": "small",
-   "netUsd": 8
   },
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/500k-holiday-deposit-sweepstakes",
