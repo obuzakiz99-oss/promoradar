@@ -114,11 +114,23 @@ export const localNums = (s: string, lang: string) => (lang === "en" ? s : isoDa
 export const AMOUNT_CHARS = /[^\d.,\s]/g;
 export function parseAmount(s: string): number {
   let x = s.replace(/[^\d.,]/g, "");
-  if (x.includes(".") && x.includes(",")) x = x.replace(/,/g, "");          // en "1,000.5"
+  // audit 11.12 (sections): /uk/calc/ read a volume of "1.000.000" as 1 000 (fee $0,2 instead of $200) — dot grouping
+  // ("1.000.000", "1.000,5") is common in uk/ru; whichever of "." / "," comes last is the decimal mark
+  if (x.includes(".") && x.includes(",")) x = x.lastIndexOf(",") > x.lastIndexOf(".") ? x.replace(/\./g, "").replace(",", ".") : x.replace(/,/g, "");   // "1.000,5" / en "1,000.5"
+  else if (/^[1-9]\d{0,2}(\.\d{3}){2,}$/.test(x)) x = x.replace(/\./g, "");  // "1.000.000"
   else if (/^[1-9]\d{0,2}(,\d{3})+$/.test(x)) x = x.replace(/,/g, "");       // en "1,000", "25,000"
   else x = x.replace(/,/g, ".");                                              // uk/ru decimal comma
   const n = Number(x.replace(/\.(?=.*\.)/g, ""));                             // a stray second dot is dropped
   return Number.isFinite(n) ? n : 0;
+}
+/**
+ * audit 11.12 (texts): en pages said "checked 08.11.2026", "Binance · 02.12.2026" — a US reader takes 08.11 for Aug 11.
+ * "DD.MM.YYYY" inside a text becomes "8 Nov 2026" in en; uk/ru keep it.
+ */
+export function dmyText(s: string, lang: string): string {
+  if (lang !== "en") return s;
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return s.replace(/\b(\d{2})\.(\d{2})\.(20\d\d)\b/g, (m, d: string, mo: string, y: string) => (+mo >= 1 && +mo <= 12 ? `${+d} ${MON[+mo - 1]} ${y}` : m));
 }
 /** Money: "$50 000" for dollars, "50 000 USDT" for coins. */
 export function money(n: number, unit: string, lang: string): string {

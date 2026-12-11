@@ -3,6 +3,7 @@ import type { Promo } from "@/lib/types";
 import { PAYOUT_FACTS } from "@/config/payout-facts";
 import { FORM_BADGE, FORM_CLS } from "@/lib/payout-i18n";
 import { withBase } from "@/lib/base";
+import { dmyText } from "@/lib/format";   // audit 11.12 (texts): "checked 08.11.2026" on en pages
 
 const X: Record<Locale, {
   title: (v: string) => string; facts: string; stats: (n: number) => string; unknown: string; pay: (d: number, n: number) => string;
@@ -49,7 +50,7 @@ export function VenuePayout({ venueId, venueName, promos, lang }: { venueId: str
           <ul className="mt-2 space-y-2 text-sm leading-relaxed text-ink-2">
             {F.facts[lang].map((f) => <li key={f} className="flex gap-2"><span className="text-ink-3">•</span><span className="min-w-0 [overflow-wrap:anywhere]">{f}</span></li>)}
           </ul>
-          <a href={F.src} target="_blank" rel="noopener" className="mt-2 inline-block text-xs text-ink-3 hover:text-ink">{T.src} ↗ · {T.checked} {F.checked.split("-").reverse().join(".")}</a>
+          <a href={F.src} target="_blank" rel="noopener" className="mt-2 inline-block text-xs text-ink-3 hover:text-ink">{T.src} ↗ · {T.checked} {dmyText(F.checked.split("-").reverse().join("."), lang)}</a>
         </div>
       )}
       {ps.length > 0 && (

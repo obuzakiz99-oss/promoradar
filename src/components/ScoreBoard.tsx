@@ -1,5 +1,5 @@
 "use client";
-import { plural } from "@/lib/format";
+import { compactUsd, num, plural } from "@/lib/format";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { Country, ScoreRow } from "@/lib/scorecards";
@@ -31,10 +31,13 @@ const TX: Record<Locale, {
   },
 };
 
-const usd = (x?: number) => (x === undefined ? undefined : x >= 1e6 ? `$${(x / 1e6).toFixed(1)}M` : x >= 1e3 ? `$${(x / 1e3).toFixed(x >= 1e4 ? 0 : 1)}K` : `$${Math.round(x)}`);
+// audit 11.12 (texts): /uk/exchanges/ printed "$8.0M", "$4.5K", "max $5.0K", "1.2%" — the shared locale formatters now
+// ("$8 млн", "$4,5 тис.", "макс.", "1,2%")
+const MAX = { uk: "макс.", en: "max", ru: "макс." } as const;
 
 export function ScoreBoard({ data, lang, venueBase }: { data: Record<Country, ScoreRow[]>; lang: Locale; venueBase: string }) {
   const T = TX[lang];
+  const usd = (x?: number) => (x === undefined ? undefined : compactUsd(x, lang));
   const [c, setC] = useState<Country>(lang === "uk" ? "ua" : "any");
   const [sort, setSort] = useState<Key>("score");
   useEffect(() => { try { const s = localStorage.getItem("pr:country"); if (s === "any" || s === "ua" || s === "eu") setC(s); } catch { /* blocked */ } }, []);
@@ -91,11 +94,11 @@ export function ScoreBoard({ data, lang, venueBase }: { data: Record<Country, Sc
                 <td className="px-3 py-3 text-right"><span className="rounded-lg bg-white/5 px-2 py-1 font-mono font-bold text-ink">{r.score}</span></td>
                 <td className="px-3 py-3 text-right font-mono">{r.promos}</td>
                 <td className="px-3 py-3 text-right font-mono">{usd(r.poolUsd) ?? T.none}</td>
-                <td className="px-3 py-3 text-right font-mono">{usd(r.perUserMedian) ?? T.none}{r.perUserMax ? <span className="block text-sm text-ink-3">max {usd(r.perUserMax)}</span> : null}</td>
+                <td className="px-3 py-3 text-right font-mono">{usd(r.perUserMedian) ?? T.none}{r.perUserMax ? <span className="block text-sm text-ink-3">{MAX[lang]} {usd(r.perUserMax)}</span> : null}</td>
                 <td className="px-3 py-3 text-right font-mono">{r.entryMedian === undefined ? T.none : r.entryMedian === 0 ? "$0" : usd(r.entryMedian)}</td>
                 <td className="px-3 py-3 text-right font-mono">{r.noDepositPct}%</td>
                 {show.launchpools && <td className="px-3 py-3 text-right font-mono">{r.launchpools || T.none}</td>}
-                {show.usdtEarn && <td className="px-3 py-3 text-right font-mono">{r.usdtEarn ? `${r.usdtEarn.toFixed(1)}%` : T.none}</td>}
+                {show.usdtEarn && <td className="px-3 py-3 text-right font-mono">{r.usdtEarn ? `${num(r.usdtEarn, lang, 1)}%` : T.none}</td>}
               </tr>
             ))}
           </tbody>
@@ -123,7 +126,7 @@ export function ScoreBoard({ data, lang, venueBase }: { data: Record<Country, Sc
               <div><div className="text-sm text-ink-3">{T.cols.entryMedian}</div>{r.entryMedian === undefined ? T.none : r.entryMedian === 0 ? "$0" : usd(r.entryMedian)}</div>
               <div><div className="text-sm text-ink-3">{T.cols.poolUsd}</div>{usd(r.poolUsd) ?? T.none}</div>
               <div><div className="text-sm text-ink-3">{T.cols.noDepositPct}</div>{r.noDepositPct}%</div>
-              {show.usdtEarn && <div><div className="text-sm text-ink-3">{T.cols.usdtEarn}</div>{r.usdtEarn ? `${r.usdtEarn.toFixed(1)}%` : T.none}</div>}
+              {show.usdtEarn && <div><div className="text-sm text-ink-3">{T.cols.usdtEarn}</div>{r.usdtEarn ? `${num(r.usdtEarn, lang, 1)}%` : T.none}</div>}
             </div>
             {(r.kycPct !== undefined || r.hidden > 0) && (
               <div className="mt-2 flex flex-wrap gap-1.5 text-sm">

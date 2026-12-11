@@ -313,7 +313,22 @@ async function getPromosLive(): Promise<Collected> {
       // counted the 39 days left (+$214 on $10 000 instead of ≤ $170); a published "× (N/365)" formula sets the paid days
       if (!meta.aprDays && meta.aprPct !== undefined) {
         const f = d.blocks.map((b) => b.x).join(" ").match(/\bAPR\b[^.\n]{0,40}?[×x*]\s*\(?\s*(\d{1,3})\s*\/\s*365\s*\)?/i);
-        if (f && +f[1] >= 1 && +f[1] <= 365) meta.aprDays = +f[1];
+        // audit 11.12 (sections): Binance "6% APR on incremental USDC" pays "× (7/365)" for EACH promotion week — that is a weekly
+        // formula, not the paid term (the calculator said "+$1,15 за 7 дн." for a promo with 19 days left)
+        const weekly = /\b(each|every|per|for the|of the) (promotion |campaign |reward |event )?week\b|\bweekly\b/i.test(d.blocks.map((b) => b.x).join(" "));
+        if (f && +f[1] >= 1 && +f[1] <= 365 && !(+f[1] === 7 && weekly)) meta.aprDays = +f[1];
+      }
+      // audit 11.12 (accuracy): XT "Stablecoin Fixed Earn Special — up to 8% APR" (8% only on the 60-day product) was counted for
+      // the 14 days the subscription window is open — a fixed / locked product earns for its own term after subscriptions close;
+      // the term on the same rules row as the rate is the paid days
+      if (!meta.aprDays && meta.aprPct !== undefined && /\b(fixed|locked)\b/i.test(p.titleOrig ?? p.title)) {
+        const pct = new RegExp(`(?<![\\d.,])${String(meta.aprPct).replace(".", "[.,]")}\\s?%`);
+        // table rows first; a sentence only when it names one term ("30-day and 60-day products… up to 8%" names two)
+        for (const b of [...d.blocks.filter((b) => b.t === "tr"), ...d.blocks.filter((b) => b.t !== "tr")]) {
+          const x = b.t === "tr" ? (b.cells ?? []).join(" | ") : b.x;
+          const terms = pct.test(x) ? [...new Set([...x.matchAll(/\b(\d{1,3})[- ]?days?\b/gi)].map((t) => +t[1]))] : [];
+          if (terms.length === 1 && terms[0] >= 7 && terms[0] <= 365) { meta.aprDays = terms[0]; break; }
+        }
       }
       // what is actually paid (cash / voucher / points), claim window, review & payout days — with the quoted sentences
       const po = payoutOf(d.blocks.map((b) => (b.t === "tr" ? (b.cells ?? []).join(" | ") : b.x)));
@@ -353,7 +368,11 @@ async function getPromosLive(): Promise<Collected> {
     if (!p.endsAt && !p.evergreen && p.publishedAt) {
       const t0 = p.titleOrig ?? p.title;
       const M = "[Jj]an|[Ff]eb|[Mm]ar|[Aa]pr|May|[Jj]un|[Jj]ul|[Aa]ug|[Ss]ept?|[Oo]ct|[Nn]ov|[Dd]ec";
-      const hrs = t0.match(/\b(\d{1,2}) ?(?:hours?|hrs?|h) (?:left|remaining|to go)\b|\b(?:last|final|only) (\d{1,2}) ?(?:hours?|hrs?)\b/i);
+      // audit 11.12 (sections): Coinstore "MNR Earn closes in less than 48 hours" (posted 07.12) stayed «Триває» till the 10-day
+      // cut-off — "closes / ends / expires in (less than) N hours|days" is an end too
+      const inN = t0.match(/\b(?:clos(?:es|ing)|ends?|ending|expires?|expiring|finish(?:es)?)\s+in\s+(?:less than |under |just |only )?(\d{1,3})\s?(hours?|hrs?|h|days?)\b/i);
+      const hrs = t0.match(/\b(\d{1,2}) ?(?:hours?|hrs?|h) (?:left|remaining|to go)\b|\b(?:last|final|only) (\d{1,2}) ?(?:hours?|hrs?)\b/i)
+        ?? (inN ? [inN[0], String(+inN[1] * (/^d/i.test(inN[2]) ? 24 : 1))] as unknown as RegExpMatchArray : null);
       const until = t0.match(new RegExp(String.raw`\b(?:[Uu]ntil|[Tt]ill|[Tt]hrough|[Ee]nds?(?: on)?)\s+(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`));
       if (hrs) p.endsAt = p.publishedAt + +(hrs[1] ?? hrs[2]) * 3600_000;
       else if (until) {
@@ -414,14 +433,21 @@ async function getPromosLive(): Promise<Collected> {
     // about new users is about one part only
     const parts = new Set((d?.blocks ?? []).slice(0, 40).flatMap((b) => [...b.x.matchAll(/\b(promotion|event|activity|offer) ?(\d)\b/gi)].map((m) => m[2])));
     const multiPart = parts.size >= 2;
-    if (/\b(new ?users?|newcomers?|new traders?|first[- ]time|welcome (offer|bonus|rewards?|gift)|sign[- ]?up bonus|newbies?|new to [A-Z]\w*|register (for )?a new account)\b/i.test(p.meta?.rawTitle ?? p.titleOrig ?? p.title)
+    // audit 11.12 (accuracy): KCEX "Trade $NVDAON spot to share 2,000 USDT … New users can ALSO share an exclusive 500 USDT pool"
+    // and Ourbit "New User Exclusive: 100% loss coverage … Trading Challenge: … win up to 500 USDT" were «Лише нові» — a sentence
+    // about an extra for new users, or one labelled part next to other labelled parts, is about that part only
+    const headNew = (p.meta?.rawTitle ?? p.titleOrig ?? p.title).replace(/[^.!?]*\bnew ?users?\b[^.!?]*\b(also|additionally|additional|extra|as well|on top)\b[^.!?]*[.!?]?/gi, " ");
+    const LABEL = /^\W{0,4}[A-Z][\w'’&+ -]{2,34}:\s/;
+    const labelled = (d?.blocks ?? []).slice(0, 25).filter((b) => LABEL.test(b.x));
+    const partLine = (x: string) => LABEL.test(x) && labelled.some((o) => o.x !== x && !/\b(new|period|time|dates?|duration|rules?|terms|how|eligib\w*|note|who|requirements?)\b/i.test(o.x.split(":")[0]) && /\b(win|earn|get|share|receive|claim|up to|prize|pool)\b/i.test(o.x) && /\d/.test(o.x) && !/\bnew (users?|traders?|accounts?)\b/i.test(o.x));
+    if (/\b(new ?users?|newcomers?|new traders?|first[- ]time|welcome (offer|bonus|rewards?|gift)|sign[- ]?up bonus|newbies?|new to [A-Z]\w*|register (for )?a new account)\b/i.test(headNew)
       || d?.facts.some((f) => f.k === "who" && /\bonly\b[^.]{0,40}\bnew\b|\bnew users? only\b/i.test(f.text) && !/\bonly the first [\d,.]+\s*(k|m)?\s*(new|[A-Z])/i.test(f.text))   // "only the first 50,000 new USDT per user" is a cap (26.11)
       // audit 25.11 (deep): "only for users who have never used XT Earn", "new futures users only" sat in the rules, not the title
       // audit 04.12 (accuracy): KuCoin "Dual Investment for VIP users" got "Лише нові" from a "New users only" badge on another
       // product in the linked Earn grid — rules text does not override a title that names another audience
       || !multiPart && !/\bV?VIP\b|\bmerchants?\b|\baffiliates?\b|\bbrokers?\b|\binstitution(al|s)?\b/i.test(p.meta?.rawTitle ?? p.titleOrig ?? p.title) && (d?.blocks ?? []).slice(0, 25).some((b) => /\bnew (futures |spot |earn )?users? only\b|\bonly (for |available to |open to )?new (futures |spot )?(users|traders|customers)\b|\bexclusive(ly)? (for|to) new (users|traders)\b|\b(users|those) who have never (previously |before )?(used|traded|deposited|registered|subscribed|participated|purchased)\b|\bnew[- ]users?[- ]exclusive\b|\bnew users? can (unlock|claim|get|receive|enjoy|earn)\b|\bregister (for )?a new ([A-Z]\w*(\.com)? )?account\b/i.test(b.x)   // audit 04.12 (accuracy): Bitrue "Our new user exclusive earn", KuCoin "New users can unlock a 100 USDT Futures Airdrop" showed «Усі користувачі»
         // weekly audit 26.11: HTX MAPO — "Events 1–2: new users only" is one part of a campaign open to everyone
-        && !/\b(event|task|part|activity|section|phase|bonus|reward) ?(\d|[ivx]+\b|one|two|three)/i.test(b.x))
+        && !/\b(event|task|part|activity|section|phase|bonus|reward) ?(\d|[ivx]+\b|one|two|three)/i.test(b.x) && !partLine(b.x))
         // audit 10.12: Bitget CandyBomb STRN has a "(new users only)" pool next to a "(all users)" pool — one pool is not the whole promo
         // (XT Crazy Wednesday "Only users who have never previously subscribed to any XT Earn product" was missed — words added above)
         && !(d?.blocks ?? []).slice(0, 25).some((b) => /\((all|any|every|existing) users?\)|\b(all|any|every) users? (pool|can|are eligible)|\bopen to (all|everyone)\b/i.test(b.x))) meta.forNew = true;
@@ -467,12 +493,29 @@ async function getPromosLive(): Promise<Collected> {
   // season live") became a second, dateless "competition" next to the campaign post itself (same $220K, 24.11–15.12, "bonus") —
   // a Telegram card with no dates whose pool another dated card of the venue already has (±3 weeks) is a recap of it
   {
-    const dated = promos.filter((q) => q.reward && q.reward.amount >= 10_000 && (q.endsAt || q.startsAt));
-    const same = (a: Promo, b: Promo) => Math.round(a.reward!.amount) === Math.round(b.reward!.amount) && a.reward!.unit.toUpperCase() === b.reward!.unit.toUpperCase();
+    // audit 11.12 (accuracy): Bybit "We're LIVE with our 8th anniversary campaign!" (TG) had no amount in the headline — its 1M USDT
+    // pool came from the rules assessment only later, so it never met the announcement "Up to 1,000,000 USDT"; the assessed
+    // pool counts here too
+    const rw = (q: Promo) => q.reward ?? facts[q.id]?.pool;
+    const dated = promos.filter((q) => (rw(q)?.amount ?? 0) >= 10_000 && (q.endsAt || q.startsAt));
+    const same = (a: Promo, b: Promo) => Math.round(rw(a)!.amount) === Math.round(rw(b)!.amount) && rw(a)!.unit.toUpperCase() === rw(b)!.unit.toUpperCase();
     for (const p of promos) {
-      if (!p.id.startsWith("tg:") || !p.reward || p.reward.amount < 10_000 || p.endsAt || p.startsAt || p.sponsored || p.evergreen) continue;
+      const r = rw(p);
+      if (!p.id.startsWith("tg:") || !r || r.amount < 10_000 || p.endsAt || p.startsAt || p.sponsored || p.evergreen) continue;
       const o = dated.find((q) => q.id !== p.id && q.venue.id === p.venue.id && same(p, q) && Math.abs(q.publishedAt - p.publishedAt) < 21 * 86400_000);
-      if (o) dupOf(p.id, `${p.venue.id}|recap|${Math.round(p.reward.amount)}`, o.id);
+      if (o) dupOf(p.id, `${p.venue.id}|recap|${Math.round(r.amount)}`, o.id);
+    }
+    // audit 11.12 (accuracy): Bybit "Ready to take part? Swipe through for your guide to our 8th anniversary campaign" was a third
+    // live card for one campaign — a thin Telegram guide / reminder post goes when a card of the venue from the last 3 weeks
+    // shares its distinctive word ("anniversary")
+    const COMMON = new Set(["campaign", "campaigns", "rewards", "reward", "trade", "trading", "users", "guide", "through", "swipe", "share", "event", "events", "limited", "exclusive", "official", "bonus", "today", "start", "ready", "about", "there", "their", "these", "those", "which", "while", "every", "first"]);
+    const words = (s: string) => new Set((s.toLowerCase().match(/\p{L}{5,}/gu) ?? []).filter((w) => !COMMON.has(w)));
+    for (const p of promos) {
+      const head = p.meta?.rawTitle ?? p.titleOrig ?? p.title;
+      if (!p.id.startsWith("tg:") || !p.meta?.thin || dups.has(p.id) || !/\b(guide|swipe through|how to (join|take part|participate)|reminder|icymi|recap|don['’]t miss)\b/i.test(head)) continue;
+      const w = [...words(head)].filter((x) => !words(p.venue.name).has(x));
+      const o = [...promos].sort((a, b) => Number(dups.has(a.id) || a.id.startsWith("tg:")) - Number(dups.has(b.id) || b.id.startsWith("tg:"))).find((q) => q.id !== p.id && q.venue.id === p.venue.id && !q.meta?.thin && Math.abs(q.publishedAt - p.publishedAt) < 21 * 86400_000 && w.some((x) => words(q.titleOrig ?? q.title).has(x)));
+      if (o) dupOf(p.id, `${p.venue.id}|guide|${w.join(" ")}`, o.id);
     }
   }
   const linkUse = new Map<string, number>();

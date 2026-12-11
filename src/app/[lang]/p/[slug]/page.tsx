@@ -11,7 +11,7 @@ import { notFound } from "next/navigation";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
 import { getPromos } from "@/lib/promos";
 import { findBySlug, slugOf, statusOf } from "@/lib/slug";
-import { compactUsd, duration, fixWording, fmtLabel, localNums, money, nfLocale, noEmoji, num, sentenceCase } from "@/lib/format";
+import { compactUsd, dmyText, duration, fixWording, fmtLabel, localNums, money, nfLocale, noEmoji, num, sentenceCase } from "@/lib/format";
 import { SITE, VENUES, HAS_TG } from "@/config/site";
 import { VenueLogo } from "@/components/VenueLogo";
 import { PromoTldr, headlineOf } from "@/components/PromoTldr";
@@ -447,7 +447,7 @@ export default async function PromoPage({ params }: { params: Params }) {
   ];
   if (m.chain) facts.push([t.detail.chain, m.chain]);
   if (m.tvlUsd) facts.push([t.card.tvl, compactUsd(m.tvlUsd, lang)]);
-  facts.push([t.detail.source, m.source ?? `${p.venue.name} · ${new URL(p.url).hostname}`]);
+  facts.push([t.detail.source, m.source ? dmyText(m.source, lang) : `${p.venue.name} · ${new URL(p.url).hostname}`]);   // audit 11.12: en date format
 
   // join / ref / rules / save / hide — after the steps (audit 07.12: on a phone the button came before the steps and catches)
   const actions = (

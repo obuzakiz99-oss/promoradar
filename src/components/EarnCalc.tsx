@@ -173,7 +173,9 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
       }
       lines.push(lock === "futures" ? { text: T.keepFut, tone: "bad" } : { text: T.keepVol, tone: "muted" });
     } else if (kind === "deposit" || kind === "stake" || kind === "hold") {
-      lines.push(lock === "futures" ? { text: T.keepFut, tone: "bad" } : { text: T.keep, tone: "muted" });
+      // audit 11.12 (sections): Bitget Dual Investment said «Гроші лишаються вашими» next to "you may get the coin instead of
+      // USDT" — dual / locked products get their own risk line here too, as in the APR branch
+      lines.push(lock === "futures" ? { text: T.keepFut, tone: "bad" } : lock === "dual" ? { text: T.keepDual, tone: "bad" } : lock === "lock" ? { text: T.keepLock, tone: "bad" } : { text: T.keep, tone: "muted" });
     }
   }
 

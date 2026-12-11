@@ -161,6 +161,9 @@ export function factsOf(blocks: Block[]): Fact[] {
     if (text.length < 25) continue;
     for (const [k, re] of FACT_RE) {
       if ((count[k] ?? 0) >= 2 || !re.test(b.x)) continue;
+      // audit 11.12 (texts): BingX "Get up to 500% cashback on your net deposit — total prize pool up to $15,000!" was the
+      // «Мінімальні вимоги» fact — a line about what you get (no "minimum / at least" in it) is not a requirement
+      if (k === "min" && /\b(get|earn|receive|win|enjoy|claim|grab|unlock) up to\b|\bcashback\b|\bprize pool\b|\brewards? pool\b/i.test(b.x) && !/\b(minimum|min\.|at least|no less than)\b/i.test(b.x)) continue;
       if (out.some((f) => f.text === text)) continue;
       out.push({ k, text });
       count[k] = (count[k] ?? 0) + 1;
@@ -310,6 +313,9 @@ function perUserOf(lines: string[], poolAmount?: number): PerUser | undefined {
       const label = colon >= 0 && pre.length - colon <= 12 ? pre.slice(0, colon).split(/[,.;!?]/).pop() ?? "" : "";
       const around = label.slice(-45) + " " + before.slice(-45) + m[0];
       if (/\b(stak\w*|deposit\w*|subscri\w*|invest\w*|lock\w*|position|volume|limit|caps?|quota|hold(ing)?s?|borrow\w*|loan|margin|principal)\b/i.test(around)) continue;
+      // audit 11.12 (accuracy): CoinW "Unlock up to 10,000 USDT in subscription quota" became «до 10 000 USDT на 1 людину» — the
+      // words right after the amount can make it a limit too (a right to buy, not money paid out)
+      if (/^\s*(?:worth )?(?:of |in )(?:\w+ ){0,2}(subscri\w*|quotas?|allocations?|purchase (limit|rights?)|staking (limit|cap)|deposit (limit|cap)|credit (limit|line)|trading volume|volume)\b/i.test(line.slice(m.index! + m[0].length, m.index! + m[0].length + 50))) continue;
       // equal to the headline prize pool → that's the whole pool, unless the line itself says "per person"
       if (poolAmount && amount >= poolAmount * 0.999 && re !== PER_USER[0] && re !== PER_USER[2]) continue;
       // headline style "earn up to 600%" / "earn 10 USDT APR…" isn't a per-person amount

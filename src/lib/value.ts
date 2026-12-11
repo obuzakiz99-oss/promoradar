@@ -250,7 +250,10 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
   const pool = usd(a?.pool) ?? p.reward?.usd;
   // cost of qualifying: trading fees on the required volume, or what the locked money would have earned elsewhere
   const kind = a?.act.kind ?? (m.minEntry?.kind === "trade" ? (m.futures ? "trade_futures" : "trade_spot") : m.minEntry?.kind) ?? (m.noDeposit ? "none" : "other");
-  const need = a?.act.usd ?? (m.minEntry && STABLE.test(m.minEntry.unit) ? m.minEntry.amount : undefined) ?? 0;
+  const need0 = a?.act.usd ?? (m.minEntry && STABLE.test(m.minEntry.unit) ? m.minEntry.amount : undefined) ?? 0;
+  // audit 11.12 (sections): the card said «поріг від $100 · Реально ≈ $100» while the calculator on the same promo said "$2 900
+  // short — no reward" (lowest tier ≥ $3 000) — a reward-tier table's first threshold is the real entry, as in EarnCalc
+  const need = mech !== "apr" && (m.tiers?.[0]?.min ?? 0) > need0 ? m.tiers![0].min : need0;
   const lock = a?.act.lockDays ?? a?.days ?? 14;
   const cost = kind === "trade_spot" ? need * FEE.spot : kind === "trade_futures" ? need * FEE.futures
     : kind === "deposit" || kind === "stake" || kind === "hold" ? need * IDLE_APR * (lock / 365) : 0;
@@ -358,7 +361,8 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
       const days0 = a?.days !== undefined && textDays !== undefined ? Math.min(a.days, textDays) : a?.days ?? textDays;
       // audit 25.11 (deep): never count more days than the promo has left
       const left = p.endsAt ? Math.max(1, Math.ceil((p.endsAt - Date.now()) / 86400_000)) : undefined;
-      const days = left !== undefined ? Math.min(days0 ?? 30, left) : days0;
+      // audit 11.12: … unless the rules give the paid term (a 60-day fixed product earns after its subscription window closes)
+      const days = m.aprDays ?? (left !== undefined ? Math.min(days0 ?? 30, left) : days0);
       const base = Math.min(1000, cap !== undefined && cap > 0 ? cap : 1000);
       const g0 = base * Math.max(0, apr / 100 - IDLE_APR) * (Math.min(30, days ?? 30) / 365) * fk;
       // a capped bonus pool can't pay everyone the full rate: never more than ~10 average shares of the pool

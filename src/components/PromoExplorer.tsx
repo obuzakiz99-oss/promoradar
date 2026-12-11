@@ -16,6 +16,7 @@ import { rankOf, friendlyRank } from "@/lib/rank";
 import { bigEntry, promoTraits } from "@/lib/level";
 import { titleOf } from "@/lib/titletpl";
 import { plural } from "@/lib/format";
+import { isNewUser } from "@/lib/newuser";
 
 type Sort = "best" | "newest" | "ending" | "biggest" | "perUser" | "minEntry";
 type Quick = "noDeposit" | "low" | "forNew" | "cash";
@@ -198,7 +199,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
   // tab counts follow the country / quick filters, so the numbers match the cards shown
   const quickOk = (p: Promo) => (!quick.has("noDeposit") || !!p.meta?.noDeposit)
     && (!quick.has("low") || (p.meta?.minEntry !== undefined && p.meta.minEntry.amount < 100) || !!p.meta?.noDeposit)
-    && (!quick.has("forNew") || !!p.meta?.forNew)
+    && (!quick.has("forNew") || isNewUser(p))
     && (!quick.has("cash") || isCash(p));
   // promos the reader hid with the eye button stay out of the feed (but not out of "Saved"), unless they ask to see them
   const hiddenIds = useHidden();
@@ -234,7 +235,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
     () => geoOk.filter((p) => (kind === "all" || (kind === "saved" ? saved.includes(p.id) : kind === "hidden" ? hiddenIds.includes(p.id) : p.venue.kind === kind)) && (status === "all" || statusOf(p, now) === status || (status === "live" && statusOf(p, now) === "ongoing"))
       && (!quick.has("noDeposit") || !!p.meta?.noDeposit)
       && (!quick.has("low") || (p.meta?.minEntry !== undefined && p.meta.minEntry.amount < 100) || !!p.meta?.noDeposit)
-      && (!quick.has("forNew") || !!p.meta?.forNew)
+      && (!quick.has("forNew") || isNewUser(p))
       && (!quick.has("cash") || isCash(p))),
     [geoOk, kind, saved, hiddenIds, status, now, quick],
   );
@@ -259,7 +260,8 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
     const pre = geoOk.filter((p) => (kind === "all" || (kind === "saved" ? saved.includes(p.id) : kind === "hidden" ? hiddenIds.includes(p.id) : p.venue.kind === kind)) && (status === "all" || statusOf(p, now) === status || (status === "live" && statusOf(p, now) === "ongoing"))
       && (!quick.has("low") || (p.meta?.minEntry !== undefined && p.meta.minEntry.amount < 100) || !!p.meta?.noDeposit) && (!quick.has("cash") || isCash(p))
       && (!venues.size || venues.has(p.venue.id)) && qOk(p));
-    return { all: pre.length, noDeposit: pre.filter((p) => !!p.meta?.noDeposit).length, forNew: pre.filter((p) => !!p.meta?.forNew).length, earn: pre.filter((p) => catOk(p, "earn")).length, airdrop: pre.filter((p) => catOk(p, "airdrop")).length } as Record<Row, number>;
+    // audit 11.12 (sections): the «Бонуси новачкам» chip said 6, /bonuses/ listed 2 — same test as that page now
+    return { all: pre.length, noDeposit: pre.filter((p) => !!p.meta?.noDeposit).length, forNew: pre.filter(isNewUser).length, earn: pre.filter((p) => catOk(p, "earn")).length, airdrop: pre.filter((p) => catOk(p, "airdrop")).length } as Record<Row, number>;
   }, [geoOk, kind, saved, hiddenIds, status, now, quick, venues, qOk]);
   const rowOn = (r: Row) => (r === "all" ? cat === "all" && !quick.has("noDeposit") && !quick.has("forNew") : r === "noDeposit" || r === "forNew" ? quick.has(r) : cat === r);
   // a pressed chip turns only itself off; another chip replaces the row's choice (Усі clears it)

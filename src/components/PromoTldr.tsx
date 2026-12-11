@@ -108,8 +108,13 @@ export function headlineOf(p: Promo, m: M, lang: Locale, t: Traits = promoTraits
   if (v?.net !== undefined && v.net > 0 && v.conf !== "low" && v.basis !== "chance" && v.basis !== "max" && v.mech !== "apr" && !v.unsure) return T.approx(compactUsd(v.net, lang));
   if (m.aprPct !== undefined && m.aprStable !== undefined && m.aprStable < m.aprPct) return T.aprMix(num(m.aprStable, lang), num(m.aprPct, lang));
   if (m.aprPct !== undefined) return T.apr(num(m.aprPct, lang));
-  if (t.ranking && pu) return T.top(pu);
+  // audit 11.12 (accuracy): OKX STRN "share rewards based on effective volume, up to 13,000 STRN per user" (pool_share) and Ourbit
+  // "grow your volume to win up to 500 USDT" (milestones) read «лише за найвищі місця в рейтингу» — the competition category
+  // alone is not a ranking; a pro-rata pool comes first, and "top places" needs a ranked mechanic or rank words
   if (v?.mech === "pool_share" && pool) return T.share(pool);
+  const ranked = v?.mech === "top_n" || (v?.mech !== "tiers" && v?.mech !== "fixed" && v?.mech !== "pool_share"
+    && /\b(top ?\d+|rank(ed|ing|s)?|leaderboard|places?|positions?|champions?|winners?)\b|рейтинг|місц|мест/iu.test(`${p.titleOrig ?? ""} ${p.title} ${m.rawTitle ?? ""} ${m.perUser?.text ?? ""}`));
+  if (t.ranking && pu && ranked) return T.top(pu);
   // the maximum is the top tier, not what the minimum entry gets (audit 14.11; kept from the removed "Нагорода" tile)
   if (pu) return (m.tiers?.length ?? 0) > 1 || v?.mech === "tiers" ? `${T.upTo(pu)} (${T.topTier})` : T.upTo(pu);
   if (pool) return T.pool(pool);

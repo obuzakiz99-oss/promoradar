@@ -174,7 +174,12 @@ export function LaunchpoolBoard({ projects: built, prices, changes = {}, hedge =
           row.adjusted = row.profit * (1 + (chgReward ?? 0) / 100) + row.usd * ((chgStake ?? 0) / 100);
         }
       }
-      row.danger = (chgStake ?? 0) <= -20 || (chgReward ?? 0) <= -30 || (row.adjusted !== undefined && row.profit !== undefined && row.adjusted < 0 && row.profit > 0);
+      // audit 11.12 (sections): every XAUT / ETH pool was "danger" after a −3 % day (8,32 % Gate XAUT lost the «Найкращий» badge
+      // to a 0,28 % USDT pool) — holding a coin you already own carries its price risk staked or not; the stake's own move
+      // counts only when the stake IS the new token (INFI→INFI), a crash (≤ −20 %) still flags any pool
+      const ownStake = row.adjusted !== undefined && row.profit !== undefined && pool.stake.toUpperCase() !== p.token.toUpperCase()
+        ? row.profit * (1 + (chgReward ?? 0) / 100) : row.adjusted;
+      row.danger = (chgStake ?? 0) <= -20 || (chgReward ?? 0) <= -30 || (ownStake !== undefined && row.profit !== undefined && ownStake < 0 && row.profit > 0);
       out.push(row);
     }
     return out;

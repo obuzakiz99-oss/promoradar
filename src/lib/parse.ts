@@ -65,6 +65,9 @@ function kindOf(t: string): Category {
   if (has(t, /\b(yield|earn|apr|apy) arena\b|\barena\b.{0,40}\b(apr|apy)\b/i)) return "earn";
   // audit 02.12 (accuracy): HTX "'Trade to Earn' #1 … Rebates: Maker 100%, Taker 105%" is a fee rebate, not a ranking contest
   if (has(t, /\btrade[- ]to[- ]earn\b/i) && has(t, /\brebates?\b/i) && !has(t, /\b(rank\w*|leaderboard|prize pool|top \d+)\b/i)) return "other";
+  // audit 11.12 (accuracy): MEXC "0-Fee Challenge … reach 15M USDT volume to unlock 0% fees" was a «Торгове змагання» — a fee
+  // cut you unlock is not a contest when nothing is won or ranked
+  if (has(t, /\b(0|zero)[- ]?(%[- ])?fees?\b[^.]{0,20}\b(challenge|campaign|promotion|event)\b/i) && !has(t, /\b(prize|pool|win|share|top \d+|rank\w*|leaderboard)\b/i)) return "other";
   if (has(t, /(competition|tournament|challenge|showdown|arena|\bleague\b|prize pool|trade[- ]to[- ](earn|share)|trading (contest|campaign)|leaderboard|wsot|trade\b.*\b(share|win)|futures .*share)/i)) return "competition";
   if (has(t, /deposit/i)) return "bonus";
   // audit 04.12 (accuracy): Bitget "Crypto Loans Carnival … 40% off interest" (a borrowing promo) was filed as Earn via "loan"
@@ -94,7 +97,9 @@ export function compact(n: number): string {
  */
 export function parseReward(title: string): Reward | undefined {
   // amounts that are entry conditions ("balance of 100 USDT", "minimum 50 USDT", "at least…") are not prizes
-  const t0 = title.replace(/ /g, " ").replace(/\b(balance of|minimum( of)?|min\.|at least|holding of|deposit of at least)\s*\$?\s?[\d][\d,.]*\+?\s?(k|m)?\s*([A-Z][A-Z0-9]{1,9})?/gi, " ");
+  // audit 11.12 (accuracy): MEXC "Reach 15,000,000 USDT in eligible Stock Futures trading volume to unlock 0% fees" was a
+  // "15M USDT" pool — "reach N" is a target to hit, not a prize
+  const t0 = title.replace(/ /g, " ").replace(/\b(balance of|minimum( of)?|min\.|at least|holding of|deposit of at least|(?<!(?:pool|prizes?|rewards?)\s+(?:has\s+|have\s+)?)reach(?:es|ing)?)\s*\$?\s?[\d][\d,.]*\+?\s?(k|m)?\s*([A-Z][A-Z0-9]{1,9})?/gi, " ");
   // audit 25.11: "$1.8B in weekly spot volume" (Bitrue) was posted as the pool — market figures are not prizes,
   // and "earn up to $300 daily" / "per friend" is what one person gets, not a pool
   const t = t0
@@ -102,16 +107,18 @@ export function parseReward(title: string): Reward | undefined {
     .replace(/\b(reclaims?|above|below|hits?|breaks?|crosses|price of|priced at)\s+\$?\s?[\d][\d,.]*\s?(k|m)?\b/gi, " ")
     // (audit 2, 25.11: "liquidity / deposits / traders" and a bare "each" / "daily" also ate real pools — "Share 100,000 USDT
     // in Liquidity Rewards", "Win 20,000 USDT Daily Prize Pool", "Top 100 traders share 30,000 USDT each week")
-    .replace(/\$?\s?[\d][\d,.]*\s?(k|m|b|million|billion)?\+?\s*([A-Z][A-Z0-9]{1,9}\s)?(in )?((weekly|daily|monthly|total|24h|record)\s)*(spot |futures |trading )?(volume|TVL|market cap|valuation)\b/gi, " ")
+    // (audit 11.12: "15,000,000 USDT in eligible Stock Futures trading volume" — up to 3 plain words may stand between "in" and
+    // "volume"; prize words stop it, so "20,000 USDT in prizes by trading volume" stays a pool)
+    .replace(/\$?\s?[\d][\d,.]*\s?(k|m|b|million|billion)?\+?\s*([A-Z][A-Z0-9]{1,9}\s)?(in (?:(?!(?:prizes?|rewards?|pool|bonus(?:es)?|airdrops?|by|for|and|to|of|from)\s)[A-Za-z]+\s+){0,3})?((weekly|daily|monthly|total|24h|record)\s)*(spot |futures |trading )?(volume|TVL|market cap|valuation)\b/gi, " ")
     .replace(/\$?\s?[\d][\d,.]*\s?(k|m)?\s*([A-Z][A-Z0-9]{1,9}\s?)?(daily|per day|a day|each day|per friend|per referral|per invite|per user|per person|each (user|person|winner|friend))\b(?!\s+(\w+\s+){0,2}(prize|pool|rewards? pool))/gi, " ");
-  const found: Reward[] = [];
+  const found: Array<Reward & { at: number; end: number }> = [];
   const letters = t.replace(/[^A-Za-z]/g, "");
   const shouty = letters.length > 12 && (letters.match(/[A-Z]/g)?.length ?? 0) / letters.length > 0.7;
 
   // $10M / $1,000,000 / $50K
   for (const m of t.matchAll(/\$\s?([\d][\d,.]*)\s?(k|m|b|million|thousand|billion|mn)?\b/gi)) {
     const v = parseFloat(m[1].replace(/,/g, "")) * (MULT[(m[2] || "").toLowerCase()] ?? 1);
-    if (v > 0) found.push({ amount: v, unit: "USD", usd: v, label: `$${compact(v)}` });
+    if (v > 0) found.push({ amount: v, unit: "USD", usd: v, label: `$${compact(v)}`, at: m.index!, end: m.index! + m[0].length });
   }
   // 1,670,000 CT / 400,000 USDC / 2.3M RITUAL / 10 USDT
   for (const m of t.matchAll(/\b([\d][\d,.]*)\s?([kKmMbB]|[Mm]illion|[Tt]housand|[Bb]illion|mn)?\+?\s+([A-Z][A-Z0-9]{1,9})\b/g)) {
@@ -123,14 +130,26 @@ export function parseReward(title: string): Reward | undefined {
     const v = parseFloat(m[1].replace(/,/g, "")) * (MULT[(m[2] || "").toLowerCase()] ?? 1);
     if (!(v > 0) || /^20\d\d$/.test(m[1])) continue;
     const usd = STABLES.has(unit) ? v : undefined;
-    found.push({ amount: v, unit, usd, label: `${compact(v)} ${unit}` });
+    found.push({ amount: v, unit, usd, label: `${compact(v)} ${unit}`, at: m.index!, end: m.index! + m[0].length });
   }
   if (!found.length) return undefined;
   // prefer USD-valued pools; among equals the largest amount
   found.sort((a, b) => (b.usd ?? -1) - (a.usd ?? -1) || b.amount - a.amount);
   const usdBest = found.find((f) => f.usd !== undefined);
   const tokenBest = [...found].sort((a, b) => b.amount - a.amount)[0];
-  return usdBest ?? tokenBest;
+  const best = usdBest ?? tokenBest;
+  // audit 11.12 (accuracy): two pools in one headline were cut to one — MEXC "$42,200 in STRN & 27,800 USDT in Rewards" showed
+  // "$42.2K" (it is $70K), Aster "125M WLFI + 6.25M USD1" showed only "6.25M USD1". Two amounts joined by "&" / "+" / "and"
+  // are added up when both are dollars; otherwise the label names both (the estimate still uses the dollar part)
+  const pair = found.find((f) => {
+    if (f === best || f.unit === best.unit) return false;
+    const [x, y] = f.at > best.at ? [best, f] : [f, best];
+    return /^\s*(?:(?:in|worth of)\s+[A-Z][A-Z0-9]{1,9}\s*)?(?:&|\+|and|plus)\s*$/i.test(t.slice(x.end, y.at));
+  });
+  const { at: _a, end: _e, ...r } = best;
+  if (!pair) return r;
+  if (best.usd !== undefined && pair.usd !== undefined) { const n = best.usd + pair.usd; return { amount: n, unit: "USD", usd: n, label: `$${compact(n)}` }; }
+  return { ...r, label: `${r.label} + ${pair.label}` };
 }
 
 /** Normalise whitespace and HTML entities in headlines. */
