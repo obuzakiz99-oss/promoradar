@@ -1,5 +1,5 @@
 {
- "at": 1797015783734,
+ "at": 1797017230389,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -15,14 +15,6 @@
    "url": "https://xtsupport.zendesk.com/hc/en-us/articles/65290618686361-EarnShield-Referral-Reward-Rules",
    "why": "ended",
    "of": "2026-11-11T00:00"
-  },
-  {
-   "id": "tg:HTXGlobalAnnouncementChannel/16009",
-   "venue": "HTX",
-   "title": "HTX Black Friday — Nov 17–30 — $500 Prize Pool",
-   "url": "https://t.me/HTXGlobalAnnouncementChannel/16009",
-   "why": "ended",
-   "of": "2026-11-30T23:59"
   },
   {
    "id": "binance:5f78eecf431e460b91b104804a8fef7e",
@@ -120,7 +112,7 @@
   {
    "id": "tg:Phemex_Announcements/8112",
    "venue": "Phemex",
-   "title": "Phemex Community Sprint — Quiz 2 Our second Community Sprint Quiz Challenge is here! — …get a chance to…",
+   "title": "Phemex Community Sprint — Quiz 2 Winners",
    "url": "https://t.me/Phemex_Announcements/8112",
    "why": "ended",
    "of": "2026-12-06T23:59"
@@ -184,7 +176,7 @@
   {
    "id": "tg:Phemex_Announcements/8101",
    "venue": "Phemex",
-   "title": "Phemex Community Sprint — Quiz 1 Ready to put your Phemex knowledge to the test?",
+   "title": "Phemex Community Sprint — Quiz 1 Winners",
    "url": "https://t.me/Phemex_Announcements/8101",
    "why": "ended",
    "of": "2026-12-03T23:59"
@@ -212,14 +204,6 @@
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "ended",
    "of": "2026-12-05T16:00"
-  },
-  {
-   "id": "tg:HTXGlobalAnnouncementChannel/15961",
-   "venue": "HTX",
-   "title": "HTX People's Experience Officer – Weekly Wednesday Chat! Join us tomorrow at 9:00 AM UTC to discuss this week's campaigns: 1. Futures Points Contest #6 – Trade Hot…",
-   "url": "https://t.me/HTXGlobalAnnouncementChannel/15961",
-   "why": "ended",
-   "of": "2026-12-09T23:59"
   },
   {
    "id": "tg:Bitrue_official/11334",
@@ -253,12 +237,12 @@
    "why": "region"
   },
   {
-   "id": "tg:MEXCofficialNews/38941",
-   "venue": "MEXC",
-   "title": "Opportunity Compass Season 4 Weekly Quiz #1 is live!",
-   "url": "https://www.mexc.com/campaigns/opportunitycompass?utm_source=community&utm_medium=tg",
+   "id": "tg:Phemex_Announcements/8097",
+   "venue": "Phemex",
+   "title": "Phemex Community Sprint — Quiz 1",
+   "url": "https://t.me/Phemex_Announcements/8097",
    "why": "ended",
-   "of": "2026-12-09T23:59"
+   "of": "2026-12-03T23:59"
   },
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -360,7 +344,7 @@
   {
    "id": "tg:Phemex_Announcements/8081",
    "venue": "Phemex",
-   "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
+   "title": "Celebrate 7 years of Phemex with more chances to win!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "news"
   },
@@ -475,6 +459,20 @@
    "url": "https://www.bitget.com/en/campaigns/0a2717c1f8294aa09eecb05731e14e7a",
    "why": "ended",
    "of": "2026-12-03T23:59"
+  },
+  {
+   "id": "tg:Phemex_Announcements/8070",
+   "venue": "Phemex",
+   "title": "Your guide to the Phemex 7th Anniversary Lucky Draw — …earn tickets, and the 500,000 USDT prize pool!",
+   "url": "https://t.me/Phemex_Announcements/8070",
+   "why": "news"
+  },
+  {
+   "id": "tg:Kucoin_News/37375",
+   "venue": "KuCoin",
+   "title": "Trade Friday is on! — Complete over 300 USDT in Futures trading volume for a chance to share 20,000 USDT in…",
+   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
+   "why": "news"
   },
   {
    "id": "tg:MEXCofficialNews/38916",
@@ -696,17 +694,17 @@
    "why": "news"
   },
   {
-   "id": "tg:Kucoin_News/37343",
-   "venue": "KuCoin",
-   "title": "Lift the cloth off KuKu’s harvest basket, and what’s inside? — A 100 USDT Futures Bonus Voucher tucked…",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "news"
-  },
-  {
    "id": "tg:Bitget_Announcements/18531",
    "venue": "Bitget",
    "title": "Meet the net deposit requirements and subscribe during the Bitget Super Earn Festival to earn up to 10% APR",
    "url": "https://www.bitget.com/campaigns/super-earn-season",
+   "why": "news"
+  },
+  {
+   "id": "tg:Kucoin_News/37339",
+   "venue": "KuCoin",
+   "title": "Every journey starts with one small step — …for a chance to claim a 100 USDT Futures Bonus",
+   "url": "https://www.kucoin.com/campaigns/World_Science_Day?utm_source=World_Science_Day&utm_medium=Community&utm_campaign=World_Science_Day",
    "why": "news"
   },
   {
@@ -722,14 +720,6 @@
    "title": "The countdown is on! Get ready for the Agent Lucky Draw starting November 30",
    "url": "https://t.me/Phemex_Announcements/8058",
    "why": "news"
-  },
-  {
-   "id": "tg:Kucoin_News/37337",
-   "venue": "KuCoin",
-   "title": "This sale season, make your trades count! — …and complete over 300 USDT in Futures trading volume for a…",
-   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
-   "why": "ended",
-   "of": "2026-12-06T23:59"
   },
   {
    "id": "tg:coinwofficialchannel/8176",
@@ -1009,6 +999,14 @@
    "netUsd": 6.25
   },
   {
+   "id": "tg:Kucoin_News/37544",
+   "venue": "KuCoin",
+   "title": "Sign up and complete a Futures trade of more than 200 USDT for a chance to win a 100 USDT Airdrop",
+   "url": "https://www.kucoin.com/campaigns/CyberRock?utm_source=CyberRock&utm_medium=Community&utm_campaign=CyberRock",
+   "why": "raffle",
+   "perUserUsd": 100
+  },
+  {
    "id": "tg:Bitget_Announcements/18734",
    "venue": "Bitget",
    "title": "Last 24 Hours: Share Your Bitget AI Experience & Win!",
@@ -1024,6 +1022,14 @@
    "why": "small",
    "perUserUsd": 325,
    "netUsd": 1
+  },
+  {
+   "id": "tg:Kucoin_News/37543",
+   "venue": "KuCoin",
+   "title": "20,000 USDT Total Prize Pool",
+   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
+   "why": "small",
+   "netUsd": 0.47
   },
   {
    "id": "hotcoin:stardrop-predict",
@@ -1114,8 +1120,8 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 79.59,
-   "netUsd": 0.54
+   "perUserUsd": 81.27,
+   "netUsd": 0.57
   },
   {
    "id": "hibt:18734352782607",
@@ -1123,7 +1129,6 @@
    "title": "Hibt Launches \"Trade PREDICT – Share a 800 PREDICT Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18734352782607-Hibt-Launches-Trade-PREDICT-Share-a-800-PREDICT-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 89.82,
    "netUsd": -0.06
   },
   {
@@ -1132,8 +1137,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 616.05,
-   "netUsd": 0.37
+   "perUserUsd": 612.45,
+   "netUsd": 0.36
   },
   {
    "id": "gate:103267",
@@ -1152,14 +1157,6 @@
    "why": "small",
    "perUserUsd": 5000,
    "netUsd": 2
-  },
-  {
-   "id": "tg:Phemex_Announcements/8148",
-   "venue": "Phemex",
-   "title": "Phemex Rewards Bot — November Challenge ⏳ November is moving fast, and the leaderboard competition is…",
-   "url": "https://t.me/Phemex_Announcements/8148",
-   "why": "small",
-   "netUsd": 0.1
   },
   {
    "id": "tg:Phemex_Announcements/8146",
@@ -1182,7 +1179,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 972.9434382098001,
+   "perUserUsd": 982.9606394642999,
    "netUsd": -0.01
   },
   {
@@ -1218,6 +1215,14 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 4.9
+  },
+  {
+   "id": "tg:Kucoin_News/37534",
+   "venue": "KuCoin",
+   "title": "Day 1: Claim a 5 USDT Futures Airdrop Position (0.5 USDT withdrawable) by depositing 100 USDT into Futures…",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
+   "why": "small",
+   "perUserUsd": 5
   },
   {
    "id": "tg:Phemex_Announcements/8143",
@@ -1266,7 +1271,6 @@
    "title": "Binance Treats: Hit Targets on Binance Futures and Share 100,000 USDC Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/2c2312d75ef946fd896d391214480012",
    "why": "small",
-   "perUserUsd": 300,
    "netUsd": 0.03
   },
   {
@@ -1278,31 +1282,13 @@
    "netUsd": 0.33
   },
   {
-   "id": "tg:Kucoin_News/37531",
-   "venue": "KuCoin",
-   "title": "CyberRock is here to shake things up, and your next trading move could put you in line for some serious rewards.",
-   "url": "https://www.kucoin.com/campaigns/CyberRock?utm_source=CyberRock&utm_medium=Community&utm_campaign=CyberRock",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.23
-  },
-  {
    "id": "binance:ed219baf24d3420cac0e15f53d87f4c8",
    "venue": "Binance",
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1780.8,
+   "perUserUsd": 1772,
    "netUsd": 0.33
-  },
-  {
-   "id": "tg:Kucoin_News/37529",
-   "venue": "KuCoin",
-   "title": "There’s more to enjoy this season with KuCoin! — …for a chance to receive 100 USDT in rewards from the…",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.33
   },
   {
    "id": "tg:LBanknews/21103",
@@ -1321,13 +1307,12 @@
    "netUsd": 2.5
   },
   {
-   "id": "tg:Kucoin_News/37527",
-   "venue": "KuCoin",
-   "title": "Your next friend could help you reach the 5-referral milestone",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 2
+   "id": "tg:LBanknews/21102",
+   "venue": "LBank",
+   "title": "LBank and @eCash have $70,000 in rewards across five tasks",
+   "url": "https://www.lbank.com/event-new/10004108-LBankxXEC?qcode=9it2j&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "small",
+   "netUsd": 2.8
   },
   {
    "id": "biconomy:65244206758297",
@@ -1335,7 +1320,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 123.29599999999999,
+   "perUserUsd": 122.65599999999999,
    "netUsd": 0.27
   },
   {
@@ -1344,7 +1329,7 @@
    "title": "ENA — ZEC — EDEN : Trade to Unlock Up to 176 USDT in Rewards",
    "url": "https://xtsupport.zendesk.com/hc/en-us/articles/65242168585369-ENA-ZEC-STRK-EDEN-Trade-to-Unlock-Up-to-176-USDT-in-Rewards",
    "why": "small",
-   "perUserUsd": 176,
+   "perUserUsd": 5,
    "netUsd": 0.5
   },
   {
@@ -1353,15 +1338,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.3
-  },
-  {
-   "id": "tg:Kucoin_News/37516",
-   "venue": "KuCoin",
-   "title": "Prove Your Season, Multiply Your Points, and Share the Rewards with a lineup of trading competitions, daily…",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?utm_source=futuresTG&appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "raffle",
-   "netUsd": 175
+   "netUsd": 4.27
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1401,15 +1378,6 @@
    "title": "Winter mode: activated — Engines are warming up. KuKu is getting geared up for a whole new challenge",
    "url": "https://t.me/Kucoin_News/37508",
    "why": "news"
-  },
-  {
-   "id": "tg:Kucoin_News/37506",
-   "venue": "KuCoin",
-   "title": "Good trades, great company, and rewards worth celebrating, kufam!",
-   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.23
   },
   {
    "id": "tg:Bitget_Announcements/18680",
@@ -1464,7 +1432,6 @@
    "title": "The On-Chain Trade & Win Campaign Season 8: Now Accessible on Binance Wallet With $100,000 Worth of Rewards",
    "url": "https://www.binance.com/en/support/announcement/detail/71bf973bdbe342b287a2c2e9a3299deb",
    "why": "small",
-   "perUserUsd": 10000,
    "netUsd": 0.73
   },
   {
@@ -1482,7 +1449,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 912.82409973,
+   "perUserUsd": 914.67262341,
    "netUsd": -0.04
   },
   {
@@ -1493,6 +1460,15 @@
    "why": "social",
    "perUserUsd": 500,
    "netUsd": 2
+  },
+  {
+   "id": "tg:Kucoin_News/37490",
+   "venue": "KuCoin",
+   "title": "KuKu's cozy winter train is rolling, and the reward is the ticket",
+   "url": "https://www.kucoin.com/campaigns/KuKu_Winter?utm_source=KuKu_Winter&utm_medium=Community&utm_campaign=KuKu_Winter",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 4.8
   },
   {
    "id": "tg:Phemex_Announcements/8133",
@@ -1522,7 +1498,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1446.8,
+   "perUserUsd": 1431.2,
    "netUsd": -14.28
   },
   {
@@ -1563,7 +1539,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.65
+   "netUsd": 0.64
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1577,8 +1553,8 @@
   {
    "id": "tg:Bitget_Announcements/18640",
    "venue": "Bitget",
-   "title": "Bitget Gold Fan Year-End Challenge — Share 5,000 USDT!",
-   "url": "https://t.me/Bitget_Announcements/18640",
+   "title": "The Stock rToken Campaign — Stock Investment Boost",
+   "url": "https://www.bitget.com/launchhub/trading-club/234084",
    "why": "small",
    "netUsd": 0.08
   },
@@ -1605,8 +1581,16 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 464.9753690443,
+   "perUserUsd": 468.472905987,
    "netUsd": -0.27
+  },
+  {
+   "id": "tg:Bitget_Announcements/18639",
+   "venue": "Bitget",
+   "title": "Bitget Gold Fan Year-End Challenge — Share 5,000 USDT!",
+   "url": "https://www.bitget.com/aboutus",
+   "why": "small",
+   "netUsd": -9.9
   },
   {
    "id": "tg:LBanknews/21059",
@@ -1647,14 +1631,6 @@
    "why": "social"
   },
   {
-   "id": "tg:Kucoin_News/37453",
-   "venue": "KuCoin",
-   "title": "Register and complete over 300 USDT in Futures trading volume for your chance to win!",
-   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
-   "why": "raffle",
-   "netUsd": 0.18
-  },
-  {
    "id": "tg:Toobit_announcements/6319",
    "venue": "Toobit",
    "title": "Your first move in the Prediction Market could bring exciting rewards!",
@@ -1674,7 +1650,7 @@
   {
    "id": "tg:Phemex_Announcements/8109",
    "venue": "Phemex",
-   "title": "Phemex Community Sprint – Quiz Challenge Ready to put your Phemex knowledge to the test? — …get a chance to…",
+   "title": "Phemex Community Sprint — Quiz 2",
    "url": "https://t.me/Phemex_Announcements/8109",
    "why": "small",
    "netUsd": 0.03
@@ -1765,15 +1741,6 @@
    "netUsd": 0
   },
   {
-   "id": "tg:LBanknews/21039",
-   "venue": "LBank",
-   "title": "LBank and @eCash have $70,000 in rewards for the $XEC Power Up Reward Fest",
-   "url": "https://www.lbank.com/event-new/10004108-LBankxXEC?qcode=9it2j&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "small",
-   "perUserUsd": 8000,
-   "netUsd": 8
-  },
-  {
    "id": "tg:LBanknews/21037",
    "venue": "LBank",
    "title": "Black Friday Mania runs through Dec 23 on LBank, with $100,000 in the prize pool",
@@ -1796,6 +1763,14 @@
    "why": "small",
    "perUserUsd": 300,
    "netUsd": 0.01
+  },
+  {
+   "id": "tg:Kucoin_News/37412",
+   "venue": "KuCoin",
+   "title": "Trade over 300 USDT in Futures to qualify for a chance to win",
+   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
+   "why": "raffle",
+   "netUsd": 0.18
   },
   {
    "id": "bitget:12560603901294",
@@ -1842,6 +1817,15 @@
    "title": "Biconomy.com Simple Earn Subscription Agreement",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64969060371097-Biconomy-com-Simple-Earn-Subscription-Agreement",
    "why": "news"
+  },
+  {
+   "id": "tg:Phemex_Announcements/8096",
+   "venue": "Phemex",
+   "title": "Phemex Community Sprint – Quiz Challenge",
+   "url": "https://t.me/Phemex_Announcements/8096",
+   "why": "raffle",
+   "perUserUsd": 10,
+   "netUsd": 0.1
   },
   {
    "id": "tg:LBanknews/21030",
@@ -1910,6 +1894,13 @@
    "netUsd": 7.5
   },
   {
+   "id": "tg:Phemex_Announcements/8090",
+   "venue": "Phemex",
+   "title": "Phemex 7th Anniversary — Lucky Draw FAQ",
+   "url": "https://phemex.com/events/7th-anniversary?group=9144&referralCode=BG79H9",
+   "why": "raffle"
+  },
+  {
    "id": "tg:LBanknews/21018",
    "venue": "LBank",
    "title": "Join LBank’s Copy Trading Year-End Carnival to unlock rewards and compete for up to 6,000 USDT in cash prizes",
@@ -1974,7 +1965,6 @@
    "title": "XMR Carnival: Share a 100,000 USDT Trading Prize Pool + Enjoy Boosted APY!",
    "url": "https://www.poloniex.com/announcement/65050328368206",
    "why": "small",
-   "perUserUsd": 20000,
    "netUsd": 4.95
   },
   {
@@ -2035,12 +2025,37 @@
    "of": "biconomy:65296313836825 (series)"
   },
   {
+   "id": "tg:Kucoin_News/37531",
+   "venue": "KuCoin",
+   "title": "CyberRock is here to shake things up, and your next trading move could put you in line for some serious rewards.",
+   "url": "https://www.kucoin.com/campaigns/CyberRock?utm_source=CyberRock&utm_medium=Community&utm_campaign=CyberRock",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 3.23
+  },
+  {
+   "id": "tg:Kucoin_News/37527",
+   "venue": "KuCoin",
+   "title": "Your next friend could help you reach the 5-referral milestone",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37542 (url)"
+  },
+  {
    "id": "tg:Kucoin_News/37521",
    "venue": "KuCoin",
    "title": "BoostEarn Phase 11 is live — Put idle USDT or U to work with a 30,000 U reward pool!",
    "url": "https://www.kucoin.com/campaigns/BoostEarn_11_U?utm_source=global_BoostEarn_11_U&appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37532 (url)"
+  },
+  {
+   "id": "tg:Kucoin_News/37516",
+   "venue": "KuCoin",
+   "title": "Prove Your Season, Multiply Your Points, and Share the Rewards with a lineup of trading competitions, daily…",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?utm_source=futuresTG&appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "raffle",
+   "netUsd": 175
   },
   {
    "id": "tg:Kucoin_News/37511",
@@ -2052,10 +2067,10 @@
    "netUsd": 3.33
   },
   {
-   "id": "tg:Kucoin_News/37509",
+   "id": "tg:Kucoin_News/37506",
    "venue": "KuCoin",
-   "title": "Sign up and complete a Futures trade of more than 200 USDT for a chance to win a 100 USDT",
-   "url": "https://www.kucoin.com/campaigns/CyberRock?utm_source=CyberRock&utm_medium=Community&utm_campaign=CyberRock",
+   "title": "Good trades, great company, and rewards worth celebrating, kufam!",
+   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.23
@@ -2074,7 +2089,7 @@
    "title": "Next time your friends ask, “What’s happening?” send them your KuCoin referral link!",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37441 (recap)"
+   "of": "tg:Kucoin_News/37542 (recap)"
   },
   {
    "id": "mexc:17827791540208",
@@ -2090,7 +2105,7 @@
    "title": "Onchain trading challenge round 140 (SOL)—trade for rewards, with the top 100 sharing 100,000 USDT",
    "url": "https://www.bitget.com/support/articles/12560603902590",
    "why": "small",
-   "perUserUsd": 3300,
+   "perUserUsd": 5,
    "netUsd": 2
   },
   {
@@ -2110,23 +2125,6 @@
    "of": "tg:MEXCofficialNews/38993 (url)"
   },
   {
-   "id": "tg:Kucoin_News/37490",
-   "venue": "KuCoin",
-   "title": "KuKu's cozy winter train is rolling, and the reward is the ticket",
-   "url": "https://www.kucoin.com/campaigns/KuKu_Winter?utm_source=KuKu_Winter&utm_medium=Community&utm_campaign=KuKu_Winter",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37528 (url)"
-  },
-  {
-   "id": "tg:Kucoin_News/37488",
-   "venue": "KuCoin",
-   "title": "Sign up and complete the campaign task for a chance to receive 100 USDT in rewards from the 20,000 USDT…",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.33
-  },
-  {
    "id": "tg:Kucoin_News/37484",
    "venue": "KuCoin",
    "title": "Consider this your personal invite to kick off the holidays in the green",
@@ -2141,7 +2139,7 @@
    "title": "Grab your referral link",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37441 (recap)"
+   "of": "tg:Kucoin_News/37542 (recap)"
   },
   {
    "id": "tg:Bitget_Announcements/18652",
@@ -2183,7 +2181,7 @@
    "title": "Invite them to KuCoin, help them get started, and race together for a chance to win rewards",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37441 (recap)"
+   "of": "tg:Kucoin_News/37542 (recap)"
   },
   {
    "id": "biconomy:65131002272409",
@@ -2207,7 +2205,7 @@
    "title": "$100K Prize Pool — Start with as little as 100 USDT and 500 USDT in daily TradFi futures volume (up to 2…",
    "url": "https://www.kucoin.com/campaigns/futures_lego_tradfi261030?utm_source=global_futures_lego_tradfi261030futuresTG&appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37441 (recap)"
+   "of": "tg:Kucoin_News/37542 (recap)"
   },
   {
    "id": "tg:HotsCoinAnnouncements/2852",
@@ -2231,7 +2229,15 @@
    "title": "Share your referral link, bring your crew onboard, and keep the momentum going",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37441 (recap)"
+   "of": "tg:Kucoin_News/37542 (recap)"
+  },
+  {
+   "id": "tg:Kucoin_News/37453",
+   "venue": "KuCoin",
+   "title": "Register and complete over 300 USDT in Futures trading volume for your chance to win!",
+   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
+   "why": "raffle",
+   "netUsd": 0.18
   },
   {
    "id": "tg:Kucoin_News/37452",
@@ -2243,12 +2249,20 @@
    "netUsd": 2.95
   },
   {
+   "id": "tg:Kucoin_News/37442",
+   "venue": "KuCoin",
+   "title": "Trade Friday brings 20,000 USDT in Futures Trial Funds and 200 chances to win!",
+   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
+   "why": "raffle",
+   "netUsd": -0.08
+  },
+  {
    "id": "tg:Kucoin_News/37441",
    "venue": "KuCoin",
    "title": "Five friends — Bigger rewards!",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37527 (url)"
+   "of": "tg:Kucoin_News/37542 (url)"
   },
   {
    "id": "tg:Kucoin_News/37438",
@@ -2283,29 +2297,20 @@
    "of": "biconomy:65296313836825 (series)"
   },
   {
-   "id": "tg:Kucoin_News/37433",
-   "venue": "KuCoin",
-   "title": "Which coins would you add to your cart? — …win a share of an extra 100 USDT!",
-   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
-   "why": "raffle",
-   "netUsd": 0.02
-  },
-  {
    "id": "tg:Kucoin_News/37432",
    "venue": "KuCoin",
    "title": "Pass the baton, build your relay team, and unlock more chances to win!",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37441 (recap)"
+   "of": "tg:Kucoin_News/37542 (recap)"
   },
   {
    "id": "tg:Kucoin_News/37429",
    "venue": "KuCoin",
    "title": "Register via campaign page",
    "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 2.95
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37543 (recap)"
   },
   {
    "id": "tg:Kucoin_News/37425",
@@ -2313,7 +2318,7 @@
    "title": "One message — One invite",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37441 (recap)"
+   "of": "tg:Kucoin_News/37542 (recap)"
   },
   {
    "id": "tg:Kucoin_News/37419",
@@ -2321,7 +2326,7 @@
    "title": "The holiday decorations aren’t finished yet, and neither are the rewards!",
    "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37529 (url)"
+   "of": "tg:Kucoin_News/37543 (recap)"
   },
   {
    "id": "tg:Bybit_Announcements/10233",
@@ -2332,20 +2337,12 @@
    "of": "bybit:bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a (recap)"
   },
   {
-   "id": "tg:Kucoin_News/37413",
-   "venue": "KuCoin",
-   "title": "Join the holiday campaign, complete the task, and stand a chance to receive a 100 USDT Futures Bonus from…",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37529 (url)"
-  },
-  {
    "id": "tg:Kucoin_News/37409",
    "venue": "KuCoin",
    "title": "KuKu's Jungle Rescue: Herd of Kindness Community Challenge is here!",
    "url": "https://www.kucoin.com/campaigns/Be_Kind_1?utm_source=Be_Kind&utm_medium=Community&utm_campaign=Be_Kind",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37526 (url)"
+   "of": "tg:Kucoin_News/37431 (url)"
   },
   {
    "id": "tg:LBanknews/21033",
@@ -2388,6 +2385,14 @@
    "netUsd": 5
   },
   {
+   "id": "tg:coinwofficialchannel/8181",
+   "venue": "CoinW",
+   "title": "Mine CWC with friends—unlock 200 CWL + 10% referral rewards!",
+   "url": "https://www.coinw.com/module/cwl-mining-season?preview=true&utm_source=community&utm_campaign=cwl&utm_content=announcement&utm_term=warmup",
+   "why": "duplicate",
+   "of": "tg:coinwofficialchannel/8186 (url)"
+  },
+  {
    "id": "tg:Bitget_Announcements/18600",
    "venue": "Bitget",
    "title": "Bitget Super Earn Festival – Earn While Holding rTokens!",
@@ -2409,7 +2414,15 @@
    "title": "Share the baton, boost your rewards!",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37527 (url)"
+   "of": "tg:Kucoin_News/37542 (url)"
+  },
+  {
+   "id": "tg:Kucoin_News/37393",
+   "venue": "KuCoin",
+   "title": "Travel the future, trade for the rewards, kufam!",
+   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37543 (recap)"
   },
   {
    "id": "tg:ourbitofficial/4295",
@@ -2481,7 +2494,7 @@
    "title": "KuCoiners, it’s time to lace up! Grab your baton, invite your friends to join the team, and compete for a…",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37527 (url)"
+   "of": "tg:Kucoin_News/37542 (url)"
   },
   {
    "id": "bitget:12560603901858",
