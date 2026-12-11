@@ -219,7 +219,7 @@ export async function getAssessments(promos: Promo[], details: Record<string, Pr
 // --- step 2: arithmetic ---------------------------------------------------------------------------------------------
 
 // audit 18.11: Gate's "claim 20 USDx" was dropped as an unpriced coin and the estimate fell back to the 5,000 USDT top prize
-export const STABLE = /^(USD|USDT|USDC|FDUSD|USD1|USDE|DAI|PYUSD|USDG|RLUSD|USDX|USDS|USDD|USD0|USDF|USDB|TUSD)$/i;
+export const STABLE = /^(U|USD|USDT|USDC|FDUSD|USD1|USDE|DAI|PYUSD|USDG|RLUSD|USDX|USDS|USDD|USD0|USDF|USDB|TUSD)$/i;
 export const usdOf = (x: { amount: number; unit: string } | undefined, px: Record<string, number>) => {
   if (!x) return undefined;
   const r = STABLE.test(x.unit) ? 1 : px[x.unit] ?? px[x.unit.toUpperCase()];
@@ -362,7 +362,10 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
       // audit 25.11 (deep): never count more days than the promo has left
       const left = p.endsAt ? Math.max(1, Math.ceil((p.endsAt - Date.now()) / 86400_000)) : undefined;
       // audit 11.12: … unless the rules give the paid term (a 60-day fixed product earns after its subscription window closes)
-      const days = m.aprDays ?? (left !== undefined ? Math.min(days0 ?? 30, left) : days0);
+      // audit 11.12 (pm): "Phase 1 subscriptions close December 15" ends the SUBSCRIPTION, not the interest (CoinW USDT flexible /
+      // 180-day fixed: «+$0,85 за 4 дні») — a subscription deadline never caps the earning days
+      const subEnd = !!m.aprSubOnly;
+      const days = m.aprDays ?? (left !== undefined && !subEnd ? Math.min(days0 ?? 30, left) : days0);
       const base = Math.min(1000, cap !== undefined && cap > 0 ? cap : 1000);
       const g0 = base * Math.max(0, apr / 100 - IDLE_APR) * (Math.min(30, days ?? 30) / 365) * fk;
       // a capped bonus pool can't pay everyone the full rate: never more than ~10 average shares of the pool

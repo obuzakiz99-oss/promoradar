@@ -572,7 +572,8 @@ async function fetchHtml(p: Promo, feeds: () => Promise<Map<string, string>>): P
   if (p.id.startsWith("tg:")) {
     // single public post (embed view) — the post text is the whole announcement
     const page = await getText(`https://t.me/${tail}?embed=1&mode=tme`, 10_000);
-    const body = page.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+    // audit 11.12 (pm): skip the quoted parent of a reply post ("js-message_reply_text") — read the post's own text
+    const body = page.match(/<div class="tgme_widget_message_text(?![^"]*reply)[^"]*"[^>]*>([\s\S]*?)<\/div>/)?.[1];
     if (!body) return null;
     // weekly audit 26.11: the post itself always comes first — Bitrue posts link to a page that is only the site menu, so
     // "Nov 23 – Dec 23, 2026" in the post was lost and the promo had no dates
@@ -814,6 +815,9 @@ function ctaLine(b: Block): boolean {
   if (BREADCRUMB.test(x)) return true;
   const words = x.replace(/(?:https?:\/\/|\b(?:bit\.ly|go\.[a-z]+\.[a-z]+|t\.me)\/)\S+/gi, " ").replace(/[^\p{L}\p{N}\s.,:!?'’-]/gu, " ").replace(/\s+/g, " ").trim();
   if (LINK_LABEL.test(words)) return true;
+  // audit 11.12 (pm): Telegram keeps the link in the anchor, so "👉 Check your M-Score and view perks" (MEXC VVIP) reached the
+  // rules with no URL left — a short, number-free line led by a pointing emoji / arrow is an invitation even without a link
+  if (/^(?:👉|👇|➡️?|🔗|📲|⬇️?)/u.test(x) && words.length <= 70 && !/\d/.test(words) && !/:\s*$/.test(x)) return true;
   const link = /(?:https?:\/\/|\b(?:bit\.ly|go\.[a-z]+\.[a-z]+)\/)\S+\s*$/i.test(x);
   // only an invitation: starts with an emoji / arrow or a call-to-action verb ("Your friend must sign up via https://…" stays)
   const invite = /^[^\p{L}\p{N}]/u.test(x) || /^(?:join|register|enter|play|check|explore|sign up|start|claim|participate|learn|read|see|get|keep|details|more|click|tap)\b/i.test(words);

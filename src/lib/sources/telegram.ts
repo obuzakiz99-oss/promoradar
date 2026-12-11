@@ -12,7 +12,7 @@ const strip = (html: string) =>
 
 /** A post headline must itself announce a campaign (market chatter / memes are skipped). */
 const STRONG = /\b(airdrops?|candybomb|candydrop|tokensplash|kickstarter|(?<!the )spotlight|launchx|hodler|token sale|tge|booster|puzzle hunt|launchpool|launchpad|megadrop|poolx|jumpstart|competitions?|challenges?|tournaments?|giveaways?|prizes?|campaigns?|carnival|rewards?|bonus(es)?|earn up to|apr|apy|share \$?\d[\d,.]*[kmb]?|win|vouchers?|cashback|points (program|campaign|season|airdrop)|quiz|learn to earn|referrals?|invite|lucky draw|mystery box|trade to earn|staking|festival|loss coverage)\b|\bpoints$/i;
-const CHATTER = /\?\s*$|^(gm|good morning|happy|mark your calendar)\b|\b(bullish|bearish|price prediction|long or short|is back at|jumps past|surges|plunges|recap|distributed|results|winners? (announced|list)|has ended|ended|proposal|governance|vote|rewards? (are|is|have been) (out|sent|credited)|rewards update|performance report|monthly report|buildathon|hackathon|grants?)\b/i;   // + builder grants (GMX Buildathon, 26.11)
+const CHATTER = /\?\s*$|^(gm|good morning|happy|mark your calendar)\b|\b(bullish|bearish|price prediction|long or short|is back at|jumps past|surges|plunges|recap|distributed|results|winners? (announced|announcement|list)|has ended|ended|proposal|governance|vote|rewards? (are|is|have been) (out|sent|credited)|rewards update|performance report|monthly report|buildathon|hackathon|grants?)\b/i;   // + builder grants (GMX Buildathon, 26.11)
 
 /** First meaningful line of a post, without leading emoji/bullets and channel boilerplate. */
 const postLines = (text: string) => text.split("\n")
@@ -73,7 +73,7 @@ function pickTitle(text: string): string {
 const STORE = () => path.join(process.cwd(), "data", "telegram.json");
 const BACK_MS = 14 * 86400_000;
 type TgStore = { v?: number; backfilled: Record<string, number>; promos: Record<string, Promo> };
-const TG_VER = 10;   // 10: "register a new account" posts are bonuses (audit 10.12)  9: dates-label and "How to claim" lines, "Total Prize Pool" labels (audit 10.12)  8: plural promo words in headlines, "Maximum reward:" label lines named (26.11)  7: re-read 14 days with the fixed footer cut  6: footer cut, campaign links (audit 2)  5: raw headline kept for the AI  4: tidy headlines (25.11)  3: referral landing pages are never the campaign link (23.11)   // bump when post parsing changes → stored promos are re-read from Telegram
+const TG_VER = 11;   // 11: reply posts read their own text, not the quoted parent (audit 11.12)  10: "register a new account" posts are bonuses (audit 10.12)  9: dates-label and "How to claim" lines, "Total Prize Pool" labels (audit 10.12)  8: plural promo words in headlines, "Maximum reward:" label lines named (26.11)  7: re-read 14 days with the fixed footer cut  6: footer cut, campaign links (audit 2)  5: raw headline kept for the AI  4: tidy headlines (25.11)  3: referral landing pages are never the campaign link (23.11)   // bump when post parsing changes → stored promos are re-read from Telegram
 let STORE_MEM: TgStore | null = null;
 function loadStore(): TgStore {
   if (STORE_MEM) return STORE_MEM;
@@ -132,7 +132,10 @@ export function parsePage(html: string, venue: string, ch: string): { promos: Pr
   const out: Promo[] = [];
   const site = VENUES[venue].site;
   for (const [block, post] of posts) {
-    const body = block.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+    // audit 11.12 (pm): a reply post's first text div is the QUOTED parent ("js-message_reply_text") — Toobit quiz
+    // "Winners Announcement" became a live 100 USDT quiz card; read the post's own text ("js-message_text")
+    const body = (block.match(/<div class="tgme_widget_message_text[^"]*\bjs-message_text\b[^"]*"[^>]*>([\s\S]*?)<\/div>/)
+      ?? block.match(/<div class="tgme_widget_message_text(?![^"]*reply)[^"]*"[^>]*>([\s\S]*?)<\/div>/))?.[1];
     const date = Date.parse(block.match(/<time[^>]*datetime="([^"]+)"/)?.[1] ?? "");
     if (!body || !date) continue;
     // audit 2 (25.11): Bitrue posts end with a "━━━━ claim your USDT now" footer — never part of the post's headline
@@ -142,6 +145,13 @@ export function parsePage(html: string, venue: string, ch: string): { promos: Pr
     if (segs.length > 1) segs.pop();
     while (segs.length > 1 && segs[0].replace(/[^\p{L}]/gu, "").length < 40) segs.shift();
     const text = segs.join("\n");
+    // audit 11.12 (pm): Bitget "⭐️ Mid-Week Community Buzz" is a digest — 15 "➩ campaign" links; its first bullet became a
+    // «бонус» card "Futures Trading Carnival… 100,000 USDT" whose rules were the other 14 campaigns. A post that is mostly a
+    // list of arrow-bulleted links (4+) is a roundup, not a promo — each campaign has its own post
+    if ((text.match(/^\s*[➩➔➜➤►▶→⇒]/gmu) ?? []).length >= 4) continue;
+    // audit 11.12 (pm): HTX "📣 People's Experience Officer – Weekly Wednesday Chat!" (join us tomorrow to discuss this week's
+    // campaigns) became a promo with a borrowed headline — a post headed as a chat / AMA / livestream is a community event
+    if (/\b(chat|AMA|ask me anything|(?:X |twitter )?spaces|livestream|live stream|community call)\s*[!.]?\s*$/i.test(text.split("\n").map((l) => l.trim()).find(Boolean) ?? "")) continue;
     const raw = pickTitle(text), tidy = tidyHeadline(raw);
     const title = tidy && isPromo(tidy) ? tidy : raw;   // never lose a promo to the tidying
     if (!title) continue;

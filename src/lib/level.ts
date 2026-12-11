@@ -42,7 +42,7 @@ type TraitPromo = {
   category: Category; title: string; titleOrig?: string;
   meta?: {
     rawTitle?: string; futures?: boolean; noDeposit?: boolean; minEntry?: { amount: number; unit: string; kind: string; text?: string };
-    perUser?: { text?: string }; payout?: { form?: string }; audience?: boolean; value?: { mech?: string; basis?: string; need?: number; act?: string };
+    perUser?: { text?: string }; tiers?: { min: number }[]; payout?: { form?: string }; audience?: boolean; value?: { mech?: string; basis?: string; need?: number; act?: string };
   };
 };
 export interface Traits {
@@ -78,7 +78,10 @@ const STABLE_UNIT = /^(USD|USDT|USDC|FDUSD|USD1|DAI|PYUSD|USDE|USDG|RLUSD)$/i;
 /** $ needed to take part: the rules' minimum entry (in a dollar coin) or the amount Claude read from the rules (value.ts). */
 export function needOf(p: { meta?: TraitPromo["meta"] }): number | undefined {
   const m = p.meta ?? {};
-  if (m.minEntry && STABLE_UNIT.test(m.minEntry.unit) && m.minEntry.amount > 0) return m.minEntry.amount;
+  // audit 11.12 (pm): Bitget Dual rANT showed «поріг від $100 · ≈ $87» while the ≈$87 tier needs $3 000 — the first reward
+  // tier (value.need / tiers[0].min) is the real entry when it is higher, as in EarnCalc; bigEntry() now sees it too
+  const tier = m.value?.mech !== "apr" ? Math.max(m.tiers?.[0]?.min ?? 0, m.value?.need ?? 0) : 0;
+  if (m.minEntry && STABLE_UNIT.test(m.minEntry.unit) && m.minEntry.amount > 0) return Math.max(m.minEntry.amount, tier);
   const v = m.value?.need;
   return v !== undefined && v > 0 ? v : undefined;
 }

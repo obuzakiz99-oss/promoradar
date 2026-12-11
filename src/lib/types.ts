@@ -69,6 +69,7 @@ export interface Promo {
     needVol?: { futures?: number; spot?: number };   // trading volume the smallest reward requires (fees are a real cost)
     audience?: boolean;        // only part of the users can join (P2P merchants, VIPs, invited / selected users, IPO subscribers)
     aprUpTo?: boolean;         // the APR is a ceiling ("up to 20%": base 5% + boosts) — never a sure rate
+    aprSubOnly?: boolean;      // the promo's end is only the SUBSCRIPTION deadline ("subscriptions close Dec 15") — interest keeps running
     aprDays?: number;          // the APR is paid for this many days ("8% APR paid over 3 months" = 90), not until the promo ends
     futures?: boolean;         // the trading requirement is on futures (lower fees than spot)
     noDeposit?: boolean;       // quiz / register-to-claim / check-in style: no money needed

@@ -306,6 +306,9 @@ async function getPromosLive(): Promise<Collected> {
         const ups = d.blocks.slice(0, 15).flatMap((b) => [...b.x.matchAll(/\bup to\s*:?\s*(\d+(?:\.\d+)?)\s?%/gi)].map((x) => Number(x[1])));
         if (ups.length && (meta.aprPct === undefined || ups.some((n) => Math.abs(n - meta.aprPct!) < 0.01))) meta.aprUpTo = true;
       }
+      // audit 11.12 (pm): CoinW "Phase 1 subscriptions close December 15" — the end date closes the subscription only; the
+      // flexible / 180-day products keep paying, so neither the estimate nor the calculator may stop counting there («+$0,85 за 4 дні»)
+      if (meta.aprPct !== undefined && d.blocks.slice(0, 40).some((b) => /\bsubscriptions?\s+(?:period\s+|window\s+)?(?:close|closes|closing)\b|\bsubscription deadline\b|\bsubscribe (?:by|before)\b/i.test(b.x))) meta.aprSubOnly = true;
       // audit 23.11: OKX "8% APR paid over 3 months" was counted only until the promo's end (17 days)
       const over = (p.titleOrig ?? p.title).match(/\bpaid over (\d{1,2}) (month|week|day)s?\b/i);
       if (over && meta.aprPct !== undefined) meta.aprDays = +over[1] * ({ month: 30, week: 7, day: 1 } as Record<string, number>)[over[2].toLowerCase()];
@@ -371,7 +374,11 @@ async function getPromosLive(): Promise<Collected> {
       // audit 11.12 (sections): Coinstore "MNR Earn closes in less than 48 hours" (posted 07.12) stayed «Триває» till the 10-day
       // cut-off — "closes / ends / expires in (less than) N hours|days" is an end too
       const inN = t0.match(/\b(?:clos(?:es|ing)|ends?|ending|expires?|expiring|finish(?:es)?)\s+in\s+(?:less than |under |just |only )?(\d{1,3})\s?(hours?|hrs?|h|days?)\b/i);
-      const hrs = t0.match(/\b(\d{1,2}) ?(?:hours?|hrs?|h) (?:left|remaining|to go)\b|\b(?:last|final|only) (\d{1,2}) ?(?:hours?|hrs?)\b/i)
+      const HRS = /\b(\d{1,2}) ?(?:hours?|hrs?|h) (?:left|remaining|to go)\b|\b(?:last|final|only) (\d{1,2}) ?(?:hours?|hrs?)\b/i;
+      // audit 11.12 (pm): KuCoin "⏰ 48 HOURS LEFT! THE FINAL SPRINT…" is the post's FIRST line, skipped as a slogan by pickTitle —
+      // a Telegram post's own first lines (written when it was posted) count too; the page said «дата не вказана»
+      const hrs = t0.match(HRS)
+        ?? (p.id.startsWith("tg:") ? (d?.blocks ?? []).slice(0, 3).map((b) => b.x.match(HRS)).find(Boolean) ?? null : null)
         ?? (inN ? [inN[0], String(+inN[1] * (/^d/i.test(inN[2]) ? 24 : 1))] as unknown as RegExpMatchArray : null);
       const until = t0.match(new RegExp(String.raw`\b(?:[Uu]ntil|[Tt]ill|[Tt]hrough|[Ee]nds?(?: on)?)\s+(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`));
       if (hrs) p.endsAt = p.publishedAt + +(hrs[1] ?? hrs[2]) * 3600_000;
@@ -596,6 +603,14 @@ async function getPromosLive(): Promise<Collected> {
     if (a && !handAdded && p.category !== "farming") {
       const m = { ...(p.meta ?? {}) };
       const same = (x: { amount: number; unit: string }, y: { amount: number; unit: string }) => x.unit.toUpperCase() === y.unit.toUpperCase() && Math.abs(x.amount - y.amount) <= 0.01 * y.amount;
+      // audit 11.12 (pm): HiBT "First place on the spot trading leaderboard earns 1,000 USDT" (one part of a 4-part campaign) became
+      // «до 1 000 USDT на 1 людину» and a $100 estimate — an amount the rules name ONLY as a rank prize is not what one person can get
+      if (a.max && a.mech !== "top_n" && a.mech !== "lucky_draw") {
+        const n = a.max.amount, en = n.toLocaleString("en-US");
+        const has = (x: string) => x.includes(en) || new RegExp(`(?<![\\d.,])${n}(?![\\d])`).test(x);
+        const hits = (details[p.id]?.blocks ?? []).map((b) => (b.t === "tr" ? (b.cells ?? []).join(" | ") : b.x)).filter(has);
+        if (hits.length && hits.every((x) => /\b(first|1st|second|2nd|third|3rd|top[- ]?\d+|rank(?:ed|ing)?\s*#?\d|leaderboard|champion)\b/i.test(x))) delete a.max;
+      }
       const rewardCap = a.mech !== "apr" && a.mech !== "points" && coin(a.max) ? a.max : undefined;
       if (rewardCap && (!m.perUser || !same(m.perUser, rewardCap))) {
         const prize = a.mech === "top_n" || a.mech === "lucky_draw";
@@ -612,6 +627,12 @@ async function getPromosLive(): Promise<Collected> {
           if (p.reward && same(p.reward, a.pool)) p.reward = { amount: n, unit: "USD", usd: n, label: `$${compact(n)}` };
           a.pool = undefined;
         }
+      }
+      // audit 11.12 (pm): KuCoin "Share 30,000 U with BoostEarn" — U is its own stablecoin, the assessment wrote USDT ("30K USDT")
+      const uIn = (p.titleOrig ?? p.title).match(/(\d[\d,.]*)\s*([KM])?\s+U\b(?![.\w])/);
+      if (uIn && a.pool && /^(USDT|USD)$/i.test(a.pool.unit)) {
+        const n = Number(uIn[1].replace(/,/g, "")) * (uIn[2] === "M" ? 1e6 : uIn[2] === "K" ? 1e3 : 1);
+        if (Math.abs(n - a.pool.amount) <= 0.01 * n) a.pool = { ...a.pool, unit: "U" };
       }
       if (coin(a.pool) && a.pool && (!p.reward || !same(p.reward, a.pool)) && !isDigest(p, details[p.id])) p.reward = { amount: a.pool.amount, unit: a.pool.unit, usd: usdOf(a.pool, px), label: `${compact(a.pool.amount)} ${a.pool.unit}` };
       p.meta = m;

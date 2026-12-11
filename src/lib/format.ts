@@ -95,6 +95,12 @@ function isoDates(s: string, lang: string): string {
   if (!G) return s;
   return s
     .replace(/\b(20\d\d)-(0[1-9]|1[0-2])-([0-2]\d|3[01])(?:[ T](\d\d:\d\d)(?::\d\d)?)?\b/g, (_, y: string, m: string, d: string, t?: string) => `${d}.${m}.${y}${t ? ` ${t}` : ""}`)
+    // audit 11.12 (pm): Biconomy table cells kept "12/12/2026 00:00" on uk/ru pages — a slash date whose order is certain
+    // (day > 12, or day = month) becomes 12.12.2026; an ambiguous 05/06/2026 keeps the source text
+    .replace(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/g, (m: string, a: string, b: string, y: string) => {
+      const [d, mo] = +a > 12 || a === b ? [a, b] : +b > 12 ? [b, a] : ["", ""];
+      return d && +mo >= 1 && +mo <= 12 && +d <= 31 ? `${d.padStart(2, "0")}.${mo.padStart(2, "0")}.${y}` : m;
+    })
     .replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? ([1-9]|[12]\d|3[01])\b(?:,? (20\d\d))?/g, (_, mo: string, d: string, y?: string) => `${d} ${G[MON_EN.indexOf(mo)]}${y ? ` ${y}` : ""}`);
 }
 /** AI texts in uk/ru: "$2,500" -> "$2 500", "1.5%" -> "1,5%" (dates like 16.11.2026 stay). */

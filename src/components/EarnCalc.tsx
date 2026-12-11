@@ -98,10 +98,15 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
     // audit 02.12 (sections): KuCoin KCUSD (starts 13.12, ends 30.12) showed "+$5,37 до кінця акції (28 дн.)" — the days were
     // counted from today, not from the start; interest only runs from the start date
     const from = startsAt && startsAt > now ? startsAt : now;
-    const left = m.aprDays ?? (endsAt && endsAt > from ? Math.max(1, Math.round((endsAt - from) / 86400_000)) : undefined);
+    // audit 11.12 (pm): a subscription deadline is not the end of interest (CoinW «+$0,85 до кінця акції (4 дн.)»)
+    const left = m.aprDays ?? (endsAt && endsAt > from && !m.aprSubOnly ? Math.max(1, Math.round((endsAt - from) / 86400_000)) : undefined);
     // audit 28.11 (sections): the APR branch ignored the per-user cap — Bitget rToken S4 (20%, "up to 1,000 USDT per user")
     // showed "+$1 699 in total" on $100 000; income figures are now clipped to the cap with a note
-    const cap = m.perUser?.usd && m.perUser.usd > 0 ? m.perUser.usd : undefined;
+    // audit 11.12 (pm): …but only a cap on what the deposit EARNS — Biconomy 8% "up to 10 USDT in Percentage Deduction Coupons",
+    // XT "Win Up to 500 USDT" (leaderboard) and LBank's 900 USDT VIP reward (no rule text) clipped $10 000 × 8% to «≤ $10»
+    const capText = m.perUser?.text ?? "";
+    const cap = m.perUser?.usd && m.perUser.usd > 0 && capText
+      && !/\b(coupons?|vouchers?|leaderboard|prizes?|win|rank(ing)?|top \d+|VIP|lucky|draw|airdrop|tasks?)\b/i.test(capText) ? m.perUser.usd : undefined;
     const clip = (x: number) => (cap !== undefined ? Math.min(x, cap) : x);
     // audit 04.12 (sections): Bitget 8% rToken (ends in 4 days) showed "+$6,58 за 30 днів" next to "+$0,88 до кінця акції (4 дн.)",
     // and the cap note fired on 30 days of income for a 7-day product — a promo shorter than 30 days counts only its own days

@@ -28,6 +28,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 /** What one newcomer can get: the per-person amount from the rules (a prize pool is not a bonus). */
 // audit 27.11: Coinstore "10% cashback on losses … 50,000 USDT max per user" — a cap on a % refund is not what one gets
 // audit 27.11 (night): Coinstore "Buy the dip" (a pool share, basis chance) ranked first with "до $50 тис. на людину"
+// audit 11.12 (pm): BingX "New users get an extra 50 USDT" showed «(фонд 50 USDT)» — a fixed / tiered reward is what each
+// person gets, not a shared pool; «фонд» only for pool-share, top-N and draw mechanics
+const fixedEach = (p: Promo) => p.meta?.value?.mech === "fixed" || p.meta?.value?.mech === "tiers";
 const perHead = (p: Promo) => (p.meta?.value?.basis === "chance" || p.meta?.value?.mech === "pool_share" || /\bwin|\bwon|вигр|выигр|\d\s?%\s*(cashback|кешбек|кэшбэк|of (your |the )?loss)/i.test(p.meta?.perUser?.text ?? "") ? 0 : p.meta?.perUser?.usd ?? 0);
 /** "новачку" only when the promo is really for newcomers; other bonuses say "на людину". */
 const forNewcomer = (p: Promo) => !!p.meta?.forNew || /\b(new users?|newcomers?|welcome|first[- ](deposit|trade|convert)|sign[- ]?up|starter|new to)\b/i.test(p.titleOrig ?? p.title);   // "win $30,000" is a prize, not a bonus
@@ -68,7 +71,7 @@ export default async function Bonuses({ params }: { params: Params }) {
                     {list.slice(0, 5).map((p) => (
                       <li key={p.id} className="flex gap-2">
                         <span className="text-ink-3">•</span>
-                        <Link href={`/${lang}/p/${slugOf(p)}`} className="break-words font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{noEmoji(p.title)}{p.meta?.perUser ? <span className="ml-1.5 font-mono text-sm font-bold text-ink-2">({({ uk: "до", en: "up to", ru: "до" } as const)[lang]} {money(p.meta.perUser.amount, p.meta.perUser.unit, lang)})</span> : p.reward ? <span className="ml-1.5 font-mono text-sm font-bold text-ink-3">({({ uk: "фонд", en: "pool", ru: "фонд" } as const)[lang]} {fmtLabel(p.reward.label, lang)})</span> : null}</Link>
+                        <Link href={`/${lang}/p/${slugOf(p)}`} className="break-words font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{noEmoji(p.title)}{p.meta?.perUser ? <span className="ml-1.5 font-mono text-sm font-bold text-ink-2">({({ uk: "до", en: "up to", ru: "до" } as const)[lang]} {money(p.meta.perUser.amount, p.meta.perUser.unit, lang)})</span> : p.reward ? <span className="ml-1.5 font-mono text-sm font-bold text-ink-3">({(fixedEach(p) ? { uk: "до", en: "up to", ru: "до" } as const : { uk: "фонд", en: "pool", ru: "фонд" } as const)[lang]} {fmtLabel(p.reward.label, lang)})</span> : null}</Link>
                       </li>
                     ))}
                   </ul>
