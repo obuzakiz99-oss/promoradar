@@ -1,5 +1,5 @@
 {
- "at": 1796993811492,
+ "at": 1796994471746,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -320,7 +320,7 @@
    "venue": "Bybit",
    "title": "Our 8th anniversary campaign is coming!",
    "url": "https://t.me/Bybit_Announcements/10220",
-   "why": "teaser"
+   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37387",
@@ -1108,7 +1108,7 @@
    "title": "Hibt Launches \"Trade PREDICT – Share a 800 PREDICT Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18734352782607-Hibt-Launches-Trade-PREDICT-Share-a-800-PREDICT-Reward-Pool-Campaign",
    "why": "small",
-   "perUserUsd": 90.36,
+   "perUserUsd": 86.92,
    "netUsd": -0.06
   },
   {
@@ -1117,7 +1117,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 629.32,
+   "perUserUsd": 631.8,
    "netUsd": 0.4
   },
   {
@@ -1167,7 +1167,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 932.78356772585,
+   "perUserUsd": 933.0567641237,
    "netUsd": -0.03
   },
   {
@@ -1286,7 +1286,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1763.2,
+   "perUserUsd": 1760.4,
    "netUsd": 0.32
   },
   {
@@ -1347,7 +1347,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.25
+   "netUsd": 4.24
   },
   {
    "id": "tg:Kucoin_News/37516",
@@ -1476,7 +1476,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 925.07056911,
+   "perUserUsd": 926.9190927899999,
    "netUsd": -0.04
   },
   {
@@ -1516,7 +1516,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1417,
+   "perUserUsd": 1414.6000000000001,
    "netUsd": -14.29
   },
   {
@@ -1599,7 +1599,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 512.5615758985,
+   "perUserUsd": 512.1182261452,
    "netUsd": -0.24
   },
   {
