@@ -1,5 +1,5 @@
 {
- "at": 1796973349252,
+ "at": 1796973683996,
  "items": [
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16009",
@@ -689,13 +689,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Toobit_announcements/6217",
-   "venue": "Toobit",
-   "title": "Every milestone brings you closer to bigger rewards with Toobit Copy Trading!",
-   "url": "https://t.me/Toobit_announcements/6217",
-   "why": "news"
-  },
-  {
    "id": "kraken:https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
    "venue": "Kraken",
    "title": "Compete for up to $100,000 in the xStocks Trading Challenge on Kraken Pro",
@@ -964,7 +957,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 635.63,
+   "perUserUsd": 635.18,
    "netUsd": 0.41
   },
   {
@@ -1140,7 +1133,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1761.2,
+   "perUserUsd": 1762.8,
    "netUsd": 0.32
   },
   {
@@ -1183,7 +1176,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 125.168,
+   "perUserUsd": 125.10400000000001,
    "netUsd": 0.28
   },
   {
@@ -1330,7 +1323,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 896.64951753,
+   "perUserUsd": 907.3940614200001,
    "netUsd": -0.05
   },
   {
@@ -1370,7 +1363,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1405.2,
+   "perUserUsd": 1404.4,
    "netUsd": -14.3
   },
   {
@@ -1453,8 +1446,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 607.9802950254,
-   "netUsd": -0.2
+   "perUserUsd": 610.9359600474,
+   "netUsd": -0.19
   },
   {
    "id": "tg:LBanknews/21059",
@@ -1611,7 +1604,7 @@
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65024897979033--TokenSpark-Biconomy-Starknet-Share-250-000-STRK",
    "why": "small",
-   "perUserUsd": 1140.7729180835001,
+   "perUserUsd": 1141.581785669,
    "netUsd": 0.07
   },
   {
@@ -1811,7 +1804,7 @@
    "title": "Phemex 7th Anniversary Lucky Draw Is Live! — …for a chance to share a 500,000 USDT prize pool!",
    "url": "https://t.me/Phemex_Announcements/8081",
    "why": "raffle",
-   "perUserUsd": 4683.240000000001,
+   "perUserUsd": 4685.080000000001,
    "netUsd": 100
   },
   {
@@ -2048,6 +2041,14 @@
    "of": "bitget:12560603902591 (event)"
   },
   {
+   "id": "tg:HotsCoinAnnouncements/2862",
+   "venue": "Hibt",
+   "title": "Four reward programs are still available",
+   "url": "https://support.hibt.com/hc/en-us/articles/18644353471119",
+   "why": "duplicate",
+   "of": "tg:HotsCoinAnnouncements/2874 (url)"
+  },
+  {
    "id": "tg:Kucoin_News/37470",
    "venue": "KuCoin",
    "title": "Your crypto adventure — Your rewards",
@@ -2103,7 +2104,7 @@
    "title": "The Hibt Spot Trading Incentive Campaign is LIVE!",
    "url": "https://support.hibt.com/hc/en-us/articles/18644353471119",
    "why": "duplicate",
-   "of": "tg:HotsCoinAnnouncements/2862 (url)"
+   "of": "tg:HotsCoinAnnouncements/2874 (url)"
   },
   {
    "id": "tg:ourbitofficial/4308",
