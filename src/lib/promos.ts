@@ -644,6 +644,16 @@ async function getPromosLive(): Promise<Collected> {
         const n = Number(uIn[1].replace(/,/g, "")) * (uIn[2] === "M" ? 1e6 : uIn[2] === "K" ? 1e3 : 1);
         if (Math.abs(n - a.pool.amount) <= 0.01 * n) a.pool = { ...a.pool, unit: "U" };
       }
+      // audit 12.12 (texts): Binance "Up to 13% APR with KGST Flexible Products – 100,000 KGST Limit Available!" kept «фонд 100 тис.
+      // KGST» and «ділиться з призового фонду» from the assessment — an amount the headline names as a limit / quota is no pool
+      if (a.pool) {
+        const en = a.pool.amount.toLocaleString("en-US"), head0 = p.meta?.rawTitle ?? p.titleOrig ?? p.title;
+        const at = head0.indexOf(en);
+        if (at >= 0 && /^\s*(?:[A-Z][A-Z0-9]{1,9}\s+)?(?:(?:subscription|deposit|staking|total|user)\s+)?(?:limit|quota|cap)s?\b/i.test(head0.slice(at + en.length))) {
+          a.pool = undefined;
+          if (p.reward && p.reward.amount === Number(en.replace(/,/g, ""))) p.reward = undefined;
+        }
+      }
       if (coin(a.pool) && a.pool && (!p.reward || !same(p.reward, a.pool)) && !isDigest(p, details[p.id])) p.reward = { amount: a.pool.amount, unit: a.pool.unit, usd: usdOf(a.pool, px), label: `${compact(a.pool.amount)} ${a.pool.unit}` };
       p.meta = m;
     }
