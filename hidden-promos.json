@@ -1,5 +1,5 @@
 {
- "at": 1797058251255,
+ "at": 1797059227333,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -283,6 +283,13 @@
    "url": "https://support.hibt.com/hc/en-us/articles/18613929902351-Hibt-Launches-Trade-CLAUDIA-Share-a-50-000-CLAUDIA-Reward-Pool-Campaign",
    "why": "ended",
    "of": "2026-12-04T16:00"
+  },
+  {
+   "id": "tg:MEXCofficialNews/38931",
+   "venue": "MEXC",
+   "title": "December VVIP Perks Drop! — Check your M-Score and claim the monthly rewards available for your tier!",
+   "url": "https://t.me/MEXCofficialNews/38931",
+   "why": "news"
   },
   {
    "id": "tg:coinstore_global/10428",
@@ -744,14 +751,6 @@
    "why": "news"
   },
   {
-   "id": "tg:coinwofficialchannel/8176",
-   "venue": "CoinW",
-   "title": "4 days left! — Unlock up to 800 USDT in futures bonuses through qualifying referrals",
-   "url": "https://www.coinw.com/module/post-election-markets-campaign",
-   "why": "ended",
-   "of": "2026-11-30T15:59"
-  },
-  {
    "id": "kraken:https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
    "venue": "Kraken",
    "title": "Compete for up to $100,000 in the xStocks Trading Challenge on Kraken Pro",
@@ -996,7 +995,7 @@
    "title": "Trade $NVDAON Spot and share a 2,000 USDT Futures Bonus pool!",
    "url": "https://www.kcex.com/hot-coin-special",
    "why": "small",
-   "netUsd": 0.08
+   "netUsd": 0.1
   },
   {
    "id": "tg:Toobit_announcements/6392",
@@ -1148,8 +1147,8 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 87.75,
-   "netUsd": 0.69
+   "perUserUsd": 88.8,
+   "netUsd": 0.71
   },
   {
    "id": "hibt:18734352782607",
@@ -1165,7 +1164,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 613.57,
+   "perUserUsd": 613.8,
    "netUsd": 0.36
   },
   {
@@ -1207,7 +1206,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 975.3111403245,
+   "perUserUsd": 970.84893249295,
    "netUsd": -0.01
   },
   {
@@ -1324,7 +1323,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1796.8,
+   "perUserUsd": 1796.4,
    "netUsd": 0.34
   },
   {
@@ -1357,7 +1356,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 124.816,
+   "perUserUsd": 124.608,
    "netUsd": 0.28
   },
   {
@@ -1375,7 +1374,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.36
+   "netUsd": 4.34
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1486,7 +1485,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 892.25927379,
+   "perUserUsd": 892.95247017,
    "netUsd": -0.05
   },
   {
@@ -1535,7 +1534,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1457,
+   "perUserUsd": 1454.8,
    "netUsd": -14.27
   },
   {
@@ -1617,7 +1616,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 456.25615722939995,
+   "perUserUsd": 457.0935956523,
    "netUsd": -0.27
   },
   {
@@ -1934,13 +1933,6 @@
    "url": "https://www.lbank.com/event-new/10004067-CopyTradingYear-EndCarnival?qcode=9isf2&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=CopyTrading-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "small",
    "netUsd": 0.6
-  },
-  {
-   "id": "tg:MEXCofficialNews/38931",
-   "venue": "MEXC",
-   "title": "December VVIP Perks Drop! — Check your M-Score and claim the monthly rewards available for your tier!",
-   "url": "https://t.me/MEXCofficialNews/38931",
-   "why": "news"
   },
   {
    "id": "tg:Bitget_Announcements/18568",
