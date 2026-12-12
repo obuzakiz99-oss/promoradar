@@ -1,5 +1,5 @@
 {
- "at": 1797032232547,
+ "at": 1797034066290,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -140,6 +140,14 @@
    "url": "https://www.ourbit.com/activity/xp-arena/task",
    "why": "ended",
    "of": "2026-12-08T03:59"
+  },
+  {
+   "id": "biconomy:65059699619097",
+   "venue": "Biconomy.com",
+   "title": "ZEC Futures Carnival · Trade & Win Up to 2,130 USDT!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65059699619097--ZEC-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+   "why": "ended",
+   "of": "2026-12-11T23:59"
   },
   {
    "id": "hibt:18643806205199",
@@ -1113,8 +1121,8 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 85.64999999999999,
-   "netUsd": 0.65
+   "perUserUsd": 85.89,
+   "netUsd": 0.66
   },
   {
    "id": "hibt:18734352782607",
@@ -1130,7 +1138,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 612,
+   "perUserUsd": 611.78,
    "netUsd": 0.36
   },
   {
@@ -1172,7 +1180,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 1011.8283921704499,
+   "perUserUsd": 1022.0277243568501,
    "netUsd": 0.01
   },
   {
@@ -1289,8 +1297,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1781.2,
-   "netUsd": 0.33
+   "perUserUsd": 1790.4,
+   "netUsd": 0.34
   },
   {
    "id": "tg:LBanknews/21103",
@@ -1322,8 +1330,8 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 123.712,
-   "netUsd": 0.27
+   "perUserUsd": 124.416,
+   "netUsd": 0.28
   },
   {
    "id": "xt:65242168585369",
@@ -1340,7 +1348,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.2
+   "netUsd": 4.23
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1451,7 +1459,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 937.89470214,
+   "perUserUsd": 933.38892567,
    "netUsd": -0.03
   },
   {
@@ -1509,7 +1517,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1444.6,
+   "perUserUsd": 1446.6,
    "netUsd": -14.28
   },
   {
@@ -1550,7 +1558,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.65
+   "netUsd": 0.66
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1591,7 +1599,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 461.2807877668,
+   "perUserUsd": 466.35467938790003,
    "netUsd": -0.27
   },
   {
