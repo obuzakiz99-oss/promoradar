@@ -1,5 +1,5 @@
 {
- "at": 1797061252127,
+ "at": 1797061921737,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -275,6 +275,13 @@
    "url": "https://www.coinstore.com/help/article/hc_xe5z7gzocl",
    "why": "ended",
    "of": "2026-12-08T06:00"
+  },
+  {
+   "id": "tg:Bitrue_official/11331",
+   "venue": "Bitrue",
+   "title": "New users: Earn up to 12% APR for $USDT for new users!",
+   "url": "https://www.bitrue.com/flexible-staking/usdt-new-user-Exclusive?cn=399990",
+   "why": "news"
   },
   {
    "id": "hibt:18613929902351",
@@ -1138,8 +1145,8 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 88.44,
-   "netUsd": 0.71
+   "perUserUsd": 87.75,
+   "netUsd": 0.69
   },
   {
    "id": "hibt:18734352782607",
@@ -1155,8 +1162,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 623.93,
-   "netUsd": 0.39
+   "perUserUsd": 620.33,
+   "netUsd": 0.38
   },
   {
    "id": "gate:103267",
@@ -1197,7 +1204,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 981.3214610772001,
+   "perUserUsd": 984.14449052165,
    "netUsd": -0.01
   },
   {
@@ -1314,7 +1321,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1797.2,
+   "perUserUsd": 1795.6,
    "netUsd": 0.34
   },
   {
@@ -1347,7 +1354,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 124.752,
+   "perUserUsd": 124.64,
    "netUsd": 0.28
   },
   {
@@ -1476,7 +1483,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 899.5378357799999,
+   "perUserUsd": 899.76890124,
    "netUsd": -0.05
   },
   {
@@ -1525,7 +1532,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1453,
+   "perUserUsd": 1452.3999999999999,
    "netUsd": -14.27
   },
   {
@@ -1607,8 +1614,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 452.21674836600005,
-   "netUsd": -0.27
+   "perUserUsd": 443.842364137,
+   "netUsd": -0.28
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -2513,14 +2520,6 @@
    "url": "https://www.toobit.com/en-US/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
    "why": "duplicate",
    "of": "tg:Toobit_announcements/6274 (bigpool)"
-  },
-  {
-   "id": "tg:Bitrue_official/11331",
-   "venue": "Bitrue",
-   "title": "New users: Earn up to 12% APR for $USDT for new users!",
-   "url": "https://www.bitrue.com/flexible-staking/usdt-new-user-Exclusive?cn=399990",
-   "why": "duplicate",
-   "of": "tg:Bitrue_official/11339 (url)"
   },
   {
    "id": "tg:coinwofficialchannel/8178",
