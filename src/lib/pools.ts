@@ -110,7 +110,9 @@ async function mexc(now: number): Promise<PoolProject[]> {
   return (j?.data ?? []).map((p: any): PoolProject => {
     const start = Number(p.startTime), end = Number(p.endTime);
     const pools = (p.launchpoolDetailList ?? []).map((x: any): Pool => ({
-      stake: x.pledgeCurrency, apr: num(x.apr), reward: num(x.profitCurrencyQuantity), minStake: num(x.pledgeMin), maxStake: num(x.pledgeMax),
+      // audit 12.12: MEXC sends the APR as a fraction like Binance — CT 360 000 CT / 6.36M USDT over 14 days is 21,35%, the board
+      // showed "APR 0,21%" and "$1 000 → +$0,07" (the CT pool's 1.5947 = 159.6%, checked against reward ÷ staked on 22 projects)
+      stake: x.pledgeCurrency, apr: num(x.apr) !== undefined ? num(x.apr)! * 100 : undefined, reward: num(x.profitCurrencyQuantity), minStake: num(x.pledgeMin), maxStake: num(x.pledgeMax),
       staked: num(x.sumLockQuantity), newUsers: x.joinType === "NEW_USER",
     }));
     return {

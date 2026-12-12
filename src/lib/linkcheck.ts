@@ -100,8 +100,18 @@ export function checkLink(raw: string, off: Official): Verdict {
   for (const d of off.domains) {
     const ob = norm(base(d.domain));
     // audit 28.11 (sections): okxairdrop.io (short brand glued to a phishing word) was "unknown"
-    const re = ob.length >= 5 && !WORDY.has(ob) ? new RegExp(ob) : new RegExp(`(^|[.-])${ob}([.-]|$|(airdrop|bonus|claim|login|gift|reward|giveaway|wallet|support|verify)s?([.-]|$))`);
-    if (re.test(ob.length >= 5 && !WORDY.has(ob) ? label : normKeep(host.replace(/\.[^.]+$/, "")))) return { kind: "lookalike", venue: d.venue, domain: d.domain, why: "contains", host };
+    const PH = "(?:airdrop|bonus|claim|login|gift|reward|giveaway|wallet|support|verify|secure|official|promo|event|app)s?";
+    const re = new RegExp(`(^|[.-])${ob}([.-]|$|${PH}([.-]|$))`);
+    // audit 12.12 (sections): a brand glued anywhere into a word matched — pendleton.com was "a fake of Pendle", websearch.com of
+    // Websea, coinwatch.co of CoinW, zoomexpress.com of Zoomex, coinexchange.io of CoinEx, hashkeycloud.com of HashKey. A glued
+    // 5+ letter brand counts only when what's left of the name is a phishing word or 1–2 letters / digits (binanceus, mybinance)
+    const glued = ob.length >= 5 && !WORDY.has(ob) && label.split(".").some((part) => {
+      const i = part.indexOf(ob);
+      if (i < 0) return false;
+      const rest = [part.slice(0, i), part.slice(i + ob.length)];
+      return rest.every((r) => r === "" || /^(?:[a-z]{1,2}|\d+)$/.test(r) || new RegExp(`^${PH}$`).test(r));
+    });
+    if (glued || re.test(normKeep(host.replace(/\.[^.]+$/, "")))) return { kind: "lookalike", venue: d.venue, domain: d.domain, why: "contains", host };
   }
   return { kind: "unknown", host, http };
 }

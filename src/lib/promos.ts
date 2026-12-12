@@ -492,7 +492,7 @@ async function getPromosLive(): Promise<Collected> {
   const facts = await getAssessments([...promos].sort((a, b) => Number(!!a.meta?.thin) - Number(!!b.meta?.thin) || b.publishedAt - a.publishedAt), details).catch(() => ({} as Awaited<ReturnType<typeof getAssessments>>));
   const kept: Promo[] = [];
   // several Telegram posts about one campaign link to the same page (KuCoin 5.0 ×3, MEXC Pre-IPO ×2): keep the newest
-  const seenUrl = new Map<string, string>(), dups = new Set<string>(), twin = new Map<string, { id: string; rule: string }>(), poolSeen = new Map<string, { t: number; tg: boolean; id: string; end?: number }>();
+  const seenUrl = new Map<string, string>(), dups = new Set<string>(), twin = new Map<string, { id: string; rule: string }>(), poolSeen = new Map<string, { t: number; tg: boolean; id: string; end?: number; head?: string }>();
   // audit 25.11 (deep): every hidden duplicate records its twin and the rule (data/hidden-promos.json) — 3 promos vanished
   // with no visible twin because the twin was later hidden as junk; such a duplicate now stands in for its twin
   const dupOf = (id: string, k: string, other?: string) => { dups.add(id); twin.set(id, { id: other ?? seenUrl.get(k) ?? "?", rule: k.split("|")[1] ?? "url" }); };
@@ -561,8 +561,18 @@ async function getPromosLive(): Promise<Collected> {
       const prev = poolSeen.get(bigKey), tg = p.id.startsWith("tg:");
       if (prev && prev.tg !== tg && prev.t - p.publishedAt < 7 * 86400_000) dupOf(p.id, bigKey, prev.id); else if (!prev) poolSeen.set(bigKey, { t: p.publishedAt, tg, id: p.id });
     }
-    // same venue + same tickers + same numbers in the headline = the same offer
+    // audit 12.12 (accuracy): MEXC "Share 200,000 USDT | MEXC Quantum Fever Is Live!" (Telegram, airdrop) and "MEXC Quantum Fever:
+    // Compete for $200,000…" (site, competition) were two cards — under 1M the category differed, so neither key matched. A Telegram
+    // post and a site article of one venue with the same dollar pool (≥ 10K), 3 days apart and sharing a name word are one campaign
     const head = p.titleOrig ?? p.title;
+    const usdPool = p.reward && p.reward.amount >= 1e4 && p.reward.amount < 1e6 && /^(usd|usdt|usdc|\$)$/i.test(p.reward.unit) ? `${p.venue.id}|usdpool|${Math.round(p.reward.amount)}` : "";
+    if (usdPool && !p.sponsored && !p.evergreen && !dups.has(p.id)) {
+      const words = (s: string) => new Set((s.toLowerCase().match(/\p{L}{5,}/gu) ?? []).filter((w) => !/^(share|rewards?|prizes?|users?|trade|trading|compete|limited|event|campaign|bonus|airdrop|futures|tokens?|claim|enjoy|join|exclusive|deposits?|season|phase|daily|weekly|stocks?|points|listings?|launch|carnival|festival|challenge|competition|giveaway|celebrate|holders?|total|prize|first|users)$/.test(w) && w !== p.venue.name.toLowerCase()));
+      const prev = poolSeen.get(usdPool), tg = p.id.startsWith("tg:"), mine = words(p.meta?.rawTitle ?? head);
+      if (prev && prev.tg !== tg && Math.abs(prev.t - p.publishedAt) < 3 * 86400_000 && [...words(prev.head ?? "")].some((w) => mine.has(w))) dupOf(p.id, usdPool, prev.id);
+      else if (!prev) poolSeen.set(usdPool, { t: p.publishedAt, tg, id: p.id, head: p.meta?.rawTitle ?? head });
+    }
+    // same venue + same tickers + same numbers in the headline = the same offer
     const toks = [...new Set([...(head.match(/\$?\b[A-Z][A-Z0-9]{1,9}\b/g) ?? []).map((x) => x.replace("$", "")), ...(head.match(/\d+(?:[.,]\d+)?\s?%?/g) ?? []).map((x) => x.replace(/\s/g, ""))])].sort();
     const GENERIC = /^(APR|APY|USDT|USDC|USD|VIP|TGE|NEW|LIVE|UTC|KYC|AI|CEX|DEX|NFT|P2P|FAQ|AMA)$/;
     const sig = toks.some((x) => /\d/.test(x) && !/^20\d\d$/.test(x)) && toks.some((x) => /^[A-Z]/.test(x) && !GENERIC.test(x)) ? `${p.venue.id}|${p.category}|${toks.filter((x) => !/^20\d\d$/.test(x)).join(",")}` : "";

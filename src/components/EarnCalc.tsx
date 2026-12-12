@@ -79,7 +79,11 @@ const entryPay = (t?: string): number | undefined => {
 export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Locale; m: M; startsAt?: number; endsAt?: number; now: number; lock?: "lock" | "dual" | "futures" }) {
   const T = TX[lang];
   const { usd, amt } = fmtOf(nfLocale(lang));
-  const kind = m.aprPct !== undefined ? "apr" : m.minEntry?.kind ?? (m.tiers?.length ? "trade" : "any");
+  // audit 12.12 (accuracy): a tier ladder with no stated action was read as trading volume — Bitget Crypto Loans Carnival (tiers
+  // by daily net new LOAN amount) showed «Мій обсяг торгівлі $50 000 … комісія ≈ $50 … −$45»; the assessed action decides first
+  const act = m.value?.act;
+  const kind = m.aprPct !== undefined ? "apr" : m.minEntry?.kind
+    ?? (m.tiers?.length ? (!act || /trade/.test(act) ? "trade" : act === "deposit" || act === "stake" || act === "hold" || act === "buy" ? act : "any") : "any");
   // audit 27.11 (sections): an Earn APR took a futures-volume rule as its minimum deposit (Ourbit Aave: $50 000), and a
   // 0.01 USDT minimum made every figure "$0" with no quick buttons — the APR minimum is a deposit-type rule of $100+
   const aprMin = m.aprPct !== undefined && m.minEntry && m.minEntry.kind !== "trade" ? m.minEntry : undefined;
@@ -94,7 +98,11 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
     // audit 23.11 (round 5): KuCoin KCUSD showed "+$5,75 for 30 days" on $1 000 although no bonus is paid below 50 000 USDT
     lines.push({ text: T.short(usd(aprMin.amount - v)), tone: "bad" });
   } else if (m.aprPct !== undefined) {
-    const day = (v * m.aprPct) / 100 / 365;
+    // audit 12.12 (accuracy): the rate was paid on any amount — Binance USDC 5% "Tier 0 - 5,000 USDC", XT 60-day 8% "Per-User
+    // Subscription Limit 5,000" showed +$131 on $10 000; above the rules' stake cap (value.ts stakeCapOf) the amount earns nothing more
+    const stakeCap = m.value?.stakeCap;
+    const over = stakeCap !== undefined && stakeCap > 0 && v > stakeCap;
+    const day = ((over ? stakeCap! : v) * m.aprPct) / 100 / 365;
     // audit 02.12 (sections): KuCoin KCUSD (starts 13.12, ends 30.12) showed "+$5,37 до кінця акції (28 дн.)" — the days were
     // counted from today, not from the start; interest only runs from the start date
     const from = startsAt && startsAt > now ? startsAt : now;
@@ -123,6 +131,7 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
     // audit 02.12 (sections): Bitget rToken S4 on $100 000 said "+$1 000 загалом (31 дн., 1,7% від суми)" — the % above is now
     // taken from the capped income (1,0%)
     if (from > now && !m.aprDays) lines.push({ text: ({ uk: "Акція ще не почалася — дохід порахований від дати старту.", en: "The promo hasn't started yet — income is counted from its start date.", ru: "Акция ещё не началась — доход посчитан от даты старта." } as const)[lang], tone: "muted" });
+    if (over) lines.push({ text: ({ uk: `Ставка діє лише на перші ${usd(stakeCap!)} — сума понад ліміт додаткового доходу за акцією не дає.`, en: `The rate applies only to the first ${usd(stakeCap!)} — anything above the limit earns nothing extra from this promo.`, ru: `Ставка действует только на первые ${usd(stakeCap!)} — сумма сверх лимита дополнительного дохода по акции не даёт.` } as const)[lang], tone: "bad" });
     if (capped) lines.push({ text: ({ uk: `Обмеження правил: не більше ${usd(cap!)} на одного учасника — більша сума дохід не збільшить.`, en: `Rules cap: at most ${usd(cap!)} per participant — a bigger amount won't earn more.`, ru: `Ограничение правил: не больше ${usd(cap!)} на одного участника — большая сумма доход не увеличит.` } as const)[lang], tone: "bad" });
     lines.push({ text: lock === "futures" ? T.keepFut : lock === "dual" ? T.keepDual : lock === "lock" ? T.keepLock : T.keep, tone: lock ? "bad" : "muted" });
   } else {

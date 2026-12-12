@@ -52,6 +52,7 @@ export interface Value {
   apr?: number;          // apr: the rate counted (the stablecoin's one when the headline rate is another coin's)
   base?: number;         // apr: the amount it is paid on ($1,000 example, or the rules' cap such as "first 200 USDT")
   days?: number;         // apr: the days counted (the term, at most 30 and never past the promo's end)
+  stakeCap?: number;     // apr: the most $ the promo rate is paid on (the calculator stops there) — audit 12.12
 }
 
 const FILE = () => path.join(process.cwd(), "data", "value.json");
@@ -234,6 +235,25 @@ const FEE = { spot: 0.001, futures: 0.0005 };
 /** What the locked money would earn elsewhere (flexible stablecoin earn), per year. */
 const IDLE_APR = 0.05;
 
+/** The smallest per-user stake limit in the rules: "Tier 0 - 5,000 USDC", a "Per-User Subscription Limit" table column. */
+export function stakeCapOf(d?: PromoDetails): number | undefined {
+  const caps: number[] = [];
+  const n = (x: string) => Number(x.replace(/[,\s]/g, ""));
+  const STABLE = /\b(USDT|USDC|USD1|FDUSD|USDE|USDG|PYUSD|RLUSD|DAI|U)\b|stablecoin/i;
+  let col = -1, width = 0;
+  for (const b of d?.blocks ?? []) {
+    for (const m of b.x.matchAll(/\bTier 0\s*[-–]\s*([\d][\d,]*(?:\.\d+)?)\s*(USDT|USDC|USD1|FDUSD|USD)\b/gi)) caps.push(n(m[1]));
+    if (b.t !== "tr" || !b.cells) continue;
+    const i = b.cells.findIndex((c) => /\b(?:per[- ]user|individual|max(?:imum|\.)?)\b[^|]{0,30}\b(?:subscription )?(?:limit|cap|quota)\b|\b(?:subscription )?limit per user\b/i.test(c) && !/\bmin(?:imum|\.)?\b/i.test(c));
+    if (i >= 0 && !b.cells.some((c) => /^[\d.,\s]+$/.test(c))) { col = i; width = b.cells.length; continue; }
+    if (col >= 0 && b.cells.length === width && STABLE.test(b.cells.join(" "))) {
+      const m = b.cells[col].match(/^\s*([\d][\d,]*(?:\.\d+)?)\s*(USDT|USDC|USD1|FDUSD|USD)?\s*$/i);
+      if (m && n(m[1]) >= 10) caps.push(n(m[1]));
+    }
+  }
+  return caps.length ? Math.min(...caps) : undefined;
+}
+
 export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, number>, d?: PromoDetails): Value {
   const usd = (x?: { amount: number; unit: string }) => usdOf(x, px);
   const m = p.meta ?? {};
@@ -355,7 +375,10 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
       // volatile coin's rate (price risk, no stablecoin row in the rules) gives no estimate
       const stableAsset = /\b(USDT|USDC|USD1|FDUSD|USDE|USDG|PYUSD|RLUSD|DAI|KCUSD|BXUSD|USDF|stablecoins?)\b|(?<![\w.])U(?![\w.])/i.test(rules);
       if (!stableAsset && m.aprStable === undefined) return out(undefined, "low", "none");
-      const cap = usd(a?.max) ?? (capM ? Number(capM[1].replace(/,/g, "")) : undefined);
+      // audit 12.12 (accuracy): the calculator paid the promo rate on any amount — Binance USDC 5% "(Tier 0 - 5,000 USDC)", XT
+      // Fixed Earn "Per-User Subscription Limit" 5 000 (60-day 8%): $10 000 showed +$26 / +$131. A stake cap from the rules' tier
+      // or per-user limit column (the smallest one, stablecoin rows only) now limits both the estimate and the calculator
+      const cap = usd(a?.max) ?? (capM ? Number(capM[1].replace(/,/g, "")) : undefined) ?? stakeCapOf(d);
       // audit 25.11: the rules' "effective for 7 days" beats the AI's campaign length (Binance new-user 35 %: AI said 70 days)
       const textDays = daysM ? Number(daysM[1] ?? daysM[2]) : undefined;
       const days0 = a?.days !== undefined && textDays !== undefined ? Math.min(a.days, textDays) : a?.days ?? textDays;
@@ -373,7 +396,7 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
       const g = round(Math.min(g0, poolCap));
       // "up to" rates and interest paid in a volatile token (GBCK, PEARL, stock tokens…) are not what one likely gets
       const stable = /\b(USDT|USDC|USD1|FDUSD|USDE|USDG|PYUSD|RLUSD|DAI|KCUSD|BXUSD|USDF|stablecoins?)\b|(?<![\w.])U(?![\w.])/i.test(rules);
-      return { gross: g, cost: 0, net: g, conf: m.aprUpTo || !stable || fk < 1 ? "low" : "mid", mech, basis: "apr", ai, ...entry, apr, base, days: Math.min(30, days ?? 30) };
+      return { gross: g, cost: 0, net: g, conf: m.aprUpTo || !stable || fk < 1 ? "low" : "mid", mech, basis: "apr", ai, ...entry, apr, base, days: Math.min(30, days ?? 30), ...(cap !== undefined && cap > 0 ? { stakeCap: cap } : {}) };
     }
     default:
       return out(typical ?? undefined, typical !== undefined ? "mid" : "low", typical !== undefined ? "stated" : "none");

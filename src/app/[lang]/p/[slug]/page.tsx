@@ -388,9 +388,11 @@ export default async function PromoPage({ params }: { params: Params }) {
   // locked / fixed-term products and Dual Investment carry more than price risk (audit 14.11: "the only risk is the price")
   const ruleText = `${p.titleOrig ?? p.title} ${(det?.blocks ?? []).slice(0, 60).map((b) => b.x).join(" ")}`;
   const flexible = /\b(no|without|zero)[- ]lock(ed)?(-?up| period)?\b|\bflexible\b|без (блокування|періоду блокування|блокировки)/i.test(`${p.titleOrig ?? p.title} ${p.title}`);
+  // audit 12.12 (accuracy): XT "Stablecoin Fixed Earn … 30-day and 60-day products … redemption at maturity" read «Гроші лишаються
+  // вашими» — a fixed Earn / N-day product / redemption at maturity is locked too
   const lock: "lock" | "dual" | "futures" | undefined = m.futures || /\b(futures|perps?|perpetual|leverage)\b/i.test(p.titleOrig ?? p.title) ? "futures"
     : /\bdual (investment|asset|currency)|двовалют|двухвалют/i.test(ruleText) ? "dual"
-    : !flexible && /\b(locked|fixed[- ]term|lock[- ]?up|lock period|\d+[- ]day (fixed|locked|term)|early redemption|redeem(ed)? early|достроков|заблоков)/i.test(ruleText) ? "lock" : undefined;
+    : !flexible && /\b(locked|fixed[- ]term|fixed (?:earn|savings|deposits?|products?)|lock[- ]?up|lock period|\d+[- ]day (fixed|locked|term|products?)|redemption at maturity|redeem(?:ed|able)? (?:only )?at maturity|early redemption|redeem(ed)? early|достроков|заблоков)/i.test(ruleText) ? "lock" : undefined;
   const ex = ex0?.[lang];
   const kycNeeded = !!m.requires?.includes("kyc") || !!det?.facts.some((f) => f.k === "kyc");
   const faq = ex?.faq ?? [];

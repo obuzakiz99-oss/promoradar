@@ -293,6 +293,9 @@ function perUserOf(lines: string[], poolAmount?: number): PerUser | undefined {
     for (const line of lines) {
       const m = line.match(re);
       if (!m) continue;
+      // audit 12.12 (accuracy): HTX "18 USDT in rewards per participant on average" read «До 18 USDT на людину» — an average
+      // is not a maximum
+      if (/\b(?:on|in) average\b|\baverage (?:campaign |reward|payout|earning)/i.test(line)) continue;
       const g = m.slice(1).filter((x) => x !== undefined);
       // groups come as [number, multiplier?, unit?] — find them by shape
       const numS = g.find((x) => /^\d[\d,]*(\.\d+)?$/.test(x));

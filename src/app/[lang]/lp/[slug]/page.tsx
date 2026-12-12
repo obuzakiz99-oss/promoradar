@@ -98,7 +98,8 @@ const fmtNum = (n?: number, lang = "en") => (n === undefined ? "—" : compactNu
 const fmtApr = (x?: number, lang = "en") => (x === undefined ? "—" : aprText(x, lang, 2));
 // site-wide number format: uk/ru "$1 000", en "$1,000"
 // audit 26.11: a few tenths of a cent a day showed as "$0.00 /day" — under a cent reads "< $0.01"
-const usd = (x: number, lang: string) => (x >= 100 ? `$${num(Math.round(x), lang, 0)}` : x > 0 && x < 0.005 ? "< $0.01" : `$${dec(x.toFixed(2), lang)}`); // audit 28.11: "$0.32", "$4.95/день" on uk/ru
+// audit 12.12 (sections): …with the English point on uk/ru ("≈ $0,01 | < $0.01 /день") — now "< $0,01"
+const usd = (x: number, lang: string) => (x >= 100 ? `$${num(Math.round(x), lang, 0)}` : x > 0 && x < 0.005 ? `< $${dec("0.01", lang)}` : `$${dec(x.toFixed(2), lang)}`); // audit 28.11: "$0.32", "$4.95/день" on uk/ru
 const STAKE_OF: Record<string, (x: string) => string> = { uk: (x) => `стейк ${x}`, en: (x) => `stake ${x}`, ru: (x) => `стейк ${x}` };
 const LP_SECTION = /launch ?pool|gem ?pool|pool ?x|boost ?hub|jumpstart/i;
 
