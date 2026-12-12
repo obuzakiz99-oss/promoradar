@@ -105,6 +105,10 @@ export function parseReward(title: string): Reward | undefined {
   const t = t0
     // audit 27.11 (texts): Bitrue "Bitcoin reclaims $61,000" became a "$61K" pool — a market price is not a prize
     .replace(/\b(reclaims?|above|below|hits?|breaks?|crosses|price of|priced at)\s+\$?\s?[\d][\d,.]*\s?(k|m)?\b/gi, " ")
+    // audit 12.12 (texts): an Earn subscription cap was shown as a prize pool — Binance "100,000 KGST Limit Available" and Bitrue
+    // "Bonus rate on your first 10,000 USDT" read «фонд 100 тис. KGST» / «фонд 10 тис. USDT» and «ділиться з призового фонду»
+    .replace(/\$?\s?[\d][\d,.]*\s?(k|m)?\s*([A-Z][A-Z0-9]{1,9}\s+)?((subscription|deposit|staking|total|user)\s+)?(limit|quota|cap)s?\b(\s+available)?/gi, " ")
+    .replace(/\b(on|for)\s+(your|the)\s+first\s+\$?\s?[\d][\d,.]*\s?(k|m)?(\s*[A-Z][A-Z0-9]{1,9})?/gi, " ")
     // (audit 2, 25.11: "liquidity / deposits / traders" and a bare "each" / "daily" also ate real pools — "Share 100,000 USDT
     // in Liquidity Rewards", "Win 20,000 USDT Daily Prize Pool", "Top 100 traders share 30,000 USDT each week")
     // (audit 11.12: "15,000,000 USDT in eligible Stock Futures trading volume" — up to 3 plain words may stand between "in" and

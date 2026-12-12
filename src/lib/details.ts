@@ -807,7 +807,9 @@ function chromeLabel(b: Block): boolean {
  * 101 promos), the help-centre breadcrumb glued to the title "BingXЦентр підтримкиFAQVIPЕксклюзив для VIP | …" (BingX).
  * A line that is only a short number-free invitation plus a link, a bare link label, or a breadcrumb is not a rule.
  */
-const LINK_LABEL = /^(?:click here to (?:get|copy|view) (?:the |your )?(?:referral|invite|invitation) link|app(?:lication)? (?:download )?link|download link|(?:learn|read|see) more|more details|subscribe now|link)[\s:.!]*$/i;
+// audit 12.12 (texts): Telegram anchors left "Join the Campaign" / "Learn More About Themelia" (KuCoin), "Start here: Details"
+// (Bitrue), "Check Out All Binance Earn Opportunities!" (Binance Yield Arena), "Explore More Stock Campaigns:" in the rules
+const LINK_LABEL = /^(?:click here to (?:get|copy|view) (?:the |your )?(?:referral|invite|invitation) link|app(?:lication)? (?:download )?link|download link|(?:learn|read|see) more|more details|subscribe now|link|(?:grab your seat (?:&|and) )?join (?:the |this )?campaign(?: now| here)?|learn more about [\p{L}\p{N} .()-]{1,40}?(?: here)?|start here[\s:]*(?:details|join[- ]now)?|(?:check out|explore) (?:all |more )?[\p{L}\p{N} ]{0,30}(?:opportunities|campaigns|offers|promotions)(?: now)?|explore more)[\s:.!]*$/iu;
 const BREADCRUMB = /^[\p{L}.]{0,20}(?:support center|help center|centre d'aide)(?:faq|announcements?)?\S/iu;
 function ctaLine(b: Block): boolean {
   if (b.t === "tr") return false;
