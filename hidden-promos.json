@@ -1,5 +1,5 @@
 {
- "at": 1797082051361,
+ "at": 1797083878373,
  "items": [
   {
    "id": "biconomy:65321051458329",
@@ -829,13 +829,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Kucoin_News/37343",
-   "venue": "KuCoin",
-   "title": "Lift the cloth off KuKu’s harvest basket, and what’s inside? — A 100 USDT Futures Bonus Voucher tucked…",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "news"
-  },
-  {
    "id": "kraken:https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
    "venue": "Kraken",
    "title": "Compete for up to $100,000 in the xStocks Trading Challenge on Kraken Pro",
@@ -1075,6 +1068,15 @@
    "why": "region"
   },
   {
+   "id": "tg:Kucoin_News/37564",
+   "venue": "KuCoin",
+   "title": "Sign up for the campaign",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 3.23
+  },
+  {
    "id": "tg:MEXCofficialNews/39005",
    "venue": "MEXC",
    "title": "Join TradFi Flip Fest, part of the MEXC Daily Renewal Initiative, for a chance to share 1,000,000 USDT in…",
@@ -1213,24 +1215,6 @@
    "why": "social"
   },
   {
-   "id": "gate:103274",
-   "venue": "Gate",
-   "title": "Stock Newcomer Triple Rewards: Transfer, Trade & Share 37,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103274",
-   "why": "small",
-   "perUserUsd": 12,
-   "netUsd": 0.67
-  },
-  {
-   "id": "gate:103273",
-   "venue": "Gate",
-   "title": "Convert Rewards Boost: 2 USDT for Your First Trade, Up to 100 USDT for Check-Ins",
-   "url": "https://www.gate.com/announcements/article/103273",
-   "why": "small",
-   "perUserUsd": 80,
-   "netUsd": 0.5
-  },
-  {
    "id": "biconomy:65284779877017",
    "venue": "Biconomy.com",
    "title": "Futures League S8 — 50,000 USDT Prize Pool & More, Plus Up to 8% APY!",
@@ -1240,22 +1224,13 @@
    "netUsd": 1.79
   },
   {
-   "id": "gate:103271",
-   "venue": "Gate",
-   "title": "Semiconductor Trading Challenge: Trade SOXL & SOXS to Share 65,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103271",
-   "why": "small",
-   "perUserUsd": 210,
-   "netUsd": -4
-  },
-  {
    "id": "gate:103270",
    "venue": "Gate",
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 83.36999999999999,
-   "netUsd": 0.61
+   "perUserUsd": 84.18,
+   "netUsd": 0.62
   },
   {
    "id": "hibt:18734352782607",
@@ -1271,7 +1246,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 596.48,
+   "perUserUsd": 598.5,
    "netUsd": 0.33
   },
   {
@@ -1304,8 +1279,17 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 976.7681877796999,
+   "perUserUsd": 976.0396640521,
    "netUsd": -0.01
+  },
+  {
+   "id": "gate:103265",
+   "venue": "Gate",
+   "title": "New User Challenge Phase 2: Invite Friends to Unlock Six Stages and Share $500,000 in Chest Rewards",
+   "url": "https://www.gate.com/announcements/article/103265",
+   "why": "raffle",
+   "perUserUsd": 1000,
+   "netUsd": 8.33
   },
   {
    "id": "tg:HotsCoinAnnouncements/2872",
@@ -1339,15 +1323,6 @@
    "why": "small",
    "perUserUsd": 10,
    "netUsd": 0
-  },
-  {
-   "id": "tg:Kucoin_News/37536",
-   "venue": "KuCoin",
-   "title": "KuKu has your mission coordinates ready — Complete the requirements and secure your chance to win!",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 4.9
   },
   {
    "id": "tg:Kucoin_News/37534",
@@ -1421,7 +1396,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1803.6,
+   "perUserUsd": 1801.2,
    "netUsd": 0.34
   },
   {
@@ -1454,7 +1429,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 125.424,
+   "perUserUsd": 125.44,
    "netUsd": 0.28
   },
   {
@@ -1472,7 +1447,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.39
+   "netUsd": 4.37
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1601,8 +1576,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 918.25413804,
-   "netUsd": -0.04
+   "perUserUsd": 933.15786021,
+   "netUsd": -0.03
   },
   {
    "id": "bitget:12560603902761",
@@ -1650,7 +1625,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1444.2,
+   "perUserUsd": 1435.6,
    "netUsd": -14.28
   },
   {
@@ -1691,7 +1666,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.66
+   "netUsd": 0.65
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1732,8 +1707,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 563.7438418628,
-   "netUsd": -0.22
+   "perUserUsd": 536.3546793256,
+   "netUsd": -0.23
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -2143,6 +2118,15 @@
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65259473387545-Biconomy-com-Earn-JST-FIRO-COINX-Locked-Products-Enjoy-Up-to-12-17-APR-in-Rewards",
    "why": "duplicate",
    "of": "biconomy:65296313836825 (series)"
+  },
+  {
+   "id": "tg:Kucoin_News/37536",
+   "venue": "KuCoin",
+   "title": "KuKu has your mission coordinates ready — Complete the requirements and secure your chance to win!",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 4.9
   },
   {
    "id": "tg:Kucoin_News/37531",
