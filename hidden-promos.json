@@ -1,5 +1,5 @@
 {
- "at": 1797085709208,
+ "at": 1797087539359,
  "items": [
   {
    "id": "biconomy:65321051458329",
@@ -259,6 +259,13 @@
    "url": "https://t.me/Phemex_Announcements/8097",
    "why": "ended",
    "of": "2026-12-03T23:59"
+  },
+  {
+   "id": "tg:LBanknews/21030",
+   "venue": "LBank",
+   "title": "Can both Madrid clubs win away tonight? 🇪🇸",
+   "url": "https://www.lbank.com/futures/prediction/event/lal-rso-rea-2026-12-02?qcode=9i4kb&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=prediction-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "news"
   },
   {
    "id": "tg:Bitget_Announcements/18596",
@@ -1256,8 +1263,8 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 84.69000000000001,
-   "netUsd": 0.63
+   "perUserUsd": 86.16,
+   "netUsd": 0.66
   },
   {
    "id": "hibt:18734352782607",
@@ -1273,7 +1280,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 590.4,
+   "perUserUsd": 588.6,
    "netUsd": 0.31
   },
   {
@@ -1306,8 +1313,8 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 979.0448244284499,
-   "netUsd": -0.01
+   "perUserUsd": 969.93827783345,
+   "netUsd": -0.02
   },
   {
    "id": "tg:HotsCoinAnnouncements/2872",
@@ -1341,15 +1348,6 @@
    "why": "small",
    "perUserUsd": 10,
    "netUsd": 0
-  },
-  {
-   "id": "tg:Kucoin_News/37534",
-   "venue": "KuCoin",
-   "title": "Day 1: Claim a 5 USDT Futures Airdrop Position (0.5 USDT withdrawable) by depositing 100 USDT into Futures…",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "small",
-   "perUserUsd": 5,
-   "netUsd": 3.49
   },
   {
    "id": "tg:Phemex_Announcements/8143",
@@ -1465,7 +1463,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.35
+   "netUsd": 4.33
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1594,7 +1592,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 933.04232748,
+   "perUserUsd": 933.9665893199999,
    "netUsd": -0.03
   },
   {
@@ -1643,7 +1641,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1440.4,
+   "perUserUsd": 1442,
    "netUsd": -14.28
   },
   {
@@ -1725,8 +1723,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 559.8029551668,
-   "netUsd": -0.22
+   "perUserUsd": 535.6157630701,
+   "netUsd": -0.23
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1964,13 +1962,6 @@
    "netUsd": 0.1
   },
   {
-   "id": "tg:LBanknews/21030",
-   "venue": "LBank",
-   "title": "Can both Madrid clubs win away tonight? 🇪🇸",
-   "url": "https://www.lbank.com/futures/prediction/event/lal-rso-rea-2026-12-02?qcode=9i4kb&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=prediction-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "news"
-  },
-  {
    "id": "tg:MEXCofficialNews/38937",
    "venue": "MEXC",
    "title": "VVIP Exclusive: Win an iPhone Duo & More!",
@@ -2147,6 +2138,14 @@
    "netUsd": 4.9
   },
   {
+   "id": "tg:Kucoin_News/37534",
+   "venue": "KuCoin",
+   "title": "Day 1: Claim a 5 USDT Futures Airdrop Position (0.5 USDT withdrawable) by depositing 100 USDT into Futures…",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37566 (url)"
+  },
+  {
    "id": "tg:Kucoin_News/37531",
    "venue": "KuCoin",
    "title": "CyberRock is here to shake things up, and your next trading move could put you in line for some serious rewards.",
@@ -2176,8 +2175,8 @@
    "venue": "KuCoin",
    "title": "Prove Your Season, Multiply Your Points, and Share the Rewards with a lineup of trading competitions, daily…",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?utm_source=futuresTG&appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "raffle",
-   "netUsd": 175
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37566 (url)"
   },
   {
    "id": "tg:Bitget_Announcements/18691",
