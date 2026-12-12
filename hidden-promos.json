@@ -1,5 +1,5 @@
 {
- "at": 1797094853435,
+ "at": 1797096689727,
  "items": [
   {
    "id": "biconomy:65321051458329",
@@ -1124,15 +1124,6 @@
    "netUsd": 7.8
   },
   {
-   "id": "tg:Kucoin_News/37564",
-   "venue": "KuCoin",
-   "title": "Sign up for the campaign",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.23
-  },
-  {
    "id": "tg:MEXCofficialNews/39005",
    "venue": "MEXC",
    "title": "Join TradFi Flip Fest, part of the MEXC Daily Renewal Initiative, for a chance to share 1,000,000 USDT in…",
@@ -1312,8 +1303,8 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 86.22,
-   "netUsd": 0.66
+   "perUserUsd": 85.08,
+   "netUsd": 0.64
   },
   {
    "id": "hibt:18734352782607",
@@ -1329,8 +1320,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 590.85,
-   "netUsd": 0.31
+   "perUserUsd": 593.33,
+   "netUsd": 0.32
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1362,7 +1353,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 974.9468784607,
+   "perUserUsd": 978.2252352349,
    "netUsd": -0.01
   },
   {
@@ -1487,8 +1478,8 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 125.71199999999999,
-   "netUsd": 0.29
+   "perUserUsd": 125.50399999999999,
+   "netUsd": 0.28
   },
   {
    "id": "xt:65242168585369",
@@ -1634,8 +1625,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 931.30933653,
-   "netUsd": -0.03
+   "perUserUsd": 926.45696187,
+   "netUsd": -0.04
   },
   {
    "id": "bitget:12560603902761",
@@ -1683,7 +1674,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1440,
+   "perUserUsd": 1437.2,
    "netUsd": -14.28
   },
   {
@@ -2111,6 +2102,14 @@
    "netUsd": 5.33
   },
   {
+   "id": "tg:Kucoin_News/37564",
+   "venue": "KuCoin",
+   "title": "Sign up for the campaign",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37570 (url)"
+  },
+  {
    "id": "tg:Toobit_announcements/6393",
    "venue": "Toobit",
    "title": "Explore three exciting challenges in Toobit Prediction Market and compete for a share of 75,000 USDT in…",
@@ -2157,9 +2156,8 @@
    "venue": "KuCoin",
    "title": "KuKu has your mission coordinates ready — Complete the requirements and secure your chance to win!",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 4.9
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37570 (url)"
   },
   {
    "id": "tg:Kucoin_News/37534",
