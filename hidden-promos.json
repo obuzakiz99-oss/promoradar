@@ -1,5 +1,5 @@
 {
- "at": 1797048708635,
+ "at": 1797049101702,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -1096,6 +1096,24 @@
    "why": "social"
   },
   {
+   "id": "gate:103274",
+   "venue": "Gate",
+   "title": "Stock Newcomer Triple Rewards: Transfer, Trade & Share 37,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103274",
+   "why": "small",
+   "perUserUsd": 12,
+   "netUsd": 0.67
+  },
+  {
+   "id": "gate:103273",
+   "venue": "Gate",
+   "title": "Convert Rewards Boost: 2 USDT for Your First Trade, Up to 100 USDT for Check-Ins",
+   "url": "https://www.gate.com/announcements/article/103273",
+   "why": "small",
+   "perUserUsd": 80,
+   "netUsd": 0.5
+  },
+  {
    "id": "biconomy:65284779877017",
    "venue": "Biconomy.com",
    "title": "Futures League S8 — 50,000 USDT Prize Pool & More, Plus Up to 8% APY!",
@@ -1105,13 +1123,22 @@
    "netUsd": 1.79
   },
   {
+   "id": "gate:103271",
+   "venue": "Gate",
+   "title": "Semiconductor Trading Challenge: Trade SOXL & SOXS to Share 65,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103271",
+   "why": "small",
+   "perUserUsd": 210,
+   "netUsd": -4
+  },
+  {
    "id": "gate:103270",
    "venue": "Gate",
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 86.85,
-   "netUsd": 0.68
+   "perUserUsd": 86.76,
+   "netUsd": 0.67
   },
   {
    "id": "hibt:18734352782607",
@@ -1127,8 +1154,17 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 598.05,
-   "netUsd": 0.33
+   "perUserUsd": 606.6,
+   "netUsd": 0.35
+  },
+  {
+   "id": "gate:103267",
+   "venue": "Gate",
+   "title": "Trenches 7-Day Check-in Sprint Phase 6: Check In Daily on Robinhood Chain, Share 20,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103267",
+   "why": "small",
+   "perUserUsd": 99,
+   "netUsd": -1.3
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1160,17 +1196,8 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 980.13761001985,
+   "perUserUsd": 983.3249013281,
    "netUsd": -0.01
-  },
-  {
-   "id": "gate:103265",
-   "venue": "Gate",
-   "title": "New User Challenge Phase 2: Invite Friends to Unlock Six Stages and Share $500,000 in Chest Rewards",
-   "url": "https://www.gate.com/announcements/article/103265",
-   "why": "raffle",
-   "perUserUsd": 1000,
-   "netUsd": 8.33
   },
   {
    "id": "tg:HotsCoinAnnouncements/2872",
@@ -1286,7 +1313,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1794,
+   "perUserUsd": 1792.8,
    "netUsd": 0.34
   },
   {
@@ -1319,7 +1346,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 124.768,
+   "perUserUsd": 124.64,
    "netUsd": 0.28
   },
   {
@@ -1506,8 +1533,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1450,
-   "netUsd": -14.27
+   "perUserUsd": 1449.4,
+   "netUsd": -14.28
   },
   {
    "id": "tg:OKXAnnouncements/7456",
@@ -1588,7 +1615,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 452.70935920299996,
+   "perUserUsd": 452.8078813704,
    "netUsd": -0.27
   },
   {
