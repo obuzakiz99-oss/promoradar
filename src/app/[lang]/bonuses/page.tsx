@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 // audit 11.12 (pm): BingX "New users get an extra 50 USDT" showed «(фонд 50 USDT)» — a fixed / tiered reward is what each
 // person gets, not a shared pool; «фонд» only for pool-share, top-N and draw mechanics
 const fixedEach = (p: Promo) => p.meta?.value?.mech === "fixed" || p.meta?.value?.mech === "tiers";
-const perHead = (p: Promo) => (p.meta?.value?.basis === "chance" || p.meta?.value?.mech === "pool_share" || /\bwin|\bwon|вигр|выигр|\d\s?%\s*(cashback|кешбек|кэшбэк|of (your |the )?loss)/i.test(p.meta?.perUser?.text ?? "") ? 0 : p.meta?.perUser?.usd ?? 0);
+const perHead = (p: Promo) => (p.meta?.value?.basis === "chance" || p.meta?.value?.mech === "pool_share" || /\bwin|\bwon|вигр|выигр|\d\s?%\s*(cashback|кешбек|кешбэк|of (your |the )?loss)/i.test(p.meta?.perUser?.text ?? "") ? 0 : p.meta?.perUser?.usd ?? 0);
 /** "новачку" only when the promo is really for newcomers; other bonuses say "на людину". */
 const forNewcomer = (p: Promo) => !!p.meta?.forNew || /\b(new users?|newcomers?|welcome|first[- ](deposit|trade|convert)|sign[- ]?up|starter|new to)\b/i.test(p.titleOrig ?? p.title);   // "win $30,000" is a prize, not a bonus
 

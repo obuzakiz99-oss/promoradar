@@ -35,7 +35,7 @@ const EX_ALL: Record<Locale, string> = { uk: "Усі біржі", en: "All excha
 const pct0 = (x: number) => `${x >= 100 ? Math.round(x) : x >= 10 ? x.toFixed(1) : x.toFixed(2)}%`;
 
 const CALC: Record<Locale, { amount: string; mo: string; yr: string; note: string }> = {
-  uk: { amount: "Сума", mo: "/міс", yr: "/рік", note: "Дохід рахується в тій самій монеті, яку ви вкладаєте; у доларах — за поточною ціною." },
+  uk: { amount: "Сума", mo: "/міс", yr: "/рік", note: "Дохід нараховується в тій самій монеті, яку ви вкладаєте; у доларах — за поточною ціною." },
   en: { amount: "Amount", mo: "/mo", yr: "/yr", note: "Income is paid in the same coin you deposit; dollar figures use the current price." },
   ru: { amount: "Сумма", mo: "/мес", yr: "/год", note: "Доход считается в той же монете, которую вы вкладываете; в долларах — по текущей цене." },
 };

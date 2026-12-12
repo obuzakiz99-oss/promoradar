@@ -59,6 +59,9 @@ function kindOf(t: string): Category {
   if (has(t, /(pool rewards|liquidity (mining|rewards|incentive)|provid(e|ing) liquidity|liquidity provi|lp rewards|(?<!non-)\bfarm(ing)?\b)/i)) return "farming";
   // audit 23.11: MEXC "Futures Loss Coverage" (pays back futures losses) was filed as a deposit bonus
   if (has(t, /(loss (coverage|protection|compensation|rebate)|compensat\w* (for )?(your )?(futures )?loss|futures insurance)/i)) return "other";
+  // audit 12.12 (pm): Bybit Card "Spend worldwide, enjoy up to 10% cashback" was filed as «Відсотки (Earn)» by "New Bybit Card
+  // users can also earn up to 120 USDT" in the post — card / payment cashback on spending is not an Earn product
+  if (has(t, /\bcashback\b/i) && has(t, /\b(card|spend(ing)?|pay(ments?)?|purchases?)\b/i) && !has(t, /\b(apr|apy|stak\w*|savings|simple earn|interest)\b/i)) return "other";
   // audit 25.11 (deep): "New to CoinW? Complete tasks… Super Bonus" was filed as Earn
   if (has(t, /(new user|newcomer|welcome|first deposit|fiat|sign[- ]?up|kyc|start your .*journey|deposit (&|and) (trade|earn)|new to [a-z]|complete (the |all |simple )?tasks|task (center|hub|centre)|super bonus|claim (your |a )?\d[\d,.]* ?usdt futures bonus|register a new (\w+ )?account)/i)) return "bonus";   // audit 10.12: KuCoin "Register a new account and complete your first futures trade… 100 USDT" was «Інше»   // + KuCoin "claim your 100 USDT futures bonus" (26.11)
   // 25.11: "Binance Earn Yield Arena" is an Earn offer, not a contest
