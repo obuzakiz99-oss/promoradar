@@ -1,1 +1,1 @@
-{"id":"kucoin:364927","h":"TGznV-8aKK7ijBqw","v":1,"at":1796812523741,"data":{"isPromo":true,"socialOnly":false,"mech":"lucky_draw","act":{"kind":"trade_spot","usd":250},"max":{"amount":6666,"unit":"STRN"},"pool":{"amount":483333,"unit":"STRN"},"days":7}}
+{"id":"kucoin:364927","h":"8YtOH-k6XUyzfGhA","v":1,"at":1797061035179,"data":{"isPromo":true,"socialOnly":false,"mech":"pool_share","act":{"kind":"trade_spot","usd":600},"max":{"amount":6666,"unit":"STRN"},"pool":{"amount":483333,"unit":"STRN"},"days":7}}
