@@ -95,7 +95,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const head = sentenceCase(noEmoji(p.title)).replace(/\s{2,}/g, " ").trim();
   // audit 23.11 (SEO): titles ran 24–118 characters and Google cuts at ~60 — our structured title ("Earn: USDT → до 10% APR")
   // with the venue in front says the same in half the length; the raw headline stays the fallback
-  const tpl = titleOf(p, lang);
+  // audit 12.12 (SEO): DeFi pool pages were titled by the bare pool symbol ("Lista: USDC · PromoRadar", 6 "title too short"
+  // in the build log) — the tab / search title names the kind and the current reward rate ("Lista: DeFi-пул USDC → +4,2% APR")
+  // (the symbol keeps its case — sentenceCase made "WETH.e-WAVAX" of "WETH.E-WAVAX"; "CL 0.26%" gets the decimal comma in uk/ru)
+  const sym = noEmoji(p.title).replace(/\s{2,}/g, " ").trim().replace(/(\d)\.(\d+\s?%)/g, lang === "en" ? "$1.$2" : "$1,$2");
+  const farm = p.category === "farming" && typeof p.meta?.apr === "number"
+    ? `${({ uk: "DeFi-пул", en: "DeFi pool", ru: "DeFi-пул" } as const)[lang]} ${sym} → +${num(p.meta.apr, lang)}% APR` : undefined;
+  const tpl = farm ?? titleOf(p, lang);
   const base = tpl ?? head;
   const named = base.toLowerCase().includes(p.venue.name.toLowerCase()) ? base : `${p.venue.name}: ${base}`;
   const cap = (x: string, n: number) => (x.length > n ? `${x.slice(0, n - 2).replace(/[\s,.:;—–-]+\S*$/, "")}…` : x);
