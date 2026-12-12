@@ -1,5 +1,5 @@
 {
- "at": 1797039554142,
+ "at": 1797041401363,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -753,13 +753,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Toobit_announcements/6220",
-   "venue": "Toobit",
-   "title": "We've Got Everything Before GTA 6... Now It's Your Turn to Win!",
-   "url": "https://t.me/Toobit_announcements/6220",
-   "why": "news"
-  },
-  {
    "id": "kraken:https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
    "venue": "Kraken",
    "title": "Compete for up to $100,000 in the xStocks Trading Challenge on Kraken Pro",
@@ -999,6 +992,15 @@
    "why": "region"
   },
   {
+   "id": "tg:HTXGlobalAnnouncementChannel/16010",
+   "venue": "HTX",
+   "title": "18 USDT in rewards per participant on average",
+   "url": "https://www.htx.com/en-us/mars/web/pointrace?activityId=179662751774780",
+   "why": "small",
+   "perUserUsd": 18,
+   "netUsd": 0.9
+  },
+  {
    "id": "tg:LBanknews/21113",
    "venue": "LBank",
    "title": "Set up recurring buys with LBank Auto-Invest and join the event for a chance to share in $50,000 in rewards",
@@ -1121,8 +1123,8 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 86.1,
-   "netUsd": 0.66
+   "perUserUsd": 86.34,
+   "netUsd": 0.67
   },
   {
    "id": "hibt:18734352782607",
@@ -1180,8 +1182,8 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 986.14793077255,
-   "netUsd": -0.01
+   "perUserUsd": 993.06890618475,
+   "netUsd": 0
   },
   {
    "id": "tg:HotsCoinAnnouncements/2872",
@@ -1330,7 +1332,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 124.27199999999999,
+   "perUserUsd": 124.512,
    "netUsd": 0.28
   },
   {
@@ -1348,7 +1350,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.21
+   "netUsd": 4.23
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1459,7 +1461,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 900.11549943,
+   "perUserUsd": 901.73295765,
    "netUsd": -0.05
   },
   {
@@ -1599,7 +1601,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 455.8620685598,
+   "perUserUsd": 460.68965476240004,
    "netUsd": -0.27
   },
   {
