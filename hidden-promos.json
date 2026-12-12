@@ -1,5 +1,5 @@
 {
- "at": 1797089934614,
+ "at": 1797091196682,
  "items": [
   {
    "id": "biconomy:65321051458329",
@@ -31,6 +31,22 @@
    "url": "https://xtsupport.zendesk.com/hc/en-us/articles/65290618686361-EarnShield-Referral-Reward-Rules",
    "why": "ended",
    "of": "2026-11-11T00:00"
+  },
+  {
+   "id": "tg:HotsCoinAnnouncements/2874",
+   "venue": "Hibt",
+   "title": "Final Call! — The Hibt Spot Trading Incentive Campaign Is Almost Over!",
+   "url": "https://support.hibt.com/hc/en-us/articles/18644353471119",
+   "why": "ended",
+   "of": "2026-12-12T15:59"
+  },
+  {
+   "id": "tg:HotsCoinAnnouncements/2872",
+   "venue": "Hibt",
+   "title": "Hibt’s spot trading rewards campaign ends Dec 12 at 15:59 UTC",
+   "url": "https://t.me/HotsCoinAnnouncements/2872",
+   "why": "ended",
+   "of": "2026-12-12T15:59"
   },
   {
    "id": "binance:5f78eecf431e460b91b104804a8fef7e",
@@ -76,6 +92,14 @@
    "title": "Bitget CFD demo trading competition: Trade risk-free, prove your skills, and win the exclusive $1000…",
    "url": "https://www.bitget.com/support/articles/12560603902243",
    "why": "region"
+  },
+  {
+   "id": "tg:HotsCoinAnnouncements/2862",
+   "venue": "Hibt",
+   "title": "Four reward programs are still available",
+   "url": "https://support.hibt.com/hc/en-us/articles/18644353471119",
+   "why": "ended",
+   "of": "2026-12-12T15:59"
   },
   {
    "id": "binance:d579912042e845428ffe86c46a55df0d",
@@ -126,6 +150,14 @@
    "of": "2026-12-08T08:00"
   },
   {
+   "id": "tg:HotsCoinAnnouncements/2852",
+   "venue": "Hibt",
+   "title": "The Hibt Spot Trading Incentive Campaign is LIVE!",
+   "url": "https://support.hibt.com/hc/en-us/articles/18644353471119",
+   "why": "ended",
+   "of": "2026-12-12T15:59"
+  },
+  {
    "id": "tg:Phemex_Announcements/8112",
    "venue": "Phemex",
    "title": "Phemex Community Sprint — Quiz 2 Winners",
@@ -156,6 +188,14 @@
    "url": "https://www.ourbit.com/activity/xp-arena/task",
    "why": "ended",
    "of": "2026-12-08T03:59"
+  },
+  {
+   "id": "hibt:18644353471119",
+   "venue": "Hibt",
+   "title": "Hibt Spot Trading Incentive Campaign",
+   "url": "https://support.hibt.com/hc/en-us/articles/18644353471119-Hibt-Spot-Trading-Incentive-Campaign",
+   "why": "ended",
+   "of": "2026-12-12T15:59"
   },
   {
    "id": "hibt:18643806205199",
@@ -1245,8 +1285,8 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 86.49000000000001,
-   "netUsd": 0.67
+   "perUserUsd": 85.32,
+   "netUsd": 0.65
   },
   {
    "id": "hibt:18734352782607",
@@ -1262,7 +1302,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 590.63,
+   "perUserUsd": 587.92,
    "netUsd": 0.31
   },
   {
@@ -1295,7 +1335,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 968.3901649123,
+   "perUserUsd": 965.8403318657,
    "netUsd": -0.02
   },
   {
@@ -1306,13 +1346,6 @@
    "why": "raffle",
    "perUserUsd": 1000,
    "netUsd": 8.33
-  },
-  {
-   "id": "tg:HotsCoinAnnouncements/2872",
-   "venue": "Hibt",
-   "title": "Hibt’s spot trading rewards campaign ends Dec 12 at 15:59 UTC",
-   "url": "https://t.me/HotsCoinAnnouncements/2872",
-   "why": "news"
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16004",
@@ -1403,7 +1436,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1807.2,
+   "perUserUsd": 1809.2,
    "netUsd": 0.34
   },
   {
@@ -1436,7 +1469,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 125.616,
+   "perUserUsd": 125.87199999999999,
    "netUsd": 0.29
   },
   {
@@ -1454,7 +1487,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.34
+   "netUsd": 4.35
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1583,7 +1616,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 939.85875855,
+   "perUserUsd": 936.9704403,
    "netUsd": -0.03
   },
   {
@@ -1632,7 +1665,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1440.4,
+   "perUserUsd": 1447.8,
    "netUsd": -14.28
   },
   {
@@ -1714,8 +1747,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 547.0443344885,
-   "netUsd": -0.23
+   "perUserUsd": 553.201969951,
+   "netUsd": -0.22
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -1825,15 +1858,6 @@
    "url": "https://www.bitget.com/support/articles/12560603902296",
    "why": "small",
    "netUsd": 0.83
-  },
-  {
-   "id": "hibt:18644353471119",
-   "venue": "Hibt",
-   "title": "Hibt Spot Trading Incentive Campaign",
-   "url": "https://support.hibt.com/hc/en-us/articles/18644353471119-Hibt-Spot-Trading-Incentive-Campaign",
-   "why": "small",
-   "perUserUsd": 1000,
-   "netUsd": 2.2
   },
   {
    "id": "tg:coinstore_global/10438",
@@ -2252,14 +2276,6 @@
    "of": "tg:Bitget_Announcements/18729 (url)"
   },
   {
-   "id": "tg:HotsCoinAnnouncements/2862",
-   "venue": "Hibt",
-   "title": "Four reward programs are still available",
-   "url": "https://support.hibt.com/hc/en-us/articles/18644353471119",
-   "why": "duplicate",
-   "of": "tg:HotsCoinAnnouncements/2874 (url)"
-  },
-  {
    "id": "tg:Kucoin_News/37470",
    "venue": "KuCoin",
    "title": "Your crypto adventure — Your rewards",
@@ -2308,14 +2324,6 @@
    "url": "https://www.kucoin.com/campaigns/futures_lego_tradfi261030?utm_source=global_futures_lego_tradfi261030futuresTG&appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37542 (recap)"
-  },
-  {
-   "id": "tg:HotsCoinAnnouncements/2852",
-   "venue": "Hibt",
-   "title": "The Hibt Spot Trading Incentive Campaign is LIVE!",
-   "url": "https://support.hibt.com/hc/en-us/articles/18644353471119",
-   "why": "duplicate",
-   "of": "tg:HotsCoinAnnouncements/2874 (url)"
   },
   {
    "id": "tg:ourbitofficial/4308",
