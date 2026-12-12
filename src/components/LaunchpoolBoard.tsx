@@ -148,11 +148,13 @@ export function LaunchpoolBoard({ projects: built, prices, changes = {}, hedge =
 
   const coins = useMemo(() => [...new Set(projects.flatMap((p) => p.pools.map((x) => x.stake)))].sort(), [projects]);
 
+  const [picked, setPicked] = useState<string | null>(null);
+  const [openRow, setOpenRow] = useState<string | null>(null);
   const rowsRaw = useMemo(() => {
     const out: Row[] = [];
     for (const p of projects) for (const pool of p.pools) {
       if (coin !== "all" && pool.stake !== coin) continue;
-      if (novice && poolLevel(pool.stake, p.token) === "hard") continue;   // beginners: no new-token / small-cap stakes
+      if (novice && poolLevel(pool.stake, p.token) === "hard" && `${p.exchange}:${p.id}:${pool.stake}` !== picked) continue;   // beginners: no new-token / small-cap stakes (except the pool opened from a link)
       const price = prices[pool.stake];
       const chgStake = changes[pool.stake], chgReward = changes[p.token];
       const maxUsd = pool.maxStake && price ? pool.maxStake * price : undefined;
@@ -183,15 +185,21 @@ export function LaunchpoolBoard({ projects: built, prices, changes = {}, hedge =
       out.push(row);
     }
     return out;
-  }, [projects, prices, changes, hedge, amount, coin, now, novice]);
+  }, [projects, prices, changes, hedge, amount, coin, now, novice, picked]);
 
   // The order must not jump while the amount is being typed (profit depends on the amount through pool caps):
   // it is recomputed ~1 s after typing stops, and a pool the visitor picked stays on top.
   const rowKey = (r: Row) => `${r.p.exchange}:${r.p.id}:${r.pool.stake}`;
   const [orderAmount, setOrderAmount] = useState(amount);
   useEffect(() => { const id = setTimeout(() => setOrderAmount(amount), 900); return () => clearTimeout(id); }, [amount]);
-  const [picked, setPicked] = useState<string | null>(null);
-  const [openRow, setOpenRow] = useState<string | null>(null);
+  // owner 12.12: the home teaser showed "USDT 40,5%" but its link opened the board with that pool 9th of 10 (beginner sort,
+  // no rSPCX price) — the teaser now links ?pool=<exchange:id:stake>; that pool goes on top and opens
+  useEffect(() => {
+    const k = new URLSearchParams(window.location.search).get("pool");
+    if (!k) return;
+    setPicked(k); setOpenRow(k);
+    requestAnimationFrame(() => document.querySelector('[data-tour="launchpools-sort"]')?.scrollIntoView({ block: "start" }));
+  }, []);
   const rank = useMemo(() => {
     const out = [...rowsRaw];
     if (sort === "profit") out.sort((a, b) => (b.profit ?? -1) - (a.profit ?? -1) || (b.pool.apr ?? -1) - (a.pool.apr ?? -1));   // audit 27.11 (evening): no prices → rSPY 20% above rNVDA 44%
