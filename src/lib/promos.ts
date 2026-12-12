@@ -354,7 +354,7 @@ async function getPromosLive(): Promise<Collected> {
         p.reward = undefined;
       }
       // the headline had no amount → take the prize pool from the rules ("Total prize pool: 10,000 USDT")
-      if (!p.reward && p.category !== "farming" && !isDigest(p, d)) {
+      if (!p.reward && !p.id.startsWith("llama:") && !isDigest(p, d)) {
         // (audit 26.11: Binance Appreciation — a schedule row "Reward Period: 11-10 to 11-20 · Share 30.36 million WLFI" is one
         // period's slice, not the campaign's pool)
         const pool = poolOf([p.title, ...d.blocks.filter((b) => !(b.t === "tr" && /^(reward |distribution |snapshot )?(period|week|day|round|phase|batch)\b/i.test(b.x))).map((b) => b.x)]);
@@ -427,7 +427,7 @@ async function getPromosLive(): Promise<Collected> {
     // South Asia, Africa, Kenya, MENA, SEA, Australia…) or that exclude Ukraine are hidden, not just labelled
     // audit 24.11: 46 % of cards had no end date and stayed up for the full 30 days (MEXC Alpha Quest 03.11, Bitrue Halloween
     // airdrop…). With no date in the post AND none in the rules, a Telegram / announcement post is shown for 10 days.
-    if (!p.endsAt && !p.evergreen && !p.sponsored && !MANUAL.some((m) => m.id === p.id) && p.category !== "farming" && p.publishedAt && now - p.publishedAt > 10 * 86400_000) {
+    if (!p.endsAt && !p.evergreen && !p.sponsored && !MANUAL.some((m) => m.id === p.id) && !p.id.startsWith("llama:") && p.publishedAt && now - p.publishedAt > 10 * 86400_000) {
       hidden.push({ id: p.id, venue: p.venue.name, title: p.title, url: p.url, why: "news" }); continue;
     }
     // "BDT & PKR Exclusive" (Bitget) — a local-currency exclusive is a regional promo too
@@ -448,6 +448,8 @@ async function getPromosLive(): Promise<Collected> {
     const labelled = (d?.blocks ?? []).slice(0, 25).filter((b) => LABEL.test(b.x));
     const partLine = (x: string) => LABEL.test(x) && labelled.some((o) => o.x !== x && !/\b(new|period|time|dates?|duration|rules?|terms|how|eligib\w*|note|who|requirements?)\b/i.test(o.x.split(":")[0]) && /\b(win|earn|get|share|receive|claim|up to|prize|pool)\b/i.test(o.x) && /\d/.test(o.x) && !/\bnew (users?|traders?|accounts?)\b/i.test(o.x));
     if (/\b(new ?users?|newcomers?|new traders?|first[- ]time|welcome (offer|bonus|rewards?|gift)|sign[- ]?up bonus|newbies?|new to [A-Z]\w*|register (for )?a new account)\b/i.test(headNew)
+      // audit 12.12 (pm): Bitrue "Complete quick Mini App tasks as a new Bitrue user to unlock…" showed no «Лише нові»
+      || !multiPart && (d?.blocks ?? []).slice(0, 6).some((b) => /\b(complete|join|register|sign up|take part)\b[^.]{0,60}\bas a new ([A-Z]\w* )?(users?|traders?|customers?)\b/i.test(b.x))
       || d?.facts.some((f) => f.k === "who" && /\bonly\b[^.]{0,40}\bnew\b|\bnew users? only\b/i.test(f.text) && !/\bonly the first [\d,.]+\s*(k|m)?\s*(new|[A-Z])/i.test(f.text))   // "only the first 50,000 new USDT per user" is a cap (26.11)
       // audit 25.11 (deep): "only for users who have never used XT Earn", "new futures users only" sat in the rules, not the title
       // audit 04.12 (accuracy): KuCoin "Dual Investment for VIP users" got "Лише нові" from a "New users only" badge on another
@@ -610,7 +612,7 @@ async function getPromosLive(): Promise<Collected> {
     // (OKX "up to 350K USDC in DeFi incentives" was a pool printed as "max per person", a 400 USDT prize as the pool)
     // for APR products `max` is the stake cap, not a reward; "% COMMISSION" / POINTS / XP are not money
     const coin = (x?: { amount: number; unit: string }) => !!x && x.amount > 0 && /^[A-Z][A-Z0-9]{0,9}$/i.test(x.unit) && !/^(POINTS?|XP|PTS|BONUS(ES)?|REWARDS?|CREDITS?|VOUCHERS?|COUPONS?|TICKETS?|PRIZES?)$/i.test(x.unit);   // audit 03.12: Coinstore "до 2 500 BONUS на людину"
-    if (a && !handAdded && p.category !== "farming") {
+    if (a && !handAdded && !p.id.startsWith("llama:")) {
       const m = { ...(p.meta ?? {}) };
       const same = (x: { amount: number; unit: string }, y: { amount: number; unit: string }) => x.unit.toUpperCase() === y.unit.toUpperCase() && Math.abs(x.amount - y.amount) <= 0.01 * y.amount;
       // audit 11.12 (pm): HiBT "First place on the spot trading leaderboard earns 1,000 USDT" (one part of a 4-part campaign) became
@@ -662,7 +664,7 @@ async function getPromosLive(): Promise<Collected> {
     if (p.reward && p.meta?.perUser && p.reward.unit.toUpperCase() === p.meta.perUser.unit.toUpperCase() && p.meta.perUser.amount >= p.reward.amount * 0.9 && !p.sponsored) {
       p.reward = undefined;
     }
-    const v = p.category === "farming" ? undefined : valueOf(p, a, px, details[p.id]);
+    const v = p.id.startsWith("llama:") ? undefined : valueOf(p, a, px, details[p.id]);
     if (v) p.meta = { ...(p.meta ?? {}), value: v };
     if (isZeroFee(p.titleOrig ?? p.title, details[p.id]?.blocks)) p.meta = { ...(p.meta ?? {}), zeroFee: true };
     // owner 16.11: nothing where one person can get under $15 at most — also competitions and promos the $30 rule

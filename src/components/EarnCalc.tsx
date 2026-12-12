@@ -107,7 +107,12 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
     // counted from today, not from the start; interest only runs from the start date
     const from = startsAt && startsAt > now ? startsAt : now;
     // audit 11.12 (pm): a subscription deadline is not the end of interest (CoinW «+$0,85 до кінця акції (4 дн.)»)
-    const left = m.aprDays ?? (endsAt && endsAt > from && !m.aprSubOnly ? Math.max(1, Math.round((endsAt - from) / 86400_000)) : undefined);
+    // audit 12.12 (pm): Binance Earn Yield Arena (35% for new users, 7 days) showed «+$48 до кінця акції (50 дн.)» — the rate's own
+    // term from the estimate (value.days, set only when shorter than 30) now limits the days; and the days round up like value.ts
+    // (Biconomy: «27 днів» in the summary vs «26 дн.» here)
+    const endLeft = endsAt && endsAt > from && !m.aprSubOnly ? Math.max(1, Math.ceil((endsAt - from) / 86400_000)) : undefined;
+    const rateDays = m.value?.basis === "apr" && m.value.days !== undefined && m.value.days > 0 && m.value.days < 30 ? m.value.days : undefined;
+    const left = m.aprDays ?? (rateDays !== undefined ? Math.min(rateDays, endLeft ?? rateDays) : endLeft);
     // audit 28.11 (sections): the APR branch ignored the per-user cap — Bitget rToken S4 (20%, "up to 1,000 USDT per user")
     // showed "+$1 699 in total" on $100 000; income figures are now clipped to the cap with a note
     // audit 11.12 (pm): …but only a cap on what the deposit EARNS — Biconomy 8% "up to 10 USDT in Percentage Deduction Coupons",
@@ -119,12 +124,14 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
     // audit 04.12 (sections): Bitget 8% rToken (ends in 4 days) showed "+$6,58 за 30 днів" next to "+$0,88 до кінця акції (4 дн.)",
     // and the cap note fired on 30 days of income for a 7-day product — a promo shorter than 30 days counts only its own days
     const span = left !== undefined && left < 30 ? left : 30;
+    // audit 12.12 (pm): a per-person cap is a TOTAL — at > 50 % "+$5 за день" sat next to "не більше $5 на одного учасника"
+    // (now «$5 загалом»), and the per-day line (+$5,48 за день next to +$5 до кінця акції) is clipped too
     const capped = cap !== undefined && day * (left ?? 30) > cap;
     // boosted promo rates (> 50 %) last days and apply to a capped amount — show per day, not "a month" (audit 14.11: +$205)
-    big = `${m.aprUpTo ? "≤ " : "+"}${m.aprPct > 50 ? `${usd(clip(day))} ${T.perDay}` : `${usd(clip(day * span))} ${span < 30 ? `${lang === "en" ? "for" : "за"} ${T.days(span)}` : T.perMonth}`}`;
+    big = `${m.aprUpTo ? "≤ " : "+"}${m.aprPct > 50 ? (capped ? `${usd(cap!)} ${({ uk: "загалом", en: "in total", ru: "всего" } as const)[lang]}` : `${usd(clip(day))} ${T.perDay}`) : `${usd(clip(day * span))} ${span < 30 ? `${lang === "en" ? "for" : "за"} ${T.days(span)}` : T.perMonth}`}`;
     if (m.aprUpTo) lines.push({ text: ({ uk: "Це максимальна ставка («до»): базова зазвичай значно нижча, решта — за умови (обсяг, рівень, позиція).", en: "This is the maximum (“up to”) rate: the base is usually much lower, the rest depends on conditions.", ru: "Это максимальная ставка («до»): базовая обычно значительно ниже, остальное — при условиях." } as const)[lang], tone: "bad" });
     if (m.aprPct > 50) lines.push({ text: ({ uk: "Підвищена ставка зазвичай діє кілька днів і на обмежену суму — строк і ліміт дивіться в умовах.", en: "A boosted rate usually lasts a few days and covers a capped amount — check the term and limit in the rules.", ru: "Повышенная ставка обычно действует несколько дней и на ограниченную сумму — срок и лимит смотрите в условиях." } as const)[lang], tone: "bad" });
-    lines.push({ text: m.aprPct > 50 ? `${num(m.aprPct, lang)}% APR` : `+${usd(day)} ${T.perDay} · ${num(m.aprPct, lang)}% APR` });
+    lines.push({ text: m.aprPct > 50 ? `${num(m.aprPct, lang)}% APR` : `+${usd(clip(day))} ${T.perDay} · ${num(m.aprPct, lang)}% APR` });
     if (left && m.aprPct <= 50) lines.push({ text: m.aprDays
       ? `+${usd(clip(day * left))} ${({ uk: "загалом", en: "in total", ru: "всего" } as const)[lang]} (${T.days(left)}, ${num(v > 0 ? clip(day * left) / v * 100 : 0, lang)}% ${({ uk: "від суми", en: "of the amount", ru: "от суммы" } as const)[lang]})`
       : `+${usd(clip(day * left))} ${T.untilEnd} (${T.days(left)})` });

@@ -36,6 +36,9 @@ function factGroups(facts: Array<{ k: FactKey; text: string }>): Array<[FactKey,
   return [...out];
 }
 const FACT_ICON: Record<FactKey, IconName> = { period: "clock", who: "user", min: "cash", how: "checkCircle", payout: "gift", kyc: "id", region: "globe" };
+// audit 12.12 (pm): an OKX Telegram post filed as "farming" ("Share 100K USDC in rewards … provide liquidity") was drawn as a
+// DefiLlama pool — «Винагорода —», «Дані DefiLlama», no rules; only the DefiLlama feed's own cards are pools
+const isPool = (p: { id: string; category: string }) => p.category === "farming" && p.id.startsWith("llama:");
 import { SaveButton } from "@/components/SaveButton";
 import { HideButton } from "@/components/HideButton";
 import { Share } from "@/components/Share";
@@ -99,7 +102,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // in the build log) — the tab / search title names the kind and the current reward rate ("Lista: DeFi-пул USDC → +4,2% APR")
   // (the symbol keeps its case — sentenceCase made "WETH.e-WAVAX" of "WETH.E-WAVAX"; "CL 0.26%" gets the decimal comma in uk/ru)
   const sym = noEmoji(p.title).replace(/\s{2,}/g, " ").trim().replace(/(\d)\.(\d+\s?%)/g, lang === "en" ? "$1.$2" : "$1,$2");
-  const farm = p.category === "farming" && typeof p.meta?.apr === "number"
+  const farm = isPool(p) && typeof p.meta?.apr === "number"
     ? `${({ uk: "DeFi-пул", en: "DeFi pool", ru: "DeFi-пул" } as const)[lang]} ${sym} → +${num(p.meta.apr, lang)}% APR` : undefined;
   const tpl = farm ?? titleOf(p, lang);
   const base = tpl ?? head;
@@ -376,8 +379,8 @@ export default async function PromoPage({ params }: { params: Params }) {
   const isAggregator = p.venue.kind === "airdrop";
   const venueCfg = VENUES[p.venue.id];
   // straight to this promo on the exchange; a referral (when the owner sets one) is offered separately
-  const joinUrl = p.category === "farming" ? p.joinUrl || p.url : p.url;
-  const refUrl = p.category !== "farming" && venueCfg?.refUrl ? venueCfg.refUrl : undefined;
+  const joinUrl = isPool(p) ? p.joinUrl || p.url : p.url;
+  const refUrl = !isPool(p) && venueCfg?.refUrl ? venueCfg.refUrl : undefined;
   const R = RULES_TX[lang];
   const det = details?.[p.id];
   // audit 07.12 (wave 0, truth): what the steps really ask for — a broker stock transfer is not titled "airdrop", a lucky draw
@@ -451,9 +454,9 @@ export default async function PromoPage({ params }: { params: Params }) {
   const facts: Array<[string, React.ReactNode]> = [
     // audit 07.12: Binance Earn showed four different figures on one page ("≈ $1", "+$1,2 на $1 000", "не вказано", "1,34 USDT") —
     // this row repeats the one figure of "Коротко", the pool stays as a detail
-    [t.detail.reward, p.category === "farming" ? (m.apr !== undefined ? <span className="text-success">{aprLabel(p, m.apr, lang)}</span> : t.detail.noData)
+    [t.detail.reward, isPool(p) ? (m.apr !== undefined ? <span className="text-success">{aprLabel(p, m.apr, lang)}</span> : t.detail.noData)
       : <>{(() => { const h = headlineOf(p, m, lang, trait); return h.charAt(0).toUpperCase() + h.slice(1); })()}{p.reward && !m.perUser ? null : p.reward ? <span className="block text-sm font-normal text-ink-3">{({ uk: "фонд на всіх", en: "pool for everyone", ru: "фонд на всех" } as const)[lang]}: {fmtLabel(p.reward.label, lang)}{rewardUsd ? ` ≈ ${compactUsd(rewardUsd, lang)}` : ""}</span> : null}</>],
-      ...(p.category !== "farming" ? [[R.perUser, perUserCell] as [string, React.ReactNode]] : []),
+      ...(!isPool(p) ? [[R.perUser, perUserCell] as [string, React.ReactNode]] : []),
     [t.detail.start, p.startsAt ? dateFull(p.startsAt, lang) : t.detail.noData],
     [t.detail.end, p.endsAt ? <>{dateFull(p.endsAt, lang)} <span className="text-ink-3">· {duration(p.endsAt - now, t.time)}</span></> : p.evergreen ? t.card.ongoing : t.detail.noData],
     [t.detail.published, p.publishedAt ? dateFull(p.publishedAt, lang) : t.detail.noData],
@@ -465,9 +468,9 @@ export default async function PromoPage({ params }: { params: Params }) {
   // join / ref / rules / save / hide — after the steps (audit 07.12: on a phone the button came before the steps and catches)
   const actions = (
         <div data-tour="promo-actions" className="mt-6 flex flex-wrap items-center gap-3">
-          <a href={joinUrl} target="_blank" rel="noopener" className="btn btn-primary h-12 px-6 text-base">{p.category === "farming" ? t.card.open : t.card.join} ↗</a>
+          <a href={joinUrl} target="_blank" rel="noopener" className="btn btn-primary h-12 px-6 text-base">{isPool(p) ? t.card.open : t.card.join} ↗</a>
           {refUrl && <a href={refUrl} target="_blank" rel="sponsored noopener" className="btn btn-ghost h-12 px-6 text-base">{R.signup(p.venue.name)} ↗<span className="ml-1.5 rounded bg-white/10 px-1 py-0.5 text-sm font-bold text-ink-2" title={({ uk: "Реферальне посилання: ми можемо отримати комісію від біржі. Для вас умови ті самі.", en: "Referral link: we may earn a commission from the exchange. Your terms are the same.", ru: "Реферальная ссылка: мы можем получить комиссию от биржи. Для вас условия те же." } as const)[lang]}>{({ uk: "реф.", en: "ref", ru: "реф." } as const)[lang]}</span></a>}
-          {p.category !== "farming" && <a href="#rules" className="btn btn-ghost h-12 px-6 text-base">{R.title} ↓</a>}
+          {!isPool(p) && <a href="#rules" className="btn btn-ghost h-12 px-6 text-base">{R.title} ↓</a>}
           <SaveButton id={p.id} labelAdd={t.saved.add} labelRemove={t.saved.remove} size="lg" />
           <HideButton id={p.id} lang={lang} size="lg" />
         </div>
@@ -525,7 +528,7 @@ export default async function PromoPage({ params }: { params: Params }) {
 
         {/* owner 27.11 (beginners): how much / what to do / how risky / until when, in four plain lines before everything else
             audit 07.12: the lines come from the AI steps; the tiles and "Реально отримаєте" that repeated them are gone */}
-        {p.category !== "farming" && <PromoTldr p={p} m={m} lang={lang} now={now} lock={lock} steps={ex?.steps} stepsEn={lang === "en" ? undefined : ex0?.en?.steps}
+        {!isPool(p) && <PromoTldr p={p} m={m} lang={lang} now={now} lock={lock} steps={ex?.steps} stepsEn={lang === "en" ? undefined : ex0?.en?.steps}
           facts={(det?.facts ?? []).filter((f) => f.k === "how" || f.k === "min").map((f) => f.text)}
           rules={det && det.blocks.length > 0 && !det.partial ? "full" : det?.blocks.length ? "partial" : "none"}
           calendar={cal ? <>
@@ -533,10 +536,10 @@ export default async function PromoPage({ params }: { params: Params }) {
             <a href={icsHref([cal])} download={`promo-${slug.split("-")[0]}.ics`} className="inline-flex min-h-8 items-center gap-1 text-sm font-bold text-ink-2 hover:text-ink hover:underline"><Icon name="calendar" /> {R.calIcs}</a>
           </> : undefined} />}
 
-        {p.category === "farming" && actions}
+        {isPool(p) && actions}
 
         {/* DeFi pool pages had only "Open ↗" (audit 14.11): what it is, what can go wrong, how to join */}
-        {p.category === "farming" && (() => {
+        {isPool(p) && (() => {
           // audit 2 (25.11): MetaMask / Rabby don't work on Solana or Sui — the wallet hint follows the chain
           const ch = (m.chain ?? "").toLowerCase();
           const wallet = /solana/.test(ch) ? "Phantom, Solflare" : /sui/.test(ch) ? "Slush, Phantom" : /aptos/.test(ch) ? "Petra" : /ton/.test(ch) ? "Tonkeeper" : /tron/.test(ch) ? "TronLink" : /starknet/.test(ch) ? "Ready (Argent), Braavos" : /bitcoin|btc/.test(ch) ? "Xverse, Unisat" : "MetaMask, Rabby";
@@ -562,7 +565,7 @@ export default async function PromoPage({ params }: { params: Params }) {
         })()}
 
         {/* what to do — steps, plus the exchange's own task list when its page has one (audit 12.11) */}
-        {p.category !== "farming" && (() => {
+        {!isPool(p) && (() => {
           const U = UI_TX[lang];
           const kyc = !!m.requires?.includes("kyc") || !!det?.facts.some((f) => f.k === "kyc");
           const amt = m.minEntry ? money(m.minEntry.amount, m.minEntry.unit === "USD" ? "USD" : m.minEntry.unit, lang) : "";
@@ -625,7 +628,7 @@ export default async function PromoPage({ params }: { params: Params }) {
 
         {/* who can join: region-exclusive / restricted countries / new users only — visible, not folded (audit 07.12: it replaced
             the "Хто може" tile) */}
-        {p.category !== "farming" && (m.geo || m.forNew || m.audience || kycNeeded || det) && (
+        {!isPool(p) && (m.geo || m.forNew || m.audience || kycNeeded || det) && (
           <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white/[0.02] px-4 py-3 text-sm">
             <span className="text-sm font-bold text-ink-3">{R.geoTitle}:</span>
             {m.geo?.only && <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber"><Icon name="globe" /> {R.geoOnly(m.geo.only)}</span>}
@@ -643,7 +646,7 @@ export default async function PromoPage({ params }: { params: Params }) {
         )}
 
 
-        {p.category !== "farming" && actions}
+        {!isPool(p) && actions}
 
         {/* mix promos (audit 12.11): same exchange, same time, the same action counts in each */}
         {combos.length > 0 && (
@@ -667,7 +670,7 @@ export default async function PromoPage({ params }: { params: Params }) {
 
         {/* "how much would I get" — only when the amount you put in changes the result (audit 14.11: a calculator on fixed
             vouchers and points airdrops said "✓ threshold passed" for any number) */}
-        {p.category !== "farming" && p.category !== "competition" && p.category !== "referral" && !/\b(giveaway|lucky draw|raffle|spin|mystery box|jackpot|competition|contest|leaderboard|tournament|creator)\b/i.test(p.titleOrig ?? p.title) && !m.noDeposit && !/\bpoints?\b|\bXP\b/i.test(p.titleOrig ?? p.title) && (m.aprPct !== undefined || (m.tiers?.length ?? 0) > 1 || (m.minEntry?.amount ?? 0) > 0) && (
+        {!isPool(p) && p.category !== "competition" && p.category !== "referral" && !/\b(giveaway|lucky draw|raffle|spin|mystery box|jackpot|competition|contest|leaderboard|tournament|creator)\b/i.test(p.titleOrig ?? p.title) && !m.noDeposit && !/\bpoints?\b|\bXP\b/i.test(p.titleOrig ?? p.title) && (m.aprPct !== undefined || (m.tiers?.length ?? 0) > 1 || (m.minEntry?.amount ?? 0) > 0) && (
           <div data-tour="promo-calc"><EarnCalc lang={lang} m={m} startsAt={p.startsAt} endsAt={p.endsAt} now={now} lock={lock} /></div>
         )}
 
@@ -682,7 +685,7 @@ export default async function PromoPage({ params }: { params: Params }) {
         {/* what the reward really is (cash / voucher / points) and how it is paid — read from the official rules */}
         {/* audit 2 (25.11): "type not stated — the exchange doesn't say if it is money" is noise for interest (APR / Earn)
             and referral rebates — they are paid in the coin; the block stays when the rules do say something */}
-        {p.category !== "farming" && det && (m.payout?.form || !(p.category === "earn" || p.category === "referral" || m.value?.mech === "apr" || m.aprPct !== undefined)) && (() => {
+        {!isPool(p) && det && (m.payout?.form || !(p.category === "earn" || p.category === "referral" || m.value?.mech === "apr" || m.aprPct !== undefined)) && (() => {
           const po = m.payout;
           const chips = po ? timingChips(po, lang) : [];
           const PT = PAY_TX[lang];
@@ -801,13 +804,13 @@ export default async function PromoPage({ params }: { params: Params }) {
           <aside className="flex flex-col gap-4">
             <div className={`card p-6 hover:transform-none ${isAggregator ? "ring-1 ring-amber/30" : ""}`}>
               <div className={`text-sm font-bold ${isAggregator ? "text-amber" : "text-ink-2"}`}>{isAggregator ? <><Icon name="alert" /> {t.detail.aggregator}</> : <><Icon name="check" /> {t.detail.official}</>}</div>
-              <p className="mt-2 text-sm leading-relaxed text-ink-2">{p.category === "farming" ? ({ uk: "Дані DefiLlama — відкрита статистика пулів, не оголошення протоколу. Ставку й умови звіряйте на сайті протоколу.", en: "DefiLlama data — open pool statistics, not the protocol’s announcement. Check the rate and terms on the protocol’s site.", ru: "Данные DefiLlama — открытая статистика пулов, не объявление протокола. Ставку и условия сверяйте на сайте протокола." } as const)[lang] : isAggregator ? t.detail.aggregatorNote : t.detail.officialNote}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-2">{isPool(p) ? ({ uk: "Дані DefiLlama — відкрита статистика пулів, не оголошення протоколу. Ставку й умови звіряйте на сайті протоколу.", en: "DefiLlama data — open pool statistics, not the protocol’s announcement. Check the rate and terms on the protocol’s site.", ru: "Данные DefiLlama — открытая статистика пулов, не объявление протокола. Ставку и условия сверяйте на сайте протокола." } as const)[lang] : isAggregator ? t.detail.aggregatorNote : t.detail.officialNote}</p>
             </div>
           </aside>
         </div>
 
         {/* full conditions & rules */}
-        {p.category !== "farming" && <section id="rules" className="card mt-4 scroll-mt-20 p-6 hover:transform-none">
+        {!isPool(p) && <section id="rules" className="card mt-4 scroll-mt-20 p-6 hover:transform-none">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="text-xl font-bold tracking-tight"><Icon name="scroll" className="size-5 text-ink-3" /> {R.title}</h2>
             <div className="flex flex-wrap gap-3 text-sm font-bold">

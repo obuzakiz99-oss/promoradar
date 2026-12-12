@@ -31,7 +31,10 @@ const D = String.raw`(?:${W}\s*(?:to|-|–)\s*)?(\d{1,3}|one|two|three|four|five
 // voucher-like: the reward cannot be withdrawn as such ("token vouchers" are NOT here: they redeem into real tokens)
 const VOUCHER = /\b(futures (trial )?bonus(es)?|bonus (voucher|credit)s?|(futures|trading|deduction|fee|copy ?trad\w*|margin|position|interest[- ]free|apr|earn|crypto) (vouchers?|coupons?)|(?<!token )vouchers?|coupons?|position airdrops?|airdrop positions?|fee savers?|trial funds?|experience (funds?|money)|bonus(es)? (can only|cannot|can't|are non-withdrawable|is non-withdrawable)|non-withdrawable|cannot be withdrawn|can ?not be withdrawn|not withdrawable)\b/i;
 // cash-like: explicitly withdrawable, or paid straight into a normal balance
-const CASH = /\b((can|may) be (freely )?(withdrawn|transferred out)|withdrawable|fully owned by you|paid (directly )?into your (existing )?balance|in the same (stablecoin|asset) you hold|token vouchers?|[\d,.]+ ?(USDT|USDC|USD) in cash|(distributed|credited|airdropped|paid|sent) (directly )?(in|as) (USDT|USDC|FDUSD|USD1|[A-Z]{2,10} tokens?)\b(?! (bonus|voucher|coupon|trial))|wallet address(es)?|[\d,.]+ (in|of) (crypto|bitcoin)|tokeni[sz]ed (stocks?|shares?|equit\w*)|[A-Z][A-Za-z]+ (stocks?|shares?) \+|in [A-Z][A-Za-z]+ (stocks?|shares?))\b/i;
+const CASH = /\b((can|may) be (freely )?(withdrawn|transferred out)|withdrawable|fully owned by you|paid (directly )?into your (existing )?balance|in the same (stablecoin|asset) you hold|token vouchers?|[\d,.]+ ?(USDT|USDC|USD) in cash|(distributed|credited|airdropped|paid|sent) (directly )?(in|as) (USDT|USDC|FDUSD|USD1|[A-Z]{2,10} tokens?)\b(?! (bonus|voucher|coupon|trial))|wallet address(es)?|[\d,.]+ (in|of) (crypto|bitcoin)|tokeni[sz]ed (stocks?|shares?|equit\w*))\b/i;
+// audit 12.12 (pm): the stock-name branches sat under /i, so [A-Z] matched any word — MEXC "Reach 15,000,000 USDT in eligible
+// Stock Futures trading volume to unlock 0% fees" read «Можна вивести»; they need a real capitalised name and no "futures" after it
+const CASH_NAMED = /\b([A-Z][A-Za-z]+ [Ss](tocks?|hares?) \+|in (?!(?:Eligible|Selected|Stock|Futures|This|The|All|Any)\b)[A-Z][A-Za-z]+ [Ss](tocks?|hares?)(?!\s+(futures|perps?|contracts?|trading)\b))\b/;
 // "… distributed to users' Spot Accounts …", "credited in USDT to your Funding account" — a normal wallet, not a bonus balance
 const TO_WALLET = {
   test: (x: string) => /\b(distribut\w*|credit\w*|airdrop\w*|issued|paid|sent|deposited|given)\b/i.test(x)
@@ -68,7 +71,7 @@ export function payoutOf(lines: string[]): Payout | undefined {
   // "XP cannot be withdrawn" describes points, not a voucher
   const voucher = pick((x) => VOUCHER.test(x) && !aside(x) && !/\b(XP|points?)\b/.test(x));
   // "profits made with the bonus are withdrawable" is about a voucher, not a cash reward
-  const cash = pick((x) => (CASH.test(x) || TOKEN_VOUCHER_OK.test(x) || TO_WALLET.test(x)) && !/\bprofits?\b/i.test(x) && !aside(x));
+  const cash = pick((x) => (CASH.test(x) || CASH_NAMED.test(x) || TOKEN_VOUCHER_OK.test(x) || TO_WALLET.test(x)) && !/\bprofits?\b/i.test(x) && !aside(x));
   const moneyPrize = ss.some((x) => /\b(win|earn|share|prizes?|rewards?|up to)\b[^.]{0,40}([\d,.]+[KM]? ?(USDT|USDC|USD)\b|\$[\d,.]+)/i.test(x) && !/\b(XP|points?) (worth|equal|=)/i.test(x));
   const points = !voucher && !cash && !moneyPrize && !!hit(POINTS);
   const form: PayoutForm | undefined = voucher && cash ? "mixed" : voucher ? "voucher" : cash ? "cash" : points ? "points" : undefined;

@@ -34,6 +34,9 @@ const BEST_SHORT: Record<Locale, string> = { uk: "Найкраща", en: "Best",
 const EX_ALL: Record<Locale, string> = { uk: "Усі біржі", en: "All exchanges", ru: "Все биржи" };
 const pct0 = (x: number) => `${x >= 100 ? Math.round(x) : x >= 10 ? x.toFixed(1) : x.toFixed(2)}%`;
 
+// audit 12.12 (pm): MEXC USDT 600% (new users only, 2 days, max 200) showed «+6,58 USDT / 2 дн.» next to «1 200 USDT /рік», and the
+// detail panel's month cell +100 USDT — a one-time new-user term earns its own days once, so no figure may exceed that total
+const onceCap = (o: { newUsers?: boolean; days?: number }, yr: number) => (o.newUsers && o.days && o.days < 365 ? (yr * o.days) / 365 : Infinity);
 const CALC: Record<Locale, { amount: string; mo: string; yr: string; note: string }> = {
   uk: { amount: "Сума", mo: "/міс", yr: "/рік", note: "Дохід нараховується в тій самій монеті, яку ви вкладаєте; у доларах — за поточною ціною." },
   en: { amount: "Amount", mo: "/mo", yr: "/yr", note: "Income is paid in the same coin you deposit; dollar figures use the current price." },
@@ -272,8 +275,8 @@ export function EarnBoard({ offers: initial, popular, exchanges, t, lang, hedge 
               <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {([[DWMY[lang][0], 365], [DWMY[lang][1], 52], [DWMY[lang][2], 12], [DWMY[lang][3], 1]] as const).map(([k, n]) => (
                   <div key={k} className="rounded-lg bg-white/[0.04] px-3 py-2"><div className="text-sm font-normal text-ink-3">{k}</div>
-                    <div className="text-base font-bold tabular-nums text-ink">+{fmtCoin(yr / n)} {o.coin}</div>
-                    {price && !STABLE.test(o.coin) ? <div className="text-sm tabular-nums text-ink-3">≈ {fmtUsd((yr / n) * price)}</div> : null}</div>
+                    <div className="text-base font-bold tabular-nums text-ink">+{fmtCoin(Math.min(yr / n, onceCap(o, yr)))} {o.coin}</div>
+                    {price && !STABLE.test(o.coin) ? <div className="text-sm tabular-nums text-ink-3">≈ {fmtUsd(Math.min(yr / n, onceCap(o, yr)) * price)}</div> : null}</div>
                 ))}
               </div>
               <div className="mt-2 text-sm tabular-nums text-ink-3">{COLS[lang].limits}: {limits(o)}</div>
@@ -325,7 +328,7 @@ export function EarnBoard({ offers: initial, popular, exchanges, t, lang, hedge 
                           <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">
                             {r.yr > 0 ? <>
                               <div className="text-base font-bold text-lime">+{fmtCoin(termInc(r).v)} {r.o.coin}<span className="text-sm font-normal text-ink-3">{termInc(r).s}</span></div>
-                              <div className="text-sm text-ink-3">{fmtCoin(r.yr)} {r.o.coin}{C.yr}{usdOf(r.yr)}</div>
+                              {onceCap(r.o, r.yr) === Infinity ? <div className="text-sm text-ink-3">{fmtCoin(r.yr)} {r.o.coin}{C.yr}{usdOf(r.yr)}</div> : null}
                             </> : under(r) ? <span className="text-sm font-bold text-amber">{under(r)}</span> : <span className="text-ink-3">—</span>}
                           </td>
                           <td className="px-4 py-3 text-right text-sm tabular-nums text-ink-2">{limits(r.o)}</td>

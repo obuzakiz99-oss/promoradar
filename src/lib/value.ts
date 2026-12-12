@@ -244,7 +244,9 @@ export function stakeCapOf(d?: PromoDetails): number | undefined {
   for (const b of d?.blocks ?? []) {
     for (const m of b.x.matchAll(/\bTier 0\s*[-–]\s*([\d][\d,]*(?:\.\d+)?)\s*(USDT|USDC|USD1|FDUSD|USD)\b/gi)) caps.push(n(m[1]));
     if (b.t !== "tr" || !b.cells) continue;
-    const i = b.cells.findIndex((c) => /\b(?:per[- ]user|individual|max(?:imum|\.)?)\b[^|]{0,30}\b(?:subscription )?(?:limit|cap|quota)\b|\b(?:subscription )?limit per user\b/i.test(c) && !/\bmin(?:imum|\.)?\b/i.test(c));
+    // audit 12.12 (pm): XT Dual Investment "+5% APR Voucher | Max. Principal Eligible for APR Boost | 100 USDT" — the calculator
+    // paid 5% on any amount; a "max principal" column is the same per-user cap
+    const i = b.cells.findIndex((c) => (/\b(?:per[- ]user|individual|max(?:imum|\.)?)\b[^|]{0,30}\b(?:subscription )?(?:limit|cap|quota)\b|\b(?:subscription )?limit per user\b/i.test(c) || /\bmax(?:imum|\.)?\s*(?:eligible\s+)?principal\b/i.test(c)) && !/\bmin(?:imum|\.)?\b/i.test(c));
     if (i >= 0 && !b.cells.some((c) => /^[\d.,\s]+$/.test(c))) { col = i; width = b.cells.length; continue; }
     if (col >= 0 && b.cells.length === width && STABLE.test(b.cells.join(" "))) {
       const m = b.cells[col].match(/^\s*([\d][\d,]*(?:\.\d+)?)\s*(USDT|USDC|USD1|FDUSD|USD)?\s*$/i);
@@ -355,7 +357,9 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
       // shown as "+$X on $1,000 a month over regular earn" (audit 14.11: Bitbase used its 250,000 USDT minimum,
       // KuCoin's 3-day 250 % coupon was counted for a whole month)
       if (need > 1000) return out(undefined, "low", "none");             // $1,000 can't even enter
-      if (!a && apr > 30) return out(undefined, "low", "none");          // "up to 150 %" boosts: unknown term and cap
+      // audit 12.12 (pm): Toobit "Tuesday exclusive: Earn up to 100% APR on USDT" (only the headline was read — a 2-day product,
+      // max 200 USDT, ≈ 1 USDT) showed «$1 000 → ≈ +$82 за 30 днів»: with no rules read, the AI has nothing to cap the rate with either
+      if ((!a || m.thin) && apr > 30) return out(undefined, "low", "none");          // "up to 150 %" boosts: unknown term and cap
       // audit 25.11 (deep): a "1,200 % APR" is a short promo rate on a tiny quota (CoinW ANT: 12,000 pool, 10 people) — never an estimate
       if (apr > 100) return out(undefined, "low", "none");
       // audit 24.11: Binance "35% bonus APR for new users" (only the first 200 USDT, only 7 days) read as ≈$24.66 — the AI gave
@@ -378,7 +382,9 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
       // audit 12.12 (accuracy): the calculator paid the promo rate on any amount — Binance USDC 5% "(Tier 0 - 5,000 USDC)", XT
       // Fixed Earn "Per-User Subscription Limit" 5 000 (60-day 8%): $10 000 showed +$26 / +$131. A stake cap from the rules' tier
       // or per-user limit column (the smallest one, stablecoin rows only) now limits both the estimate and the calculator
-      const cap = usd(a?.max) ?? (capM ? Number(capM[1].replace(/,/g, "")) : undefined) ?? stakeCapOf(d);
+      // audit 12.12 (pm): the AI's "max" is the most one person can GET (a reward) — Biconomy Earn Carnival's 210 USDT coupon total
+      // came back as «перші 210 USDT» through it; only a stake limit from the rules caps the stake
+      const cap = (capM ? Number(capM[1].replace(/,/g, "")) : undefined) ?? stakeCapOf(d);
       // audit 25.11: the rules' "effective for 7 days" beats the AI's campaign length (Binance new-user 35 %: AI said 70 days)
       const textDays = daysM ? Number(daysM[1] ?? daysM[2]) : undefined;
       const days0 = a?.days !== undefined && textDays !== undefined ? Math.min(a.days, textDays) : a?.days ?? textDays;

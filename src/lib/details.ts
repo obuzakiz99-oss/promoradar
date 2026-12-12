@@ -239,10 +239,13 @@ function minEntryOf(lines: string[]): MinEntry | undefined {
   // 27.11 (Bitget Super Earn): the first tier row "… | ≥30,000 USDT | …" names no action — the table's header ("Net deposit
   // amount") does; only the next row's "Subscribe now" button gave a kind, so the minimum read as 300,000
   let hdrKind: EntryKind | undefined;
+  // audit 12.12 (pm): BYDFi Futures Protection Plan "Cumulative Futures Trading Volume (USDT) | Loss Threshold | Compensation"
+  // read «від 100 USDT обсягу · до $25 000» — the 100 USDT was the LOSS threshold column; each cell is judged by its own column header
+  let hdrCols: string[] | undefined;
   for (const line of lines) {
     // a header row: a table row with no number in it (the §H§ marks are stripped when the stored rules are loaded)
-    if (line.includes(" | ") && !/\d/.test(line.replace(/§H§|APR\*?|%/g, ""))) hdrKind = KIND_RE.find(([, re]) => re.test(line.replace(/subscription limit|subscri\w*\s*$/gi, "")))?.[0];
-    else if (!line.includes("|")) hdrKind = undefined;
+    if (line.includes(" | ") && !/\d/.test(line.replace(/§H§|APR\*?|%/g, ""))) { hdrKind = KIND_RE.find(([, re]) => re.test(line.replace(/subscription limit|subscri\w*\s*$/gi, "")))?.[0]; hdrCols = line.split("|"); }
+    else if (!line.includes("|")) { hdrKind = undefined; hdrCols = undefined; }
     for (const m of line.matchAll(ENTRY_RE)) {
       const dollar = m[1] || m[4];
       if (!dollar) continue;                                             // only dollar amounts (not "3 friends", "5 trades")
@@ -259,6 +262,10 @@ function minEntryOf(lines: string[]): MinEntry | undefined {
       if (new RegExp(`\\b(first|up to|maximum|capped at|exceed\\w*|above|over)\\s*\\$?\\s?${m[2].replace(/[.,]/g, "[.,]?")}\\b`, "i").test(line) && /\b(first|only (applicable|effective)|will only|exceed\w*|cap)\b/i.test(line)) continue;
       // audit 10.12: Gate "trades with a cumulative net loss of at least $100" showed «наторгувати від $100» — a loss is not an entry amount
       if (/\b(net |realized |realised |cumulative )*loss(es)?\s+(of\s+)?(at least|≥|more than|over|above|exceeding)?\s*\$?\s*$/i.test(line.slice(Math.max(0, m.index! - 50), m.index!))) continue;
+      if (hdrCols && line.includes("|")) {
+        const h = hdrCols[line.slice(0, m.index!).split("|").length - 1] ?? "";
+        if (/\b(loss(es)?|compensation|rewards?|prizes?|bonus(es)?|payouts?|airdrops?|vouchers?|coupons?)\b/i.test(h) && !/\b(volume|deposit\w*|trad\w*|stak\w*|hold\w*|subscri\w*|balance)\b/i.test(h)) continue;
+      }
       // the word right before the amount decides the kind ("net deposit of at least 1,000 USDT, plus … trading volume")
       const near = line.slice(Math.max(0, m.index! - 40), m.index!);
       const kind = KIND_RE.find(([, re]) => re.test(near))?.[0] ?? (line.includes("|") ? hdrKind : undefined) ?? KIND_RE.find(([, re]) => re.test(clause))?.[0];
