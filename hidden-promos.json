@@ -1,5 +1,5 @@
 {
- "at": 1797060381265,
+ "at": 1797060605251,
  "items": [
   {
    "id": "binance:ad32a6578c5a4620971da82736466e42",
@@ -1164,8 +1164,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 618.08,
-   "netUsd": 0.37
+   "perUserUsd": 620.1,
+   "netUsd": 0.38
   },
   {
    "id": "gate:103267",
@@ -1206,7 +1206,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 985.1462106470999,
+   "perUserUsd": 980.50187188365,
    "netUsd": -0.01
   },
   {
@@ -1323,7 +1323,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1796.8,
+   "perUserUsd": 1797.2,
    "netUsd": 0.34
   },
   {
@@ -1356,7 +1356,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 124.848,
+   "perUserUsd": 124.92800000000001,
    "netUsd": 0.28
   },
   {
@@ -1485,7 +1485,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 898.49804121,
+   "perUserUsd": 896.18738661,
    "netUsd": -0.05
   },
   {
@@ -1534,7 +1534,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1453.6,
+   "perUserUsd": 1453.4,
    "netUsd": -14.27
   },
   {
@@ -1616,8 +1616,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 450.1477828506,
-   "netUsd": -0.27
+   "perUserUsd": 449.9999995995,
+   "netUsd": -0.28
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -2322,6 +2322,14 @@
    "url": "https://mexc.com/futures-activity/golden-age/2130?utm_source=community&utm_medium=tg&utm_campaign=goldbtcrush",
    "why": "duplicate",
    "of": "tg:MEXCofficialNews/39000 (url)"
+  },
+  {
+   "id": "mexc:17827791540135",
+   "venue": "MEXC",
+   "title": "Quantum Fever: Compete for $200,000 in Limited-Time Rewards",
+   "url": "https://www.mexc.com/announcements/article/quantum-fever-17827791540135",
+   "why": "duplicate",
+   "of": "tg:MEXCofficialNews/38950 (usdpool)"
   },
   {
    "id": "biconomy:65041005359385",
