@@ -1,5 +1,5 @@
 {
- "at": 1797137329870,
+ "at": 1797139160111,
  "items": [
   {
    "id": "biconomy:65321051458329",
@@ -1299,6 +1299,24 @@
    "why": "social"
   },
   {
+   "id": "gate:103274",
+   "venue": "Gate",
+   "title": "Stock Newcomer Triple Rewards: Transfer, Trade & Share 37,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103274",
+   "why": "small",
+   "perUserUsd": 12,
+   "netUsd": 0.67
+  },
+  {
+   "id": "gate:103273",
+   "venue": "Gate",
+   "title": "Convert Rewards Boost: 2 USDT for Your First Trade, Up to 100 USDT for Check-Ins",
+   "url": "https://www.gate.com/announcements/article/103273",
+   "why": "small",
+   "perUserUsd": 80,
+   "netUsd": 0.5
+  },
+  {
    "id": "biconomy:65284779877017",
    "venue": "Biconomy.com",
    "title": "Futures League S8 — 50,000 USDT Prize Pool & More, Plus Up to 8% APY!",
@@ -1308,12 +1326,21 @@
    "netUsd": 1.79
   },
   {
+   "id": "gate:103271",
+   "venue": "Gate",
+   "title": "Semiconductor Trading Challenge: Trade SOXL & SOXS to Share 65,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103271",
+   "why": "small",
+   "perUserUsd": 210,
+   "netUsd": -4
+  },
+  {
    "id": "gate:103270",
    "venue": "Gate",
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 84.81,
+   "perUserUsd": 85.05,
    "netUsd": 0.64
   },
   {
@@ -1330,8 +1357,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 571.5,
-   "netUsd": 0.27
+   "perUserUsd": 574.65,
+   "netUsd": 0.28
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1363,17 +1390,8 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 934.5138115789,
+   "perUserUsd": 933.3299605215499,
    "netUsd": -0.03
-  },
-  {
-   "id": "gate:103265",
-   "venue": "Gate",
-   "title": "New User Challenge Phase 2: Invite Friends to Unlock Six Stages and Share $500,000 in Chest Rewards",
-   "url": "https://www.gate.com/announcements/article/103265",
-   "why": "raffle",
-   "perUserUsd": 1000,
-   "netUsd": 8.33
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16004",
@@ -1464,7 +1482,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1816,
+   "perUserUsd": 1826.8,
    "netUsd": 0.35
   },
   {
@@ -1497,7 +1515,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 125.744,
+   "perUserUsd": 126.54400000000001,
    "netUsd": 0.29
   },
   {
@@ -1515,7 +1533,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.4
+   "netUsd": 4.43
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1644,7 +1662,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 896.64951753,
+   "perUserUsd": 905.31447228,
    "netUsd": -0.05
   },
   {
@@ -1693,8 +1711,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1444.2,
-   "netUsd": -14.28
+   "perUserUsd": 1455.6,
+   "netUsd": -14.27
   },
   {
    "id": "tg:OKXAnnouncements/7456",
@@ -1743,7 +1761,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.69
+   "netUsd": 0.7
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -1784,8 +1802,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 807.2906396756,
-   "netUsd": -0.1
+   "perUserUsd": 774.876846601,
+   "netUsd": -0.11
   },
   {
    "id": "tg:Bitget_Announcements/18639",
