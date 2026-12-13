@@ -1,5 +1,5 @@
 {
- "at": 1797139160111,
+ "at": 1797140990766,
  "items": [
   {
    "id": "biconomy:65321051458329",
@@ -284,6 +284,13 @@
    "url": "https://www.bitrue.com/zh-hant/black-friday-spot-futures?cn=399990",
    "why": "ended",
    "of": "2026-12-03T23:59"
+  },
+  {
+   "id": "tg:BingXAnnouncement/5436",
+   "venue": "BingX",
+   "title": "BingXTradFi Giveaway — Friday's NFP sets up next week's Fed call, so make your guess: 25bp or 50bp? — 10…",
+   "url": "https://bingx.com/market/tradfi?ch=Telegram",
+   "why": "news"
   },
   {
    "id": "tg:coinwofficialchannel/8183",
@@ -1340,8 +1347,8 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 85.05,
-   "netUsd": 0.64
+   "perUserUsd": 83.85,
+   "netUsd": 0.62
   },
   {
    "id": "hibt:18734352782607",
@@ -1357,8 +1364,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 574.65,
-   "netUsd": 0.28
+   "perUserUsd": 570.83,
+   "netUsd": 0.27
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1390,8 +1397,8 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 933.3299605215499,
-   "netUsd": -0.03
+   "perUserUsd": 922.4021046075501,
+   "netUsd": -0.04
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16004",
@@ -1482,7 +1489,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1826.8,
+   "perUserUsd": 1826,
    "netUsd": 0.35
   },
   {
@@ -1515,7 +1522,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 126.54400000000001,
+   "perUserUsd": 126.608,
    "netUsd": 0.29
   },
   {
@@ -1533,7 +1540,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.43
+   "netUsd": 4.42
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1662,7 +1669,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 905.31447228,
+   "perUserUsd": 905.7766032,
    "netUsd": -0.05
   },
   {
@@ -1711,7 +1718,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1455.6,
+   "perUserUsd": 1455.8,
    "netUsd": -14.27
   },
   {
@@ -1802,8 +1809,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 774.876846601,
-   "netUsd": -0.11
+   "perUserUsd": 751.7733983457,
+   "netUsd": -0.12
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -2006,14 +2013,6 @@
    "title": "Keywords: HiBT Competition, Bitcoin, ETH, Warren Buffett, ApeCoin, Whales, Crypto Tax",
    "url": "https://t.me/HotsCoinAnnouncements/2844",
    "why": "news"
-  },
-  {
-   "id": "tg:BingXAnnouncement/5436",
-   "venue": "BingX",
-   "title": "BingXTradFi Giveaway — Friday's NFP sets up next week's Fed call, so make your guess: 25bp or 50bp? — 10…",
-   "url": "https://bingx.com/market/tradfi?ch=Telegram",
-   "why": "social",
-   "netUsd": 0.01
   },
   {
    "id": "tg:Phemex_Announcements/8096",
