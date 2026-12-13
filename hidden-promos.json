@@ -1,5 +1,5 @@
 {
- "at": 1797131439183,
+ "at": 1797133080939,
  "items": [
   {
    "id": "biconomy:65321051458329",
@@ -292,6 +292,20 @@
    "url": "https://www.coinw.com/event/futures-protection-program?utm_source=MKT&utm_medium=GroupMember&utm_campaign=futuresprotection&utm_id=001",
    "why": "ended",
    "of": "2026-12-10T23:59"
+  },
+  {
+   "id": "tg:coinwofficialchannel/8181",
+   "venue": "CoinW",
+   "title": "Mine CWC with friends—unlock 200 CWL + 10% referral rewards!",
+   "url": "https://www.coinw.com/module/cwl-mining-season?preview=true&utm_source=community&utm_campaign=cwl&utm_content=announcement&utm_term=warmup",
+   "why": "news"
+  },
+  {
+   "id": "tg:Bitget_Announcements/18600",
+   "venue": "Bitget",
+   "title": "Bitget Super Earn Festival – Earn While Holding rTokens!",
+   "url": "https://www.bitget.com/finance/savings?source1=earn&source2=savings",
+   "why": "news"
   },
   {
    "id": "tg:coinstore_global/10432",
@@ -1131,6 +1145,15 @@
    "why": "region"
   },
   {
+   "id": "tg:Kucoin_News/37571",
+   "venue": "KuCoin",
+   "title": "Let the snowballs fly — Let the rewards roll!",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 3.23
+  },
+  {
    "id": "tg:Kucoin_News/37568",
    "venue": "KuCoin",
    "title": "Day 3: Trade 400 USDT in TradFi Futures contracts ltoday for a 20 USDT Airdrop Position",
@@ -1311,7 +1334,7 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 84.18,
+   "perUserUsd": 84,
    "netUsd": 0.62
   },
   {
@@ -1328,8 +1351,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 582.98,
-   "netUsd": 0.3
+   "perUserUsd": 577.8,
+   "netUsd": 0.28
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1361,7 +1384,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 949.9038753244499,
+   "perUserUsd": 941.7990488549,
    "netUsd": -0.03
   },
   {
@@ -1453,7 +1476,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1815.2,
+   "perUserUsd": 1818,
    "netUsd": 0.35
   },
   {
@@ -1486,7 +1509,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 125.312,
+   "perUserUsd": 125.344,
    "netUsd": 0.28
   },
   {
@@ -1504,7 +1527,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.46
+   "netUsd": 4.45
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1633,7 +1656,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 898.26697575,
+   "perUserUsd": 897.6893120999999,
    "netUsd": -0.05
   },
   {
@@ -1682,7 +1705,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1442,
+   "perUserUsd": 1442.2,
    "netUsd": -14.28
   },
   {
@@ -1764,8 +1787,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 727.1921175794,
-   "netUsd": -0.14
+   "perUserUsd": 743.3004919493,
+   "netUsd": -0.13
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -2114,16 +2137,18 @@
    "venue": "KuCoin",
    "title": "Dig through the ice — Discover your reward!",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37571 (url)"
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 3.23
   },
   {
    "id": "tg:Kucoin_News/37564",
    "venue": "KuCoin",
    "title": "Sign up for the campaign",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37571 (url)"
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 3.23
   },
   {
    "id": "tg:Toobit_announcements/6393",
@@ -2172,8 +2197,9 @@
    "venue": "KuCoin",
    "title": "KuKu has your mission coordinates ready — Complete the requirements and secure your chance to win!",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37571 (url)"
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 4.9
   },
   {
    "id": "tg:Kucoin_News/37534",
@@ -2525,22 +2551,6 @@
    "why": "small",
    "perUserUsd": 70,
    "netUsd": 5
-  },
-  {
-   "id": "tg:coinwofficialchannel/8181",
-   "venue": "CoinW",
-   "title": "Mine CWC with friends—unlock 200 CWL + 10% referral rewards!",
-   "url": "https://www.coinw.com/module/cwl-mining-season?preview=true&utm_source=community&utm_campaign=cwl&utm_content=announcement&utm_term=warmup",
-   "why": "duplicate",
-   "of": "tg:coinwofficialchannel/8186 (url)"
-  },
-  {
-   "id": "tg:Bitget_Announcements/18600",
-   "venue": "Bitget",
-   "title": "Bitget Super Earn Festival – Earn While Holding rTokens!",
-   "url": "https://www.bitget.com/finance/savings?source1=earn&source2=savings",
-   "why": "duplicate",
-   "of": "tg:Bitget_Announcements/18729 (url)"
   },
   {
    "id": "tg:Kucoin_News/37394",
