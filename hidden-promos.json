@@ -1,5 +1,5 @@
 {
- "at": 1797140990766,
+ "at": 1797142817273,
  "items": [
   {
    "id": "biconomy:65321051458329",
@@ -276,6 +276,20 @@
    "url": "https://support.hibt.com/hc/en-us/articles/18630227339151-Hibt-Launches-Trade-SI-Share-a-35-000-SI-Reward-Pool-Campaign",
    "why": "ended",
    "of": "2026-12-05T16:00"
+  },
+  {
+   "id": "tg:Bitrue_official/11336",
+   "venue": "Bitrue",
+   "title": "What's your staking APY right now?",
+   "url": "https://www.bitrue.com/staking?cn=399990",
+   "why": "news"
+  },
+  {
+   "id": "tg:HTXGlobalAnnouncementChannel/15960",
+   "venue": "HTX",
+   "title": "Share the rewards with friends",
+   "url": "https://www.htx.com/en-us/mars/activity-center?callId=179617988179471",
+   "why": "news"
   },
   {
    "id": "tg:Bitrue_official/11334",
@@ -1347,7 +1361,7 @@
    "title": "Gate to List Alaya AI (AGT) for Spot Trading , Convert Trading and Launch CandyDrop",
    "url": "https://www.gate.com/announcements/article/103270",
    "why": "small",
-   "perUserUsd": 83.85,
+   "perUserUsd": 84.09,
    "netUsd": 0.62
   },
   {
@@ -1364,8 +1378,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 570.83,
-   "netUsd": 0.27
+   "perUserUsd": 577.35,
+   "netUsd": 0.28
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1397,7 +1411,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 922.4021046075501,
+   "perUserUsd": 919.2148132993,
    "netUsd": -0.04
   },
   {
@@ -1489,7 +1503,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1826,
+   "perUserUsd": 1827.6,
    "netUsd": 0.35
   },
   {
@@ -1522,7 +1536,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 126.608,
+   "perUserUsd": 126.68799999999999,
    "netUsd": 0.29
   },
   {
@@ -1540,7 +1554,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.42
+   "netUsd": 4.43
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1669,7 +1683,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 905.7766032,
+   "perUserUsd": 905.0834068199999,
    "netUsd": -0.05
   },
   {
@@ -1718,7 +1732,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1455.8,
+   "perUserUsd": 1456,
    "netUsd": -14.27
   },
   {
@@ -1809,7 +1823,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 751.7733983457,
+   "perUserUsd": 751.4778318435,
    "netUsd": -0.12
   },
   {
@@ -2549,15 +2563,6 @@
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/64994585274777-Biconomy-com-Earn-MON-XTP-XLM-MEME-Locked-Products-Enjoy-Up-to-18-25-APR-in-Rewards",
    "why": "duplicate",
    "of": "biconomy:65296313836825 (series)"
-  },
-  {
-   "id": "tg:HTXGlobalAnnouncementChannel/15960",
-   "venue": "HTX",
-   "title": "Share the rewards with friends",
-   "url": "https://www.htx.com/en-us/mars/activity-center?callId=179617988179471",
-   "why": "small",
-   "perUserUsd": 70,
-   "netUsd": 5
   },
   {
    "id": "tg:Kucoin_News/37394",
