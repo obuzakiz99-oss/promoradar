@@ -1,5 +1,5 @@
 {
- "at": 1797264000074,
+ "at": 1797265833731,
  "items": [
   {
    "id": "tg:coinstore_global/10471",
@@ -86,6 +86,13 @@
    "url": "https://www.binance.com/en/support/announcement/detail/5f78eecf431e460b91b104804a8fef7e",
    "why": "ended",
    "of": "2026-12-01T00:00"
+  },
+  {
+   "id": "bybit:ama-powering-up-p2p-in-latam-join-the-conversation--art297529068ac5",
+   "venue": "Bybit",
+   "title": "[AMA] Powering Up P2P in LATAM: Join the Conversation",
+   "url": "https://announcements.bybit.com/en-US/article/ama-powering-up-p2p-in-latam-join-the-conversation--art297529068ac5/",
+   "why": "region"
   },
   {
    "id": "tg:ourbitofficial/4341",
@@ -1385,7 +1392,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 47036.7,
+   "perUserUsd": 46977.6,
    "netUsd": 1.25
   },
   {
@@ -1394,8 +1401,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1953.5,
-   "netUsd": -4.02
+   "perUserUsd": 2102.5,
+   "netUsd": -3.95
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1469,7 +1476,7 @@
    "title": "Trenches Solana Lucky Mystery Box Phase 2: Trade to Unlock Draws, 100% Win Rate",
    "url": "https://www.gate.com/announcements/article/103292",
    "why": "raffle",
-   "perUserUsd": 101.4942,
+   "perUserUsd": 101.65950000000001,
    "netUsd": 4.8
   },
   {
@@ -1659,8 +1666,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 536.63,
-   "netUsd": 0.19
+   "perUserUsd": 531,
+   "netUsd": 0.18
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1692,8 +1699,8 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 928.4124253602499,
-   "netUsd": -0.04
+   "perUserUsd": 934.6959425108,
+   "netUsd": -0.03
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16004",
@@ -1776,8 +1783,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1790,
-   "netUsd": 0.34
+   "perUserUsd": 1784,
+   "netUsd": 0.33
   },
   {
    "id": "tg:LBanknews/21103",
@@ -1801,7 +1808,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 123.904,
+   "perUserUsd": 123.24799999999999,
    "netUsd": 0.27
   },
   {
@@ -1819,7 +1826,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.11
+   "netUsd": 4.13
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1923,8 +1930,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 895.72525569,
-   "netUsd": -0.05
+   "perUserUsd": 889.13989008,
+   "netUsd": -0.06
   },
   {
    "id": "bitget:12560603902761",
@@ -1972,7 +1979,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1438.8,
+   "perUserUsd": 1431.4,
    "netUsd": -14.28
   },
   {
@@ -2046,7 +2053,7 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 591.7241374044,
+   "perUserUsd": 597.5862063647,
    "netUsd": -0.2
   },
   {
