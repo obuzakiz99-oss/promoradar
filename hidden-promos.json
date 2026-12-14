@@ -1,5 +1,5 @@
 {
- "at": 1797285952969,
+ "at": 1797287784943,
  "items": [
   {
    "id": "tg:coinstore_global/10471",
@@ -1315,6 +1315,15 @@
    "netUsd": 0.08
   },
   {
+   "id": "gate:103301",
+   "venue": "Gate",
+   "title": "Gate Convert Lucky Draw: Two Prize Pools, Up to 888 USDT per Draw",
+   "url": "https://www.gate.com/announcements/article/103301",
+   "why": "raffle",
+   "perUserUsd": 888,
+   "netUsd": 3.94
+  },
+  {
    "id": "tg:Bybit_Announcements/10283",
    "venue": "Bybit",
    "title": "Up to 150,000 USDT in this week’s Pieces of 8 pool, plus iPhone Duo prizes in the Lucky Draw",
@@ -1383,7 +1392,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 46435.8,
+   "perUserUsd": 45755,
    "netUsd": 1.25
   },
   {
@@ -1392,8 +1401,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 2015.5,
-   "netUsd": -3.99
+   "perUserUsd": 1998.5,
+   "netUsd": -4
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1401,7 +1410,7 @@
    "title": "1 ETH, 0.1 BTC or dinner with our CEO — Which prize has your name on it?",
    "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=Platform-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "raffle",
-   "netUsd": 0.29
+   "netUsd": 0.28
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1421,11 +1430,29 @@
    "netUsd": 0.04
   },
   {
+   "id": "gate:103298",
+   "venue": "Gate",
+   "title": "Gate Square Annual Report: Share & Win Rewards",
+   "url": "https://www.gate.com/announcements/article/103298",
+   "why": "social",
+   "perUserUsd": 20,
+   "netUsd": 1
+  },
+  {
    "id": "tg:Bybit_Announcements/10282",
    "venue": "Bybit",
    "title": "Your feedback could win you the iPhone Duo",
    "url": "https://t.me/Bybit_Announcements/10282",
    "why": "raffle"
+  },
+  {
+   "id": "gate:103297",
+   "venue": "Gate",
+   "title": "Dual Investment Challenge Phase 8: Up to $4,000",
+   "url": "https://www.gate.com/announcements/article/103297",
+   "why": "small",
+   "perUserUsd": 4000,
+   "netUsd": 9.88
   },
   {
    "id": "kucoin:367097",
@@ -1435,12 +1462,21 @@
    "why": "raffle"
   },
   {
+   "id": "gate:103295",
+   "venue": "Gate",
+   "title": "Gold & Silver vs. BTC & ETH: Hot Assets Showdown, Share 68,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103295",
+   "why": "small",
+   "perUserUsd": 10500,
+   "netUsd": 0.03
+  },
+  {
    "id": "gate:103292",
    "venue": "Gate",
    "title": "Trenches Solana Lucky Mystery Box Phase 2: Trade to Unlock Draws, 100% Win Rate",
    "url": "https://www.gate.com/announcements/article/103292",
    "why": "raffle",
-   "perUserUsd": 100.833,
+   "perUserUsd": 100.50240000000001,
    "netUsd": 4.8
   },
   {
@@ -1524,20 +1560,6 @@
    "url": "https://www.mexc.com/events/star/tradfi-flip-card?utm_source=community&utm_medium=tg&utm_campaign=daily-renewal",
    "why": "raffle",
    "netUsd": 166.17
-  },
-  {
-   "id": "hotcoin:9th-anniversary-early-bird-reward",
-   "venue": "Hotcoin",
-   "title": "Celebrate with Ronaldinho & Win Your Share of 6,000,000 USDT!]",
-   "url": "https://www.hotcoin.com/en_US/announcement/9th-anniversary-early-bird-reward/",
-   "why": "news"
-  },
-  {
-   "id": "hotcoin:reward-tradfi-0-fee-carnival",
-   "venue": "Hotcoin",
-   "title": "Enjoy Zero Trading Fees & Win a Share of 500,000 USDT!]",
-   "url": "https://www.hotcoin.com/en_US/announcement/reward-tradfi-0-fee-carnival/",
-   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37563",
@@ -1630,8 +1652,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 526.95,
-   "netUsd": 0.17
+   "perUserUsd": 514.58,
+   "netUsd": 0.14
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1663,7 +1685,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 938.7028230125999,
+   "perUserUsd": 934.9691389086499,
    "netUsd": -0.03
   },
   {
@@ -1747,8 +1769,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1762.8,
-   "netUsd": 0.32
+   "perUserUsd": 1738.4,
+   "netUsd": 0.31
   },
   {
    "id": "tg:LBanknews/21103",
@@ -1772,8 +1794,8 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 121.616,
-   "netUsd": 0.26
+   "perUserUsd": 119.55199999999999,
+   "netUsd": 0.25
   },
   {
    "id": "xt:65242168585369",
@@ -1790,7 +1812,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.18
+   "netUsd": 4.14
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1894,8 +1916,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 872.73424242,
-   "netUsd": -0.06
+   "perUserUsd": 863.72268948,
+   "netUsd": -0.07
   },
   {
    "id": "bitget:12560603902761",
@@ -1943,8 +1965,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1403.2,
-   "netUsd": -14.3
+   "perUserUsd": 1374.8,
+   "netUsd": -14.31
   },
   {
    "id": "bitget:12560603902992",
@@ -1985,7 +2007,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.66
+   "netUsd": 0.65
   },
   {
    "id": "tg:Bybit_Announcements/10257",
@@ -2017,8 +2039,8 @@
    "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
    "why": "small",
-   "perUserUsd": 626.7980289988,
-   "netUsd": -0.19
+   "perUserUsd": 587.4876842062,
+   "netUsd": -0.21
   },
   {
    "id": "tg:Bitget_Announcements/18639",
