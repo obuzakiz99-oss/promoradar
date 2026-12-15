@@ -1,5 +1,5 @@
 {
- "at": 1797291450412,
+ "at": 1797293290541,
  "items": [
   {
    "id": "tg:coinstore_global/10471",
@@ -15,6 +15,14 @@
    "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&transparentTitle=true&loading=2&utm_source=global_StablecoinYieldBoost_2",
    "why": "ended",
    "of": "2026-12-13T23:59"
+  },
+  {
+   "id": "tg:KCEX_announcements/5901",
+   "venue": "KCEX",
+   "title": "Trade $NVDAON Spot and share a 2,000 USDT Futures Bonus pool!",
+   "url": "https://www.kcex.com/hot-coin-special",
+   "why": "ended",
+   "of": "2026-12-14T23:59"
   },
   {
    "id": "tg:Bitget_Announcements/18734",
@@ -156,6 +164,14 @@
    "why": "region"
   },
   {
+   "id": "tg:KCEX_announcements/5870",
+   "venue": "KCEX",
+   "title": "Enjoy 0 spot trading fees and trade $NVDAON spot to share 2,000 USDT in futures bonuses!",
+   "url": "https://kcex.com/hot-coin-special",
+   "why": "ended",
+   "of": "2026-12-15T00:00"
+  },
+  {
    "id": "tg:HotsCoinAnnouncements/2862",
    "venue": "Hibt",
    "title": "Four reward programs are still available",
@@ -188,6 +204,22 @@
    "of": "2026-12-14T13:00"
   },
   {
+   "id": "tg:Bybit_Announcements/10257",
+   "venue": "Bybit",
+   "title": "1,000 USDT giveaway! — Celebrate our 8th: circle all 8 objects, share your screenshot, tag us and use Bybit",
+   "url": "https://t.me/Bybit_Announcements/10257",
+   "why": "ended",
+   "of": "2026-12-14T23:59"
+  },
+  {
+   "id": "biconomy:65134187542937",
+   "venue": "Biconomy.com",
+   "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
+   "why": "ended",
+   "of": "2026-12-14T23:59"
+  },
+  {
    "id": "tg:coinstore_global/10450",
    "venue": "Coinstore",
    "title": "The first All Time High ($ATH) Launchpad round is now live on Coinstore",
@@ -210,6 +242,14 @@
    "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
    "why": "ended",
    "of": "2026-12-09T07:01"
+  },
+  {
+   "id": "biconomy:65125472667929",
+   "venue": "Biconomy.com",
+   "title": "XMR Futures Carnival · Trade & Win Up to 2,130 USDT!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65125472667929--XMR-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+   "why": "ended",
+   "of": "2026-12-14T23:59"
   },
   {
    "id": "tg:ourbitofficial/4312",
@@ -258,6 +298,14 @@
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "ended",
    "of": "2026-12-13T23:59"
+  },
+  {
+   "id": "tg:Phemex_Announcements/8109",
+   "venue": "Phemex",
+   "title": "Phemex Community Sprint — Quiz 2",
+   "url": "https://t.me/Phemex_Announcements/8109",
+   "why": "ended",
+   "of": "2026-12-14T23:59"
   },
   {
    "id": "tg:coinstore_global/10441",
@@ -358,6 +406,14 @@
    "title": "Pass the baton, build your relay team, and unlock more chances to win!",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "news"
+  },
+  {
+   "id": "tg:Bitrue_official/11346",
+   "venue": "Bitrue",
+   "title": "Win $30,000! — Flash Champion Challenge Is LIVE!",
+   "url": "https://www.bitrue.com/Futures-Fortune-airdrop/Flash-Champion?cn=555504",
+   "why": "ended",
+   "of": "2026-12-14T23:59"
   },
   {
    "id": "tg:Kucoin_News/37431",
@@ -673,6 +729,14 @@
    "url": "https://t.me/Phemex_Announcements/8097",
    "why": "ended",
    "of": "2026-12-03T23:59"
+  },
+  {
+   "id": "tg:Phemex_Announcements/8096",
+   "venue": "Phemex",
+   "title": "Phemex Community Sprint – Quiz Challenge",
+   "url": "https://t.me/Phemex_Announcements/8096",
+   "why": "ended",
+   "of": "2026-12-14T23:59"
   },
   {
    "id": "tg:LBanknews/21030",
@@ -1392,7 +1456,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45702.1,
+   "perUserUsd": 45816.3,
    "netUsd": 1.25
   },
   {
@@ -1401,8 +1465,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1990.5,
-   "netUsd": -4
+   "perUserUsd": 1957,
+   "netUsd": -4.02
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1476,7 +1540,7 @@
    "title": "Trenches Solana Lucky Mystery Box Phase 2: Trade to Unlock Draws, 100% Win Rate",
    "url": "https://www.gate.com/announcements/article/103292",
    "why": "raffle",
-   "perUserUsd": 99.8412,
+   "perUserUsd": 100.0065,
    "netUsd": 4.8
   },
   {
@@ -1585,14 +1649,6 @@
    "netUsd": 3.23
   },
   {
-   "id": "tg:KCEX_announcements/5901",
-   "venue": "KCEX",
-   "title": "Trade $NVDAON Spot and share a 2,000 USDT Futures Bonus pool!",
-   "url": "https://www.kcex.com/hot-coin-special",
-   "why": "small",
-   "netUsd": 0.1
-  },
-  {
    "id": "tg:Toobit_announcements/6392",
    "venue": "Toobit",
    "title": "More Entries, More Rewards! — Unlock Extra Christmas Bonuses!",
@@ -1666,8 +1722,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 522.23,
-   "netUsd": 0.16
+   "perUserUsd": 515.92,
+   "netUsd": 0.15
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1699,7 +1755,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 934.6959425108,
+   "perUserUsd": 936.5172518298,
    "netUsd": -0.03
   },
   {
@@ -1783,7 +1839,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1740.4,
+   "perUserUsd": 1744.4,
    "netUsd": 0.31
   },
   {
@@ -1808,7 +1864,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 119.328,
+   "perUserUsd": 119.36,
    "netUsd": 0.25
   },
   {
@@ -1826,7 +1882,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.21
+   "netUsd": 4.22
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1930,8 +1986,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 861.52756761,
-   "netUsd": -0.07
+   "perUserUsd": 871.23231693,
+   "netUsd": -0.06
   },
   {
    "id": "bitget:12560603902761",
@@ -1979,7 +2035,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1374.8,
+   "perUserUsd": 1378.6,
    "netUsd": -14.31
   },
   {
@@ -2024,15 +2080,6 @@
    "netUsd": 0.66
   },
   {
-   "id": "tg:Bybit_Announcements/10257",
-   "venue": "Bybit",
-   "title": "1,000 USDT giveaway! — Celebrate our 8th: circle all 8 objects, share your screenshot, tag us and use Bybit",
-   "url": "https://t.me/Bybit_Announcements/10257",
-   "why": "social",
-   "perUserUsd": 125,
-   "netUsd": 0.07
-  },
-  {
    "id": "tg:Bitget_Announcements/18640",
    "venue": "Bitget",
    "title": "The Stock rToken Campaign — Stock Investment Boost",
@@ -2046,15 +2093,6 @@
    "url": "https://okx.com/ul/yGyCHQa?channelid=ACE505900",
    "why": "small",
    "netUsd": 4
-  },
-  {
-   "id": "biconomy:65134187542937",
-   "venue": "Biconomy.com",
-   "title": "TokenSpark — Biconomy × Power Protocol: Share 45,000 POWER!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65134187542937--TokenSpark-Biconomy-Power-Protocol-Share-45-000-POWER",
-   "why": "small",
-   "perUserUsd": 610.4926102941,
-   "netUsd": -0.19
   },
   {
    "id": "tg:Bitget_Announcements/18639",
@@ -2128,14 +2166,6 @@
    "netUsd": 1.67
   },
   {
-   "id": "tg:Phemex_Announcements/8109",
-   "venue": "Phemex",
-   "title": "Phemex Community Sprint — Quiz 2",
-   "url": "https://t.me/Phemex_Announcements/8109",
-   "why": "raffle",
-   "netUsd": 0.1
-  },
-  {
    "id": "tg:Kucoin_News/37437",
    "venue": "KuCoin",
    "title": "Community Weekly Activity: Referral Rush",
@@ -2183,15 +2213,6 @@
    "why": "raffle",
    "perUserUsd": 900,
    "netUsd": 29.17
-  },
-  {
-   "id": "tg:Phemex_Announcements/8096",
-   "venue": "Phemex",
-   "title": "Phemex Community Sprint – Quiz Challenge",
-   "url": "https://t.me/Phemex_Announcements/8096",
-   "why": "raffle",
-   "perUserUsd": 10,
-   "netUsd": 0.1
   },
   {
    "id": "tg:MEXCofficialNews/38937",
