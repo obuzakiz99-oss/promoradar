@@ -1,5 +1,5 @@
 {
- "at": 1797306086312,
+ "at": 1797307248465,
  "items": [
   {
    "id": "tg:coinstore_global/10471",
@@ -1458,7 +1458,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45228.1,
+   "perUserUsd": 45181.8,
    "netUsd": 1.25
   },
   {
@@ -1467,8 +1467,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 2058.5,
-   "netUsd": -3.97
+   "perUserUsd": 2094,
+   "netUsd": -3.95
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1610,6 +1610,20 @@
    "netUsd": 166.17
   },
   {
+   "id": "hotcoin:9th-anniversary-early-bird-reward",
+   "venue": "Hotcoin",
+   "title": "Celebrate with Ronaldinho & Win Your Share of 6,000,000 USDT!]",
+   "url": "https://www.hotcoin.com/en_US/announcement/9th-anniversary-early-bird-reward/",
+   "why": "news"
+  },
+  {
+   "id": "hotcoin:reward-tradfi-0-fee-carnival",
+   "venue": "Hotcoin",
+   "title": "Enjoy Zero Trading Fees & Win a Share of 500,000 USDT!]",
+   "url": "https://www.hotcoin.com/en_US/announcement/reward-tradfi-0-fee-carnival/",
+   "why": "news"
+  },
+  {
    "id": "tg:Kucoin_News/37563",
    "venue": "KuCoin",
    "title": "While the music keeps playing, your chance to join the reward lineup is still here",
@@ -1692,7 +1706,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 506.03,
+   "perUserUsd": 503.33,
    "netUsd": 0.12
   },
   {
@@ -1725,7 +1739,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 946.8987149481,
+   "perUserUsd": 943.4382272419999,
    "netUsd": -0.03
   },
   {
@@ -1809,7 +1823,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1736.4,
+   "perUserUsd": 1734.8,
    "netUsd": 0.31
   },
   {
@@ -1834,7 +1848,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 118.896,
+   "perUserUsd": 118.80000000000001,
    "netUsd": 0.24
   },
   {
@@ -2005,7 +2019,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1370.6,
+   "perUserUsd": 1372.8,
    "netUsd": -14.31
   },
   {
