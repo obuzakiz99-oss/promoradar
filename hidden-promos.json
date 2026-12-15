@@ -1,5 +1,5 @@
 {
- "at": 1797335770503,
+ "at": 1797337608701,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -960,27 +960,6 @@
    "why": "news"
   },
   {
-   "id": "tg:LBanknews/21009",
-   "venue": "LBank",
-   "title": "New users: $10 Futures Bonus after qualifying tasks",
-   "url": "https://www.lbank.com/event-new/10004085-Cyber-Season?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=Platform-activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "news"
-  },
-  {
-   "id": "tg:Phemex_Announcements/8081",
-   "venue": "Phemex",
-   "title": "Celebrate 7 years of Phemex with more chances to win!",
-   "url": "https://t.me/Phemex_Announcements/8081",
-   "why": "news"
-  },
-  {
-   "id": "tg:Kucoin_News/37385",
-   "venue": "KuCoin",
-   "title": "One move can kick off a winning streak! Team up with your friends, keep the momentum going, and unlock exciting Futures rewards along the way.",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
-   "why": "news"
-  },
-  {
    "id": "binance:acde0dccdaad45268b091f363dc6988c",
    "venue": "Binance",
    "title": "APAC Exclusive: Shop the Holidays with Binance Pay — Earn Up to 150 USDT Cashback and Enjoy 15% Off on…",
@@ -1129,14 +1108,6 @@
    "of": "2026-11-26T15:59"
   },
   {
-   "id": "kraken:https://blog.kraken.com/product/promotions/antx-trading-challenge",
-   "venue": "Kraken",
-   "title": "Trade ANTx on Kraken Pro, with $5,000 in prizes",
-   "url": "https://blog.kraken.com/product/promotions/antx-trading-challenge",
-   "why": "ended",
-   "of": "2026-11-27T23:59"
-  },
-  {
    "id": "binance:dc7d8cf6785c4962828648ddcee55137",
    "venue": "Binance",
    "title": "Deposit Fiat or Buy Crypto/bStocks to Share $45,000 in Anthropic bStocks (ANTB) Token Vouchers!",
@@ -1280,7 +1251,7 @@
    "title": "CandyDrop 196th: CandyDrop x Extended (XTEN) , Trade and Invite Friends to Share 354,426 XTEN",
    "url": "https://www.gate.com/announcements/article/103327",
    "why": "small",
-   "perUserUsd": 77.976,
+   "perUserUsd": 77.928,
    "netUsd": 0.92
   },
   {
@@ -1350,7 +1321,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 911.60359200506,
+   "perUserUsd": 915.41372670662,
    "netUsd": -0.04
   },
   {
@@ -1476,7 +1447,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45355.1,
+   "perUserUsd": 45489.3,
    "netUsd": 1.25
   },
   {
@@ -1485,8 +1456,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 2026,
-   "netUsd": -3.99
+   "perUserUsd": 2298,
+   "netUsd": -3.85
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1698,8 +1669,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 522,
-   "netUsd": 0.16
+   "perUserUsd": 527.17,
+   "netUsd": 0.17
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1731,7 +1702,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 934.7870079767499,
+   "perUserUsd": 937.6100374212,
    "netUsd": -0.03
   },
   {
@@ -1807,8 +1778,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1716.4,
-   "netUsd": 0.3
+   "perUserUsd": 1725.6,
+   "netUsd": 0.31
   },
   {
    "id": "tg:LBanknews/21103",
@@ -1832,7 +1803,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 120,
+   "perUserUsd": 120.352,
    "netUsd": 0.25
   },
   {
@@ -1954,7 +1925,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 851.59175283,
+   "perUserUsd": 852.51601467,
    "netUsd": -0.07
   },
   {
@@ -2003,8 +1974,8 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1380.8,
-   "netUsd": -14.31
+   "perUserUsd": 1390,
+   "netUsd": -14.3
   },
   {
    "id": "bitget:12560603902992",
@@ -2045,7 +2016,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.66
+   "netUsd": 0.67
   },
   {
    "id": "tg:Bitget_Announcements/18640",
