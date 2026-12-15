@@ -1,5 +1,5 @@
 {
- "at": 1797326627945,
+ "at": 1797328444456,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -1019,21 +1019,6 @@
    "why": "news"
   },
   {
-   "id": "tg:HTXGlobalAnnouncementChannel/15949",
-   "venue": "HTX",
-   "title": "Spot Tokenized Stocks \"Trade to Earn\" #1 kicks off Dec 2, 12:00 UTC!",
-   "url": "https://t.me/HTXGlobalAnnouncementChannel/15949",
-   "why": "news"
-  },
-  {
-   "id": "tg:Bitget_Announcements/18571",
-   "venue": "Bitget",
-   "title": "Tier-A Trending Token Trading Competition Is Now Live!",
-   "url": "https://www.bitget.com/campaigns/3320cb4fbc2b434cba7ac81c9475aede",
-   "why": "ended",
-   "of": "2026-12-07T15:59"
-  },
-  {
    "id": "binance:acde0dccdaad45268b091f363dc6988c",
    "venue": "Binance",
    "title": "APAC Exclusive: Shop the Holidays with Binance Pay — Earn Up to 150 USDT Cashback and Enjoy 15% Off on…",
@@ -1285,8 +1270,8 @@
    "title": "CandyDrop 196th: CandyDrop x Extended (XTEN) , Trade and Invite Friends to Share 354,426 XTEN",
    "url": "https://www.gate.com/announcements/article/103327",
    "why": "small",
-   "perUserUsd": 78.60000000000001,
-   "netUsd": 0.93
+   "perUserUsd": 78.61800000000001,
+   "netUsd": 0.94
   },
   {
    "id": "gate:103325",
@@ -1355,8 +1340,8 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 887.93457340446,
-   "netUsd": -0.06
+   "perUserUsd": 899.76908270476,
+   "netUsd": -0.05
   },
   {
    "id": "tg:btsenews/5769",
@@ -1488,7 +1473,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44635.6,
+   "perUserUsd": 44885.8,
    "netUsd": 1.25
   },
   {
@@ -1497,8 +1482,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 2137,
-   "netUsd": -3.93
+   "perUserUsd": 1947.5,
+   "netUsd": -4.03
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1613,20 +1598,6 @@
    "netUsd": 166.17
   },
   {
-   "id": "hotcoin:9th-anniversary-early-bird-reward",
-   "venue": "Hotcoin",
-   "title": "Celebrate with Ronaldinho & Win Your Share of 6,000,000 USDT!]",
-   "url": "https://www.hotcoin.com/en_US/announcement/9th-anniversary-early-bird-reward/",
-   "why": "news"
-  },
-  {
-   "id": "hotcoin:reward-tradfi-0-fee-carnival",
-   "venue": "Hotcoin",
-   "title": "Enjoy Zero Trading Fees & Win a Share of 500,000 USDT!]",
-   "url": "https://www.hotcoin.com/en_US/announcement/reward-tradfi-0-fee-carnival/",
-   "why": "news"
-  },
-  {
    "id": "tg:Kucoin_News/37563",
    "venue": "KuCoin",
    "title": "While the music keeps playing, your chance to join the reward lineup is still here",
@@ -1709,8 +1680,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 519.08,
-   "netUsd": 0.15
+   "perUserUsd": 524.48,
+   "netUsd": 0.17
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1742,7 +1713,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 934.331680647,
+   "perUserUsd": 936.9725791595499,
    "netUsd": -0.03
   },
   {
@@ -1818,7 +1789,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1696.4,
+   "perUserUsd": 1699.6,
    "netUsd": 0.29
   },
   {
@@ -1843,7 +1814,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 118.464,
+   "perUserUsd": 118.752,
    "netUsd": 0.24
   },
   {
@@ -1861,7 +1832,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.16
+   "netUsd": 4.21
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1965,8 +1936,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 850.66749099,
-   "netUsd": -0.07
+   "perUserUsd": 847.5481072800001,
+   "netUsd": -0.08
   },
   {
    "id": "bitget:12560603902761",
@@ -2014,7 +1985,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1373.1999999999998,
+   "perUserUsd": 1372.8,
    "netUsd": -14.31
   },
   {
@@ -2435,6 +2406,14 @@
    "of": "tg:Kucoin_News/37595 (url)"
   },
   {
+   "id": "tg:Kucoin_News/37532",
+   "venue": "KuCoin",
+   "title": "Jingle All the Yield: Share 30,000 U with BoostEarn",
+   "url": "https://www.kucoin.com/campaigns/BoostEarn_11_U?utm_source=global_BoostEarn_11_U&appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37598 (url)"
+  },
+  {
    "id": "tg:Kucoin_News/37531",
    "venue": "KuCoin",
    "title": "CyberRock is here to shake things up, and your next trading move could put you in line for some serious rewards.",
@@ -2466,7 +2445,7 @@
    "title": "BoostEarn Phase 11 is live — Put idle USDT or U to work with a 30,000 U reward pool!",
    "url": "https://www.kucoin.com/campaigns/BoostEarn_11_U?utm_source=global_BoostEarn_11_U&appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37532 (url)"
+   "of": "tg:Kucoin_News/37598 (url)"
   },
   {
    "id": "tg:Kucoin_News/37516",
