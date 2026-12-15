@@ -1,5 +1,5 @@
 {
- "at": 1797337608701,
+ "at": 1797338551593,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -946,13 +946,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Kucoin_News/37387",
-   "venue": "KuCoin",
-   "title": "Predict to share rewards worth up to 13,000 USDT!",
-   "url": "https://www.kucoin.com/campaigns/Predictions_crypto_1130?appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "news"
-  },
-  {
    "id": "kucoin:351988",
    "venue": "KuCoin",
    "title": "Buy USDT with Pix Now Available!",
@@ -1190,18 +1183,31 @@
    "why": "region"
   },
   {
+   "id": "tg:Kucoin_News/37604",
+   "venue": "KuCoin",
+   "title": "KuKu is waiting for the big catch. Cast your trading line and complete the entry mission to join the reward draw.",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 3.23
+  },
+  {
    "id": "kucoin:367484",
    "venue": "KuCoin",
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
-   "why": "raffle"
+   "why": "raffle",
+   "perUserUsd": 350,
+   "netUsd": 1.49
   },
   {
    "id": "tg:Toobit_announcements/6423",
    "venue": "Toobit",
    "title": "Not in the Top 10? There's Still a Chance to Win!",
    "url": "https://t.me/Toobit_announcements/6423",
-   "why": "raffle"
+   "why": "small",
+   "perUserUsd": 10,
+   "netUsd": 2
   },
   {
    "id": "tg:BingXAnnouncement/5476",
@@ -1221,6 +1227,14 @@
    "netUsd": 8
   },
   {
+   "id": "gate:103333",
+   "venue": "Gate",
+   "title": "Gate Social Growth Points Grand Draw Round 28: Draw 5,000 USDT and More",
+   "url": "https://www.gate.com/announcements/article/103333",
+   "why": "raffle",
+   "netUsd": 0.08
+  },
+  {
    "id": "bitget:12560603903117",
    "venue": "Bitget",
    "title": "Bitget Wallet Card: Unwrap an Extra 10% Cashback",
@@ -1229,13 +1243,22 @@
    "perUserUsd": 5
   },
   {
+   "id": "tg:Kucoin_News/37600",
+   "venue": "KuCoin",
+   "title": "Day 6: Complete 300 USDT in Copy Trading Futures volume today for a 10 USDT Airdrop Position",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
+   "why": "small",
+   "perUserUsd": 250,
+   "netUsd": 3.85
+  },
+  {
    "id": "gate:103332",
    "venue": "Gate",
    "title": "Stock Check-In Challenge: Semiconductor Edition",
    "url": "https://www.gate.com/announcements/article/103332",
    "why": "small",
    "perUserUsd": 2,
-   "netUsd": 0.04
+   "netUsd": 0.17
   },
   {
    "id": "tg:Bitget_Announcements/18757",
@@ -1251,8 +1274,8 @@
    "title": "CandyDrop 196th: CandyDrop x Extended (XTEN) , Trade and Invite Friends to Share 354,426 XTEN",
    "url": "https://www.gate.com/announcements/article/103327",
    "why": "small",
-   "perUserUsd": 77.928,
-   "netUsd": 0.92
+   "perUserUsd": 77.712,
+   "netUsd": 0.91
   },
   {
    "id": "gate:103325",
@@ -1321,7 +1344,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 915.41372670662,
+   "perUserUsd": 919.85888385844,
    "netUsd": -0.04
   },
   {
@@ -1447,7 +1470,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45489.3,
+   "perUserUsd": 45826.9,
    "netUsd": 1.25
   },
   {
@@ -1456,8 +1479,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 2298,
-   "netUsd": -3.85
+   "perUserUsd": 2310,
+   "netUsd": -3.84
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1669,8 +1692,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 527.17,
-   "netUsd": 0.17
+   "perUserUsd": 532.13,
+   "netUsd": 0.18
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1702,7 +1725,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 937.6100374212,
+   "perUserUsd": 938.79388847855,
    "netUsd": -0.03
   },
   {
@@ -1778,7 +1801,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1725.6,
+   "perUserUsd": 1737.2,
    "netUsd": 0.31
   },
   {
@@ -1803,8 +1826,8 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 120.352,
-   "netUsd": 0.25
+   "perUserUsd": 121.35999999999999,
+   "netUsd": 0.26
   },
   {
    "id": "xt:65242168585369",
@@ -1821,7 +1844,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.19
+   "netUsd": 4.23
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1925,7 +1948,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 852.51601467,
+   "perUserUsd": 860.1411748500001,
    "netUsd": -0.07
   },
   {
@@ -1974,7 +1997,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1390,
+   "perUserUsd": 1402.2,
    "netUsd": -14.3
   },
   {
@@ -2016,7 +2039,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.67
+   "netUsd": 0.68
   },
   {
    "id": "tg:Bitget_Announcements/18640",
@@ -2240,24 +2263,24 @@
    "venue": "KuCoin",
    "title": "Day 5: Reach 500 USDT in standard Futures volume (excluding copy and lead trades) today for 1 Futures Lucky…",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37600 (url)"
-  },
-  {
-   "id": "tg:Kucoin_News/37592",
-   "venue": "KuCoin",
-   "title": "Never fold the cold! — Stay focused, take your shot, and chase the rewards!",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37604 (url)"
+   "why": "raffle"
   },
   {
    "id": "tg:Kucoin_News/37588",
    "venue": "KuCoin",
    "title": "Over 200,000 USDT in Trader Pro rewards (A 15,000 USDT #1 P&L unlock when there are 10,000+ eligible…",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?utm_source=futuresTG&appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "small",
+   "perUserUsd": 15000,
+   "netUsd": 0.67
+  },
+  {
+   "id": "biconomy:65384758572313",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – BLESS, TAO、PLUME & EDEN Locked Products: Enjoy Up to 24.33% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65384758572313-Biconomy-com-Earn-BLESS-TAO-PLUME-EDEN-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37600 (url)"
+   "of": "biconomy:65418988546329 (series)"
   },
   {
    "id": "tg:coinstore_global/10474",
@@ -2287,8 +2310,9 @@
    "venue": "KuCoin",
    "title": "Day 4: Hit 300 USDT in Lead Trading Futures volume today for a 10 USDT Airdrop Position (1 USDT withdrawable)",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37600 (url)"
+   "why": "small",
+   "perUserUsd": 260,
+   "netUsd": 6.85
   },
   {
    "id": "tg:Kucoin_News/37571",
@@ -2319,16 +2343,9 @@
    "venue": "KuCoin",
    "title": "Day 3: Trade 400 USDT in TradFi Futures contracts ltoday for a 20 USDT Airdrop Position",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37600 (url)"
-  },
-  {
-   "id": "tg:Kucoin_News/37566",
-   "venue": "KuCoin",
-   "title": "New to Futures? — Claim up to 100 USDT in Airdrop Positions, daily mission rewards, and 250 USDT in…",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?utm_source=futuresTG&appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37600 (url)"
+   "why": "small",
+   "perUserUsd": 80,
+   "netUsd": 7.8
   },
   {
    "id": "tg:Kucoin_News/37564",
@@ -2361,7 +2378,7 @@
    "title": "Biconomy.com Earn – AWE, HOLO,BNKR & ACU Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65296313836825-Biconomy-com-Earn-AWE-HOLO-BNKR-ACU-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65384758572313 (series)"
+   "of": "biconomy:65418988546329 (series)"
   },
   {
    "id": "tg:Kucoin_News/37544",
@@ -2395,7 +2412,7 @@
    "title": "Biconomy.com Earn – JST, FIRO & COINX Locked Products: Enjoy Up to 12.17% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65259473387545-Biconomy-com-Earn-JST-FIRO-COINX-Locked-Products-Enjoy-Up-to-12-17-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65384758572313 (series)"
+   "of": "biconomy:65418988546329 (series)"
   },
   {
    "id": "tg:Kucoin_News/37536",
@@ -2532,9 +2549,8 @@
    "venue": "KuCoin",
    "title": "Consider this your personal invite to kick off the holidays in the green",
    "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.33
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37511 (url)"
   },
   {
    "id": "tg:Kucoin_News/37483",
@@ -2566,9 +2582,8 @@
    "venue": "KuCoin",
    "title": "Here’s your backstage pass to the rewards",
    "url": "https://www.kucoin.com/campaigns/CyberRock?utm_source=CyberRock&utm_medium=Community&utm_campaign=CyberRock",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37563 (url)"
   },
   {
    "id": "tg:Kucoin_News/37467",
@@ -2584,7 +2599,7 @@
    "title": "Biconomy.com Earn – CRWDB, PIEVERSE、ESP & SHIB Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65131002272409-Biconomy-com-Earn-CRWDB-PIEVERSE-ESP-SHIB-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65384758572313 (series)"
+   "of": "biconomy:65418988546329 (series)"
   },
   {
    "id": "tg:Bitget_Announcements/18636",
@@ -2633,8 +2648,8 @@
    "venue": "KuCoin",
    "title": "Trade Friday brings 20,000 USDT in Futures Trial Funds and 200 chances to win!",
    "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
-   "why": "raffle",
-   "netUsd": 0.18
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37453 (url)"
   },
   {
    "id": "tg:Kucoin_News/37438",
