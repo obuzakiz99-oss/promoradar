@@ -1,5 +1,5 @@
 {
- "at": 1797328444456,
+ "at": 1797330279303,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -289,6 +289,13 @@
    "url": "https://t.me/Phemex_Announcements/8109",
    "why": "ended",
    "of": "2026-12-14T23:59"
+  },
+  {
+   "id": "tg:Bybit_Announcements/10244",
+   "venue": "Bybit",
+   "title": "Ready to take part? — Swipe through for your guide to our 8th anniversary campaign",
+   "url": "https://t.me/Bybit_Announcements/10244",
+   "why": "news"
   },
   {
    "id": "tg:coinstore_global/10441",
@@ -1012,13 +1019,6 @@
    "why": "news"
   },
   {
-   "id": "tg:BingXAnnouncement/5429",
-   "venue": "BingX",
-   "title": "BingX CFD Net Deposit Cashback Campaign is officially LIVE!",
-   "url": "https://bingx.com/activity/general/1794940528?ch=Telegram",
-   "why": "news"
-  },
-  {
    "id": "binance:acde0dccdaad45268b091f363dc6988c",
    "venue": "Binance",
    "title": "APAC Exclusive: Shop the Holidays with Binance Pay — Earn Up to 150 USDT Cashback and Enjoy 15% Off on…",
@@ -1257,6 +1257,30 @@
    "why": "region"
   },
   {
+   "id": "tg:BingXAnnouncement/5476",
+   "venue": "BingX",
+   "title": "Trade last week's top gainers — Win big",
+   "url": "https://bingx.com/activity/general/9440632019?themeType=2&ch=Telegram",
+   "why": "small",
+   "netUsd": 10
+  },
+  {
+   "id": "tg:WhiteBIT/13650",
+   "venue": "WhiteBIT",
+   "title": "Buy XAU₮, deploy your units in 60-second rounds, and compete for a share of the total prize pool of of 22…",
+   "url": "https://whitebit.com/terms/battle-of-the-bullion",
+   "why": "small",
+   "netUsd": 8
+  },
+  {
+   "id": "bitget:12560603903117",
+   "venue": "Bitget",
+   "title": "Bitget Wallet Card: Unwrap an Extra 10% Cashback",
+   "url": "https://www.bitget.com/support/articles/12560603903117",
+   "why": "small",
+   "perUserUsd": 5
+  },
+  {
    "id": "tg:Bitget_Announcements/18757",
    "venue": "Bitget",
    "title": "Stock PoolX — Share 20,000 USDT in Rewards!",
@@ -1270,26 +1294,8 @@
    "title": "CandyDrop 196th: CandyDrop x Extended (XTEN) , Trade and Invite Friends to Share 354,426 XTEN",
    "url": "https://www.gate.com/announcements/article/103327",
    "why": "small",
-   "perUserUsd": 78.61800000000001,
-   "netUsd": 0.94
-  },
-  {
-   "id": "gate:103325",
-   "venue": "Gate",
-   "title": "GStocks Triple Holding Rewards: Unlock Tiered Benefits, Share 43,000 USDT in Prizes",
-   "url": "https://www.gate.com/announcements/article/103325",
-   "why": "small",
-   "perUserUsd": 200,
-   "netUsd": 0.32
-  },
-  {
-   "id": "gate:103324",
-   "venue": "Gate",
-   "title": "Earnings All-Stars Challenge #3: Trade Stock Futures, Enter the Draw to Share 60,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103324",
-   "why": "raffle",
-   "perUserUsd": 500,
-   "netUsd": -0.5
+   "perUserUsd": 78.60000000000001,
+   "netUsd": 0.93
   },
   {
    "id": "tg:KCEX_announcements/5919",
@@ -1307,15 +1313,6 @@
    "why": "small",
    "perUserUsd": 250,
    "netUsd": 0.3
-  },
-  {
-   "id": "gate:103319",
-   "venue": "Gate",
-   "title": "Gate Launches BTC and ETH CFDs: Trade on Weekends for Rewards Up to 1,005 USDx",
-   "url": "https://www.gate.com/announcements/article/103319",
-   "why": "small",
-   "perUserUsd": 1005,
-   "netUsd": 0.67
   },
   {
    "id": "bitget:12560603903081",
@@ -1340,7 +1337,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 899.76908270476,
+   "perUserUsd": 894.5157151617,
    "netUsd": -0.05
   },
   {
@@ -1351,13 +1348,6 @@
    "why": "small",
    "perUserUsd": 20,
    "netUsd": 0.01
-  },
-  {
-   "id": "tg:Kucoin_News/37595",
-   "venue": "KuCoin",
-   "title": "Day 5: Reach 500 USDT in standard Futures volume (excluding copy and lead trades) today for 1 Futures Lucky…",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "raffle"
   },
   {
    "id": "tg:Bitrue_official/11362",
@@ -1473,7 +1463,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44885.8,
+   "perUserUsd": 45265,
    "netUsd": 1.25
   },
   {
@@ -1482,8 +1472,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1947.5,
-   "netUsd": -4.03
+   "perUserUsd": 2076,
+   "netUsd": -3.96
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1491,7 +1481,7 @@
    "title": "1 ETH, 0.1 BTC or dinner with our CEO — Which prize has your name on it?",
    "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=Platform-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "raffle",
-   "netUsd": 0.27
+   "netUsd": 0.28
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1598,6 +1588,20 @@
    "netUsd": 166.17
   },
   {
+   "id": "hotcoin:9th-anniversary-early-bird-reward",
+   "venue": "Hotcoin",
+   "title": "Celebrate with Ronaldinho & Win Your Share of 6,000,000 USDT!]",
+   "url": "https://www.hotcoin.com/en_US/announcement/9th-anniversary-early-bird-reward/",
+   "why": "news"
+  },
+  {
+   "id": "hotcoin:reward-tradfi-0-fee-carnival",
+   "venue": "Hotcoin",
+   "title": "Enjoy Zero Trading Fees & Win a Share of 500,000 USDT!]",
+   "url": "https://www.hotcoin.com/en_US/announcement/reward-tradfi-0-fee-carnival/",
+   "why": "news"
+  },
+  {
    "id": "tg:Kucoin_News/37563",
    "venue": "KuCoin",
    "title": "While the music keeps playing, your chance to join the reward lineup is still here",
@@ -1605,6 +1609,14 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.23
+  },
+  {
+   "id": "tg:Toobit_announcements/6393",
+   "venue": "Toobit",
+   "title": "Explore three exciting challenges in Toobit Prediction Market and compete for a share of 75,000 USDT in…",
+   "url": "https://t.me/Toobit_announcements/6393",
+   "why": "small",
+   "netUsd": 0.94
   },
   {
    "id": "tg:Toobit_announcements/6392",
@@ -1680,7 +1692,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 524.48,
+   "perUserUsd": 525.82,
    "netUsd": 0.17
   },
   {
@@ -1713,7 +1725,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 936.9725791595499,
+   "perUserUsd": 933.5120914534499,
    "netUsd": -0.03
   },
   {
@@ -1789,8 +1801,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1699.6,
-   "netUsd": 0.29
+   "perUserUsd": 1711.2,
+   "netUsd": 0.3
   },
   {
    "id": "tg:LBanknews/21103",
@@ -1814,8 +1826,8 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 118.752,
-   "netUsd": 0.24
+   "perUserUsd": 119.2,
+   "netUsd": 0.25
   },
   {
    "id": "xt:65242168585369",
@@ -1936,8 +1948,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 847.5481072800001,
-   "netUsd": -0.08
+   "perUserUsd": 851.0140891799999,
+   "netUsd": -0.07
   },
   {
    "id": "bitget:12560603902761",
@@ -1985,7 +1997,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1372.8,
+   "perUserUsd": 1375.2,
    "netUsd": -14.31
   },
   {
@@ -2097,15 +2109,6 @@
    "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
    "why": "raffle",
    "netUsd": 0.18
-  },
-  {
-   "id": "tg:Toobit_announcements/6319",
-   "venue": "Toobit",
-   "title": "Your first move in the Prediction Market could bring exciting rewards!",
-   "url": "https://t.me/Toobit_announcements/6319",
-   "why": "small",
-   "perUserUsd": 150,
-   "netUsd": 5
   },
   {
    "id": "tg:Bybit_Announcements/10246",
@@ -2248,13 +2251,20 @@
    "netUsd": 5.33
   },
   {
+   "id": "tg:Kucoin_News/37595",
+   "venue": "KuCoin",
+   "title": "Day 5: Reach 500 USDT in standard Futures volume (excluding copy and lead trades) today for 1 Futures Lucky…",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37600 (url)"
+  },
+  {
    "id": "tg:Kucoin_News/37588",
    "venue": "KuCoin",
    "title": "Over 200,000 USDT in Trader Pro rewards (A 15,000 USDT #1 P&L unlock when there are 10,000+ eligible…",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?utm_source=futuresTG&appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "small",
-   "perUserUsd": 15000,
-   "netUsd": 0.67
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37600 (url)"
   },
   {
    "id": "tg:coinstore_global/10474",
@@ -2277,9 +2287,8 @@
    "venue": "KuCoin",
    "title": "Day 4: Hit 300 USDT in Lead Trading Futures volume today for a 10 USDT Airdrop Position (1 USDT withdrawable)",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "small",
-   "perUserUsd": 260,
-   "netUsd": 6.85
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37600 (url)"
   },
   {
    "id": "tg:Kucoin_News/37571",
@@ -2310,9 +2319,16 @@
    "venue": "KuCoin",
    "title": "Day 3: Trade 400 USDT in TradFi Futures contracts ltoday for a 20 USDT Airdrop Position",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "small",
-   "perUserUsd": 80,
-   "netUsd": 7.8
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37600 (url)"
+  },
+  {
+   "id": "tg:Kucoin_News/37566",
+   "venue": "KuCoin",
+   "title": "New to Futures? — Claim up to 100 USDT in Airdrop Positions, daily mission rewards, and 250 USDT in…",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?utm_source=futuresTG&appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37600 (url)"
   },
   {
    "id": "tg:Kucoin_News/37564",
@@ -2321,14 +2337,6 @@
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37592 (url)"
-  },
-  {
-   "id": "tg:Toobit_announcements/6393",
-   "venue": "Toobit",
-   "title": "Explore three exciting challenges in Toobit Prediction Market and compete for a share of 75,000 USDT in…",
-   "url": "https://t.me/Toobit_announcements/6393",
-   "why": "duplicate",
-   "of": "tg:Toobit_announcements/6263 (recap)"
   },
   {
    "id": "tg:Kucoin_News/37557",
@@ -2403,7 +2411,7 @@
    "title": "Day 1: Claim a 5 USDT Futures Airdrop Position (0.5 USDT withdrawable) by depositing 100 USDT into Futures…",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37595 (url)"
+   "of": "tg:Kucoin_News/37600 (url)"
   },
   {
    "id": "tg:Kucoin_News/37532",
@@ -2453,7 +2461,7 @@
    "title": "Prove Your Season, Multiply Your Points, and Share the Rewards with a lineup of trading competitions, daily…",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?utm_source=futuresTG&appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37595 (url)"
+   "of": "tg:Kucoin_News/37600 (url)"
   },
   {
    "id": "tg:LBanknews/21092",
@@ -2510,6 +2518,14 @@
    "url": "https://www.kucoin.com/campaigns/KuKu_Winter?utm_source=KuKu_Winter&utm_medium=Community&utm_campaign=KuKu_Winter",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37558 (url)"
+  },
+  {
+   "id": "mexc:17827791540193",
+   "venue": "MEXC",
+   "title": "Build a Better MEXC: Share Your Ideas & Win Up to 2,100 USDT",
+   "url": "https://www.mexc.com/announcements/article/build-a-better-mexc-17827791540193",
+   "why": "duplicate",
+   "of": "tg:MEXCofficialNews/39030 (other)"
   },
   {
    "id": "tg:Kucoin_News/37484",
@@ -2593,6 +2609,15 @@
    "of": "tg:Kucoin_News/37576 (url)"
   },
   {
+   "id": "tg:Toobit_announcements/6319",
+   "venue": "Toobit",
+   "title": "Your first move in the Prediction Market could bring exciting rewards!",
+   "url": "https://t.me/Toobit_announcements/6319",
+   "why": "small",
+   "perUserUsd": 150,
+   "netUsd": 5
+  },
+  {
    "id": "tg:Kucoin_News/37452",
    "venue": "KuCoin",
    "title": "Every crypto win deserves a toast, kufam!",
@@ -2616,14 +2641,6 @@
    "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?utm_source=global_StablecoinYieldBoost_2&appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37579 (url)"
-  },
-  {
-   "id": "tg:Bybit_Announcements/10244",
-   "venue": "Bybit",
-   "title": "Ready to take part? — Swipe through for your guide to our 8th anniversary campaign",
-   "url": "https://t.me/Bybit_Announcements/10244",
-   "why": "duplicate",
-   "of": "bybit:bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a (guide)"
   },
   {
    "id": "tg:MEXCofficialNews/38954",
