@@ -1,5 +1,5 @@
 {
- "at": 1797330629026,
+ "at": 1797332114589,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -996,29 +996,6 @@
    "of": "2026-12-08T12:00"
   },
   {
-   "id": "tg:coinstore_global/10425",
-   "venue": "Coinstore",
-   "title": "Coinstore 7-day community challenge",
-   "url": "https://t.me/coinstore_global/10425",
-   "why": "ended",
-   "of": "2026-12-08T16:00"
-  },
-  {
-   "id": "tg:Bitrue_official/11327",
-   "venue": "Bitrue",
-   "title": "Black Friday Special! — Win AirPods Max & $60K in Rewards",
-   "url": "https://www.bitrue.com/zh-hant/black-friday-spot-futures?cn=399990",
-   "why": "ended",
-   "of": "2026-12-03T08:00"
-  },
-  {
-   "id": "tg:WhiteBIT/13593",
-   "venue": "WhiteBIT",
-   "title": "WhiteBIT turns 8: Choose your role and win rewards!",
-   "url": "https://blog.whitebit.com/en/8-years-in-the-game/",
-   "why": "news"
-  },
-  {
    "id": "binance:acde0dccdaad45268b091f363dc6988c",
    "venue": "Binance",
    "title": "APAC Exclusive: Shop the Holidays with Binance Pay — Earn Up to 150 USDT Cashback and Enjoy 15% Off on…",
@@ -1282,15 +1259,6 @@
    "perUserUsd": 5
   },
   {
-   "id": "gate:103332",
-   "venue": "Gate",
-   "title": "Stock Check-In Challenge: Semiconductor Edition",
-   "url": "https://www.gate.com/announcements/article/103332",
-   "why": "small",
-   "perUserUsd": 2,
-   "netUsd": 0.04
-  },
-  {
    "id": "tg:Bitget_Announcements/18757",
    "venue": "Bitget",
    "title": "Stock PoolX — Share 20,000 USDT in Rewards!",
@@ -1308,24 +1276,6 @@
    "netUsd": 0.94
   },
   {
-   "id": "gate:103325",
-   "venue": "Gate",
-   "title": "GStocks Triple Holding Rewards: Unlock Tiered Benefits, Share 43,000 USDT in Prizes",
-   "url": "https://www.gate.com/announcements/article/103325",
-   "why": "small",
-   "perUserUsd": 200,
-   "netUsd": 0.32
-  },
-  {
-   "id": "gate:103324",
-   "venue": "Gate",
-   "title": "Earnings All-Stars Challenge #3: Trade Stock Futures, Enter the Draw to Share 60,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103324",
-   "why": "raffle",
-   "perUserUsd": 500,
-   "netUsd": -0.5
-  },
-  {
    "id": "tg:KCEX_announcements/5919",
    "venue": "KCEX",
    "title": "Trade $MUB Spot and share a 2,000 USDT Futures Bonus pool!",
@@ -1341,15 +1291,6 @@
    "why": "small",
    "perUserUsd": 250,
    "netUsd": 0.3
-  },
-  {
-   "id": "gate:103319",
-   "venue": "Gate",
-   "title": "Gate Launches BTC and ETH CFDs: Trade on Weekends for Rewards Up to 1,005 USDx",
-   "url": "https://www.gate.com/announcements/article/103319",
-   "why": "small",
-   "perUserUsd": 1005,
-   "netUsd": 0.67
   },
   {
    "id": "bitget:12560603903081",
@@ -1374,7 +1315,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 896.4207825124801,
+   "perUserUsd": 894.3425272207201,
    "netUsd": -0.05
   },
   {
@@ -1500,7 +1441,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45242.9,
+   "perUserUsd": 45377.2,
    "netUsd": 1.25
   },
   {
@@ -1509,8 +1450,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 2093.5,
-   "netUsd": -3.95
+   "perUserUsd": 2137,
+   "netUsd": -3.93
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1715,7 +1656,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 521.55,
+   "perUserUsd": 523.8,
    "netUsd": 0.16
   },
   {
@@ -1748,7 +1689,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 933.5120914534499,
+   "perUserUsd": 936.9725791595499,
    "netUsd": -0.03
   },
   {
@@ -1824,7 +1765,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1711.2,
+   "perUserUsd": 1716.4,
    "netUsd": 0.3
   },
   {
@@ -1849,7 +1790,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 119.216,
+   "perUserUsd": 119.52,
    "netUsd": 0.25
   },
   {
@@ -1867,7 +1808,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.21
+   "netUsd": 4.22
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1971,7 +1912,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 853.20921105,
+   "perUserUsd": 852.97814559,
    "netUsd": -0.07
   },
   {
@@ -2020,7 +1961,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1375.3999999999999,
+   "perUserUsd": 1384.8000000000002,
    "netUsd": -14.31
   },
   {
