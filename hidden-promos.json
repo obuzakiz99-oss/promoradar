@@ -1,5 +1,5 @@
 {
- "at": 1797339423326,
+ "at": 1797341264015,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -939,13 +939,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bybit_Announcements/10220",
-   "venue": "Bybit",
-   "title": "Our 8th anniversary campaign is coming!",
-   "url": "https://t.me/Bybit_Announcements/10220",
-   "why": "news"
-  },
-  {
    "id": "kucoin:351988",
    "venue": "KuCoin",
    "title": "Buy USDT with Pix Now Available!",
@@ -1197,8 +1190,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 391.44,
-   "netUsd": 1.7
+   "perUserUsd": 375.9,
+   "netUsd": 1.62
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1274,8 +1267,8 @@
    "title": "CandyDrop 196th: CandyDrop x Extended (XTEN) , Trade and Invite Friends to Share 354,426 XTEN",
    "url": "https://www.gate.com/announcements/article/103327",
    "why": "small",
-   "perUserUsd": 76.128,
-   "netUsd": 0.87
+   "perUserUsd": 78.114,
+   "netUsd": 0.92
   },
   {
    "id": "gate:103325",
@@ -1344,7 +1337,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 907.44708142154,
+   "perUserUsd": 900.51956378234,
    "netUsd": -0.05
   },
   {
@@ -1470,7 +1463,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45911.2,
+   "perUserUsd": 45863.7,
    "netUsd": 1.25
   },
   {
@@ -1479,8 +1472,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 2329.5,
-   "netUsd": -3.84
+   "perUserUsd": 2258,
+   "netUsd": -3.87
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1692,8 +1685,8 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
    "why": "small",
-   "perUserUsd": 528.98,
-   "netUsd": 0.18
+   "perUserUsd": 522,
+   "netUsd": 0.16
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1725,7 +1718,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 938.79388847855,
+   "perUserUsd": 930.8711929409,
    "netUsd": -0.03
   },
   {
@@ -1801,7 +1794,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1738,
+   "perUserUsd": 1744.4,
    "netUsd": 0.31
   },
   {
@@ -1826,7 +1819,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 121.21600000000001,
+   "perUserUsd": 121.152,
    "netUsd": 0.26
   },
   {
@@ -1844,7 +1837,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.23
+   "netUsd": 4.24
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1948,7 +1941,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 856.32859476,
+   "perUserUsd": 852.6315474,
    "netUsd": -0.07
   },
   {
@@ -1997,7 +1990,7 @@
    "title": "LINK Trading Competition — Share 1,000 LINK!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65168757902489--LINK-Trading-Competition-Share-1-000-LINK",
    "why": "small",
-   "perUserUsd": 1403.8,
+   "perUserUsd": 1398.1999999999998,
    "netUsd": -14.3
   },
   {
