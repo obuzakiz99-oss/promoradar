@@ -1,4 +1,5 @@
 import { REFRESH_MIN } from "@/config/refresh";
+import { AFF } from "./disclosure";
 import type { Category, VenueKind } from "./types";
 
 export const LOCALES = ["uk", "en", "ru"] as const;
@@ -112,7 +113,7 @@ const uk = {
     cta: "Отримати Pro", soon: "Оплата відкриється найближчим часом — залиште заявку в Telegram", popular: "Найпопулярніше",
   },
   footer: {
-    disclaimer: "PromoRadar збирає публічні оголошення бірж і протоколів та відкриті дані DefiLlama і не є фінансовою порадою. Умови акцій встановлюють організатори; перевіряйте їх в оригіналі. DeFi та криптовалюти — ризикові активи. Ми не використовуємо реферальних посилань і не отримуємо комісій від бірж.",
+    disclaimer: `PromoRadar збирає публічні оголошення бірж і протоколів та відкриті дані DefiLlama і не є фінансовою порадою. Умови акцій встановлюють організатори; перевіряйте їх в оригіналі. DeFi та криптовалюти — ризикові активи. ${AFF.uk.short}`,
     rights: "Усі права захищені.", updated: "Оновлено",
   },
 };
@@ -222,7 +223,7 @@ const en: Dict = {
     cta: "Get Pro", soon: "Checkout opens soon — join the waitlist on Telegram", popular: "Most popular",
   },
   footer: {
-    disclaimer: "PromoRadar aggregates public exchange and protocol announcements and DefiLlama open data and is not financial advice. Terms are set by the organisers; always check the original. DeFi and crypto assets are risky. We use no referral links and take no commissions from exchanges.",
+    disclaimer: `PromoRadar aggregates public exchange and protocol announcements and DefiLlama open data and is not financial advice. Terms are set by the organisers; always check the original. DeFi and crypto assets are risky. ${AFF.en.short}`,
     rights: "All rights reserved.", updated: "Updated",
   },
 };
@@ -330,7 +331,7 @@ const ru: Dict = {
     cta: "Получить Pro", soon: "Оплата откроется в ближайшее время — оставьте заявку в Telegram", popular: "Самый популярный",
   },
   footer: {
-    disclaimer: "PromoRadar собирает публичные объявления бирж и протоколов и открытые данные DefiLlama и не является финансовым советом. Условия устанавливают организаторы; проверяйте их в оригинале. DeFi и криптовалюты — рискованные активы. Мы не используем реферальных ссылок и не получаем комиссий от бирж.",
+    disclaimer: `PromoRadar собирает публичные объявления бирж и протоколов и открытые данные DefiLlama и не является финансовым советом. Условия устанавливают организаторы; проверяйте их в оригинале. DeFi и криптовалюты — рискованные активы. ${AFF.ru.short}`,
     rights: "Все права защищены.", updated: "Обновлено",
   },
 };

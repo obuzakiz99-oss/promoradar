@@ -70,6 +70,12 @@ const FRESH: Record<Locale, string> = { uk: "нове для вас", en: "new f
 const GEO_ONLY: Record<Locale, (r: string) => string> = {
   uk: (r) => (r === "region" ? "Лише для окремих регіонів" : `Лише ${regionName(r, "uk")}`), en: (r) => (r === "region" ? "Selected regions only" : `${r} only`), ru: (r) => (r === "region" ? "Только для отдельных регионов" : `Только ${regionName(r, "ru")}`),
 };
+/** 16.12 (second audit, reward accuracy): who actually gets paid when not everyone does. */
+const SEL: Record<Locale, { top: (n: string) => string; first: (n: string) => string; lucky: (n: string) => string; topX: string; firstX: string; luckyX: string; pool: string }> = {
+  uk: { top: (n) => `Лише топ-${n} отримують`, first: (n) => `Лише перші ${n} учасників`, lucky: (n) => `${n} випадкових переможців`, topX: "Лише переможці рейтингу", firstX: "Лише перші учасники", luckyX: "Випадкові переможці", pool: "Пул ділиться між усіма" },
+  en: { top: (n) => `Only the top ${n} get paid`, first: (n) => `Only the first ${n} participants`, lucky: (n) => `${n} random winners`, topX: "Leaderboard winners only", firstX: "First participants only", luckyX: "Random winners", pool: "Pool shared by everyone" },
+  ru: { top: (n) => `Только топ-${n} получают`, first: (n) => `Только первые ${n} участников`, lucky: (n) => `${n} случайных победителей`, topX: "Только победители рейтинга", firstX: "Только первые участники", luckyX: "Случайные победители", pool: "Пул делится между всеми" },
+};
 const NO_UA: Record<Locale, string> = { uk: "Обмеження для України", en: "Not for Ukraine", ru: "Ограничение для Украины" };
 const NOT_IN: Record<Locale, (c: string) => string> = { uk: (c) => `Недоступно: ${c}`, en: (c) => `Not available: ${c}`, ru: (c) => `Недоступно: ${c}` };
 const PER_T: Record<Locale, string> = { uk: "Максимум на 1 людину", en: "Max per person", ru: "Максимум на 1 человека" };
@@ -155,6 +161,12 @@ export function PromoCard({ p, t, lang, now, index, fresh, pin, cc }: { p: Promo
   else if (p.reward) fig = { label: t.card.pool, value: fmtLabel(p.reward.label, lang), sub: p.reward.usd && !/^USD/.test(p.reward.unit) ? `≈ ${compactUsd(p.reward.usd, lang)}` : undefined, tone: "text-ink" };   // the pool is for everyone — not lime
   else if (m.zeroFee) fig = { label: ZF[lang].label, value: "0%", tone: "text-lime" };
 
+  // not everyone is paid: say who is (top N / first N / random winners / a shared pool) under the figure
+  const S = SEL[lang];
+  const wn = v?.winners ? num(v.winners, lang) : "";
+  const sel = isFarm || !v ? undefined : v.mech === "top_n" ? (wn ? S.top(wn) : S.topX) : v.mech === "first_n" ? (wn ? S.first(wn) : S.firstX)
+    : v.mech === "lucky_draw" ? (wn ? S.lucky(wn) : S.luckyX) : v.mech === "pool_share" && !showVal ? S.pool : undefined;
+
   return (
     <article data-tour="card" data-cat={catTxt} data-pin={pin?.tag} data-lvl={lvl}
       className={`card group relative flex min-w-0 flex-col gap-3 p-4 animate-fade-up has-[[aria-expanded=true]]:z-30 has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-lime sm:p-5 ${lvl === "hard" ? "adv" : ""}`}
@@ -187,6 +199,7 @@ export function PromoCard({ p, t, lang, now, index, fresh, pin, cc }: { p: Promo
             <div className="text-sm font-normal text-ink-3">{fig.label}</div>
             <div className={`font-sans font-bold leading-tight tracking-tight tabular-nums ${fig.small ? "text-base" : "text-xl"} ${fig.tone}`}>{fig.value}</div>
             {fig.sub && <div className="text-sm font-normal text-ink-3">{fig.sub}</div>}
+            {sel && <div className="text-sm font-normal text-amber">{sel}</div>}
           </div>
         )}
       </div>

@@ -53,6 +53,7 @@ export interface Value {
   base?: number;         // apr: the amount it is paid on ($1,000 example, or the rules' cap such as "first 200 USDT")
   days?: number;         // apr: the days counted (the term, at most 30 and never past the promo's end)
   stakeCap?: number;     // apr: the most $ the promo rate is paid on (the calculator stops there) — audit 12.12
+  winners?: number;      // 16.12 (second audit): reward slots for top_n / first_n / lucky_draw — the card says "not everyone gets it"
 }
 
 const FILE = () => path.join(process.cwd(), "data", "value.json");
@@ -257,6 +258,10 @@ export function stakeCapOf(d?: PromoDetails): number | undefined {
 }
 
 export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, number>, d?: PromoDetails): Value {
+  const v = valueOf0(p, a, px, d);
+  return a?.winners && a.winners > 0 && (v.mech === "top_n" || v.mech === "first_n" || v.mech === "lucky_draw") ? { ...v, winners: Math.round(a.winners) } : v;
+}
+function valueOf0(p: Promo, a: Assess | undefined, px: Record<string, number>, d?: PromoDetails): Value {
   const usd = (x?: { amount: number; unit: string }) => usdOf(x, px);
   const m = p.meta ?? {};
   // audit 19.11: a pool shared by holdings with an APR ceiling ("MIN(pool ÷ all holdings × 365, 8%)", OKX Hold to Earn)

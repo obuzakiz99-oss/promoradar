@@ -199,7 +199,7 @@ const en: Article[] = [
       { h: "What it is", p: ["A referral link is the exchange address with the code of the person who invited you.", "If you sign up with it, that person gets a share of your fees or a one-time bonus."] },
       { h: "Does it cost you money", p: ["Usually not: your fees stay the same.", "Sometimes it’s the other way round and you get a fee discount or a new-user bonus."] },
       { h: "What to check", p: ["The link must lead to the official exchange site. Check the address.", "The new-user bonus is often given without a referral link too. Compare the terms.", "If someone promises guaranteed profit for signing up, it’s not a referral program but a scam."] },
-      { h: "Honesty", p: ["A site or blogger who shares links should say so.", "Some exchange links on PromoRadar are referral links. This doesn’t change the promo terms."] },
+      { h: "Honesty", p: ["A site or blogger who shares links should say so.", "PromoRadar says it on every page: see the note at the bottom of the site. A referral link never changes the promo terms."] },
     ],
     faq: [["Can I change who invited me?", "Usually not: the code is tied to your account at sign-up."], ["Does the inviter see my trades?", "As a rule only the total of fees, without your data or balance."], ["Can I invite myself?", "No. Exchanges forbid it and can cancel bonuses."]],
   },

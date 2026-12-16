@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n";
+import { AFF } from "./disclosure";
 
 export type LegalSlug = "about" | "trust" | "privacy" | "terms" | "api";
 type Doc = { title: string; sub: string; blocks: Array<[string, string]> };
@@ -14,7 +15,7 @@ export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
   uk: {
     about: { title: "Про PromoRadar", sub: "Агрегатор промоакцій криптобірж і DeFi-протоколів: Launchpool, Earn, airdrop, змагання, бонуси — в одному місці.", blocks: [
       ["Що ми робимо", "Кожні 30 хвилин автоматично збираємо акції з офіційних джерел бірж і протоколів: їхніх API, оголошень, офіційних Telegram-каналів і блогів, а також відкриті дані DefiLlama. Рахуємо APR, прибуток, ризики і показуємо все в одному форматі."],
-      ["Незалежність", "Ми не є біржею і не зберігаємо ваші кошти. Ми не використовуємо реферальних посилань і не отримуємо комісій від бірж — порядок акцій у списках залежить лише від їхньої вигоди для вас."],
+      ["Незалежність", AFF.uk.independence],
       ["Точність", "Дані беруться автоматично і оновлюються кожні 30 хвилин, тож можуть відставати від біржі або містити помилки джерела. Перед участю завжди перевіряйте умови на сторінці організатора — посилання є біля кожної акції."],
       ["Зв'язок", `Помилки, пропозиції, нові джерела акцій — пишіть у Telegram @Arturkagtr (t.me/Arturkagtr)`],
     ] },
@@ -32,14 +33,14 @@ export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
       ["Чого ми не приховуємо", "Якщо правила не кажуть, для яких країн акція, ми пишемо «Невідомо», а не «доступно». Якщо тип винагороди не вказано — «невідомо». Ми не показуємо рекламну суму як гарантовану виплату: торговий ваучер — це не гроші, які можна вивести."],
       ["Що ми ховаємо", "Завершені акції, лотереї та розіграші, акції з очікуваною вигодою менше $15 на людину, новини без винагороди і дублікати. Платні розміщення завжди позначені як реклама."],
       ["Оновлення та помилки", "Дані можуть відставати від біржі до 30 хвилин, а біржі змінюють умови без попередження. На кожній сторінці акції є кнопка «Повідомити про помилку»: оберіть, що не так, і ми виправимо."],
-      ["Партнерські посилання", "Зараз сайт не використовує реферальних посилань і не отримує комісій від бірж. Якщо вони з'являться, кожне таке посилання буде прямо позначене, а порядок акцій не залежатиме від комісій."],
+      ["Партнерські посилання", AFF.uk.trust],
       ["Ризики", "Це не фінансова порада. Криптовалюти та торгівля з плечем можуть призвести до повної втрати коштів. Не обходьте регіональні обмеження через VPN: біржа може не виплатити нагороду або заблокувати акаунт."],
     ] },
     terms: { title: "Умови використання", sub: "Користуючись сайтом, ви погоджуєтесь з цими умовами.", blocks: [
       ["Не фінансова порада", "Уся інформація має довідковий характер і не є інвестиційною, фінансовою чи податковою порадою. Рішення ви ухвалюєте самостійно."],
       ["Ризики", "Криптовалюти, DeFi і торгівля з плечем пов'язані з високим ризиком, аж до повної втрати коштів. APR — це оцінка біржі на момент оновлення, а не гарантований дохід."],
       ["Умови акцій", "Акції проводять біржі та протоколи; умови встановлюють і змінюють вони. Ми не відповідаємо за виплати, зміну правил, регіональні обмеження чи дії третіх сторін."],
-      ["Реферальні посилання", "Зараз сайт не використовує реферальних посилань. Якщо вони з'являться, ми прямо позначимо це біля кожного такого посилання."],
+      ["Реферальні посилання", AFF.uk.terms],
       ["Обмеження відповідальності", "Сайт надається «як є». Ми не гарантуємо безперервну роботу, точність і повноту даних і не несемо відповідальності за збитки від їх використання."],
       ["Зміни", "Умови можуть оновлюватися; актуальна версія завжди на цій сторінці."],
     ] },
@@ -47,7 +48,7 @@ export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
   en: {
     about: { title: "About PromoRadar", sub: "An aggregator of crypto exchange and DeFi promos: Launchpools, Earn, airdrops, competitions, bonuses — in one place.", blocks: [
       ["What we do", "Every 30 minutes we automatically collect promos from official sources: exchange and protocol APIs, announcements, official Telegram channels and blogs, plus DefiLlama open data. We calculate APR, profit and risks and show everything in one format."],
-      ["Independence", "We're not an exchange and never hold your funds. We use no referral links and take no commissions from exchanges — the order of promos depends only on their value to you."],
+      ["Independence", AFF.en.independence],
       ["Accuracy", "Data is collected automatically and can lag the exchange by a few minutes or contain source errors. Always check the terms on the organiser's page before joining — every promo links to it."],
       ["Contact", `Bugs, ideas, new promo sources — message @Arturkagtr on Telegram (t.me/Arturkagtr)`],
     ] },
@@ -65,14 +66,14 @@ export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
       ["What we don't hide", "If the rules don't say which countries can join, we show \"Unknown\", not \"available\". If the reward type is not stated, it says unknown. We never show the advertised amount as a guaranteed payout: a trading voucher is not withdrawable cash."],
       ["What we filter out", "Ended promos, raffles and lucky draws, promos worth under $15 per person, news without a reward, and duplicates. Paid placements are always labelled as ads."],
       ["Updates and errors", "Data can lag the exchange by up to 30 minutes, and exchanges change terms without notice. Every promo page has a \"Report incorrect information\" button: pick what is wrong and we will fix it."],
-      ["Affiliate disclosure", "The site currently uses no referral links and takes no commissions from exchanges. If that changes, every such link will be clearly marked, and the order of promos will not depend on commissions."],
+      ["Affiliate disclosure", AFF.en.trust],
       ["Risk disclaimer", "This is not financial advice. Crypto and leveraged trading can lose all of your money. Do not use a VPN to get around regional limits: the exchange can withhold the reward or block the account."],
     ] },
     terms: { title: "Terms of use", sub: "By using the site you agree to these terms.", blocks: [
       ["Not financial advice", "All information is for reference only and is not investment, financial or tax advice. You make your own decisions."],
       ["Risks", "Crypto, DeFi and leveraged trading carry high risk, up to a total loss of funds. APR is the exchange's estimate at refresh time, not guaranteed income."],
       ["Promo terms", "Promos are run by exchanges and protocols, which set and change the terms. We're not responsible for payouts, rule changes, regional restrictions or third-party actions."],
-      ["Referral links", "The site currently uses no referral links. If that changes, every such link will be clearly marked."],
+      ["Referral links", AFF.en.terms],
       ["Limitation of liability", "The site is provided 'as is'. We don't guarantee uninterrupted operation or the accuracy and completeness of data, and aren't liable for losses from using it."],
       ["Changes", "These terms may be updated; the current version is always on this page."],
     ] },
@@ -80,7 +81,7 @@ export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
   ru: {
     about: { title: "О PromoRadar", sub: "Агрегатор промоакций криптобирж и DeFi-протоколов: Launchpool, Earn, airdrop, соревнования, бонусы — в одном месте.", blocks: [
       ["Что мы делаем", "Каждые 30 минут автоматически собираем акции из официальных источников бирж и протоколов: их API, анонсов, официальных Telegram-каналов и блогов, а также открытые данные DefiLlama. Считаем APR, прибыль, риски и показываем всё в одном формате."],
-      ["Независимость", "Мы не биржа и не храним ваши средства. Мы не используем реферальных ссылок и не получаем комиссий от бирж — порядок акций зависит только от их выгоды для вас."],
+      ["Независимость", AFF.ru.independence],
       ["Точность", "Данные собираются автоматически и могут отставать от биржи на несколько минут или содержать ошибки источника. Перед участием всегда проверяйте условия на странице организатора — ссылка есть у каждой акции."],
       ["Связь", `Ошибки, предложения, новые источники акций — пишите в Telegram @Arturkagtr (t.me/Arturkagtr)`],
     ] },
@@ -98,14 +99,14 @@ export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
       ["Чего мы не скрываем", "Если правила не говорят, для каких стран акция, мы пишем «Неизвестно», а не «доступно». Если тип награды не указан — «неизвестно». Мы не показываем рекламную сумму как гарантированную выплату: торговый ваучер — это не деньги, которые можно вывести."],
       ["Что мы скрываем", "Завершённые акции, лотереи и розыгрыши, акции с ожидаемой выгодой меньше $15 на человека, новости без награды и дубликаты. Платные размещения всегда помечены как реклама."],
       ["Обновления и ошибки", "Данные могут отставать от биржи до 30 минут, а биржи меняют условия без предупреждения. На каждой странице акции есть кнопка «Сообщить об ошибке»: выберите, что не так, и мы исправим."],
-      ["Партнёрские ссылки", "Сейчас сайт не использует реферальных ссылок и не получает комиссий от бирж. Если они появятся, каждая такая ссылка будет прямо помечена, а порядок акций не будет зависеть от комиссий."],
+      ["Партнёрские ссылки", AFF.ru.trust],
       ["Риски", "Это не финансовый совет. Криптовалюты и торговля с плечом могут привести к полной потере средств. Не обходите региональные ограничения через VPN: биржа может не выплатить награду или заблокировать аккаунт."],
     ] },
     terms: { title: "Условия использования", sub: "Пользуясь сайтом, вы соглашаетесь с этими условиями.", blocks: [
       ["Не финансовый совет", "Вся информация носит справочный характер и не является инвестиционным, финансовым или налоговым советом. Решения вы принимаете самостоятельно."],
       ["Риски", "Криптовалюты, DeFi и торговля с плечом связаны с высоким риском, вплоть до полной потери средств. APR — это оценка биржи на момент обновления, а не гарантированный доход."],
       ["Условия акций", "Акции проводят биржи и протоколы; условия устанавливают и меняют они. Мы не отвечаем за выплаты, изменение правил, региональные ограничения или действия третьих лиц."],
-      ["Реферальные ссылки", "Сейчас сайт не использует реферальных ссылок. Если они появятся, мы явно отметим каждую такую ссылку."],
+      ["Реферальные ссылки", AFF.ru.terms],
       ["Ограничение ответственности", "Сайт предоставляется «как есть». Мы не гарантируем бесперебойную работу, точность и полноту данных и не несём ответственности за убытки от их использования."],
       ["Изменения", "Условия могут обновляться; актуальная версия всегда на этой странице."],
     ] },

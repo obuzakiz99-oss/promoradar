@@ -6,6 +6,7 @@ import { LEGAL_NAV } from "@/lib/i18n-legal";
 import { TgIcon } from "./Header";
 import { LogoMark } from "./Logo";
 import { withBase } from "@/lib/base";
+import { AFF } from "@/lib/disclosure";
 import { TOUR_LABEL, tourHref } from "@/lib/tour";
 
 export function HowItWorks({ t }: { t: Dict }) {
@@ -31,19 +32,19 @@ const TRUST: Record<"uk" | "en" | "ru", { title: string; more: string; items: Ar
     ["Лише офіційні джерела", "Акції беремо з API, оголошень і офіційних каналів бірж. Біля кожної — посилання на правила."],
     ["Невідоме так і пишемо", "Якщо правила не кажуть, для яких країн акція чи чим платять, — бачите «невідомо», а не здогадку."],
     ["Реальна сума, а не реклама", "Показуємо, скільки ймовірно отримає одна людина, і відрізняємо гроші від ваучерів."],
-    ["Без комісій від бірж", "Ми не беремо грошей за місце в списку. Реклама завжди позначена."],
+    AFF.uk.card,
   ] },
   en: { title: "Why trust PromoRadar", more: "How we check promos →", items: [
     ["Official sources only", "Promos come from exchange APIs, announcements and official channels. Each one links to its rules."],
     ["Unknown stays unknown", "If the rules don't say which countries can join or how rewards are paid, you see \"unknown\", not a guess."],
     ["Real amount, not the headline", "We show what one person is likely to get and tell cash apart from vouchers."],
-    ["No exchange commissions", "Nobody pays for a place in the list. Ads are always labelled."],
+    AFF.en.card,
   ] },
   ru: { title: "Почему нам доверяют", more: "Как мы проверяем акции →", items: [
     ["Только официальные источники", "Акции берём из API, объявлений и официальных каналов бирж. У каждой — ссылка на правила."],
     ["Неизвестное так и пишем", "Если правила не говорят, для каких стран акция или чем платят, — вы видите «неизвестно», а не догадку."],
     ["Реальная сумма, а не реклама", "Показываем, сколько вероятно получит один человек, и отличаем деньги от ваучеров."],
-    ["Без комиссий от бирж", "Мы не берём денег за место в списке. Реклама всегда помечена."],
+    AFF.ru.card,
   ] },
 };
 export function WhyTrust({ lang }: { lang: string }) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AFF } from "@/lib/disclosure";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDict, isLocale } from "@/lib/i18n";
@@ -20,7 +21,7 @@ const GO = {
       ["Прочитай умови", "Гроші чи ваучер? Який депозит і скільки торгувати? Порахуй комісії.", "Як читати умови бонусу", "/learn/a/exchange-signup-bonus"],
       ["Порівняй бонуси", "Подивися, що діє зараз і скільки отримують найімовірніше.", "Дивитися бонуси", "/bonuses"],
     ],
-    tg: "Нові акції — у Telegram", note: "Це не фінансова порада. На біржах можна втратити гроші. Ми не використовуємо реферальних посилань і не отримуємо комісій від бірж.",
+    tg: "Нові акції — у Telegram", note: `Це не фінансова порада. На біржах можна втратити гроші. ${AFF.uk.short}`,
   },
   en: {
     title: "Exchange bonus: worth taking?", sub: "Three simple steps before you do anything on an exchange.",
@@ -29,7 +30,7 @@ const GO = {
       ["Read the terms", "Cash or voucher? What deposit and how much trading? Count the fees.", "How to read bonus terms", "/learn/a/exchange-signup-bonus"],
       ["Compare bonuses", "See what is live now and what people most likely get.", "See bonuses", "/bonuses"],
     ],
-    tg: "New promos on Telegram", note: "Not financial advice. You can lose money on exchanges. We use no referral links and take no commissions from exchanges.",
+    tg: "New promos on Telegram", note: `Not financial advice. You can lose money on exchanges. ${AFF.en.short}`,
   },
   ru: {
     title: "Бонус биржи: брать или нет?", sub: "Три простых шага перед тем, как что-то делать на бирже.",
@@ -38,7 +39,7 @@ const GO = {
       ["Прочитай условия", "Деньги или ваучер? Какой депозит и сколько торговать? Посчитай комиссии.", "Как читать условия бонуса", "/learn/a/exchange-signup-bonus"],
       ["Сравни бонусы", "Посмотри, что действует сейчас и сколько получают вероятнее всего.", "Смотреть бонусы", "/bonuses"],
     ],
-    tg: "Новые акции — в Telegram", note: "Это не финансовый совет. На биржах можно потерять деньги. Мы не используем реферальных ссылок и не получаем комиссий от бирж.",
+    tg: "Новые акции — в Telegram", note: `Это не финансовый совет. На биржах можно потерять деньги. ${AFF.ru.short}`,
   },
 } as const;
 
