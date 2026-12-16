@@ -1,5 +1,5 @@
 {
- "at": 1797418490596,
+ "at": 1797420326013,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -219,20 +219,20 @@
    "of": "2026-12-14T08:00"
   },
   {
+   "id": "tg:Bitget_Announcements/18647",
+   "venue": "Bitget",
+   "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
+   "url": "https://www.bitget.com/support/articles/12560603902488",
+   "why": "ended",
+   "of": "2026-12-16T09:00"
+  },
+  {
    "id": "binance:d579912042e845428ffe86c46a55df0d",
    "venue": "Binance",
    "title": "Binance Updates the RWUSD Zero Trading Fee Promotion for All Users",
    "url": "https://www.binance.com/en/support/announcement/detail/d579912042e845428ffe86c46a55df0d",
    "why": "ended",
    "of": "2026-12-08T23:59"
-  },
-  {
-   "id": "bitget:12560603902488",
-   "venue": "Bitget",
-   "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
-   "url": "https://www.bitget.com/support/articles/12560603902488",
-   "why": "ended",
-   "of": "2026-12-16T09:00"
   },
   {
    "id": "tg:Bitget_Announcements/18642",
@@ -313,6 +313,20 @@
    "url": "https://t.me/Phemex_Announcements/8112",
    "why": "ended",
    "of": "2026-12-06T23:59"
+  },
+  {
+   "id": "tg:Toobit_announcements/6319",
+   "venue": "Toobit",
+   "title": "Your first move in the Prediction Market could bring exciting rewards!",
+   "url": "https://t.me/Toobit_announcements/6319",
+   "why": "news"
+  },
+  {
+   "id": "tg:Kucoin_News/37452",
+   "venue": "KuCoin",
+   "title": "Every crypto win deserves a toast, kufam!",
+   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
+   "why": "news"
   },
   {
    "id": "tg:Bybit_Announcements/10246",
@@ -1072,14 +1086,6 @@
    "why": "news"
   },
   {
-   "id": "kucoin:352892",
-   "venue": "KuCoin",
-   "title": "KuMining Black Friday: Mine More, Get More!",
-   "url": "https://www.kucoin.com/announcement/en-kumining-black-friday-mine-more-get-more?lang=en_US",
-   "why": "ended",
-   "of": "2026-12-01T11:00"
-  },
-  {
    "id": "bybit:mena-exclucsive-vip-welcome-rewards-deposit-trade-for-up-to-1-750-usdt--art10376399e577",
    "venue": "Bybit",
    "title": "[MENA Exclucsive] VIP Welcome Rewards: Deposit & Trade to Earn Up to 1,750 USDT",
@@ -1165,8 +1171,8 @@
    "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a",
    "why": "small",
-   "perUserUsd": 3410.4,
-   "netUsd": 0.49
+   "perUserUsd": 3427.2,
+   "netUsd": 0.5
   },
   {
    "id": "tg:HotsCoinAnnouncements/2888",
@@ -1183,8 +1189,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 889.103194425,
-   "netUsd": -0.06
+   "perUserUsd": 905.321693625,
+   "netUsd": -0.05
   },
   {
    "id": "gate:103348",
@@ -1201,7 +1207,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.17
+   "netUsd": 1.3
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1233,7 +1239,7 @@
    "title": "Get ready for a magical trading season packed with incredible rewards!",
    "url": "https://www.bitrue.com/christmas-2026?cn=555504",
    "why": "raffle",
-   "perUserUsd": 43783.6,
+   "perUserUsd": 43976,
    "netUsd": 5
   },
   {
@@ -1353,8 +1359,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 393.26,
-   "netUsd": 1.71
+   "perUserUsd": 438.34,
+   "netUsd": 1.93
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1438,8 +1444,8 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 891.917896047,
-   "netUsd": -0.05
+   "perUserUsd": 886.66452850394,
+   "netUsd": -0.06
   },
   {
    "id": "tg:btsenews/5769",
@@ -1564,7 +1570,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 43783.6,
+   "perUserUsd": 43976,
    "netUsd": 1.25
   },
   {
@@ -1573,8 +1579,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1737,
-   "netUsd": -4.13
+   "perUserUsd": 1750.0000000000002,
+   "netUsd": -4.12
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1582,7 +1588,7 @@
    "title": "1 ETH, 0.1 BTC or dinner with our CEO — Which prize has your name on it?",
    "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=Platform-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "raffle",
-   "netUsd": 0.27
+   "netUsd": 0.28
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1802,7 +1808,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 933.4210259875,
+   "perUserUsd": 930.41586561115,
    "netUsd": -0.03
   },
   {
@@ -1902,7 +1908,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 118.08,
+   "perUserUsd": 118.03200000000001,
    "netUsd": 0.24
   },
   {
@@ -1920,7 +1926,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.32
+   "netUsd": 4.35
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2652,24 +2658,6 @@
    "url": "https://www.kucoin.com/campaigns/Relay_Game?utm_source=Relay_Game&utm_medium=Community&utm_campaign=Relay_Game&rcode=CXEEPG3P",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37576 (url)"
-  },
-  {
-   "id": "tg:Toobit_announcements/6319",
-   "venue": "Toobit",
-   "title": "Your first move in the Prediction Market could bring exciting rewards!",
-   "url": "https://t.me/Toobit_announcements/6319",
-   "why": "small",
-   "perUserUsd": 150,
-   "netUsd": 5
-  },
-  {
-   "id": "tg:Kucoin_News/37452",
-   "venue": "KuCoin",
-   "title": "Every crypto win deserves a toast, kufam!",
-   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?utm_source=Crypto_Celebration_Week&utm_medium=Community&utm_campaign=Crypto_Celebration_Week",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 2.95
   },
   {
    "id": "tg:MEXCofficialNews/38954",
