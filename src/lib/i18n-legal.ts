@@ -13,11 +13,13 @@ export const LEGAL_NAV: Record<Locale, Array<[LegalSlug, string]>> = {
 
 export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
   uk: {
-    about: { title: "Про PromoRadar", sub: "Агрегатор промоакцій криптобірж і DeFi-протоколів: Launchpool, Earn, airdrop, змагання, бонуси — в одному місці.", blocks: [
-      ["Що ми робимо", "Кожні 30 хвилин автоматично збираємо акції з офіційних джерел бірж і протоколів: їхніх API, оголошень, офіційних Telegram-каналів і блогів, а також відкриті дані DefiLlama. Рахуємо APR, прибуток, ризики і показуємо все в одному форматі."],
+    about: { title: "Про PromoRadar", sub: "Знаходимо акції криптобірж і показуємо, скільки на них реально можна отримати — до того, як ви витратите час і гроші.", blocks: [
+      ["Наша місія", "Біржі рекламують «до $5 000», а більшість учасників отримує в рази менше або не отримує нічого. Ми хочемо, щоб людина бачила реальну суму, умови й ризики до участі, а не після."],
+      ["Для кого PromoRadar", "Для новачків, яким потрібна проста перша акція без пасток, і для досвідчених користувачів, які не хочуть щодня перечитувати оголошення десятків бірж. Сайт працює українською, англійською та російською."],
+      ["Чим допомагає", "Збираємо акції бірж і DeFi-протоколів в одному місці; показуємо ймовірну суму на одну людину, поріг входу, KYC, тип нагороди (гроші чи ваучер) і доступність у вашій країні; нагадуємо про дедлайни через календар; рахуємо дохідність Earn і Launchpool."],
+      ["Як ми перевіряємо", "Джерела, автоматичні перевірки, що ми ховаємо і що позначаємо «невідомо» — детально в Центрі довіри: https://promoradar.xyz/uk/trust/"],
       ["Незалежність", AFF.uk.independence],
-      ["Точність", "Дані беруться автоматично і оновлюються кожні 30 хвилин, тож можуть відставати від біржі або містити помилки джерела. Перед участю завжди перевіряйте умови на сторінці організатора — посилання є біля кожної акції."],
-      ["Зв'язок", `Помилки, пропозиції, нові джерела акцій — пишіть у Telegram @Arturkagtr (t.me/Arturkagtr)`],
+      ["Контакти", "Помилка в акції — кнопка «Повідомити про помилку» на її сторінці. Пропозиції та співпраця: Telegram https://t.me/Arturkagtr або hello@promoradar.xyz. Новини сайту: https://t.me/promoradarapp"],
     ] },
     privacy: { title: "Конфіденційність", sub: "Коротко: ми не збираємо ваших персональних даних і не маємо акаунтів.", blocks: [
       ["Які дані ми зберігаємо", "Жодних на наших серверах. Збережені акції (★), ваш трекер, вибрана країна і мова зберігаються лише у вашому браузері (localStorage) і нікуди не передаються. Їх можна видалити, очистивши дані сайту в браузері."],
@@ -46,11 +48,13 @@ export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
     ] },
   },
   en: {
-    about: { title: "About PromoRadar", sub: "An aggregator of crypto exchange and DeFi promos: Launchpools, Earn, airdrops, competitions, bonuses — in one place.", blocks: [
-      ["What we do", "Every 30 minutes we automatically collect promos from official sources: exchange and protocol APIs, announcements, official Telegram channels and blogs, plus DefiLlama open data. We calculate APR, profit and risks and show everything in one format."],
+    about: { title: "About PromoRadar", sub: "We find crypto exchange promos and show what they are really worth — before you spend time or money on them.", blocks: [
+      ["Our mission", "Exchanges advertise \"up to $5,000\", while most participants get far less or nothing. We want people to see the real amount, conditions and risks before they join, not after."],
+      ["Who PromoRadar is for", "Beginners looking for a simple first promo without traps, and experienced users who don't want to re-read dozens of exchange announcements every day. The site works in English, Ukrainian and Russian."],
+      ["How it helps", "Exchange and DeFi promos in one place; the likely amount per person, entry threshold, KYC, reward type (cash or voucher) and availability in your country; deadline reminders through the calendar; Earn and Launchpool yields."],
+      ["How we check promos", "Sources, automatic checks, what we filter out and what we mark \"unknown\" — in detail in the Trust Center: https://promoradar.xyz/en/trust/"],
       ["Independence", AFF.en.independence],
-      ["Accuracy", "Data is collected automatically and can lag the exchange by a few minutes or contain source errors. Always check the terms on the organiser's page before joining — every promo links to it."],
-      ["Contact", `Bugs, ideas, new promo sources — message @Arturkagtr on Telegram (t.me/Arturkagtr)`],
+      ["Contact", "Wrong promo details — use \"Report incorrect information\" on the promo page. Ideas and partnerships: Telegram https://t.me/Arturkagtr or hello@promoradar.xyz. Site news: https://t.me/promoradarapp"],
     ] },
     privacy: { title: "Privacy", sub: "In short: we collect no personal data and have no accounts.", blocks: [
       ["What we store", "Nothing on our servers. Saved promos (★), your tracker, chosen country and language live only in your browser (localStorage) and are never sent anywhere. Clear the site's data in your browser to remove them."],
@@ -79,11 +83,13 @@ export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
     ] },
   },
   ru: {
-    about: { title: "О PromoRadar", sub: "Агрегатор промоакций криптобирж и DeFi-протоколов: Launchpool, Earn, airdrop, соревнования, бонусы — в одном месте.", blocks: [
-      ["Что мы делаем", "Каждые 30 минут автоматически собираем акции из официальных источников бирж и протоколов: их API, анонсов, официальных Telegram-каналов и блогов, а также открытые данные DefiLlama. Считаем APR, прибыль, риски и показываем всё в одном формате."],
+    about: { title: "О PromoRadar", sub: "Находим акции криптобирж и показываем, сколько на них реально можно получить — до того, как вы потратите время и деньги.", blocks: [
+      ["Наша миссия", "Биржи рекламируют «до $5 000», а большинство участников получает в разы меньше или ничего. Мы хотим, чтобы человек видел реальную сумму, условия и риски до участия, а не после."],
+      ["Для кого PromoRadar", "Для новичков, которым нужна простая первая акция без ловушек, и для опытных пользователей, которые не хотят каждый день перечитывать объявления десятков бирж. Сайт работает на украинском, английском и русском."],
+      ["Чем помогает", "Собираем акции бирж и DeFi-протоколов в одном месте; показываем вероятную сумму на одного человека, порог входа, KYC, тип награды (деньги или ваучер) и доступность в вашей стране; напоминаем о дедлайнах через календарь; считаем доходность Earn и Launchpool."],
+      ["Как мы проверяем", "Источники, автоматические проверки, что мы скрываем и что помечаем «неизвестно» — подробно в Центре доверия: https://promoradar.xyz/ru/trust/"],
       ["Независимость", AFF.ru.independence],
-      ["Точность", "Данные собираются автоматически и могут отставать от биржи на несколько минут или содержать ошибки источника. Перед участием всегда проверяйте условия на странице организатора — ссылка есть у каждой акции."],
-      ["Связь", `Ошибки, предложения, новые источники акций — пишите в Telegram @Arturkagtr (t.me/Arturkagtr)`],
+      ["Контакты", "Ошибка в акции — кнопка «Сообщить об ошибке» на её странице. Предложения и сотрудничество: Telegram https://t.me/Arturkagtr или hello@promoradar.xyz. Новости сайта: https://t.me/promoradarapp"],
     ] },
     privacy: { title: "Конфиденциальность", sub: "Коротко: мы не собираем ваших персональных данных и не имеем аккаунтов.", blocks: [
       ["Какие данные мы храним", "Никаких на наших серверах. Сохранённые акции (★), ваш трекер, выбранная страна и язык хранятся только в вашем браузере (localStorage) и никуда не передаются. Удалить их можно, очистив данные сайта в браузере."],

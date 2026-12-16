@@ -29,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const out: MetadataRoute.Sitemap = [{ url: `${base}/`, lastModified: newest }];
   for (const l of LOCALES) {
     out.push({ url: `${base}/${l}`, lastModified: newest });
-    for (const s of ["calc", "launchpools", "earn", "dex", "calendar", "bonuses", "history", "hedge", "learn", "learn/start", "learn/how", "learn/safety", "learn/rewards", "check", "learn/quiz", "learn/glossary", "fixed", "drops", "zero-fees", "unlocks", "sales", "about", "trust", "privacy", "terms", "api", "more"])
+    for (const s of ["calc", "launchpools", "earn", "dex", "calendar", "bonuses", "history", "hedge", "learn", "learn/start", "learn/how", "learn/safety", "learn/rewards", "check", "learn/quiz", "learn/glossary", "fixed", "drops", "zero-fees", "unlocks", "sales", "about", "trust", "privacy", "terms", "api", "more", "pro"])
       out.push({ url: `${base}/${l}/${s}`, lastModified: s === "more" ? MORE_DATE : TEXT.has(s) ? TEXT_DATE : newest });
     for (const id of Object.keys(VENUES)) out.push({ url: `${base}/${l}/v/${id}`, lastModified: byVenue(id) });
     out.push({ url: `${base}/${l}/t`, lastModified: newest });
