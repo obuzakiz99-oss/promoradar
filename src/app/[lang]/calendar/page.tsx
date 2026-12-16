@@ -41,12 +41,19 @@ export default async function Calendar({ params }: { params: Params }) {
     if (p.startsAt && p.startsAt > now && p.startsAt < horizon) events.push({ id: p.id, at: p.startsAt, kind: "start", venue: p.venue, title, href, source: p.url });
     if (p.endsAt && p.endsAt > now && p.endsAt < horizon) events.push({ id: p.id, at: p.endsAt, kind: "end", venue: p.venue, title, href, source: p.url });
   }
+  // audit 16.12 (sections): KuCoin GEN was listed twice on 22.12 «Кінець 12:00» — the promo and the launchpool project are the
+  // same campaign; a project event is left out when a promo of that exchange names its token at the same time (±1 h)
+  const promoEv = [...events];
+  const tokenRe = (tk: string) => new RegExp(`(?<![A-Za-z0-9])${tk.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9])`, "i");
+  const dup = (venue: string, kind: CalEvent["kind"], at: number, token: string) => promoEv.some((e) => e.venue.id === venue && e.kind === kind
+    && Math.abs(e.at - at) <= 3600_000 && tokenRe(token).test(`${e.title} ${promos.find((x) => x.id === e.id)?.titleOrig ?? ""}`));
   for (const p of pools.projects) {
     if (p.status === "ended") continue;
     const title = `${p.name} Launchpool (${[...new Set(p.pools.map((x) => x.stake))].join(", ")} → ${p.token})`;
     const href = withBase(`/${lang}/launchpools/`);
-    if (p.start > now && p.start < horizon) events.push({ id: p.id, at: p.start, kind: "start", venue: venueOf(p.exchange), title, href, source: p.rulesUrl ?? p.url });
-    if (p.end > now && p.end < horizon) events.push({ id: p.id, at: p.end, kind: "end", venue: venueOf(p.exchange), title, href, source: p.rulesUrl ?? p.url });
+    const v = venueOf(p.exchange);
+    if (p.start > now && p.start < horizon && !dup(v.id, "start", p.start, p.token)) events.push({ id: p.id, at: p.start, kind: "start", venue: v, title, href, source: p.rulesUrl ?? p.url });
+    if (p.end > now && p.end < horizon && !dup(v.id, "end", p.end, p.token)) events.push({ id: p.id, at: p.end, kind: "end", venue: v, title, href, source: p.rulesUrl ?? p.url });
   }
   return (
     <>

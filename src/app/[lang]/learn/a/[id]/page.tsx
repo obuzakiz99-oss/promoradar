@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { lang, id } = await params;
   if (!isLocale(lang)) return {};
   const a = ARTICLES[lang].find((x) => x.id === id);
-  return a ? withOg({ alternates: alt(lang, `/learn/a/${id}`), title: a.title, description: a.sub }) : {};
+  // audit 16.12: og:type was "website" while the JSON-LD says Article — og:type=article with dates
+  return a ? withOg({ alternates: alt(lang, `/learn/a/${id}`), title: a.title, description: a.sub, openGraph: { type: "article" as const, publishedTime: articleDate(id), modifiedTime: articleDate(id) } }) : {};
 }
 
 const TX = {

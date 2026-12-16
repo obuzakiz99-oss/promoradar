@@ -217,7 +217,8 @@ export function EarnBoard({ offers: initial, popular, exchanges, t, lang, hedge 
         // the same look as the DeFi-pools table (owner 14.11): rows + "Terms & risks" unfolding under the row; cards on phones
         const rows = list.map((o, i) => {
           const v = exchanges[o.exchange];
-          const key = `${o.exchange}${o.type}${o.days}${i}`;
+          // audit 16.12: flexible offers have no days — ids read "row-earn-bitgetflexibleundefined1"
+          const key = `${o.exchange}${o.type}${o.days ?? ""}${i}`;
           const top = i === 0 && !o.newUsers;
           const base = o.maxAmount ? Math.min(qty, o.maxAmount) : qty;   // capped offers earn only up to the cap
           // audit 27.11 (evening): Bybit on-chain "Мін. 5 000" still showed "+3,96 USDT/міс" for the default 1 000 — below the minimum it earns nothing

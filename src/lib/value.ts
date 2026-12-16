@@ -353,15 +353,6 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
       const apr0 = a?.aprPct ?? m.aprPct;
       const apr = apr0 !== undefined && m.aprStable !== undefined ? Math.min(apr0, m.aprStable) : apr0;
       if (apr === undefined) return out(undefined, "low", "none");
-      // extra over idle money on $1,000 (or the cap) for the period (30 days when not stated)
-      // shown as "+$X on $1,000 a month over regular earn" (audit 14.11: Bitbase used its 250,000 USDT minimum,
-      // KuCoin's 3-day 250 % coupon was counted for a whole month)
-      if (need > 1000) return out(undefined, "low", "none");             // $1,000 can't even enter
-      // audit 12.12 (pm): Toobit "Tuesday exclusive: Earn up to 100% APR on USDT" (only the headline was read — a 2-day product,
-      // max 200 USDT, ≈ 1 USDT) showed «$1 000 → ≈ +$82 за 30 днів»: with no rules read, the AI has nothing to cap the rate with either
-      if ((!a || m.thin) && apr > 30) return out(undefined, "low", "none");          // "up to 150 %" boosts: unknown term and cap
-      // audit 25.11 (deep): a "1,200 % APR" is a short promo rate on a tiny quota (CoinW ANT: 12,000 pool, 10 people) — never an estimate
-      if (apr > 100) return out(undefined, "low", "none");
       // audit 24.11: Binance "35% bonus APR for new users" (only the first 200 USDT, only 7 days) read as ≈$24.66 — the AI gave
       // no cap / term, the rules quoted on the card did: "only applicable to the user's first 200 USDT", "effective for 7 days"
       // weekly audit 26.11: Binance new-user 35 % still read as "+$25 on $1,000" — the "first 200 USDT" / "7 days" lines were
@@ -370,21 +361,35 @@ export function valueOf(p: Promo, a: Assess | undefined, px: Record<string, numb
       const txt = [m.minEntry?.text, m.perUser?.text, p.titleOrig ?? p.title, ...ruleLines].filter(Boolean).join(" ");
       // audit 10.12: Biconomy "unlock up to 210 USDT in extra coupon rewards" became the deposit cap («перші 210 USDT → +$1,33») —
       // an amount of REWARD is not a cap on the stake
-      const capM = txt.match(/\b(?:first|up to|maximum of|max(?:imum)?|capped at|cap of|limit of)\s+([\d,]+(?:\.\d+)?)\s?(USDT|USDC|USD|FDUSD)\b(?!\s*(?:in\s+|of\s+|worth\s+of\s+)?(?:extra\s+|additional\s+|bonus\s+)?(?:coupons?|bonus(?:es)?|rewards?|vouchers?|airdrops?|prizes?|interest|cashback))/i);
-      const daysM = txt.match(/\b(?:for|within|lasts?|effective for|valid for)\s+(\d{1,3})\s+days?\b|\b(\d{1,3})[- ]day\b(?![- ](?:average|avg|snapshot|window|rolling|mean))/i);   // audit 06.12: Binance RLUSD "7-day average of the Qualifying Balance" became a 7-day term (the page said $0,09 on $1 000 for a 4-week promo)
-      // audit 25.11: Dual Investment is a non-principal-protected option product; its "rate-up" coupons cover a few USDT
-      // for 3 days (KuCoin: 50 % on max 10 USDT principal read as "+$78 on $1,000")
-      if (/dual investment/i.test(rules)) return out(undefined, "low", "none");
-      // audit 2 (25.11): Bitrue SOL "up to 50%" → +$37, a stock PoolX 62% → +$42 — "+$X on $1,000" is in stablecoins; a
-      // volatile coin's rate (price risk, no stablecoin row in the rules) gives no estimate
-      const stableAsset = /\b(USDT|USDC|USD1|FDUSD|USDE|USDG|PYUSD|RLUSD|DAI|KCUSD|BXUSD|USDF|stablecoins?)\b|(?<![\w.])U(?![\w.])/i.test(rules);
-      if (!stableAsset && m.aprStable === undefined) return out(undefined, "low", "none");
+      // audit 16.12 (sections): "receive up to 10 USDT in Percentage Deduction Coupons" still capped the stake at 10 USDT («перші
+      // 10 USDT», the calculator «лише на перші $10») — after "in / of" up to three words may stand before the reward noun
+      const capM = txt.match(/\b(?:first|up to|maximum of|max(?:imum)?|capped at|cap of|limit of)\s+([\d,]+(?:\.\d+)?)\s?(USDT|USDC|USD|FDUSD)\b(?!\s*(?:(?:in|of|worth\s+of)\s+(?:[A-Za-z-]+\s+){0,3})?(?:extra\s+|additional\s+|bonus\s+)?(?:coupons?|bonus(?:es)?|rewards?|vouchers?|airdrops?|prizes?|interest|cashback))/i);
       // audit 12.12 (accuracy): the calculator paid the promo rate on any amount — Binance USDC 5% "(Tier 0 - 5,000 USDC)", XT
       // Fixed Earn "Per-User Subscription Limit" 5 000 (60-day 8%): $10 000 showed +$26 / +$131. A stake cap from the rules' tier
       // or per-user limit column (the smallest one, stablecoin rows only) now limits both the estimate and the calculator
       // audit 12.12 (pm): the AI's "max" is the most one person can GET (a reward) — Biconomy Earn Carnival's 210 USDT coupon total
       // came back as «перші 210 USDT» through it; only a stake limit from the rules caps the stake
       const cap = (capM ? Number(capM[1].replace(/,/g, "")) : undefined) ?? stakeCapOf(d);
+      // audit 16.12 (sections): the early "no estimate" returns below dropped the stake cap — XT Crazy Wednesday 100% APR (personal
+      // limit 500 USDT) let the calculator pay 100% on any amount («≤ $2,74 за день» on $1 000); the cap is found first and kept
+      const capped = (v: Value): Value => (cap !== undefined && cap > 0 ? { ...v, stakeCap: cap } : v);
+      // extra over idle money on $1,000 (or the cap) for the period (30 days when not stated)
+      // shown as "+$X on $1,000 a month over regular earn" (audit 14.11: Bitbase used its 250,000 USDT minimum,
+      // KuCoin's 3-day 250 % coupon was counted for a whole month)
+      if (need > 1000) return capped(out(undefined, "low", "none"));             // $1,000 can't even enter
+      // audit 12.12 (pm): Toobit "Tuesday exclusive: Earn up to 100% APR on USDT" (only the headline was read — a 2-day product,
+      // max 200 USDT, ≈ 1 USDT) showed «$1 000 → ≈ +$82 за 30 днів»: with no rules read, the AI has nothing to cap the rate with either
+      if ((!a || m.thin) && apr > 30) return capped(out(undefined, "low", "none"));          // "up to 150 %" boosts: unknown term and cap
+      // audit 25.11 (deep): a "1,200 % APR" is a short promo rate on a tiny quota (CoinW ANT: 12,000 pool, 10 people) — never an estimate
+      if (apr > 100) return capped(out(undefined, "low", "none"));
+      const daysM = txt.match(/\b(?:for|within|lasts?|effective for|valid for)\s+(\d{1,3})\s+days?\b|\b(\d{1,3})[- ]day\b(?![- ](?:average|avg|snapshot|window|rolling|mean))/i);   // audit 06.12: Binance RLUSD "7-day average of the Qualifying Balance" became a 7-day term (the page said $0,09 on $1 000 for a 4-week promo)
+      // audit 25.11: Dual Investment is a non-principal-protected option product; its "rate-up" coupons cover a few USDT
+      // for 3 days (KuCoin: 50 % on max 10 USDT principal read as "+$78 on $1,000")
+      if (/dual investment/i.test(rules)) return capped(out(undefined, "low", "none"));
+      // audit 2 (25.11): Bitrue SOL "up to 50%" → +$37, a stock PoolX 62% → +$42 — "+$X on $1,000" is in stablecoins; a
+      // volatile coin's rate (price risk, no stablecoin row in the rules) gives no estimate
+      const stableAsset = /\b(USDT|USDC|USD1|FDUSD|USDE|USDG|PYUSD|RLUSD|DAI|KCUSD|BXUSD|USDF|stablecoins?)\b|(?<![\w.])U(?![\w.])/i.test(rules);
+      if (!stableAsset && m.aprStable === undefined) return capped(out(undefined, "low", "none"));
       // audit 25.11: the rules' "effective for 7 days" beats the AI's campaign length (Binance new-user 35 %: AI said 70 days)
       const textDays = daysM ? Number(daysM[1] ?? daysM[2]) : undefined;
       const days0 = a?.days !== undefined && textDays !== undefined ? Math.min(a.days, textDays) : a?.days ?? textDays;

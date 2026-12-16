@@ -49,7 +49,8 @@ export function classify(title: string, hint?: string): Category {
 function kindOf(t: string): Category {
   // audit 2 (25.11): Coinstore "Futures Trading Sprint", a "compete for…" airdrop / bonus were filed by their side words
   // audit 10.12: KuCoin "PROOF: … 1,500,000 USDT Annual Futures Contest" was filed as «Інше» — "contest" is a competition too
-  if (has(t, /\b(compete|competition|contests?|leaderboard|tournament|trading sprint|top \d+ traders)\b/i) && !has(t, /\b(yield|earn|apr|apy) arena\b/i)) return "competition";
+  // audit 16.12 (accuracy): Bitget "CFD Championship … Champion Takes Home $4,000" was filed as a referral — a championship is a contest
+  if (has(t, /\b(compete|competition|contests?|championships?|leaderboard|tournament|trading sprint|top \d+ traders)\b/i) && !has(t, /\b(yield|earn|apr|apy) arena\b/i)) return "competition";
   // audit 26.11: MEXC "Futures Earn APR Booster: +150%" is an Earn rate boost, not a token launch
   // audit 27.11 (night): Bitget "rToken Boost Season 4 — earn up to 20% APR" was filed as an airdrop by "season 4"
   if (has(t, /\b(apr|apy|yield|rate|earn|rtoken|holdings?|interest) boost(er)?\b/i) && !has(t, /\b(airdrop|launchpool|megadrop|hodler)\b/i)) return "earn";

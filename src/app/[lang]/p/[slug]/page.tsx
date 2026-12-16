@@ -109,7 +109,19 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const tpl = farm ?? titleOf(p, lang);
   const base = tpl ?? head;
   const named = base.toLowerCase().includes(p.venue.name.toLowerCase()) ? base : `${p.venue.name}: ${base}`;
-  const cap = (x: string, n: number) => (x.length > n ? `${x.slice(0, n - 2).replace(/[\s,.:;—–-]+\S*$/, "")}…` : x);
+  // audit 16.12 (texts): the cut treated the space in "4 000" as a word break — "KOL → до 4 000 USDC" became "KOL → до 4…" (a wrong
+  // amount), "до 13 січня" → "до 13…", "→ фонд…", "«Що…" — a cut number/date goes whole, then dangling "до/фонд/up to/→" and an unclosed «
+  const cap = (x: string, n: number) => {
+    if (x.length <= n) return x;
+    let s = x.slice(0, n - 2).replace(/[\s,.:;—–-]+(?:\d{1,3}(?:\s\d{1,3})*\S*|\S*)$/u, "")
+      .replace(/(\s(?:до|з|від|по|by|until|till|from|to|on|с))\s\d{1,2}$/iu, "$1");   // a day without its month
+    if ((s.match(/«/g) ?? []).length > (s.match(/»/g) ?? []).length) s = s.slice(0, s.lastIndexOf("«"));
+    for (let prev = ""; prev !== s; ) {
+      prev = s;
+      s = s.replace(/[\s,.:;·—–→(-]+(?:до|від|з|на|за|по|фонд|пул|от|для|up to|up|to|until|till|by|from|for|on|of|per|pool|and|or|та|і|й|и|или|чи|in|у|в)?$/iu, "");
+    }
+    return `${s}…`;
+  };
   // audit 2 (25.11): 243 titles ran past 60 characters with " · PromoRadar" (13) added by the layout template
   // audit 11.12: "MEXC: Daily Combo Prediction Challenge: отримайте частку з 100 000 USDT" was cut to the English event name only
   // ("MEXC: Daily Combo Prediction Challenge…") — on uk/ru a cut that drops every Cyrillic word gets more room (Google still shows ~60)

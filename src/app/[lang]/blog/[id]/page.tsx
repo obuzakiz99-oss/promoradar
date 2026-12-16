@@ -18,7 +18,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { lang, id } = await params;
   if (!isLocale(lang)) return {};
   const a = POSTS[lang].find((x) => x.id === id);
-  return a ? withOg({ alternates: alt(lang, `/blog/${id}`), title: a.title, description: a.sub }) : {};
+  // audit 16.12: og:type was "website" while the JSON-LD says BlogPosting — articles get og:type=article with dates
+  const date = postDate(id);
+  return a ? withOg({ alternates: alt(lang, `/blog/${id}`), title: a.title, description: a.sub, openGraph: { type: "article" as const, publishedTime: date, modifiedTime: date } }) : {};
 }
 
 export default async function BlogPost({ params }: { params: Params }) {

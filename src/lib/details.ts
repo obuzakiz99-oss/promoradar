@@ -18,10 +18,12 @@ import { decodeEntities, getJson, getText } from "./sources/util";
 export type Block = { t: "h" | "p" | "li" | "tr"; x: string; cells?: string[] };
 export type FactKey = "period" | "who" | "min" | "how" | "payout" | "region" | "kyc";
 export interface Fact { k: FactKey; text: string }
-export interface PromoDetails { blocks: Block[]; facts: Fact[]; at: number; partial?: boolean; v?: number; translated?: number; ex?: number; u?: string }
+export interface PromoDetails { blocks: Block[]; facts: Fact[]; at: number; partial?: boolean; v?: number; translated?: number; ex?: number; u?: string; ck?: number }
 
 const VER = 9;               // (9: 04.12 translation bundles skipped, fragment facts dropped) (7: 26.11 Telegram post text kept before the linked page) (6: 24.11 related-article bodies skipped) bump when the parser changes → cached promos are re-read
 const MAX_NEW = 90;          // new articles fetched per build
+const REFRESH_MS = 2 * 86400_000;   // a running promo's rules are re-read this often (audit 16.12)
+const MAX_REFRESH = 10;      // … at most this many per build
 const KEEP_MS = 45 * 86400_000;
 const FILE = () => path.join(process.cwd(), "data", "details.json");
 
@@ -181,14 +183,16 @@ const MON: Record<string, number> = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, ju
 const MRE = "(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\\.?(?![a-z])";
 // audit 28.11 (accuracy): Coinstore "Period: 2 PM, Nov 19 – 2 PM, Dec 3, 2026 (GMT+8)" — an hour without minutes was not read, the
 // promo showed 18 Nov 16:00 – 3 Dec 15:59 UTC instead of 19 Nov 06:00 – 3 Dec 06:00; minutes may be left out before am/pm
+// audit 16.12 (accuracy): BTSE "between Dec 16, 2026 (08:00 UTC) and Jan 15, 2027 (07:59 UTC)" — a time in brackets after the
+// date was not read, the promo showed 16 Dec 00:00 – 15 Jan 23:59 UTC; "(" may stand before the time
 const TIME = "(\\d{1,2})(?::(\\d{2})(?::\\d{2})?|(?=\\s*(?:am|pm)\\b))\\s*(am|pm)?";
-const D_ISO = new RegExp(`(\\d{4})[-/.](\\d{1,2})[-/.](\\d{1,2})(?:[ T,]+(?:at\\s*)?${TIME})?`, "gi");
-const D_MDY = new RegExp(`\\b${MRE}\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})(?:,?\\s*(?:at\\s*)?${TIME})?`, "gi");
-const D_DMY = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+${MRE},?\\s+(\\d{4})(?:,?\\s*(?:at\\s*)?${TIME})?`, "gi");
+const D_ISO = new RegExp(`(\\d{4})[-/.](\\d{1,2})[-/.](\\d{1,2})(?:[ T,]+\\(?(?:at\\s*)?${TIME})?`, "gi");
+const D_MDY = new RegExp(`\\b${MRE}\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})(?:,?\\s*\\(?(?:at\\s*)?${TIME})?`, "gi");
+const D_DMY = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+${MRE},?\\s+(\\d{4})(?:,?\\s*\\(?(?:at\\s*)?${TIME})?`, "gi");
 const TIME_BEFORE = new RegExp(`${TIME}\\s*(?:\\((?:UTC|GMT)[^)]*\\))?\\s*(?:on|,)?\\s*$`, "i");
 // without a year ("from 3 Nov to 2 Dec", "Nov 6 – Nov 13") — only used when the year is known from the publish date
-const D_MD = new RegExp(`\\b${MRE}\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?!,?\\s*\\d{4})(?:,?\\s*(?:at\\s*)?${TIME})?`, "gi");
-const D_DM = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+${MRE}(?!\\w)(?!,?\\s*\\d{4})(?:,?\\s*(?:at\\s*)?${TIME})?`, "gi");
+const D_MD = new RegExp(`\\b${MRE}\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?!,?\\s*\\d{4})(?:,?\\s*\\(?(?:at\\s*)?${TIME})?`, "gi");
+const D_DM = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+${MRE}(?!\\w)(?!,?\\s*\\d{4})(?:,?\\s*\\(?(?:at\\s*)?${TIME})?`, "gi");
 
 /** All date-times in a line (ms, UTC; "UTC+8" etc. in the line is honoured), in reading order. */
 export function datesIn(line: string, refMs?: number): Array<{ ms: number; hasTime: boolean }> {
@@ -289,6 +293,9 @@ const PER_USER: RegExp[] = [
   new RegExp(`${NUM}${UNIT}\\s*(?:in [a-z ]{0,20})?\\s*(?:per|for each|each) (?:user|person|participant|uid|winner)\\b`, "i"),
   // "Earn up to 12,000 USDC", "Get up to $100" (headline style; checked after the stricter ones)
   new RegExp(`\\b(?:earn|get|receive|win|claim|grab|enjoy|unlock)\\s+(?:up to\\s+)?(?:a\\s+)?(?:total(?: of)?\\s+)?${NUM}${UNIT}`, "i"),
+  // audit 16.12 (accuracy): BingX "New users get an extra 50 USDT in loss subsidy" read «Фонд 50 USDT на всіх» — "users get N" is
+  // what one person gets, even when it equals the only amount in the title
+  new RegExp(`\\b(?:new |eligible |all |qualified )?(?:users?|participants?|traders?)\\s+(?:will\\s+|can\\s+)?(?:get|receive|earn|claim)\\s+(?:an?\\s+)?(?:(?:extra|additional|bonus)\\s+)?(?:up to\\s*)?${NUM}${UNIT}`, "i"),
 ];
 
 // audit 02.12 (accuracy): MEXC Futures League "Champion Team: $70,000 … 🎁 New users: First 500 … can receive $50" showed
@@ -328,7 +335,7 @@ function perUserOf(lines: string[], poolAmount?: number): PerUser | undefined {
       // words right after the amount can make it a limit too (a right to buy, not money paid out)
       if (/^\s*(?:worth )?(?:of |in )(?:\w+ ){0,2}(subscri\w*|quotas?|allocations?|purchase (limit|rights?)|staking (limit|cap)|deposit (limit|cap)|credit (limit|line)|trading volume|volume)\b/i.test(line.slice(m.index! + m[0].length, m.index! + m[0].length + 50))) continue;
       // equal to the headline prize pool → that's the whole pool, unless the line itself says "per person"
-      if (poolAmount && amount >= poolAmount * 0.999 && re !== PER_USER[0] && re !== PER_USER[2]) continue;
+      if (poolAmount && amount >= poolAmount * 0.999 && re !== PER_USER[0] && re !== PER_USER[2] && re !== PER_USER[4]) continue;
       // headline style "earn up to 600%" / "earn 10 USDT APR…" isn't a per-person amount
       if (re === PER_USER[3] && /^\s*(%|apr|apy)/i.test(line.slice(m.index! + m[0].length, m.index! + m[0].length + 8))) continue;
       // audit 27.11 (evening): Gate "0.017 QQQG" showed as "до 0,02 QQQG" — amounts under 1 keep 3 significant digits
@@ -758,15 +765,25 @@ export async function getDetails(promos: Promo[]): Promise<Record<string, PromoD
   const want = promos.filter((p) => p.venue.kind !== "airdrop" && !p.evergreen && (store[p.id]?.v !== VER || (store[p.id]?.partial && /binance\.com\/[a-z-]+\/support\/announcement/.test(p.url))
     // audit 23.11 (round 5): a promo whose link changed (Bitrue: referral page → campaign page) is read again
     || (p.id.startsWith("tg:") && store[p.id]?.u !== p.url))).slice(0, MAX_NEW);
+  // audit 16.12 (accuracy): BYDFI moved its Year-End Challenge to "2026/12/16 00:00 – 2026/12/31 00:00 (UTC+8)" after we read it,
+  // and the page kept the first version (end a day early) — rules were never read again. A running promo's page is re-read
+  // every REFRESH_MS (oldest first, a few per build); a shorter answer (blocked / error page) never replaces the stored text
+  const wantIds = new Set(want.map((p) => p.id));
+  const refresh = promos.filter((p) => !wantIds.has(p.id) && !p.id.startsWith("tg:") && p.venue.kind !== "airdrop" && !p.evergreen
+      && store[p.id] && !store[p.id].partial && (p.endsAt ?? Infinity) > now && now - Math.max(store[p.id].at, store[p.id].ck ?? 0) > REFRESH_MS)
+    .sort((a, b) => Math.max(store[a.id].at, store[a.id].ck ?? 0) - Math.max(store[b.id].at, store[b.id].ck ?? 0)).slice(0, MAX_REFRESH);
+  const again = new Set(refresh.map((p) => p.id));
   let feedP: Promise<Map<string, string>> | null = null;
   const feeds = () => (feedP ??= feedMap());
-  const queue = [...want];
+  const queue = [...want, ...refresh];
   const worker = async () => {
     for (let p = queue.shift(); p; p = queue.shift()) {
       try {
+        if (again.has(p.id)) store[p.id].ck = now;
         const r = await fetchHtml(p, feeds);
         if (!r) continue;
         const blocks = htmlToBlocks(r.html);
+        if (again.has(p.id) && (r.partial || blocks.reduce((n, b) => n + b.x.length, 0) < store[p.id].blocks.reduce((n, b) => n + b.x.length, 0) * 0.6)) continue;
         if (blocks.length) store[p.id] = { blocks, facts: factsOf(blocks), at: now, partial: r.partial, v: VER, u: p.url };
       } catch { /* leave for the next build */ }
     }

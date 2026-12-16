@@ -14,7 +14,8 @@ export function compactUsd(n: number, lang = "en"): string {
 export function duration(ms: number, t: Dict["time"]): string {
   const m = Math.max(0, Math.floor(ms / 60000));
   const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
-  if (d > 0) return `${d}${t.d} ${h}${t.h}`;
+  // audit 16.12: "кінець через 75д 0год" — a zero hour is left out
+  if (d > 0) return h > 0 ? `${d}${t.d} ${h}${t.h}` : `${d}${t.d}`;
   if (h > 0) return `${h}${t.h} ${mm}${t.m}`;
   return `${mm}${t.m}`;
 }

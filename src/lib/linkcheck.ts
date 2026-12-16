@@ -52,6 +52,44 @@ function shortTypo(ob: string, b: string): boolean {
   return diff.length === 1 && ALIKE.has([...diff[0]].sort().join(""));
 }
 
+// letters of other alphabets that look like Latin ones (Cyrillic, Greek)
+const CONFUSE: Record<string, string> = {
+  "а": "a", "в": "b", "е": "e", "ё": "e", "з": "3", "і": "i", "ї": "i", "ј": "j", "к": "k", "м": "m", "н": "h", "о": "o", "р": "p", "с": "c",
+  "т": "t", "у": "y", "х": "x", "ѕ": "s", "ԁ": "d", "ɡ": "g", "һ": "h", "ӏ": "l", "ԛ": "q", "ԝ": "w",
+  "α": "a", "β": "b", "ε": "e", "ι": "i", "κ": "k", "ν": "v", "ο": "o", "ρ": "p", "τ": "t", "υ": "u", "χ": "x",
+};
+/** RFC 3492 punycode → Unicode (the part after "xn--"); undefined when malformed. */
+function punyDecode(s: string): string | undefined {
+  const B = 36, TMIN = 1, TMAX = 26, SKEW = 38, DAMP = 700;
+  const adapt = (d: number, n: number, first: boolean) => {
+    d = first ? Math.floor(d / DAMP) : d >> 1; d += Math.floor(d / n);
+    let k = 0;
+    for (; d > ((B - TMIN) * TMAX) >> 1; k += B) d = Math.floor(d / (B - TMIN));
+    return k + Math.floor(((B - TMIN + 1) * d) / (d + SKEW));
+  };
+  const dash = s.lastIndexOf("-");
+  const out = dash > 0 ? [...s.slice(0, dash)].map((c) => c.codePointAt(0)!) : [];
+  let n = 128, i = 0, bias = 72;
+  for (let p = dash > 0 ? dash + 1 : 0; p < s.length; ) {
+    const old = i;
+    for (let w = 1, k = B; ; k += B) {
+      if (p >= s.length) return undefined;
+      const c = s.charCodeAt(p++);
+      const digit = c - 48 < 10 ? c - 22 : c - 65 < 26 ? c - 65 : c - 97 < 26 ? c - 97 : B;
+      if (digit >= B) return undefined;
+      i += digit * w;
+      const t = k <= bias ? TMIN : k >= bias + TMAX ? TMAX : k - bias;
+      if (digit < t) break;
+      w *= B - t;
+    }
+    bias = adapt(i - old, out.length + 1, old === 0);
+    n += Math.floor(i / (out.length + 1)); i %= out.length + 1;
+    if (n > 0x10ffff) return undefined;
+    out.splice(i++, 0, n);
+  }
+  return String.fromCodePoint(...out);
+}
+
 export function checkLink(raw: string, off: Official): Verdict {
   let s = raw.trim();
   if (!s) return { kind: "invalid" };
@@ -81,9 +119,18 @@ export function checkLink(raw: string, off: Official): Verdict {
   const exact = off.domains.find((d) => d.domain === reg);
   if (exact && !host.startsWith("xn--") && !host.includes(".xn--")) return { kind: "official", venue: exact.venue, domain: reg, http };
 
+  // audit 16.12 (sections): every non-Latin domain was "a fake" (приклад.укр, münchen.de), and bіnance.com (Cyrillic і) got venue "?"
+  // because the distance ran on the encoded "xn--bnance-pvf". The label is decoded and look-alike letters mapped to Latin: it is a
+  // fake when it resembles an exchange or mixes Latin with another alphabet; a plain native-script name is just unknown
   if (/(^|\.)xn--/.test(host)) {
-    const like = off.domains.find((d) => lev(norm(base(d.domain)), norm(base(reg).replace(/^xn--/, ""))) <= 3);
-    return { kind: "lookalike", venue: like?.venue ?? "?", domain: like?.domain ?? "", why: "punycode", host };
+    const labels = host.split(".").map((l) => (l.startsWith("xn--") ? punyDecode(l.slice(4)) ?? l : l));
+    const skel = labels.map((l) => [...l].map((c) => CONFUSE[c] ?? c).join(""));
+    const regSkel = registrable(skel.join("."));
+    const like = off.domains.find((d) => regSkel === d.domain || lev(norm(base(d.domain)), norm(base(regSkel))) <= 2
+      || skel.slice(0, -1).some((l) => norm(l) === norm(base(d.domain))));
+    const mixed = labels.some((l) => /[a-z]/.test(l) && /[\u0370-\u03ff\u0400-\u04ff\u0500-\u052f]/.test(l));   // Latin + Greek / Cyrillic
+    if (like || mixed) return { kind: "lookalike", venue: like?.venue ?? "?", domain: like?.domain ?? "", why: "punycode", host };
+    return { kind: "unknown", host, http };
   }
   const b = norm(base(reg));
   for (const d of off.domains) {

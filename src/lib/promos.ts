@@ -227,10 +227,14 @@ async function getPromosLive(): Promise<Collected> {
         const head = [p.titleOrig ?? p.title, ...d.blocks.slice(0, 4).map((b) => b.x)].join(" ");
         // audit 02.12 (accuracy): MEXC "⏰ Last day of Referral Rush … Today is your last chance" (posted 30.11) stayed «Триває»
         const when = /\b(closes?|ends?|ending|finish(es)?|last day( is)?)\s+(tomorrow|today|tonight)\b|\b(tomorrow|today) is the last day\b|\b(today|tonight) is (your|the) (last|final) (chance|day)\b|^\W*(last|final) day of\b/i.exec(head);
-        if (when) {
-          const pub = new Date(p.publishedAt), plus = /tomorrow/i.test(when[0]) ? 1 : 0;
+        // audit 16.12 (sections): KuCoin "KCUSD: Last day to start your 15-day holding task" (posted 13.12) still showed «Триває»
+        // on 16.12 — "last day to start / join / register" closes entry that day; the holding term itself keeps earning
+        const entry = /\blast day to (?:start|join|register|sign up|enter|participate|subscribe|apply)\b/i.exec(head);
+        if (when || entry) {
+          const pub = new Date(p.publishedAt), plus = when && /tomorrow/i.test(when[0]) ? 1 : 0;
           p.endsAt = Date.UTC(pub.getUTCFullYear(), pub.getUTCMonth(), pub.getUTCDate() + plus, 23, 59);
           meta.datesFromRules = true;
+          if (!when) meta.aprSubOnly = true;
         }
       }
       // "PS5 Slim drop today" — a one-day drop ends the day after it was posted
