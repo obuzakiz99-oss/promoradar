@@ -65,9 +65,9 @@ const TX: Record<Locale, {
 const CARDS = 3;
 // audit 07.12 (wave 3): the same card language as PromoCard — label over one lime figure on the right
 const FIG: Record<Locale, { real: string; yr: string; mo: string }> = {
-  uk: { real: "Реально отримаєте", yr: "річних", mo: "з $1 000 за місяць" },
-  en: { real: "You will really get", yr: "a year", mo: "a month on $1,000" },
-  ru: { real: "Реально получите", yr: "годовых", mo: "с $1 000 в месяц" },
+  uk: { real: "Реально отримаєте", yr: "річних", mo: "За місяць з $1 000:" },
+  en: { real: "You will really get", yr: "a year", mo: "Per month on $1,000:" },
+  ru: { real: "Реально получите", yr: "годовых", mo: "В месяц с $1 000:" },
 };
 
 export async function EasyStart({ promos, lang, now, offers }: { promos: Promo[]; lang: Locale; now: number; offers?: EarnOffer[] }) {

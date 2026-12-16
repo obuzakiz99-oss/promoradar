@@ -8,7 +8,7 @@ import { SITE } from "@/config/site";
 import { Footer } from "@/components/Sections";
 
 /** About / Privacy / Terms / API docs. */
-const DOCS = ["about", "privacy", "terms", "api"] as const;
+const DOCS = ["about", "trust", "privacy", "terms", "api"] as const;
 type DocId = (typeof DOCS)[number];
 
 export const dynamicParams = false;
@@ -19,6 +19,7 @@ type Params = Promise<{ lang: string; doc: string }>;
 // audit 26.11: about / privacy / terms had one shared description — Google treats that as duplicate pages
 const DOC_DESC: Record<Exclude<DocId, "api">, Record<"uk" | "en" | "ru", string>> = {
   about: { uk: "Хто робить PromoRadar, звідки беремо акції бірж і як перевіряємо умови перед публікацією.", en: "Who runs PromoRadar, where exchange promos come from and how we check the terms before publishing.", ru: "Кто делает PromoRadar, откуда берём акции бирж и как проверяем условия перед публикацией." },
+  trust: { uk: "Центр довіри PromoRadar: джерела даних, як перевіряємо акції, чого не гарантуємо, партнерські посилання і ризики.", en: "PromoRadar Trust Center: data sources, how promos are checked, what we do not guarantee, affiliate disclosure and risks.", ru: "Центр доверия PromoRadar: источники данных, как проверяем акции, чего не гарантируем, партнёрские ссылки и риски." },
   privacy: { uk: "Політика конфіденційності PromoRadar: без cookie і трекерів — лише загальна статистика відвідувань; що зберігається у вашому браузері і як це видалити.", en: "PromoRadar privacy policy: no cookies or trackers, only total visit counts; what stays in your browser and how to delete it.", ru: "Политика конфиденциальности PromoRadar: без cookie и трекеров — только общая статистика посещений; что хранится в вашем браузере и как это удалить." },
   terms: { uk: "Умови користування PromoRadar: сайт лише збирає акції бірж, не дає фінансових порад і не відповідає за умови бірж.", en: "PromoRadar terms of use: the site only collects exchange promos, gives no financial advice and does not set the exchanges' terms.", ru: "Условия пользования PromoRadar: сайт только собирает акции бирж, не даёт финансовых советов и не отвечает за условия бирж." },
 };

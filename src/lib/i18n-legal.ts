@@ -1,12 +1,12 @@
 import type { Locale } from "./i18n";
 
-export type LegalSlug = "about" | "privacy" | "terms" | "api";
+export type LegalSlug = "about" | "trust" | "privacy" | "terms" | "api";
 type Doc = { title: string; sub: string; blocks: Array<[string, string]> };
 
 export const LEGAL_NAV: Record<Locale, Array<[LegalSlug, string]>> = {
-  uk: [["about", "Про нас"], ["privacy", "Конфіденційність"], ["terms", "Умови використання"], ["api", "API"]],
-  en: [["about", "About"], ["privacy", "Privacy"], ["terms", "Terms of use"], ["api", "API"]],
-  ru: [["about", "О нас"], ["privacy", "Конфиденциальность"], ["terms", "Условия использования"], ["api", "API"]],
+  uk: [["about", "Про нас"], ["trust", "Центр довіри"], ["privacy", "Конфіденційність"], ["terms", "Умови використання"], ["api", "API"]],
+  en: [["about", "About"], ["trust", "Trust Center"], ["privacy", "Privacy"], ["terms", "Terms of use"], ["api", "API"]],
+  ru: [["about", "О нас"], ["trust", "Центр доверия"], ["privacy", "Конфиденциальность"], ["terms", "Условия использования"], ["api", "API"]],
 };
 
 
@@ -24,6 +24,16 @@ export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
       ["Файли cookie та аналітика", "Ми не використовуємо cookie та рекламні трекери. Для підрахунку відвідувань працюють GoatCounter і Cloudflare Web Analytics: вони не ставлять cookie, не зберігають IP-адреси й не збирають персональних даних — лише загальні числа (сторінка, країна, браузер, звідки прийшли) і знеособлені лічильники дій на сайті: які кнопки й фільтри натискають, що шукають у пошуку, переходи на біржі. Ця статистика не публічна."],
       ["Зовнішні сайти", "Посилання ведуть на сайти бірж і протоколів — у них свої правила конфіденційності."],
       ["Зв'язок", `Питання щодо даних: hello@promoradar.xyz`],
+    ] },
+    trust: { title: "Центр довіри", sub: "Звідки беруться дані на PromoRadar, як ми їх перевіряємо і чого вони не гарантують.", blocks: [
+      ["Як працює PromoRadar", "Кожні 30 хвилин сайт сам перезбирається: забирає нові акції з офіційних джерел, перечитує правила вже відомих і прибирає завершені. На кожній акції — посилання на офіційну сторінку біржі, щоб ви могли звірити умови."],
+      ["Джерела даних", "Лише офіційні джерела бірж і протоколів: їхні публічні API, сторінки оголошень, офіційні Telegram-канали та блоги, а також відкриті дані DefiLlama. Ми не обходимо CAPTCHA, логіни чи інші технічні обмеження сайтів."],
+      ["Як ми перевіряємо акції", "Кожна акція проходить автоматичні перевірки: дати початку й завершення, текст «акцію завершено» у правилах, дублікати, лотереї та роздачі, тип винагороди (гроші, ваучер, бонус), поріг входу і обмеження за країнами. ШІ читає правила, щоб оцінити, скільки реально отримає одна людина, — це оцінка, і на сайті вона так і позначена. Ручну перевірку ми робимо для найбільших і найновіших акцій, але не для кожної."],
+      ["Чого ми не приховуємо", "Якщо правила не кажуть, для яких країн акція, ми пишемо «Невідомо», а не «доступно». Якщо тип винагороди не вказано — «невідомо». Ми не показуємо рекламну суму як гарантовану виплату: торговий ваучер — це не гроші, які можна вивести."],
+      ["Що ми ховаємо", "Завершені акції, лотереї та розіграші, акції з очікуваною вигодою менше $15 на людину, новини без винагороди і дублікати. Платні розміщення завжди позначені як реклама."],
+      ["Оновлення та помилки", "Дані можуть відставати від біржі до 30 хвилин, а біржі змінюють умови без попередження. На кожній сторінці акції є кнопка «Повідомити про помилку»: оберіть, що не так, і ми виправимо."],
+      ["Партнерські посилання", "Зараз сайт не використовує реферальних посилань і не отримує комісій від бірж. Якщо вони з'являться, кожне таке посилання буде прямо позначене, а порядок акцій не залежатиме від комісій."],
+      ["Ризики", "Це не фінансова порада. Криптовалюти та торгівля з плечем можуть призвести до повної втрати коштів. Не обходьте регіональні обмеження через VPN: біржа може не виплатити нагороду або заблокувати акаунт."],
     ] },
     terms: { title: "Умови використання", sub: "Користуючись сайтом, ви погоджуєтесь з цими умовами.", blocks: [
       ["Не фінансова порада", "Уся інформація має довідковий характер і не є інвестиційною, фінансовою чи податковою порадою. Рішення ви ухвалюєте самостійно."],
@@ -48,6 +58,16 @@ export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
       ["External sites", "Links lead to exchange and protocol sites, which have their own privacy policies."],
       ["Contact", `Data questions: hello@promoradar.xyz`],
     ] },
+    trust: { title: "Trust Center", sub: "Where PromoRadar's data comes from, how we check it, and what it does not guarantee.", blocks: [
+      ["How PromoRadar works", "Every 30 minutes the site rebuilds itself: it collects new promos from official sources, re-reads the rules of known ones and removes the ones that ended. Every promo links to the exchange's official page so you can check the terms."],
+      ["Data sources", "Official sources only: public exchange and protocol APIs, announcement pages, official Telegram channels and blogs, plus DefiLlama open data. We do not bypass CAPTCHAs, logins or other technical limits."],
+      ["How we check promos", "Every promo goes through automatic checks: start and end dates, \"has ended\" text in the rules, duplicates, raffles and giveaways, reward type (cash, voucher, bonus), entry threshold and country restrictions. AI reads the rules to estimate what one person is likely to get; that is an estimate and the site labels it as one. We check the biggest and newest promos by hand, not every one."],
+      ["What we don't hide", "If the rules don't say which countries can join, we show \"Unknown\", not \"available\". If the reward type is not stated, it says unknown. We never show the advertised amount as a guaranteed payout: a trading voucher is not withdrawable cash."],
+      ["What we filter out", "Ended promos, raffles and lucky draws, promos worth under $15 per person, news without a reward, and duplicates. Paid placements are always labelled as ads."],
+      ["Updates and errors", "Data can lag the exchange by up to 30 minutes, and exchanges change terms without notice. Every promo page has a \"Report incorrect information\" button: pick what is wrong and we will fix it."],
+      ["Affiliate disclosure", "The site currently uses no referral links and takes no commissions from exchanges. If that changes, every such link will be clearly marked, and the order of promos will not depend on commissions."],
+      ["Risk disclaimer", "This is not financial advice. Crypto and leveraged trading can lose all of your money. Do not use a VPN to get around regional limits: the exchange can withhold the reward or block the account."],
+    ] },
     terms: { title: "Terms of use", sub: "By using the site you agree to these terms.", blocks: [
       ["Not financial advice", "All information is for reference only and is not investment, financial or tax advice. You make your own decisions."],
       ["Risks", "Crypto, DeFi and leveraged trading carry high risk, up to a total loss of funds. APR is the exchange's estimate at refresh time, not guaranteed income."],
@@ -70,6 +90,16 @@ export const LEGAL: Record<Locale, Record<Exclude<LegalSlug, "api">, Doc>> = {
       ["Cookie и аналитика", "Мы не используем cookie и рекламные трекеры. Посещения считают GoatCounter и Cloudflare Web Analytics: они не ставят cookie, не хранят IP-адреса и не собирают персональные данные — только общие числа (страница, страна, браузер, откуда пришли) и обезличенные счётчики действий на сайте: какие кнопки и фильтры нажимают, что ищут в поиске, переходы на биржи. Эта статистика не публичная."],
       ["Внешние сайты", "Ссылки ведут на сайты бирж и протоколов — у них свои правила конфиденциальности."],
       ["Связь", `Вопросы о данных: hello@promoradar.xyz`],
+    ] },
+    trust: { title: "Центр доверия", sub: "Откуда берутся данные на PromoRadar, как мы их проверяем и чего они не гарантируют.", blocks: [
+      ["Как работает PromoRadar", "Каждые 30 минут сайт сам пересобирается: забирает новые акции из официальных источников, перечитывает правила уже известных и убирает завершённые. У каждой акции — ссылка на официальную страницу биржи, чтобы вы могли сверить условия."],
+      ["Источники данных", "Только официальные источники бирж и протоколов: их публичные API, страницы объявлений, официальные Telegram-каналы и блоги, а также открытые данные DefiLlama. Мы не обходим CAPTCHA, логины и другие технические ограничения сайтов."],
+      ["Как мы проверяем акции", "Каждая акция проходит автоматические проверки: даты начала и окончания, текст «акция завершена» в правилах, дубликаты, лотереи и раздачи, тип награды (деньги, ваучер, бонус), порог входа и ограничения по странам. ИИ читает правила, чтобы оценить, сколько реально получит один человек, — это оценка, и на сайте она так и помечена. Вручную мы проверяем самые крупные и новые акции, но не каждую."],
+      ["Чего мы не скрываем", "Если правила не говорят, для каких стран акция, мы пишем «Неизвестно», а не «доступно». Если тип награды не указан — «неизвестно». Мы не показываем рекламную сумму как гарантированную выплату: торговый ваучер — это не деньги, которые можно вывести."],
+      ["Что мы скрываем", "Завершённые акции, лотереи и розыгрыши, акции с ожидаемой выгодой меньше $15 на человека, новости без награды и дубликаты. Платные размещения всегда помечены как реклама."],
+      ["Обновления и ошибки", "Данные могут отставать от биржи до 30 минут, а биржи меняют условия без предупреждения. На каждой странице акции есть кнопка «Сообщить об ошибке»: выберите, что не так, и мы исправим."],
+      ["Партнёрские ссылки", "Сейчас сайт не использует реферальных ссылок и не получает комиссий от бирж. Если они появятся, каждая такая ссылка будет прямо помечена, а порядок акций не будет зависеть от комиссий."],
+      ["Риски", "Это не финансовый совет. Криптовалюты и торговля с плечом могут привести к полной потере средств. Не обходите региональные ограничения через VPN: биржа может не выплатить награду или заблокировать аккаунт."],
     ] },
     terms: { title: "Условия использования", sub: "Пользуясь сайтом, вы соглашаетесь с этими условиями.", blocks: [
       ["Не финансовый совет", "Вся информация носит справочный характер и не является инвестиционным, финансовым или налоговым советом. Решения вы принимаете самостоятельно."],

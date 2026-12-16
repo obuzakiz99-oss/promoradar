@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import { Icon } from "./Icon";
 
 /**
  * "Report incorrect information" (16.12, ChatGPT brief §10): the reader picks what is wrong, adds a note, and the
  * report opens in Telegram as a ready message to the owner (t.me/<user>?text=…). No form backend, nothing stored here.
+ * The flag is inline: importing the server-side Icon set into this client component broke the dev client bundle.
  */
 type Why = "ended" | "amount" | "country" | "link" | "terms" | "gone" | "other";
 const WHY: Why[] = ["ended", "amount", "country", "link", "terms", "gone", "other"];
@@ -38,7 +38,7 @@ export function ReportIssue({ lang, contact, title, href }: { lang: Locale; cont
 
   if (!open) return (
     <button type="button" onClick={() => setOpen(true)} className="inline-flex h-11 items-center gap-1.5 text-sm font-bold text-ink-3 hover:text-ink">
-      <Icon name="flag" /> {L.open}
+      <svg className="inline-block size-[1.1em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 22V4m0 0s1-1 4-1 5 2 8 2 4-1 4-1v10s-1 1-4 1-5-2-8-2-4 1-4 1" /></svg> {L.open}
     </button>
   );
   return (
