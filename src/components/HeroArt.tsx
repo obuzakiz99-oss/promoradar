@@ -75,3 +75,29 @@ export function HeroArt({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+/** 17.12 PRO teaser art (mockup): a tilted dark tablet with a lime rising chart and an alert bell. Decorative. */
+export function ProArt({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 260 200" className={className} aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="pa-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1d2630" /><stop offset="1" stopColor="#0d1217" /></linearGradient>
+        <linearGradient id="pa-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c8ff3d" stopOpacity="0.35" /><stop offset="1" stopColor="#c8ff3d" stopOpacity="0" /></linearGradient>
+      </defs>
+      <g transform="rotate(-10 130 110)">
+        <rect x="40" y="30" width="180" height="140" rx="16" fill="#2a343e" />
+        <rect x="48" y="38" width="164" height="124" rx="10" fill="url(#pa-scr)" />
+        <rect x="60" y="50" width="40" height="8" rx="4" fill="#34414a" />
+        <rect x="108" y="50" width="60" height="8" rx="4" fill="#26303a" />
+        <path d="M60 140 L92 118 L114 128 L146 96 L168 106 L200 70 L200 150 L60 150 Z" fill="url(#pa-area)" />
+        <path d="M60 140 L92 118 L114 128 L146 96 L168 106 L200 70" fill="none" stroke="#c8ff3d" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="200" cy="70" r="5" fill="#c8ff3d" />
+      </g>
+      <g transform="translate(222 40)">
+        <circle r="22" fill="#141b22" stroke="#c8ff3d" strokeOpacity="0.7" strokeWidth="2" />
+        <path d="M-8 5 V-2 a8 8 0 0 1 16 0 V5 l3 3 H-11 Z" fill="#c8ff3d" />
+        <circle cy="11" r="2.6" fill="#c8ff3d" />
+      </g>
+    </svg>
+  );
+}

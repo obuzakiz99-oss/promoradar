@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { LangSwitch } from "./LangSwitch";
 import { NAMES, type Dict, type Locale } from "@/lib/i18n";
-import { HAS_PRO, HAS_TG, SITE } from "@/config/site";
+import { HAS_TG, SITE } from "@/config/site";
 import { withBase } from "@/lib/base";
 import { NavLinks, type NavItem } from "./NavLinks";
 import { MyStar } from "./MyStar";
@@ -13,24 +13,18 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
   // audit 08.11: one item per user question; the old pages are tabs inside these sections (components/SectionTabs.tsx)
   // audit 07.12: labels come from NAMES (one name per idea in every menu); "Дохід" opens Earn, not Launchpool
   const N = NAMES[lang];
+  // owner 17.12 (mockup): a short bar — «Акції ▾» (every section in its list), Календар, PRO, Про нас, Центр довіри.
+  // Phones keep the bottom tab bar (MobileTabBar); every old section is in the «Акції» list and on /more/.
+  const L3 = { uk: ["Про нас", "Центр довіри"], en: ["About", "Trust Center"], ru: ["О нас", "Центр доверия"] }[lang];
+  const sub = [
+    [`/${lang}/promos/`, N.allPromos], [`/${lang}/bonuses/`, N.bonuses], [`/${lang}/drops/`, N.airdrops], [`/${lang}/zero-fees/`, N.zeroFees],
+    [`/${lang}/earn/`, N.earnSection], [`/${lang}/launchpools/`, N.launchpool], [`/${lang}/unlocks/`, N.unlocksNav], [`/${lang}/learn/`, N.learn], [`/${lang}/more/`, N.more],
+  ] as const;
   const items: NavItem[] = [
-    { href: withBase(`/${lang}/promos/`), label: N.promos, match: ["promos", "p", "v", "drops", "t", "bonuses", "calc"] },
-    // owner 21.11: 0% fee offers in the menu; desktop only like Calendar (the 768px tablet bar has no room — audit 18.11),
-    // tablets and phones reach it through the "0% комісії" tab of the promo section (SectionTabs)
-    { href: withBase(`/${lang}/zero-fees/`), label: N.zeroFees, wide: "lg:block", match: ["zero-fees"] },
-    // exchange rating hidden for now (owner, 12.11) — the page stays at /exchanges/, only the menu entry is off
-    // { href: withBase(`/${lang}/exchanges/`), label: { uk: "Біржі", en: "Exchanges", ru: "Биржи" }[lang], wide: "md:block", match: ["exchanges"] },
-    // owner 27.11: "Дохід" is plainer than "Дохідність"; audit 07.12: it opens Earn (the beginner's first step), Launchpool is a tab
-    { href: withBase(`/${lang}/earn/`), label: N.earnSection, match: ["launchpools", "earn", "dex", "lp", "fixed", "history", "insights", "hedge"] },
-    // audit 18.11: with Unlocks added the bar pushed the language switch 59px off a 768px tablet; the calendar is a tab on
-    // the Unlocks page, so tablets drop this entry (as the phone bar does)
-    { href: withBase(`/${lang}/calendar/`), label: N.calendarNav, wide: "lg:block", match: ["calendar", "sales"] },
-    // owner 17.11: token unlocks get their own menu entry (the page used to hide behind a Calendar tab)
-    { href: withBase(`/${lang}/unlocks/`), label: N.unlocksNav, match: ["unlocks"] },
-    { href: withBase(`/${lang}/learn/`), label: N.learn, match: ["learn", "best", "check", "blog"] },
-    // audit 07.12: "Ще" = saved promos + the pages for experienced users (the same list as the phone tab bar)
-    { href: withBase(`/${lang}/more/`), label: N.more, match: ["more", "my"] },
-    ...(HAS_PRO ? [{ href: withBase(`/${lang}/#pro`), label: t.nav.pro, wide: "lg:block", match: ["pro"] }] : []),
+    { href: withBase(`/${lang}/calendar/`), label: N.calendarNav, match: ["calendar", "sales"] },
+    { href: withBase(`/${lang}/pro/`), label: "PRO", match: ["pro"] },
+    { href: withBase(`/${lang}/about/`), label: L3[0], wide: "lg:block", match: ["about"] },
+    { href: withBase(`/${lang}/trust/`), label: L3[1], wide: "lg:block", match: ["trust"] },
   ];
   return (
     <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/90 backdrop-blur-xl">
@@ -40,6 +34,18 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
         {/* audit 07.12 (wave 3): the logo link is a 44px-tall tap target */}
         <Link href={`/${lang}`} aria-label={SITE.name} className="flex min-h-11 items-center"><Logo name={SITE.name} /></Link>
         <nav aria-label={({ uk: "Розділи", en: "Sections", ru: "Разделы" } as Record<string, string>)[lang] ?? "Sections"} /* same name as the phone tab bar — never both on screen; the footer list has its own (audit 07.12, axe landmark-unique) */ data-tour="nav" className="hidden items-center gap-0.5 whitespace-nowrap text-sm font-bold text-ink-2 md:flex">
+          {/* «Акції ▾»: server-rendered list of every section, opens on hover or keyboard focus; the link itself goes to /promos/ */}
+          <div className="group relative">
+            <a href={withBase(`/${lang}/promos/`)} aria-haspopup="true" className="relative inline-flex items-center gap-1 rounded-lg px-1.5 py-2 text-ink-2 hover:text-ink lg:px-2 xl:px-3">
+              {N.promos}
+              <svg viewBox="0 0 16 16" className="size-3.5 opacity-70 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </a>
+            <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <ul className="min-w-56 rounded-2xl border border-line bg-surface p-2 shadow-2xl shadow-black/60">
+                {sub.map(([href, label]) => <li key={href}><a href={withBase(href)} className="flex min-h-10 items-center rounded-xl px-3 text-sm font-bold text-ink-2 hover:bg-white/5 hover:text-ink">{label}</a></li>)}
+              </ul>
+            </div>
+          </div>
           <NavLinks items={items} />
         </nav>
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
