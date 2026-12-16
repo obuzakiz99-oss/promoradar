@@ -36,7 +36,7 @@ export function MobileTabBar({ lang, base }: { lang: L; base: string }) {
   }, [seg]);
   const N = NAMES[lang];
   const items: Array<{ href: string; label: string; aria?: string; icon: React.ReactNode; on: boolean; badge?: number }> = [
-    { href: `${base}/${lang}/#promos`, label: N.promos, icon: I.promos, on: ["", "p", "v", "drops", "zero-fees", "t", "bonuses", "calc"].includes(seg) },
+    { href: `${base}/${lang}/promos/`, label: N.promos, icon: I.promos, on: ["", "promos", "p", "v", "drops", "zero-fees", "t", "bonuses", "calc"].includes(seg) },
     { href: `${base}/${lang}/earn/`, label: N.earnSection, icon: I.yield, on: ["launchpools", "earn", "dex", "lp", "fixed", "history", "insights", "hedge"].includes(seg) },
     // owner 17.11: token unlocks on the bar; the promo calendar and token sales are tabs on that page.
     // "Розлоки" is the only short word that fits a 78px tab — the spoken name says what it is (WCAG 2.5.3: starts with the visible text)

@@ -1,55 +1,115 @@
-import { fmtLabel } from "@/lib/format";
 import { ldJson } from "@/lib/ldjson";
-import { rankOf, friendlyRank } from "@/lib/rank";
+import { friendlyRank } from "@/lib/rank";
 import { notFound } from "next/navigation";
-import { PromoTabs } from "@/components/SectionTabs";
-import { getDict, isLocale } from "@/lib/i18n";
-import { getPromos, topVenues } from "@/lib/promos";
-import { Hero } from "@/components/Hero";
-import type { RadarItem } from "@/components/RadarPicker";
-import { HAS_ADS, HAS_PRO, HAS_TG, SITE, VENUES } from "@/config/site";
+import { getDict, isLocale, type Locale } from "@/lib/i18n";
+import { getPromos } from "@/lib/promos";
+import { HAS_ADS, HAS_TG, SITE } from "@/config/site";
 import { todayPins } from "@/components/TodayTop";
-import { slugOf } from "@/lib/slug";
-import { promoLevel } from "@/lib/level";
 import { withBase } from "@/lib/base";
-import { PromoExplorer } from "@/components/PromoExplorer";
-import { EasyStart } from "@/components/EasyStart";
 import { geoAllowed } from "@/lib/geo";
-import { LaunchpoolTeaser } from "@/components/LaunchpoolTeaser";
-import { getPools } from "@/lib/pools";
-import { getEarn } from "@/lib/earn";
-import { HowItWorks, WhyTrust, ProSection, AdsSection, Footer } from "@/components/Sections";
-import { SiteTour } from "@/components/SiteTour";
-import { TOUR_LABEL, tourHref } from "@/lib/tour";
-import { HOME_TOUR } from "@/lib/tours/home";
-import { tourOf } from "@/lib/tours/types";
+import { PromoCard } from "@/components/PromoCard";
+import { Icon, type IconName } from "@/components/Icon";
+import { WhyTrust, AdsSection, Footer } from "@/components/Sections";
+import { REFRESH_MIN } from "@/config/refresh";
+import type { Promo } from "@/lib/types";
 
 export const revalidate = 900; // 15 min, same as SITE.revalidateSeconds
+
+/**
+ * Home page, redesigned 16.12 (owner: "it looks heavy"; brief "Homepage UI simplification"). Order: hero → 3 featured
+ * promos → categories → why PromoRadar → PRO teaser → latest 6 → footer. The full finder with filters moved to /promos/
+ * (same component, same URL filters); the exchange radar, «Можна почати сьогодні» and the Launchpool teaser left the
+ * home page — their pages (/promos/, /earn/, /launchpools/) and the menu still lead to them.
+ */
+// tiles carry no counts: the catalog hides thin/low-value promos, so a raw count here would not match the list behind it
+type Cat = { icon: IconName; label: string; href: string };
+const TX: Record<Locale, {
+  kicker: string; h1: string; sub: string; explore: string; how: string; quiz: string; beginner: string;
+  featured: string; featuredSub: string; catsTitle: string; cats: Cat[];
+  proTitle: string; proSub: string; proSoon: string; proFeat: string[]; proCta: string;
+  latest: string; all: string;
+}> = {
+  uk: {
+    kicker: `Оновлюється кожні ${REFRESH_MIN} хвилин`,
+    h1: "Найкращі бонуси криптобірж — і скільки вони реально варті",
+    sub: "Акції бірж з офіційних джерел: порівнюйте реальну винагороду й бачте приховані умови до того, як почнете.",
+    explore: "Переглянути акції", how: "Як це працює", quiz: "Підібрати акцію за 4 питання →", beginner: "Вперше в крипті? Почніть тут →",
+    featured: "Варто уваги зараз", featuredSub: "Доступні, з реальною сумою на одну людину.",
+    catsTitle: "Категорії",
+    cats: [
+      { icon: "gift", label: "Бонуси бірж", href: "/promos/?cat=bonus" },
+      { icon: "user", label: "Для нових користувачів", href: "/bonuses/" },
+      { icon: "parachute", label: "Роздачі токенів", href: "/drops/" },
+      { icon: "rocket", label: "Launchpool", href: "/launchpools/" },
+      { icon: "coins", label: "Earn (відсотки)", href: "/earn/" },
+      { icon: "trend", label: "Торгові змагання", href: "/promos/?cat=competition" },
+    ],
+    proTitle: "PromoRadar PRO", proSub: "Персональний радар бонусів: сповіщення, розширені фільтри й історія умов.", proSoon: "У розробці",
+    proFeat: ["Розумні сповіщення", "Обране на всіх пристроях", "Розширені фільтри", "Персональний радар", "Калькулятор зі сценаріями"],
+    proCta: "Детальніше про PRO",
+    latest: "Нові акції", all: "Усі акції →",
+  },
+  en: {
+    kicker: `Updated every ${REFRESH_MIN} minutes`,
+    h1: "Find the best crypto bonuses. Know what they're really worth.",
+    sub: "Exchange promotions from official sources: compare real rewards and see hidden conditions before you start.",
+    explore: "Explore promotions", how: "How it works", quiz: "Find a promo in 4 questions →", beginner: "New to crypto? Start here →",
+    featured: "Featured promotions", featuredSub: "Open to join, with a realistic amount per person.",
+    catsTitle: "Explore by category",
+    cats: [
+      { icon: "gift", label: "Exchange bonuses", href: "/promos/?cat=bonus" },
+      { icon: "user", label: "Welcome bonuses", href: "/bonuses/" },
+      { icon: "parachute", label: "Airdrops", href: "/drops/" },
+      { icon: "rocket", label: "Launchpools", href: "/launchpools/" },
+      { icon: "coins", label: "Earn", href: "/earn/" },
+      { icon: "trend", label: "Trading competitions", href: "/promos/?cat=competition" },
+    ],
+    proTitle: "PromoRadar PRO", proSub: "A personal bonus radar: alerts, advanced filters and terms history.", proSoon: "In development",
+    proFeat: ["Smart alerts", "Watchlist on every device", "Advanced filters", "Personal bonus radar", "Calculator with scenarios"],
+    proCta: "Explore PRO",
+    latest: "Latest promotions", all: "All promotions →",
+  },
+  ru: {
+    kicker: `Обновляется каждые ${REFRESH_MIN} минут`,
+    h1: "Лучшие бонусы криптобирж — и сколько они реально стоят",
+    sub: "Акции бирж из официальных источников: сравнивайте реальную награду и видьте скрытые условия до того, как начнёте.",
+    explore: "Смотреть акции", how: "Как это работает", quiz: "Подобрать акцию за 4 вопроса →", beginner: "Впервые в крипте? Начните здесь →",
+    featured: "Стоит внимания сейчас", featuredSub: "Доступные, с реальной суммой на одного человека.",
+    catsTitle: "Категории",
+    cats: [
+      { icon: "gift", label: "Бонусы бирж", href: "/promos/?cat=bonus" },
+      { icon: "user", label: "Для новых пользователей", href: "/bonuses/" },
+      { icon: "parachute", label: "Раздачи токенов", href: "/drops/" },
+      { icon: "rocket", label: "Launchpool", href: "/launchpools/" },
+      { icon: "coins", label: "Earn (проценты)", href: "/earn/" },
+      { icon: "trend", label: "Торговые соревнования", href: "/promos/?cat=competition" },
+    ],
+    proTitle: "PromoRadar PRO", proSub: "Персональный радар бонусов: уведомления, расширенные фильтры и история условий.", proSoon: "В разработке",
+    proFeat: ["Умные уведомления", "Избранное на всех устройствах", "Расширенные фильтры", "Персональный радар", "Калькулятор со сценариями"],
+    proCta: "Подробнее о PRO",
+    latest: "Новые акции", all: "Все акции →",
+  },
+};
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const t = getDict(lang);
-  // "your plan for today" and the 90-day backtest (MoneyBlock) were removed from the home page 06.11 at the user's request
-  const [{ promos, fetchedAt }, pools, earn] = await Promise.all([getPromos(lang), getPools().catch(() => null), getEarn().catch(() => null)]);
-  const radarVenues = Object.fromEntries([...new Set(promos.map((p) => p.venue.id))].filter((id) => VENUES[id]).map((id) => [id, promos.find((p) => p.venue.id === id)!.venue]));
-  // audit 23.11: the radar said "Binance 19" while the list (UA filter) showed 12 — count what this reader sees
-  const radar: RadarItem[] = promos.filter((p) => radarVenues[p.venue.id] && (lang !== "uk" || geoAllowed(p, "ua"))).map((p) => ({
-    id: p.id, venue: p.venue.id, title: p.title, category: p.category, usd: p.reward?.usd, label: p.reward?.label && fmtLabel(p.reward.label, lang), href: withBase(`/${lang}/p/${slugOf(p)}/`), hard: promoLevel(p) === "hard",
-  }));
-  // first screen of the feed (best value first, as the feed sorts by default); the rest is loaded from /api/promos.json
+  const t = getDict(lang), L = TX[lang];
+  const { promos, fetchedAt } = await getPromos(lang);
+  // the Ukrainian page shows what a reader in Ukraine can join (as the catalog does by default)
+  const open = (p: Promo) => p.category !== "farming" && (lang !== "uk" || geoAllowed(p, "UA")) && !(p.endsAt && p.endsAt < fetchedAt) && !(p.startsAt && p.startsAt > fetchedAt);
+  const live = promos.filter(open);
+  // featured: today's pins first (reachable, not region-only, no huge entry), then the best-ranked — 3 cards
   const pins = todayPins(promos, lang, fetchedAt);
-  const pinned = promos.filter((p) => pins.some((x) => x.id === p.id));
-  const firstCards = [...pinned, ...[...promos].filter((p) => !pinned.includes(p)).sort((a, b) => Number(!!a.meta?.thin) - Number(!!b.meta?.thin) || Number(!!b.sponsored) - Number(!!a.sponsored) || friendlyRank(b) - friendlyRank(a) || b.publishedAt - a.publishedAt).slice(0, 24)];
-  // audit 07.12 (wave 2): the hero's 3 stat boxes (active promos, "one promo can give", venues) left the home page — the
-  // newcomer's first screen is the promise, the quiz button and «Можна почати сьогодні»; the live count is on the «Усі» chip
-  const newDay = promos.filter((p) => p.publishedAt > fetchedAt - 86400_000).length;
+  const pinned = live.filter((p) => pins.some((x) => x.id === p.id));
+  const featured = [...pinned, ...live.filter((p) => !pinned.includes(p) && !p.meta?.thin && !p.sponsored).sort((a, b) => friendlyRank(b) - friendlyRank(a))].slice(0, 3);
+  const latest = live.filter((p) => !featured.includes(p) && !p.meta?.thin).sort((a, b) => b.publishedAt - a.publishedAt).slice(0, 6);
+  const link = "inline-flex min-h-11 items-center text-sm font-bold text-ink-2 underline decoration-line-2 underline-offset-4 hover:text-ink";
 
   return (
     <>
       <main>
-        {/* audit 23.11 (SEO): who publishes the site and what it is called */}
-        {/* audit 28.11: one #org entity had 4 different urls (/, /uk/, /en/, /ru/) and no logo — same url + logo as the root page now */}
+        {/* audit 23.11 (SEO): who publishes the site and what it is called; audit 28.11: one #org entity, same url + logo */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({
           "@context": "https://schema.org",
           "@graph": [
@@ -57,28 +117,93 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             { "@type": "WebSite", name: "PromoRadar", url: `https://${SITE.domain}/${lang}/`, inLanguage: lang, publisher: { "@id": `https://${SITE.domain}/#org` } },
           ],
         }).replace(/</g, "\\u003c") }} />
-        <Hero t={t} radar={radar} radarVenues={radarVenues} venueBase={withBase(`/${lang}/v/`)} quiz={withBase(`/${lang}/learn/quiz/`)}
-          live={{ at: fetchedAt, newDay, lang }}
-          learn={{ href: withBase(`/${lang}/learn/start/`), label: { uk: "Вперше в крипті? Почніть тут →", en: "New to crypto? Start here →", ru: "Впервые в крипте? Начните здесь →" }[lang] }} />
-        {/* owner 27.11: beginners first see easy offers explained in one line; audit 07.12 (wave 2): exactly 3 cards, Earn rates fill the free places */}
-        <EasyStart promos={promos} lang={lang} now={fetchedAt} offers={earn?.offers} />
-        {/* the promo list comes right after the hero; today's top 3 are its pinned first cards (audit 08.11) */}
-        <section id="promos" className="mx-auto max-w-7xl scroll-mt-16 px-4 pt-6 sm:px-6">
-          <h2 className="sr-only">{({ uk: "Усі акції", en: "All promos", ru: "Все акции" } as const)[lang]}</h2>
-          <div data-tour="sections" className="mb-5"><PromoTabs lang={lang} active="all" /></div>
-          <PromoExplorer promos={firstCards} t={t} lang={lang} serverNow={fetchedAt} src={withBase("/api/promos.json")} pinned={pins} />
-          {/* audit 07.12 (wave 2): the tour link moved here from the first screen */}
-          <p className="mt-8 text-sm"><a href={tourHref(withBase(""), lang)} className="inline-flex min-h-11 items-center font-bold text-ink-2 underline decoration-line-2 underline-offset-4 hover:text-ink md:min-h-6">{TOUR_LABEL[lang]}</a></p>
+
+        {/* 1. hero: the promise and two actions, nothing else */}
+        <section className="mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-6 sm:pt-20">
+          <p className="text-sm font-bold text-ink-3">{L.kicker}</p>
+          <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{L.h1}</h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg">{L.sub}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a href={withBase(`/${lang}/promos/`)} className="btn btn-primary h-12 px-6 text-base">{L.explore}</a>
+            <a href={withBase(`/${lang}/learn/how/`)} className="btn btn-ghost h-12 px-6 text-base">{L.how}</a>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-x-6">
+            <a href={withBase(`/${lang}/learn/quiz/`)} className={link}>{L.quiz}</a>
+            <a href={withBase(`/${lang}/learn/start/`)} className={link}>{L.beginner}</a>
+          </div>
         </section>
-        {pools && pools.projects.some((p) => p.status !== "ended") && <LaunchpoolTeaser t={t} lang={lang} data={pools} />}
-        <HowItWorks t={t} />
+
+        {/* 2. featured: 4 cards, the same card as the catalog (realistic amount, who gets paid, country badge) */}
+        {featured.length > 0 && (
+          <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight">{L.featured}</h2>
+                <p className="mt-1 text-sm text-ink-3">{L.featuredSub}</p>
+              </div>
+              <a href={withBase(`/${lang}/promos/`)} className={link}>{L.all}</a>
+            </div>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {featured.map((p, i) => <PromoCard key={p.id} p={p} t={t} lang={lang} now={fetchedAt} index={i} pin={pins.find((x) => x.id === p.id)} />)}
+            </div>
+          </section>
+        )}
+
+        {/* 3. categories: six equal tiles */}
+        <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
+          <h2 className="text-2xl font-bold tracking-tight">{L.catsTitle}</h2>
+          <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+            {L.cats.map((c) => {
+              return (
+                <li key={c.href}>
+                  <a href={withBase(`/${lang}${c.href}`)} className="card flex h-full min-h-24 flex-col justify-between gap-3 p-4">
+                    <Icon name={c.icon} className="size-6 text-lime" />
+                    <span>
+                      <span className="block text-sm font-bold leading-snug text-ink">{c.label}</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {/* 4. why PromoRadar (links to the Trust Center) */}
         <WhyTrust lang={lang} />
-        {HAS_PRO && <ProSection t={t} />}
+
+        {/* 5. PRO teaser — honest: in development, nothing to buy */}
+        <section id="pro" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-14 sm:px-6">
+          <div className="rounded-2xl border border-line bg-white/[0.02] p-6 sm:p-8">
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="text-2xl font-bold tracking-tight">{L.proTitle}</h2>
+              <span className="rounded-md bg-amber/10 px-2 py-0.5 text-sm font-bold text-amber">{L.proSoon}</span>
+            </div>
+            <p className="mt-2 max-w-2xl text-ink-2">{L.proSub}</p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {L.proFeat.map((f) => <li key={f} className="rounded-xl border border-line px-3 py-2 text-sm font-bold text-ink-2">{f}</li>)}
+            </ul>
+            <a href={withBase(`/${lang}/pro/`)} className="btn btn-ghost mt-6 h-12 px-6 text-base">{L.proCta} →</a>
+          </div>
+        </section>
+
+        {/* 6. latest: a short preview; the full list with filters is /promos/ (old #promos links land here) */}
+        {latest.length > 0 && (
+          <section id="promos" className="mx-auto max-w-7xl scroll-mt-16 px-4 pb-16 sm:px-6">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <h2 className="text-2xl font-bold tracking-tight">{L.latest}</h2>
+              <a href={withBase(`/${lang}/promos/`)} className={link}>{L.all}</a>
+            </div>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {latest.map((p, i) => <PromoCard key={p.id} p={p} t={t} lang={lang} now={fetchedAt} index={i} />)}
+            </div>
+            <div className="mt-8 flex justify-center">
+              <a href={withBase(`/${lang}/promos/`)} className="btn btn-primary h-12 px-6 text-base">{L.explore}</a>
+            </div>
+          </section>
+        )}
         {HAS_TG && HAS_ADS && <div className="adv"><AdsSection t={t} /></div>}
       </main>
       <Footer t={t} fetchedAt={fetchedAt} lang={lang} />
-      {/* owner 21.11: first-visit "how to use the site" tour (asks first; replay via ?tour=1) */}
-      <SiteTour lang={lang} {...tourOf(HOME_TOUR, lang)} />
     </>
   );
 }

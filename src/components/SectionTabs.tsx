@@ -16,7 +16,7 @@ type Tab = { id: string; href: string; label: Record<L, string>; short?: Record<
 const n = (k: keyof (typeof NAMES)["uk"]): Record<L, string> => ({ uk: NAMES.uk[k], en: NAMES.en[k], ru: NAMES.ru[k] });
 
 const PROMO: Tab[] = [
-  { id: "all", href: "/#promos", label: n("allPromos") },
+  { id: "all", href: "/promos/", label: n("allPromos") },
   { id: "drops", href: "/drops/", label: n("airdrops") },
   // owner 21.11: the 0% fee list gets its own page (the chip on the list was hard to find)
   { id: "zerofee", href: "/zero-fees/", label: n("zeroFees") },

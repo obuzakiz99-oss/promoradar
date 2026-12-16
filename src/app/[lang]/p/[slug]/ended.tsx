@@ -23,7 +23,7 @@ export function EndedPromo({ e, lang, t, live, now }: { e: Ended; lang: Locale; 
   return (
     <main className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6">
       <nav className="flex flex-wrap items-center gap-2 text-sm font-bold text-ink-3">
-        <Link href={`/${lang}#promos`} className="inline-flex min-h-10 items-center hover:text-ink">← {T.all}</Link>
+        <Link href={`/${lang}/promos/`} className="inline-flex min-h-10 items-center hover:text-ink">← {T.all}</Link>
       </nav>
       <header className="mt-6 flex flex-col gap-6 md:flex-row md:items-start">
         <VenueLogo v={v} size={56} />
@@ -43,7 +43,7 @@ export function EndedPromo({ e, lang, t, live, now }: { e: Ended; lang: Locale; 
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {same.map((p, i) => <PromoCard key={p.id} p={p} t={t} lang={lang} now={now} index={i} />)}
           </div>
-        ) : <p className="mt-3 text-ink-3">{T.none} <Link href={`/${lang}#promos`} className="font-bold text-ink underline-offset-2 hover:underline">{T.all} →</Link></p>}
+        ) : <p className="mt-3 text-ink-3">{T.none} <Link href={`/${lang}/promos/`} className="font-bold text-ink underline-offset-2 hover:underline">{T.all} →</Link></p>}
       </section>
     </main>
   );

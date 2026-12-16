@@ -26,33 +26,34 @@ export function HowItWorks({ t }: { t: Dict }) {
   );
 }
 
-/** 16.12 (ChatGPT brief: "Why trust PromoRadar"): four honest promises + the Trust Center link. Every line is true today. */
+/** 16.12 "Why PromoRadar": four promises that are true today + the Trust Center link; the affiliate line comes from lib/disclosure. */
 const TRUST: Record<"uk" | "en" | "ru", { title: string; more: string; items: Array<[string, string]> }> = {
-  uk: { title: "Чому нам довіряти", more: "Як ми перевіряємо акції →", items: [
-    ["Лише офіційні джерела", "Акції беремо з API, оголошень і офіційних каналів бірж. Біля кожної — посилання на правила."],
-    ["Невідоме так і пишемо", "Якщо правила не кажуть, для яких країн акція чи чим платять, — бачите «невідомо», а не здогадку."],
-    ["Реальна сума, а не реклама", "Показуємо, скільки ймовірно отримає одна людина, і відрізняємо гроші від ваучерів."],
-    AFF.uk.card,
+  uk: { title: "Чому PromoRadar", more: "Як ми перевіряємо акції →", items: [
+    ["Офіційні джерела", "Акції беремо з API, оголошень і офіційних каналів бірж. Біля кожної — посилання на правила."],
+    ["Прозорі умови", "Поріг входу, KYC, дедлайн і скільки людей отримають нагороду. Чого правила не кажуть — пишемо «невідомо»."],
+    ["Доступність у вашій країні", "Оберіть країну — бачите, де акція недоступна за правилами акції чи загальними умовами біржі."],
+    ["Реальна вигода", "Показуємо, скільки ймовірно отримає одна людина, а не рекламне «до», і відрізняємо гроші від ваучерів."],
   ] },
-  en: { title: "Why trust PromoRadar", more: "How we check promos →", items: [
-    ["Official sources only", "Promos come from exchange APIs, announcements and official channels. Each one links to its rules."],
-    ["Unknown stays unknown", "If the rules don't say which countries can join or how rewards are paid, you see \"unknown\", not a guess."],
-    ["Real amount, not the headline", "We show what one person is likely to get and tell cash apart from vouchers."],
-    AFF.en.card,
+  en: { title: "Why PromoRadar", more: "How we check promos →", items: [
+    ["Official sources", "Promos come from exchange APIs, announcements and official channels. Each one links to its rules."],
+    ["Transparent reward conditions", "Entry threshold, KYC, deadline and how many people get rewarded. What the rules don't say, we mark \"unknown\"."],
+    ["Country eligibility", "Pick your country to see where a promo is closed by its own rules or by the exchange's general terms."],
+    ["Real reward value", "We show what one person is likely to get, not the advertised \"up to\", and tell cash apart from vouchers."],
   ] },
-  ru: { title: "Почему нам доверяют", more: "Как мы проверяем акции →", items: [
-    ["Только официальные источники", "Акции берём из API, объявлений и официальных каналов бирж. У каждой — ссылка на правила."],
-    ["Неизвестное так и пишем", "Если правила не говорят, для каких стран акция или чем платят, — вы видите «неизвестно», а не догадку."],
-    ["Реальная сумма, а не реклама", "Показываем, сколько вероятно получит один человек, и отличаем деньги от ваучеров."],
-    AFF.ru.card,
+  ru: { title: "Почему PromoRadar", more: "Как мы проверяем акции →", items: [
+    ["Официальные источники", "Акции берём из API, объявлений и официальных каналов бирж. У каждой — ссылка на правила."],
+    ["Прозрачные условия", "Порог входа, KYC, дедлайн и сколько людей получат награду. Чего правила не говорят — пишем «неизвестно»."],
+    ["Доступность в вашей стране", "Выберите страну — видите, где акция недоступна по правилам акции или общим условиям биржи."],
+    ["Реальная выгода", "Показываем, сколько вероятно получит один человек, а не рекламное «до», и отличаем деньги от ваучеров."],
   ] },
 };
 export function WhyTrust({ lang }: { lang: string }) {
-  const T = TRUST[(lang as "uk" | "en" | "ru")] ?? TRUST.en;
+  const L = (["uk", "en", "ru"].includes(lang) ? lang : "en") as "uk" | "en" | "ru";
+  const T = TRUST[L];
   return (
-    <section id="trust" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-20 sm:px-6">
-      <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{T.title}</h2>
-      <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section id="trust" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-14 sm:px-6">
+      <h2 className="text-2xl font-bold tracking-tight">{T.title}</h2>
+      <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {T.items.map(([title, body]) => (
           <li key={title} className="card p-5 hover:transform-none">
             <h3 className="text-base font-bold">{title}</h3>
@@ -60,7 +61,8 @@ export function WhyTrust({ lang }: { lang: string }) {
           </li>
         ))}
       </ul>
-      <a href={withBase(`/${lang}/trust/`)} className="mt-5 inline-flex min-h-11 items-center text-sm font-bold text-ink-2 hover:text-ink">{T.more}</a>
+      <p className="mt-4 text-sm text-ink-3">{AFF[L].short}</p>
+      <a href={withBase(`/${lang}/trust/`)} className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-ink-2 underline decoration-line-2 underline-offset-4 hover:text-ink">{T.more}</a>
     </section>
   );
 }

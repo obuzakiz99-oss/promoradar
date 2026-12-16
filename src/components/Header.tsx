@@ -14,7 +14,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
   // audit 07.12: labels come from NAMES (one name per idea in every menu); "Дохід" opens Earn, not Launchpool
   const N = NAMES[lang];
   const items: NavItem[] = [
-    { href: withBase(`/${lang}/#promos`), label: N.promos, match: ["", "p", "v", "drops", "t", "bonuses", "calc"] },
+    { href: withBase(`/${lang}/promos/`), label: N.promos, match: ["promos", "p", "v", "drops", "t", "bonuses", "calc"] },
     // owner 21.11: 0% fee offers in the menu; desktop only like Calendar (the 768px tablet bar has no room — audit 18.11),
     // tablets and phones reach it through the "0% комісії" tab of the promo section (SectionTabs)
     { href: withBase(`/${lang}/zero-fees/`), label: N.zeroFees, wide: "lg:block", match: ["zero-fees"] },
