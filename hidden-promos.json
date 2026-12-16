@@ -1,5 +1,5 @@
 {
- "at": 1797409996312,
+ "at": 1797411177308,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -900,35 +900,6 @@
    "why": "news"
   },
   {
-   "id": "tg:HTXGlobalAnnouncementChannel/15955",
-   "venue": "HTX",
-   "title": "Earn up to 6% APY & Unlocked GTA 6, AirPods 4, or even a Porsche?!",
-   "url": "https://www.htx.com/en-us/financial/earn/h5/newDetail?activeTab=3",
-   "why": "news"
-  },
-  {
-   "id": "tg:coinstore_global/10429",
-   "venue": "Coinstore",
-   "title": "Up to 100,000 USDT in total prizes",
-   "url": "https://www.coinstore.com/help/article/hc_xe5z7gzocl",
-   "why": "ended",
-   "of": "2026-12-08T06:00"
-  },
-  {
-   "id": "tg:LBanknews/21018",
-   "venue": "LBank",
-   "title": "Join LBank’s Copy Trading Year-End Carnival to unlock rewards and compete for up to 6,000 USDT in cash prizes",
-   "url": "https://www.lbank.com/event-new/10004067-CopyTradingYear-EndCarnival?qcode=9isf2&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=CopyTrading-activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "news"
-  },
-  {
-   "id": "tg:MEXCofficialNews/38932",
-   "venue": "MEXC",
-   "title": "Why choose? — Earn up to 20% APR while you trade",
-   "url": "https://mexc.com/earn/futures-auto-earn?utm_source=community&utm_medium=tg&utm_campaign=futures_auto_earn",
-   "why": "news"
-  },
-  {
    "id": "toobit:1006166",
    "venue": "Toobit",
    "title": "Xmas Trading Matchup: Piece together your share of $1 million",
@@ -1186,7 +1157,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.09
+   "netUsd": 1.21
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1218,7 +1189,7 @@
    "title": "Pre-registration is NOW OPEN! — Get ready for a festive trading season packed with exciting rewards",
    "url": "https://www.bitrue.com/christmas-2026?cn=555502",
    "why": "raffle",
-   "perUserUsd": 44514.1,
+   "perUserUsd": 44421.8,
    "netUsd": 5
   },
   {
@@ -1338,8 +1309,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 364.84,
-   "netUsd": 1.57
+   "perUserUsd": 406.97999999999996,
+   "netUsd": 1.78
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1432,7 +1403,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 886.54906987662,
+   "perUserUsd": 881.75753684284,
    "netUsd": -0.06
   },
   {
@@ -1558,7 +1529,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44514.1,
+   "perUserUsd": 44421.8,
    "netUsd": 1.25
   },
   {
@@ -1567,7 +1538,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1917.5,
+   "perUserUsd": 1918,
    "netUsd": -4.04
   },
   {
@@ -1796,7 +1767,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 921.0361226182999,
+   "perUserUsd": 922.8574319373,
    "netUsd": -0.04
   },
   {
@@ -1905,7 +1876,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 119.13600000000001,
+   "perUserUsd": 118.752,
    "netUsd": 0.24
   },
   {
@@ -1923,7 +1894,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.36
+   "netUsd": 4.38
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2027,7 +1998,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 857.59945479,
+   "perUserUsd": 856.67519295,
    "netUsd": -0.07
   },
   {
