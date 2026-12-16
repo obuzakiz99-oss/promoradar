@@ -1,5 +1,5 @@
 {
- "at": 1797403856230,
+ "at": 1797405695225,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -951,13 +951,6 @@
    "of": "2026-12-04T16:00"
   },
   {
-   "id": "tg:MEXCofficialNews/38931",
-   "venue": "MEXC",
-   "title": "December VVIP Perks Drop! — Check your M-Score and claim the monthly rewards available for your tier!",
-   "url": "https://t.me/MEXCofficialNews/38931",
-   "why": "news"
-  },
-  {
    "id": "hibt:18610694666767",
    "venue": "Hibt",
    "title": "Hibt Event Contracts Trading Competition: Get 2 USDT on Your First Trade & Share 10,000 USDT Prize Pool",
@@ -992,14 +985,6 @@
    "title": "Exchange your bStocks for xStocks and get a 0.25% monthly promotional bonus, paid in xStocks",
    "url": "https://blog.kraken.com/product/promotions/bstocks-for-xstocks-exchange-bonus",
    "why": "region"
-  },
-  {
-   "id": "bitget:12560603901858",
-   "venue": "Bitget",
-   "title": "Super Earn Festival bonus—make net deposits or hold BTC to unlock BGBTC subscription quota",
-   "url": "https://www.bitget.com/support/articles/12560603901858",
-   "why": "ended",
-   "of": "2026-12-15T15:59"
   },
   {
    "id": "kucoin:361772",
@@ -1173,14 +1158,6 @@
    "why": "news"
   },
   {
-   "id": "hibt:18401138213903",
-   "venue": "Hibt",
-   "title": "Hibt Event Contracts Challenge",
-   "url": "https://support.hibt.com/hc/en-us/articles/18401138213903-Hibt-Event-Contracts-Challenge-Trade-to-Climb-the-Leaderboard-Invite-Friends-to-Earn-More-Points",
-   "why": "ended",
-   "of": "2026-11-27T15:59"
-  },
-  {
    "id": "bybit:mena-exclucsive-vip-welcome-rewards-deposit-trade-for-up-to-1-750-usdt--art10376399e577",
    "venue": "Bybit",
    "title": "[MENA Exclucsive] VIP Welcome Rewards: Deposit & Trade to Earn Up to 1,750 USDT",
@@ -1208,6 +1185,13 @@
    "url": "https://www.gate.com/announcements/article/103346",
    "why": "small",
    "netUsd": -2.48
+  },
+  {
+   "id": "bitget:12560603903270",
+   "venue": "Bitget",
+   "title": "Onchain trading challenge round 142 (SOL)—Mystery Boxes and leaderboard rewards",
+   "url": "https://www.bitget.com/support/articles/12560603903270",
+   "why": "raffle"
   },
   {
    "id": "binance:888a66bd134b463b853b9b6896f3a36d",
@@ -1266,8 +1250,8 @@
    "title": "PREDICT Trading Competition — Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65445943209881--PREDICT-Trading-Competition-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 1706.1599999999999,
-   "netUsd": 0.35
+   "perUserUsd": 1713.84,
+   "netUsd": 0.36
   },
   {
    "id": "tg:coinstore_global/10485",
@@ -1325,8 +1309,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 364.42,
-   "netUsd": 1.56
+   "perUserUsd": 360.78000000000003,
+   "netUsd": 1.55
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1397,15 +1381,6 @@
    "netUsd": -0.4
   },
   {
-   "id": "bitget:12560603903081",
-   "venue": "Bitget",
-   "title": "Onchain trading challenge round 141 (BSC)—check in and trade to share 50,000 USDT",
-   "url": "https://www.bitget.com/support/articles/12560603903081",
-   "why": "small",
-   "perUserUsd": 900,
-   "netUsd": 2
-  },
-  {
    "id": "xt:65411002312985",
    "venue": "XT.com",
    "title": "XT Holiday Carnival Is Here — Unbox Your Share of $3,000,000!",
@@ -1428,7 +1403,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 884.7594611531599,
+   "perUserUsd": 882.1039127248,
    "netUsd": -0.06
   },
   {
@@ -1554,7 +1529,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44388.9,
+   "perUserUsd": 44062.2,
    "netUsd": 1.25
   },
   {
@@ -1563,8 +1538,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1922,
-   "netUsd": -4.04
+   "perUserUsd": 1968.5,
+   "netUsd": -4.02
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1792,7 +1767,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 925.7715268477,
+   "perUserUsd": 917.84883131005,
    "netUsd": -0.04
   },
   {
@@ -1829,6 +1804,14 @@
    "why": "social",
    "perUserUsd": 10,
    "netUsd": 0.03
+  },
+  {
+   "id": "bitget:12560603902872",
+   "venue": "Bitget",
+   "title": "Bitget PoolX is listing Ethereum (ETH): Lock ETH to get 50,000 USDT airdrop",
+   "url": "https://www.bitget.com/support/articles/12560603902872",
+   "why": "small",
+   "netUsd": 1.04
   },
   {
    "id": "kucoin:364419",
@@ -1868,7 +1851,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1724.4,
+   "perUserUsd": 1717.6,
    "netUsd": 0.3
   },
   {
@@ -1893,7 +1876,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 118.12799999999999,
+   "perUserUsd": 117.696,
    "netUsd": 0.24
   },
   {
@@ -1911,7 +1894,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.38
+   "netUsd": 4.37
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2015,8 +1998,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 844.5442562999999,
-   "netUsd": -0.08
+   "perUserUsd": 857.59945479,
+   "netUsd": -0.07
   },
   {
    "id": "bitget:12560603902761",
@@ -2080,7 +2063,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902488",
    "why": "small",
-   "netUsd": 0.66
+   "netUsd": 0.65
   },
   {
    "id": "tg:Bitget_Announcements/18640",
