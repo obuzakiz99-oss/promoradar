@@ -670,7 +670,7 @@ export default async function PromoPage({ params }: { params: Params }) {
             {m.audience && <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber">{({ uk: "Лише окремі користувачі", en: "Only some users", ru: "Только отдельные пользователи" } as const)[lang]}</span>}
             {kycNeeded && <span className="rounded-md bg-white/5 px-2 py-0.5 font-bold text-ink-2"><AutoTerms text="KYC" lang={lang} /></span>}
             {/* 16.12 (country eligibility): the reader's country → Available / Not available / Restricted / Unknown */}
-            <CountryCheck geo={m.geo} lang={lang} />
+            <CountryCheck geo={m.geo} lang={lang} venue={p.venue.id} />
             {m.geo?.text && <span className="block w-full text-sm text-ink-3">“{m.geo.text}”</span>}
           </div>
         )}

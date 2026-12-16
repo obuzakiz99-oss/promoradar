@@ -44,9 +44,25 @@ const REGION_CODES: Record<string, CC[]> = {
 };
 export const regionCodes = (r: string): CC[] | undefined => REGION_CODES[r.trim().toLowerCase().replace(/\s+and\s+/, " & ")];
 
+/**
+ * Countries an exchange does not serve at all, from its own terms (read 16.12.2026). Partial regions (Crimea, Ontario,
+ * "certain US jurisdictions") are not listed — they don't exclude the whole country. All these lists say they can change
+ * or are not exhaustive, so a country that is NOT on them is never shown as available because of them.
+ * Binance, Bybit, HTX: the official list could not be read — nothing assumed.
+ */
+export const VENUE_RESTRICTED: Record<string, { codes: CC[]; src: string }> = {
+  mexc: { src: "https://www.mexc.com/terms", codes: "KP CU SD IR CN SG MY US GB HK KZ RU BY CA FR NL GP GF MQ YT RE MF BL".split(" ") },
+  kucoin: { src: "https://www.kucoin.com/legal/terms-of-use", codes: "US PR GU MP AS SG CN HK MY KZ UZ RU BY FR NL".split(" ") },
+  bitget: { src: "https://www.bitget.com/support/articles/360014944032", codes: "AT BY CA CU FR DE HK IR JP KZ MY KP RU SG SD US PR GU VI AS MP UM IQ LY YE AF CF CD GW HT LB SO SS TH AE".split(" ") },
+  okx: { src: "https://www.okx.com/help/risk-compliance-disclosure", codes: "AF CA CU HK IR IN JP MY NP KP SY UZ".split(" ") },
+  gate: { src: "https://www.gate.com/legal/user-agreement", codes: "US CN SG CA FR DE HK MY MT CU IR KP SD ES NL GB MM VE UZ AT IN ID JP AR KH AE TH KR PH PK VN RU BY".split(" ") },
+};
+
 type GeoLike = NonNullable<NonNullable<Promo["meta"]>["geo"]>;
 
-export function availability(g: GeoLike | undefined, cc: CC): Avail {
+/** venue: the exchange id — its own terms can rule a country out even when the promo rules say nothing. */
+export function availability(g: GeoLike | undefined, cc: CC, venue?: string): Avail {
+  if (venue && VENUE_RESTRICTED[venue]?.codes.includes(cc)) return "no";
   if (!g) return "unknown";
   if (g.ex?.includes(cc) || (g.noUA && cc === "UA") || (g.noEU && EEA.includes(cc))) return "no";
   const open = g.other || g.vague ? "check" : "yes";

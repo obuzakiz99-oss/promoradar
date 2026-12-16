@@ -111,7 +111,7 @@ export function PromoCard({ p, t, lang, now, index, fresh, pin, cc }: { p: Promo
   // audit 07.12 (wave 3): ONE badge, the most decisive first — an ad must say so, can't join, ending, big entry, region,
   // then today's pick (the pin), then «new for you»
   const big = need !== undefined && need > BIG_ENTRY_USD;
-  const notIn = !!cc && cc !== "any" && cc !== "UA" && availability(m.geo, cc) === "no";
+  const notIn = !!cc && cc !== "any" && cc !== "UA" && availability(m.geo, cc, p.venue.id) === "no";
   const badge: [string, Tone] | undefined =
     p.sponsored ? [t.card.sponsored, "neutral"]
     // 16.12: with a country picked in the catalog the badge speaks about that country ("Недоступно: Нідерланди")

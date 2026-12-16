@@ -8,7 +8,7 @@ export type Country = string;
 export function geoAllowed(p: Promo, c: Country): boolean {
   if (!c || c === "any") return true;
   if (c === "eu") { const g = p.meta?.geo; return !g?.noEU && !(g && availability(g, "DE") === "no" && availability(g, "FR") === "no"); }
-  return availability(p.meta?.geo, c === "ua" ? "UA" : c.toUpperCase()) !== "no";
+  return availability(p.meta?.geo, c === "ua" ? "UA" : c.toUpperCase(), p.venue.id) !== "no";
 }
 
 /** The reader's country, shared by the catalog, the promo page and the score board (localStorage "pr:cc"). */
