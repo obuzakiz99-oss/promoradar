@@ -3,10 +3,14 @@ import { friendlyRank } from "@/lib/rank";
 import { notFound } from "next/navigation";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
 import { getPromos } from "@/lib/promos";
+import { getEarn } from "@/lib/earn";
+import { HomeQuick } from "@/components/HomeQuick";
 import { HAS_ADS, HAS_TG, SITE } from "@/config/site";
 import { todayPins } from "@/components/TodayTop";
 import { withBase } from "@/lib/base";
 import { geoAllowed } from "@/lib/geo";
+import { availability } from "@/lib/countries";
+import { slugOf } from "@/lib/slug";
 import { PromoCard } from "@/components/PromoCard";
 import { Icon, type IconName } from "@/components/Icon";
 import { WhyTrust, AdsSection, Footer } from "@/components/Sections";
@@ -95,7 +99,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDict(lang), L = TX[lang];
-  const { promos, fetchedAt } = await getPromos(lang);
+  const [{ promos, fetchedAt }, earn] = await Promise.all([getPromos(lang), getEarn().catch(() => null)]);
   // the Ukrainian page shows what a reader in Ukraine can join (as the catalog does by default)
   const open = (p: Promo) => p.category !== "farming" && (lang !== "uk" || geoAllowed(p, "UA")) && !(p.endsAt && p.endsAt < fetchedAt) && !(p.startsAt && p.startsAt > fetchedAt);
   const live = promos.filter(open);
@@ -104,6 +108,18 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const pinned = live.filter((p) => pins.some((x) => x.id === p.id));
   const featured = [...pinned, ...live.filter((p) => !pinned.includes(p) && !p.meta?.thin && !p.sponsored).sort((a, b) => friendlyRank(b) - friendlyRank(a))].slice(0, 3);
   const latest = live.filter((p) => !featured.includes(p) && !p.meta?.thin).sort((a, b) => b.publishedAt - a.publishedAt).slice(0, 6);
+  // owner 17.12: country status on the featured cards. uk → checked for Ukraine; en/ru don't know the reader's country,
+  // so they say whether the rules list country limits at all. Never "available" unless the rules confirm it.
+  const countryLine = (p: Promo) => {
+    const g = p.meta?.geo;
+    if (lang === "uk") {
+      const a = availability(g, "UA", p.venue.id);
+      return a === "yes" ? "✓ Україна: доступна за правилами" : a === "check" ? "? Україна: перевірте умови →" : "? Україна: правила не вказують країни";
+    }
+    const limited = !!(g && (g.ex?.length || g.inc?.length || g.only || g.noEU || g.other));
+    return lang === "en" ? (limited ? "! Some countries excluded — check yours →" : "? Countries not stated in the rules — check →")
+      : (limited ? "! Есть ограничения по странам — проверьте свою →" : "? Страны в правилах не указаны — проверьте →");
+  };
   const link = "inline-flex min-h-11 items-center text-sm font-bold text-ink-2 underline decoration-line-2 underline-offset-4 hover:text-ink";
 
   return (
@@ -144,10 +160,18 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <a href={withBase(`/${lang}/promos/`)} className={link}>{L.all}</a>
             </div>
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {featured.map((p, i) => <PromoCard key={p.id} p={p} t={t} lang={lang} now={fetchedAt} index={i} pin={pins.find((x) => x.id === p.id)} />)}
+              {featured.map((p, i) => (
+                <div key={p.id} className="flex flex-col gap-2">
+                  <div className="flex-1 [&>*]:h-full"><PromoCard p={p} t={t} lang={lang} now={fetchedAt} index={i} pin={pins.find((x) => x.id === p.id)} /></div>
+                  <a href={withBase(`/${lang}/p/${slugOf(p)}/`)} className="inline-flex min-h-11 items-center px-1 text-sm text-ink-3 hover:text-ink">{countryLine(p)}</a>
+                </div>
+              ))}
             </div>
           </section>
         )}
+
+        {/* 2b. two one-line teasers: the best plain Earn rate today + a mini exchange radar (owner 17.12) */}
+        <HomeQuick promos={live} offers={earn?.offers} lang={lang} />
 
         {/* 3. categories: six equal tiles */}
         <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">

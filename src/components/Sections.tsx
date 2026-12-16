@@ -1,8 +1,7 @@
 import { langOf, plural } from "@/lib/format";
-import { NAMES, type Dict } from "@/lib/i18n";
+import type { Dict } from "@/lib/i18n";
 import type { SourceStatus } from "@/lib/sources";
 import { HAS_ADS, HAS_TG, PRO, SITE, VENUES } from "@/config/site";
-import { LEGAL_NAV } from "@/lib/i18n-legal";
 import { TgIcon } from "./Header";
 import { LogoMark } from "./Logo";
 import { withBase } from "@/lib/base";
@@ -169,40 +168,67 @@ export function ProSection({ t }: { t: Dict }) {
 }
 
 // audit 07.12: the same names as the menus (NAMES); "Інструменти" went (/tools/ only redirected to the home page)
-const FOOT_SECTIONS: Array<[string, keyof (typeof NAMES)["uk"]]> = [
-  ["bonuses", "bonuses"], ["earn", "earnTab"], ["launchpools", "launchpool"], ["dex", "dex"], ["zero-fees", "zeroFees"], ["drops", "airdrops"],
-  ["calendar", "calendar"], ["unlocks", "unlocks"], ["learn", "learn"], ["blog", "blog"], ["more", "more"],
+/** 17.12 footer grouped by purpose (owner's brief): every old link is kept (SEO, audit 24.11), only arranged in columns. */
+type FootLink = [href: string, label: Record<"uk" | "en" | "ru", string>];
+const FL = (uk: string, en: string, ru: string) => ({ uk, en, ru });
+const FOOT_GROUPS: Array<[Record<"uk" | "en" | "ru", string>, FootLink[]]> = [
+  [FL("Акції", "Promotions", "Акции"), [
+    ["/promos/", FL("Усі акції", "All promotions", "Все акции")], ["/bonuses/", FL("Бонуси новачкам", "Welcome bonuses", "Бонусы новичкам")],
+    ["/drops/", FL("Роздачі токенів", "Airdrops", "Раздачи токенов")], ["/zero-fees/", FL("0% комісії", "0% fees", "0% комиссии")],
+    ["/calendar/", FL("Календар акцій", "Promo calendar", "Календарь акций")], ["/exchanges/", FL("Рейтинг бірж", "Exchange ranking", "Рейтинг бирж")],
+  ]],
+  [FL("Дохід", "Earn", "Доход"), [
+    ["/earn/", FL("Відсотки на біржі (Earn)", "Exchange interest (Earn)", "Проценты на бирже (Earn)")], ["/launchpools/", FL("Launchpool", "Launchpools", "Launchpool")],
+    ["/dex/", FL("DeFi-пули", "DeFi pools", "DeFi-пулы")], ["/unlocks/", FL("Розблокування токенів", "Token unlocks", "Разблокировки токенов")],
+    ["/calc/", FL("Калькулятор", "Calculator", "Калькулятор")],
+  ]],
+  [FL("Навчання", "Learn", "Обучение"), [
+    ["/learn/", FL("Новачкам", "Beginners", "Новичкам")], ["/learn/how/", FL("Як це працює", "How it works", "Как это работает")],
+    ["/blog/", FL("Блог", "Blog", "Блог")], ["/check/", FL("Перевірка посилань", "Link checker", "Проверка ссылок")], ["/more/", FL("Ще", "More", "Ещё")],
+  ]],
+  [FL("PromoRadar", "PromoRadar", "PromoRadar"), [
+    ["/about/", FL("Про нас", "About", "О нас")], ["/trust/", FL("Центр довіри", "Trust Center", "Центр доверия")], ["/pro/", FL("PRO", "PRO", "PRO")],
+    ["/privacy/", FL("Конфіденційність", "Privacy", "Конфиденциальность")], ["/terms/", FL("Умови використання", "Terms of use", "Условия использования")], ["/api/", FL("API", "API", "API")],
+  ]],
 ];
 const FOOT_VENUES = ["binance", "bybit", "okx", "bitget", "kucoin", "gate", "mexc", "htx", "bingx", "bitrue", "lbank", "toobit", "whitebit", "kraken", "biconomy", "phemex", "xt", "coinstore", "btse", "hyperliquid", "lighter", "aster", "paradex"];
 
 export function Footer({ t, fetchedAt, lang }: { t: Dict; fetchedAt: number; lang: string }) {
+  const L = (["uk", "en", "ru"].includes(lang) ? lang : "en") as "uk" | "en" | "ru";
+  const a = "inline-flex min-h-11 items-center text-ink-3 hover:text-ink md:min-h-8";
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-start md:justify-between">
-        <div>
-          <div className="flex items-center gap-2.5 font-display font-semibold"><LogoMark /> {SITE.name}</div>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-3">{t.footer.disclaimer}</p>
-          <p className="mt-4 text-xs text-ink-3">© {new Date(fetchedAt).getFullYear()} {SITE.name}. {t.footer.rights}</p>
-          <nav className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-3">
-            <a href={tourHref(withBase(""), lang)} className="inline-flex min-h-11 items-center text-ink-2 hover:text-ink">{TOUR_LABEL[(lang as "uk" | "en" | "ru")]}</a>
-            {LEGAL_NAV[(lang as "uk" | "en" | "ru")].map(([slug, label]) => <a key={slug} href={withBase(`/${lang}/${slug}/`)} className="inline-flex min-h-11 min-w-6 justify-center items-center hover:text-ink">{label}</a>)}
-          </nav>
-          {/* audit 24.11 (SEO): the server HTML had no plain links to the sections or exchange pages — crawlers saw 9 of ~860 URLs */}
-          {/* audit 07.12: its own name — "Розділи" is the main menu (axe landmark-unique); links ≥ 44px tall on touch screens */}
-          <nav aria-label={NAMES[(lang as "uk" | "en" | "ru")].footNav} className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-3">
-            {FOOT_SECTIONS.map(([slug, k]) => <a key={slug} href={withBase(`/${lang}/${slug}/`)} className="inline-flex min-h-11 items-center hover:text-ink md:min-h-8">{NAMES[(lang as "uk" | "en" | "ru")][k]}</a>)}
-          </nav>
-          <nav aria-label={({ uk: "Біржі", en: "Exchanges", ru: "Биржи" } as const)[lang as "uk" | "en" | "ru"]} className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-3">
-            {FOOT_VENUES.filter((id) => VENUES[id]).map((id) => <a key={id} href={withBase(`/${lang}/v/${id}/`)} className="inline-flex min-h-11 min-w-6 items-center justify-center hover:text-ink md:min-h-8">{VENUES[id].name}</a>)}
-          </nav>
-        </div>
-        <div className="flex flex-col gap-3 text-sm md:items-end">
-          <div className="flex flex-wrap gap-2">
-            <a href={withBase(`/rss-${lang}.xml`)} className="btn btn-ghost h-10">RSS</a>
-            {HAS_TG && HAS_ADS && <a href={withBase(`/${lang}#advertise`)} className="btn btn-ghost h-10">{t.ads.title}</a>}
-            {HAS_TG && <a href={SITE.telegram} target="_blank" rel="noopener" className="btn btn-ghost h-10"><TgIcon /> Telegram</a>}
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 lg:grid-cols-6">
+          <div className="col-span-2">
+            <div className="flex items-center gap-2.5 font-display font-semibold"><LogoMark /> {SITE.name}</div>
+            <p className="mt-4 text-sm leading-relaxed text-ink-3">{t.footer.disclaimer}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {HAS_TG && <a href={SITE.telegram} target="_blank" rel="noopener" className="btn btn-ghost h-10"><TgIcon /> Telegram</a>}
+              <a href={withBase(`/rss-${lang}.xml`)} className="btn btn-ghost h-10">RSS</a>
+              {HAS_TG && HAS_ADS && <a href={withBase(`/${lang}#advertise`)} className="btn btn-ghost h-10">{t.ads.title}</a>}
+            </div>
           </div>
-          <p className="font-mono text-xs text-ink-3">
+          {/* audit 24.11 (SEO): plain links to every section; audit 07.12: each nav has its own name, links ≥ 44px on touch */}
+          {FOOT_GROUPS.map(([h, links]) => (
+            <nav key={h.en} aria-label={h[L]} className="text-sm">
+              <h2 className="font-bold text-ink">{h[L]}</h2>
+              <ul className="mt-2">
+                {links.map(([href, label]) => <li key={href}><a href={withBase(`/${lang}${href}`)} className={a}>{label[L]}</a></li>)}
+                {h.en === "Learn" && <li><a href={tourHref(withBase(""), lang)} className={a}>{TOUR_LABEL[L]}</a></li>}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <nav aria-label={({ uk: "Біржі", en: "Exchanges", ru: "Биржи" } as const)[L]} className="mt-8 border-t border-line pt-6 text-sm">
+          <h2 className="font-bold text-ink">{({ uk: "Біржі", en: "Exchanges", ru: "Биржи" } as const)[L]}</h2>
+          <ul className="mt-2 flex flex-wrap gap-x-4">
+            {FOOT_VENUES.filter((id) => VENUES[id]).map((id) => <li key={id}><a href={withBase(`/${lang}/v/${id}/`)} className={`${a} min-w-6 justify-center`}>{VENUES[id].name}</a></li>)}
+          </ul>
+        </nav>
+        <div className="mt-6 flex flex-wrap justify-between gap-2 text-xs text-ink-3">
+          <p>© {new Date(fetchedAt).getFullYear()} {SITE.name}. {t.footer.rights}</p>
+          <p className="font-mono">
             {t.footer.updated}: {new Date(fetchedAt).toLocaleString(lang === "uk" ? "uk-UA" : lang === "ru" ? "ru-RU" : "en-GB", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short", timeZone: "UTC" })} UTC
           </p>
         </div>
