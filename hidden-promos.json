@@ -1,6 +1,13 @@
 {
- "at": 1797422479436,
+ "at": 1797423998818,
  "items": [
+  {
+   "id": "binance:40fbc25784bc4752a55f8fb5e9e06d4f",
+   "venue": "Binance",
+   "title": "Region-Exclusive: Referral Quest: Invite Friends, Level Up and Unlock Rewards Worth Up to 1,000 USDC!",
+   "url": "https://www.binance.com/en/support/announcement/detail/40fbc25784bc4752a55f8fb5e9e06d4f",
+   "why": "region"
+  },
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
    "venue": "Bybit",
@@ -1049,13 +1056,6 @@
    "why": "news"
   },
   {
-   "id": "binance:04e8c0f1c4f04121a27b34e55a346dfb",
-   "venue": "Binance",
-   "title": "Introducing Binance P2P Academy Latam Program",
-   "url": "https://www.binance.com/en/support/announcement/detail/04e8c0f1c4f04121a27b34e55a346dfb",
-   "why": "region"
-  },
-  {
    "id": "hibt:18458866523663",
    "venue": "Hibt",
    "title": "Hibt Popular Spot Trading Competition",
@@ -1105,6 +1105,29 @@
    "title": "Nigeria P2P Featured Ads Program Update",
    "url": "https://announcements.bybit.com/en-US/article/nigeria-p2p-featured-ads-program-update--art94fce56bd86d/",
    "why": "region"
+  },
+  {
+   "id": "gate:103356",
+   "venue": "Gate",
+   "title": "Gate Live Carnival Phase 30: Complete Live Streaming Tasks and Enter the Lucky Draw",
+   "url": "https://www.gate.com/announcements/article/103356",
+   "why": "social",
+   "perUserUsd": 50
+  },
+  {
+   "id": "tg:LBanknews/21159",
+   "venue": "LBank",
+   "title": "Put your trading skills to the test and compete for your share of the 10,000 USDT reward pool",
+   "url": "https://www.lbank.com/event-new/10004203-deepseekstock-trading-contest-ponke?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=asset-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "small",
+   "netUsd": 1
+  },
+  {
+   "id": "tg:LBanknews/21158",
+   "venue": "LBank",
+   "title": "LBank VIPs, have you claimed your Weekly Mystery Box yet?",
+   "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=Platform-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "raffle"
   },
   {
    "id": "gate:103354",
@@ -1185,7 +1208,7 @@
    "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a",
    "why": "small",
-   "perUserUsd": 3413.6,
+   "perUserUsd": 3417.6,
    "netUsd": 0.5
   },
   {
@@ -1203,8 +1226,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 958.7920581750001,
-   "netUsd": -0.02
+   "perUserUsd": 981.47261565,
+   "netUsd": -0.01
   },
   {
    "id": "gate:103348",
@@ -1221,7 +1244,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.39
+   "netUsd": 1.2
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1308,15 +1331,6 @@
    "netUsd": 101.3
   },
   {
-   "id": "gate:103336",
-   "venue": "Gate",
-   "title": "Trenches Surprise Scratch Card Phase 3: Guaranteed Win, Win Up to 100 USDT",
-   "url": "https://www.gate.com/announcements/article/103336",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 2.83
-  },
-  {
    "id": "tg:coinstore_global/10485",
    "venue": "Coinstore",
    "title": "Christmas meme carnival is coming!",
@@ -1372,8 +1386,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 466.20000000000005,
-   "netUsd": 2.07
+   "perUserUsd": 401.8,
+   "netUsd": 1.75
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1457,7 +1471,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 864.6119306858201,
+   "perUserUsd": 863.7459909809199,
    "netUsd": -0.07
   },
   {
@@ -1583,7 +1597,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 43922.2,
+   "perUserUsd": 44020.5,
    "netUsd": 1.25
   },
   {
@@ -1592,16 +1606,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1784.0000000000002,
-   "netUsd": -4.11
-  },
-  {
-   "id": "tg:LBanknews/21128",
-   "venue": "LBank",
-   "title": "1 ETH, 0.1 BTC or dinner with our CEO — Which prize has your name on it?",
-   "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=Platform-activity-mkt&utm_term=of&utm_content=lbank-mkt",
-   "why": "raffle",
-   "netUsd": 0.27
+   "perUserUsd": 1717.5,
+   "netUsd": -4.14
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1732,15 +1738,6 @@
    "netUsd": 0.94
   },
   {
-   "id": "tg:Toobit_announcements/6392",
-   "venue": "Toobit",
-   "title": "More Entries, More Rewards! — Unlock Extra Christmas Bonuses!",
-   "url": "https://t.me/Toobit_announcements/6392",
-   "why": "small",
-   "perUserUsd": 10,
-   "netUsd": 0.01
-  },
-  {
    "id": "tg:Toobit_announcements/6391",
    "venue": "Toobit",
    "title": "Think You Have a Sharp Eye? — Take the Toobit Puzzle Challenge!",
@@ -1821,7 +1818,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 925.5893959158,
+   "perUserUsd": 927.2285743029,
    "netUsd": -0.04
   },
   {
@@ -1921,8 +1918,8 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 117.792,
-   "netUsd": 0.24
+   "perUserUsd": 117.568,
+   "netUsd": 0.23
   },
   {
    "id": "xt:65242168585369",
@@ -1939,7 +1936,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.39
+   "netUsd": 4.41
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2043,8 +2040,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 850.78302372,
-   "netUsd": -0.07
+   "perUserUsd": 847.5481072800001,
+   "netUsd": -0.08
   },
   {
    "id": "bitget:12560603902761",
@@ -2319,6 +2316,14 @@
    "of": "tg:Bitget_Announcements/18747 (url)"
   },
   {
+   "id": "tg:LBanknews/21128",
+   "venue": "LBank",
+   "title": "1 ETH, 0.1 BTC or dinner with our CEO — Which prize has your name on it?",
+   "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=Platform-activity-mkt&utm_term=of&utm_content=lbank-mkt",
+   "why": "raffle",
+   "netUsd": 0.27
+  },
+  {
    "id": "kucoin:367097",
    "venue": "KuCoin",
    "title": "Openhelix (PHELIX) Listing Campaign — 560,000 PHELIX Giveaway",
@@ -2366,6 +2371,14 @@
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&utm_medium=Community&utm_campaign=Winter_Trader_Bootcamp",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37609 (url)"
+  },
+  {
+   "id": "tg:Toobit_announcements/6392",
+   "venue": "Toobit",
+   "title": "More Entries, More Rewards! — Unlock Extra Christmas Bonuses!",
+   "url": "https://t.me/Toobit_announcements/6392",
+   "why": "duplicate",
+   "of": "tg:Toobit_announcements/6433 (link)"
   },
   {
    "id": "tg:Kucoin_News/37557",
