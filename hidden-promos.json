@@ -1,5 +1,5 @@
 {
- "at": 1797422157441,
+ "at": 1797422479436,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -879,13 +879,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Phemex_Announcements/8093",
-   "venue": "Phemex",
-   "title": "Eligible critical vulnerabilities can earn rewards of up to $500,000 through the bug bounty program",
-   "url": "https://t.me/Phemex_Announcements/8093",
-   "why": "news"
-  },
-  {
    "id": "toobit:1006166",
    "venue": "Toobit",
    "title": "Xmas Trading Matchup: Piece together your share of $1 million",
@@ -1114,11 +1107,25 @@
    "why": "region"
   },
   {
+   "id": "gate:103354",
+   "venue": "Gate",
+   "title": "Gate P2P Starry Winter Gala: Celebrate & Trade to Win AirPods & USDT Prizes",
+   "url": "https://www.gate.com/announcements/article/103354",
+   "why": "raffle"
+  },
+  {
    "id": "tg:LBanknews/21157",
    "venue": "LBank",
    "title": "10-second challenge! — Find the right seagull in the next frame",
    "url": "https://t.me/LBanknews/21157",
    "why": "social"
+  },
+  {
+   "id": "tg:HotsCoinAnnouncements/2890",
+   "venue": "Hibt",
+   "title": "Keywords: Hibt, Win Streak Challenge, Demo Trading, Bitcoin, ETH, ARK Invest, Tokenized ETFs, Zcash",
+   "url": "https://t.me/HotsCoinAnnouncements/2890",
+   "why": "news"
   },
   {
    "id": "tg:Bitget_Announcements/18777",
@@ -1178,7 +1185,7 @@
    "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a",
    "why": "small",
-   "perUserUsd": 3418.4,
+   "perUserUsd": 3413.6,
    "netUsd": 0.5
   },
   {
@@ -1196,7 +1203,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 954.3573123,
+   "perUserUsd": 958.7920581750001,
    "netUsd": -0.02
   },
   {
@@ -1214,7 +1221,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.46
+   "netUsd": 1.39
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1245,9 +1252,8 @@
    "venue": "Bitrue",
    "title": "Get ready for a magical trading season packed with incredible rewards!",
    "url": "https://www.bitrue.com/christmas-2026?cn=555504",
-   "why": "raffle",
-   "perUserUsd": 43999.5,
-   "netUsd": 5
+   "why": "small",
+   "netUsd": 1.25
   },
   {
    "id": "bitget:12560603903270",
@@ -1366,8 +1372,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 491.67999999999995,
-   "netUsd": 2.2
+   "perUserUsd": 466.20000000000005,
+   "netUsd": 2.07
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1451,7 +1457,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 864.55420137216,
+   "perUserUsd": 864.6119306858201,
    "netUsd": -0.07
   },
   {
@@ -1577,7 +1583,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 43999.5,
+   "perUserUsd": 43922.2,
    "netUsd": 1.25
   },
   {
@@ -1586,8 +1592,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1765.5,
-   "netUsd": -4.12
+   "perUserUsd": 1784.0000000000002,
+   "netUsd": -4.11
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1595,7 +1601,7 @@
    "title": "1 ETH, 0.1 BTC or dinner with our CEO — Which prize has your name on it?",
    "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg&utm_source=tg&utm_medium=post&utm_campaign=Platform-activity-mkt&utm_term=of&utm_content=lbank-mkt",
    "why": "raffle",
-   "netUsd": 0.28
+   "netUsd": 0.27
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1915,7 +1921,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 117.92,
+   "perUserUsd": 117.792,
    "netUsd": 0.24
   },
   {
@@ -2037,8 +2043,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 848.93450004,
-   "netUsd": -0.08
+   "perUserUsd": 850.78302372,
+   "netUsd": -0.07
   },
   {
    "id": "bitget:12560603902761",
