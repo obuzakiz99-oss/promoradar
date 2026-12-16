@@ -18,7 +18,7 @@ import { geoAllowed } from "@/lib/geo";
 import { LaunchpoolTeaser } from "@/components/LaunchpoolTeaser";
 import { getPools } from "@/lib/pools";
 import { getEarn } from "@/lib/earn";
-import { HowItWorks, ProSection, AdsSection, Footer } from "@/components/Sections";
+import { HowItWorks, WhyTrust, ProSection, AdsSection, Footer } from "@/components/Sections";
 import { SiteTour } from "@/components/SiteTour";
 import { TOUR_LABEL, tourHref } from "@/lib/tour";
 import { HOME_TOUR } from "@/lib/tours/home";
@@ -72,6 +72,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </section>
         {pools && pools.projects.some((p) => p.status !== "ended") && <LaunchpoolTeaser t={t} lang={lang} data={pools} />}
         <HowItWorks t={t} />
+        <WhyTrust lang={lang} />
         {HAS_PRO && <ProSection t={t} />}
         {HAS_TG && HAS_ADS && <div className="adv"><AdsSection t={t} /></div>}
       </main>

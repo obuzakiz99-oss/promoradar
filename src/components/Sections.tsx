@@ -25,6 +25,45 @@ export function HowItWorks({ t }: { t: Dict }) {
   );
 }
 
+/** 16.12 (ChatGPT brief: "Why trust PromoRadar"): four honest promises + the Trust Center link. Every line is true today. */
+const TRUST: Record<"uk" | "en" | "ru", { title: string; more: string; items: Array<[string, string]> }> = {
+  uk: { title: "Чому нам довіряти", more: "Як ми перевіряємо акції →", items: [
+    ["Лише офіційні джерела", "Акції беремо з API, оголошень і офіційних каналів бірж. Біля кожної — посилання на правила."],
+    ["Невідоме так і пишемо", "Якщо правила не кажуть, для яких країн акція чи чим платять, — бачите «невідомо», а не здогадку."],
+    ["Реальна сума, а не реклама", "Показуємо, скільки ймовірно отримає одна людина, і відрізняємо гроші від ваучерів."],
+    ["Без комісій від бірж", "Ми не беремо грошей за місце в списку. Реклама завжди позначена."],
+  ] },
+  en: { title: "Why trust PromoRadar", more: "How we check promos →", items: [
+    ["Official sources only", "Promos come from exchange APIs, announcements and official channels. Each one links to its rules."],
+    ["Unknown stays unknown", "If the rules don't say which countries can join or how rewards are paid, you see \"unknown\", not a guess."],
+    ["Real amount, not the headline", "We show what one person is likely to get and tell cash apart from vouchers."],
+    ["No exchange commissions", "Nobody pays for a place in the list. Ads are always labelled."],
+  ] },
+  ru: { title: "Почему нам доверяют", more: "Как мы проверяем акции →", items: [
+    ["Только официальные источники", "Акции берём из API, объявлений и официальных каналов бирж. У каждой — ссылка на правила."],
+    ["Неизвестное так и пишем", "Если правила не говорят, для каких стран акция или чем платят, — вы видите «неизвестно», а не догадку."],
+    ["Реальная сумма, а не реклама", "Показываем, сколько вероятно получит один человек, и отличаем деньги от ваучеров."],
+    ["Без комиссий от бирж", "Мы не берём денег за место в списке. Реклама всегда помечена."],
+  ] },
+};
+export function WhyTrust({ lang }: { lang: string }) {
+  const T = TRUST[(lang as "uk" | "en" | "ru")] ?? TRUST.en;
+  return (
+    <section id="trust" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-20 sm:px-6">
+      <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{T.title}</h2>
+      <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {T.items.map(([title, body]) => (
+          <li key={title} className="card p-5 hover:transform-none">
+            <h3 className="text-base font-bold">{title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-2">{body}</p>
+          </li>
+        ))}
+      </ul>
+      <a href={withBase(`/${lang}/trust/`)} className="mt-5 inline-flex min-h-11 items-center text-sm font-bold text-ink-2 hover:text-ink">{T.more}</a>
+    </section>
+  );
+}
+
 const KIND_ORDER = ["cex", "dex", "defi", "airdrop"] as const;
 
 export function SourcesSection({ t, status }: { t: Dict; status: Record<string, SourceStatus> }) {
