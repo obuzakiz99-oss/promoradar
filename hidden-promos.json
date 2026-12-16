@@ -1,5 +1,5 @@
 {
- "at": 1797381523233,
+ "at": 1797383360422,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -1296,8 +1296,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 416.08,
-   "netUsd": 1.82
+   "perUserUsd": 324.1,
+   "netUsd": 1.36
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1373,8 +1373,8 @@
    "title": "CandyDrop 196th: CandyDrop x Extended (XTEN) , Trade and Invite Friends to Share 354,426 XTEN",
    "url": "https://www.gate.com/announcements/article/103327",
    "why": "small",
-   "perUserUsd": 78.19800000000001,
-   "netUsd": 0.92
+   "perUserUsd": 78.24,
+   "netUsd": 0.93
   },
   {
    "id": "gate:103325",
@@ -1443,7 +1443,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 889.8973700689,
+   "perUserUsd": 882.16164203846,
    "netUsd": -0.06
   },
   {
@@ -1569,7 +1569,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44660.3,
+   "perUserUsd": 44358.2,
    "netUsd": 1.25
   },
   {
@@ -1578,8 +1578,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1943,
-   "netUsd": -4.03
+   "perUserUsd": 1976,
+   "netUsd": -4.01
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1685,6 +1685,20 @@
    "url": "https://www.mexc.com/events/star/tradfi-flip-card?utm_source=community&utm_medium=tg&utm_campaign=daily-renewal",
    "why": "raffle",
    "netUsd": 166.17
+  },
+  {
+   "id": "hotcoin:9th-anniversary-early-bird-reward",
+   "venue": "Hotcoin",
+   "title": "Celebrate with Ronaldinho & Win Your Share of 6,000,000 USDT!]",
+   "url": "https://www.hotcoin.com/en_US/announcement/9th-anniversary-early-bird-reward/",
+   "why": "news"
+  },
+  {
+   "id": "hotcoin:reward-tradfi-0-fee-carnival",
+   "venue": "Hotcoin",
+   "title": "Enjoy Zero Trading Fees & Win a Share of 500,000 USDT!]",
+   "url": "https://www.hotcoin.com/en_US/announcement/reward-tradfi-0-fee-carnival/",
+   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37563",
@@ -1801,7 +1815,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 946.4433876183499,
+   "perUserUsd": 943.2560963100999,
    "netUsd": -0.03
   },
   {
@@ -1877,8 +1891,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1730.4,
-   "netUsd": 0.31
+   "perUserUsd": 1717.6,
+   "netUsd": 0.3
   },
   {
    "id": "tg:LBanknews/21103",
@@ -1902,7 +1916,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 118.73599999999999,
+   "perUserUsd": 117.96799999999999,
    "netUsd": 0.24
   },
   {
@@ -1920,7 +1934,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.32
+   "netUsd": 4.27
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2024,7 +2038,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 837.8433579599999,
+   "perUserUsd": 837.03462885,
    "netUsd": -0.08
   },
   {
