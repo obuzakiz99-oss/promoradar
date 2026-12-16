@@ -4,6 +4,7 @@ import type { SourceStatus } from "@/lib/sources";
 import { HAS_ADS, HAS_TG, PRO, SITE, VENUES } from "@/config/site";
 import { TgIcon } from "./Header";
 import { LogoMark } from "./Logo";
+import { Icon } from "./Icon";
 import { withBase } from "@/lib/base";
 import { AFF } from "@/lib/disclosure";
 import { TOUR_LABEL, tourHref } from "@/lib/tour";
@@ -46,22 +47,29 @@ const TRUST: Record<"uk" | "en" | "ru", { title: string; more: string; items: Ar
     ["Реальная выгода", "Показываем, сколько вероятно получит один человек, а не рекламное «до», и отличаем деньги от ваучеров."],
   ] },
 };
+const TRUST_ICONS = ["shield", "scroll", "globe", "chart"] as const;
 export function WhyTrust({ lang }: { lang: string }) {
   const L = (["uk", "en", "ru"].includes(lang) ? lang : "en") as "uk" | "en" | "ru";
   const T = TRUST[L];
+  // 17.12 (owner's mockup): one row of four promises with big lime icons, no boxes; divided by thin lines on desktop
   return (
     <section id="trust" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-14 sm:px-6">
-      <h2 className="text-2xl font-bold tracking-tight">{T.title}</h2>
-      <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {T.items.map(([title, body]) => (
-          <li key={title} className="card p-5 hover:transform-none">
-            <h3 className="text-base font-bold">{title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-2">{body}</p>
+      <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{T.title}</h2>
+      <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
+        {T.items.map(([title, body], i) => (
+          <li key={title} className="flex gap-4 lg:px-6 lg:first:pl-0 lg:last:pr-0">
+            <Icon name={TRUST_ICONS[i] ?? "check"} className="size-10 shrink-0 text-lime" />
+            <div>
+              <h3 className="text-base font-bold">{title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-ink-3">{body}</p>
+            </div>
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-sm text-ink-3">{AFF[L].short}</p>
-      <a href={withBase(`/${lang}/trust/`)} className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-ink-2 underline decoration-line-2 underline-offset-4 hover:text-ink">{T.more}</a>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+        <p className="text-sm text-ink-3">{AFF[L].short}</p>
+        <a href={withBase(`/${lang}/trust/`)} className="inline-flex min-h-11 items-center text-sm font-bold text-lime hover:underline">{T.more}</a>
+      </div>
     </section>
   );
 }
