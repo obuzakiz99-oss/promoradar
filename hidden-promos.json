@@ -1,5 +1,5 @@
 {
- "at": 1797402014263,
+ "at": 1797403856230,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -1202,6 +1202,14 @@
    "why": "region"
   },
   {
+   "id": "gate:103346",
+   "venue": "Gate",
+   "title": "Gate Web3 Perp Trading Streak Challenge: Trade Daily and Share 5,000 USDT in Rewards",
+   "url": "https://www.gate.com/announcements/article/103346",
+   "why": "small",
+   "netUsd": -2.48
+  },
+  {
    "id": "binance:888a66bd134b463b853b9b6896f3a36d",
    "venue": "Binance",
    "title": "Year-End Exclusive: Deposit Fiat or Buy Crypto to Share $20,000 in USDC Token Vouchers!",
@@ -1258,7 +1266,7 @@
    "title": "PREDICT Trading Competition — Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65445943209881--PREDICT-Trading-Competition-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 1699.4399999999998,
+   "perUserUsd": 1706.1599999999999,
    "netUsd": 0.35
   },
   {
@@ -1317,8 +1325,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 374.36,
-   "netUsd": 1.61
+   "perUserUsd": 364.42,
+   "netUsd": 1.56
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1345,14 +1353,6 @@
    "url": "https://whitebit.com/terms/battle-of-the-bullion",
    "why": "small",
    "netUsd": 8
-  },
-  {
-   "id": "gate:103333",
-   "venue": "Gate",
-   "title": "Gate Social Growth Points Grand Draw Round 28: Draw 5,000 USDT and More",
-   "url": "https://www.gate.com/announcements/article/103333",
-   "why": "raffle",
-   "netUsd": 0.08
   },
   {
    "id": "bitget:12560603903117",
@@ -1428,7 +1428,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 887.76138546348,
+   "perUserUsd": 884.7594611531599,
    "netUsd": -0.06
   },
   {
@@ -1554,7 +1554,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44629.4,
+   "perUserUsd": 44388.9,
    "netUsd": 1.25
   },
   {
@@ -1563,7 +1563,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1917,
+   "perUserUsd": 1922,
    "netUsd": -4.04
   },
   {
@@ -1792,7 +1792,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 925.1340685860499,
+   "perUserUsd": 925.7715268477,
    "netUsd": -0.04
   },
   {
@@ -1868,8 +1868,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1732.4,
-   "netUsd": 0.31
+   "perUserUsd": 1724.4,
+   "netUsd": 0.3
   },
   {
    "id": "tg:LBanknews/21103",
@@ -1893,7 +1893,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 118.416,
+   "perUserUsd": 118.12799999999999,
    "netUsd": 0.24
   },
   {
@@ -1911,7 +1911,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.37
+   "netUsd": 4.38
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2015,7 +2015,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 848.24130366,
+   "perUserUsd": 844.5442562999999,
    "netUsd": -0.08
   },
   {
@@ -2390,12 +2390,20 @@
    "of": "tg:Kucoin_News/37609 (url)"
   },
   {
+   "id": "tg:Kucoin_News/37558",
+   "venue": "KuCoin",
+   "title": "KuKu is stretching his legs, but there’s still time for you to hop aboard and claim your 100 USDT reward",
+   "url": "https://www.kucoin.com/campaigns/KuKu_Winter?utm_source=KuKu_Winter&utm_medium=Community&utm_campaign=KuKu_Winter",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37621 (url)"
+  },
+  {
    "id": "tg:Kucoin_News/37557",
    "venue": "KuCoin",
    "title": "KuKu has saved you a window seat, and there’s 20,000 USDT in rewards waiting this winter!",
    "url": "https://www.kucoin.com/campaigns/KuKu_Winter?utm_source=KuKu_Winter&utm_medium=Community&utm_campaign=KuKu_Winter",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37558 (url)"
+   "of": "tg:Kucoin_News/37621 (url)"
   },
   {
    "id": "tg:MEXCofficialNews/39000",
@@ -2568,7 +2576,7 @@
    "title": "KuKu's cozy winter train is rolling, and the reward is the ticket",
    "url": "https://www.kucoin.com/campaigns/KuKu_Winter?utm_source=KuKu_Winter&utm_medium=Community&utm_campaign=KuKu_Winter",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37558 (url)"
+   "of": "tg:Kucoin_News/37621 (url)"
   },
   {
    "id": "mexc:17827791540193",
@@ -2583,9 +2591,8 @@
    "venue": "KuCoin",
    "title": "Consider this your personal invite to kick off the holidays in the green",
    "url": "https://www.kucoin.com/campaigns/Happy_Holidays?utm_source=Happy_Holidays&utm_medium=Community&utm_campaign=Happy_Holidays",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.33
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37511 (url)"
   },
   {
    "id": "tg:Kucoin_News/37483",
@@ -2626,9 +2633,8 @@
    "venue": "KuCoin",
    "title": "Here’s your backstage pass to the rewards",
    "url": "https://www.kucoin.com/campaigns/CyberRock?utm_source=CyberRock&utm_medium=Community&utm_campaign=CyberRock",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37563 (url)"
   },
   {
    "id": "tg:Kucoin_News/37467",
