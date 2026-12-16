@@ -1,5 +1,5 @@
 {
- "at": 1797387018834,
+ "at": 1797388465025,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -1287,8 +1287,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 410.62,
-   "netUsd": 1.79
+   "perUserUsd": 407.40000000000003,
+   "netUsd": 1.78
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1342,6 +1342,15 @@
    "netUsd": 3.85
   },
   {
+   "id": "gate:103332",
+   "venue": "Gate",
+   "title": "Stock Check-In Challenge: Semiconductor Edition",
+   "url": "https://www.gate.com/announcements/article/103332",
+   "why": "small",
+   "perUserUsd": 2,
+   "netUsd": 0.17
+  },
+  {
    "id": "tg:Bitget_Announcements/18757",
    "venue": "Bitget",
    "title": "Stock PoolX — Share 20,000 USDT in Rewards!",
@@ -1355,8 +1364,26 @@
    "title": "CandyDrop 196th: CandyDrop x Extended (XTEN) , Trade and Invite Friends to Share 354,426 XTEN",
    "url": "https://www.gate.com/announcements/article/103327",
    "why": "small",
-   "perUserUsd": 81.144,
+   "perUserUsd": 81.384,
    "netUsd": 1
+  },
+  {
+   "id": "gate:103325",
+   "venue": "Gate",
+   "title": "GStocks Triple Holding Rewards: Unlock Tiered Benefits, Share 43,000 USDT in Prizes",
+   "url": "https://www.gate.com/announcements/article/103325",
+   "why": "small",
+   "perUserUsd": 200,
+   "netUsd": 0.32
+  },
+  {
+   "id": "gate:103324",
+   "venue": "Gate",
+   "title": "Earnings All-Stars Challenge #3: Trade Stock Futures, Enter the Draw to Share 60,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103324",
+   "why": "raffle",
+   "perUserUsd": 500,
+   "netUsd": -0.5
   },
   {
    "id": "tg:KCEX_announcements/5919",
@@ -1407,7 +1434,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 892.03335467432,
+   "perUserUsd": 893.41885820216,
    "netUsd": -0.05
   },
   {
@@ -1533,7 +1560,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44697.7,
+   "perUserUsd": 44515.9,
    "netUsd": 1.25
   },
   {
@@ -1542,8 +1569,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 2041,
-   "netUsd": -3.98
+   "perUserUsd": 2013.5,
+   "netUsd": -3.99
   },
   {
    "id": "tg:LBanknews/21128",
@@ -1779,7 +1806,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 947.7183041416499,
+   "perUserUsd": 942.5275725824999,
    "netUsd": -0.03
   },
   {
@@ -1855,8 +1882,8 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8",
    "why": "small",
-   "perUserUsd": 1726,
-   "netUsd": 0.31
+   "perUserUsd": 1724,
+   "netUsd": 0.3
   },
   {
    "id": "tg:LBanknews/21103",
@@ -1880,7 +1907,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 118.864,
+   "perUserUsd": 118.624,
    "netUsd": 0.24
   },
   {
@@ -2002,7 +2029,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 843.04233081,
+   "perUserUsd": 844.5442562999999,
    "netUsd": -0.08
   },
   {
