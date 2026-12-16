@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import type { Category, Promo, Venue, VenueKind } from "@/lib/types";
-import { geoAllowed, type Country } from "@/lib/geo";
+import { geoAllowed, readCountry, saveCountry, type Country } from "@/lib/geo";
+import { CODES, POPULAR, countryName } from "@/lib/countries";
 import { NAMES, type Dict, type Locale } from "@/lib/i18n";
 import { PromoCard } from "./PromoCard";
 import { PROX } from "@/lib/i18n-pro";
@@ -22,12 +23,12 @@ type Sort = "best" | "newest" | "ending" | "biggest" | "perUser" | "minEntry";
 type Quick = "noDeposit" | "low" | "forNew" | "cash";
 
 const GX: Record<Locale, {
-  country: string; any: string; showAll: string; ua: string; eu: string; hidden: (n: number) => string;
+  country: string; any: string; showAll: string; ua: string; eu: string; hidden: (n: number, c: string) => string;
   quick: Record<Quick, string>; perUser: string; minEntry: string; best: string;
 }> = {
-  uk: { country: "Країна", any: "Будь-яка", showAll: "Показати всі", ua: "Україна", eu: "ЄС", hidden: (n) => `Сховано акцій: ${n} — лише для інших регіонів або з обмеженням для вашої країни`, quick: { noDeposit: "Без вкладень", low: "Поріг до $100", forNew: "Для нових", cash: "Тільки живі гроші" }, perUser: "Більше на 1 людину", minEntry: "Найменший поріг", best: "Найвигідніші" },
-  en: { country: "Country", any: "Any", showAll: "Show all", ua: "Ukraine", eu: "EU", hidden: (n) => `${n} promos hidden: other regions only or restricted for your country`, quick: { noDeposit: "No deposit", low: "Entry under $100", forNew: "New users", cash: "Real money only" }, perUser: "Most per person", minEntry: "Lowest entry", best: "Best value" },
-  ru: { country: "Страна", any: "Любая", showAll: "Показать все", ua: "Украина", eu: "ЕС", hidden: (n) => `Скрыто акций: ${n} — только для других регионов или с ограничением для вашей страны`, quick: { noDeposit: "Без вложений", low: "Порог до $100", forNew: "Для новых", cash: "Только живые деньги" }, perUser: "Больше на 1 человека", minEntry: "Наименьший порог", best: "Самые выгодные" },
+  uk: { country: "Країна", any: "Будь-яка", showAll: "Показати всі", ua: "Україна", eu: "ЄС", hidden: (n, c) => `Сховано акцій: ${n} — за правилами біржі недоступні для країни «${c}»`, quick: { noDeposit: "Без вкладень", low: "Поріг до $100", forNew: "Для нових", cash: "Тільки живі гроші" }, perUser: "Більше на 1 людину", minEntry: "Найменший поріг", best: "Найвигідніші" },
+  en: { country: "Country", any: "Any", showAll: "Show all", ua: "Ukraine", eu: "EU", hidden: (n, c) => `${n} promos hidden: the exchange rules exclude ${c}`, quick: { noDeposit: "No deposit", low: "Entry under $100", forNew: "New users", cash: "Real money only" }, perUser: "Most per person", minEntry: "Lowest entry", best: "Best value" },
+  ru: { country: "Страна", any: "Любая", showAll: "Показать все", ua: "Украина", eu: "ЕС", hidden: (n, c) => `Скрыто акций: ${n} — по правилам биржи недоступны для страны «${c}»`, quick: { noDeposit: "Без вложений", low: "Порог до $100", forNew: "Для новых", cash: "Только живые деньги" }, perUser: "Больше на 1 человека", minEntry: "Наименьший порог", best: "Самые выгодные" },
 };
 
 type Kind = VenueKind | "all" | "saved" | "hidden";
@@ -129,10 +130,15 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
   const [sort, setSort] = useState<Sort>("best");
   const [limit, setLimit] = useState(FIRST);
   const G = GX[lang];
-  const [country, setCountryS] = useState<Country>(lang === "uk" ? "ua" : "any");
+  const [country, setCountryS] = useState<Country>(lang === "uk" ? "UA" : "any");
   const [quick, setQuick] = useState<Set<Quick>>(new Set());
-  useEffect(() => { try { const c = localStorage.getItem("pr:country"); if (c === "any" || c === "ua" || c === "eu") setCountryS(c); } catch { /* blocked */ } }, []);
-  const setCountry = (c: Country) => { setCountryS(c); try { localStorage.setItem("pr:country", c); } catch { /* blocked */ } };
+  // 16.12 (country eligibility): any country by ISO code, not just Ukraine / EU; shared with the promo pages (pr:cc)
+  useEffect(() => { setCountryS(readCountry(lang === "uk" ? "UA" : "any")); }, [lang]);
+  const setCountry = (c: Country) => { setCountryS(c); saveCountry(c); };
+  const countryOpts = useMemo(() => {
+    const rest = CODES.filter((c) => !POPULAR.includes(c)).map((c) => ({ value: c, label: countryName(c, lang) })).sort((a, b) => a.label.localeCompare(b.label, lang));
+    return [{ value: "any", label: G.any }, ...POPULAR.map((c) => ({ value: c, label: countryName(c, lang) })), ...rest];
+  }, [lang, G.any]);
   const [panel, setPanel] = useState(false);
   // audit 07.12 (wave 2): search, sort and the categories now live in the panel too — the badge counts them while it is closed
   const activeN = Number(kind !== "all") + Number(status !== "all") + Number(venues.size > 0) + quick.size + Number(!!q.trim()) + Number(sort !== "best") + Number(!ROW_CATS.includes(cat));
@@ -410,7 +416,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
       )}
         <Select label={G.country} title={G.country} value={country} onChange={setCountry}
           className={`h-11 rounded-xl border pl-3 pr-2.5 text-sm font-bold sm:h-9 ${country !== "any" ? "border-lime/60 bg-white/5 text-ink" : "border-line bg-surface text-ink-2"}`}
-          options={(["any", "ua", "eu"] as Country[]).map((c) => ({ value: c, label: G[c] }))} />
+          options={countryOpts} />
         {(["noDeposit", "low", "forNew", "cash"] as Quick[]).map((k) => (
           <button key={k} type="button" onClick={() => toggleQuick(k)} aria-pressed={quick.has(k)}
             className={`h-11 rounded-xl border px-3 text-sm font-bold transition-colors sm:h-9 ${quick.has(k) ? "border-lime/60 bg-white/5 text-ink" : "border-line bg-white/[0.02] text-ink-2 hover:text-ink"}`}>
@@ -427,7 +433,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
         </p>
       )}
       {geoHidden > 0 && (
-        <p className="mt-2 text-sm text-ink-3">{G.hidden(geoHidden)} · <button type="button" className="font-bold text-ink-2 underline-offset-2 hover:underline" onClick={() => setCountry("any")}>{G.showAll}</button></p>
+        <p className="mt-2 text-sm text-ink-3">{G.hidden(geoHidden, countryName(country, lang))} · <button type="button" className="font-bold text-ink-2 underline-offset-2 hover:underline" onClick={() => setCountry("any")}>{G.showAll}</button></p>
       )}
 
       {/* grid */}
@@ -437,7 +443,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
       {list.length ? (
         <>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {list.slice(0, limit).map((p, i) => <PromoCard key={p.id} p={p} t={t} lang={lang} now={now} combos={combos.get(p.id)} index={i % PAGE} fresh={!!since && p.publishedAt > since} pin={i < 3 ? pinOf.get(p.id) : undefined} />)}
+            {list.slice(0, limit).map((p, i) => <PromoCard key={p.id} p={p} t={t} lang={lang} now={now} cc={country} combos={combos.get(p.id)} index={i % PAGE} fresh={!!since && p.publishedAt > since} pin={i < 3 ? pinOf.get(p.id) : undefined} />)}
           </div>
           {list.length > limit && (
             <div className="mt-8 flex justify-center">

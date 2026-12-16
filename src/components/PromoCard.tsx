@@ -5,6 +5,7 @@ import { compactUsd, fmtLabel, money, num, shortDate, sentenceCase } from "@/lib
 import { slugOf, statusOf } from "@/lib/slug";
 import { withBase } from "@/lib/base";
 import { VenueLogo } from "./VenueLogo";
+import { availability, countryName } from "@/lib/countries";
 import { CardMenu } from "./CardMenu";
 import { LEFT, leftText } from "./rowtext";
 import type { Combo } from "@/lib/combos";
@@ -70,6 +71,7 @@ const GEO_ONLY: Record<Locale, (r: string) => string> = {
   uk: (r) => (r === "region" ? "Лише для окремих регіонів" : `Лише ${regionName(r, "uk")}`), en: (r) => (r === "region" ? "Selected regions only" : `${r} only`), ru: (r) => (r === "region" ? "Только для отдельных регионов" : `Только ${regionName(r, "ru")}`),
 };
 const NO_UA: Record<Locale, string> = { uk: "Обмеження для України", en: "Not for Ukraine", ru: "Ограничение для Украины" };
+const NOT_IN: Record<Locale, (c: string) => string> = { uk: (c) => `Недоступно: ${c}`, en: (c) => `Not available: ${c}`, ru: (c) => `Недоступно: ${c}` };
 const PER_T: Record<Locale, string> = { uk: "Максимум на 1 людину", en: "Max per person", ru: "Максимум на 1 человека" };
 /** 0% trading-fee offers (the "0% fees" tab): the saving is the point, so the card says it where the amount would be. */
 const ZF: Record<Locale, { label: string; badge: string }> = { uk: { label: "Комісія за торгівлю", badge: "0% комісії" }, en: { label: "Trading fee", badge: "0% fees" }, ru: { label: "Комиссия за торговлю", badge: "0% комиссии" } };
@@ -85,7 +87,7 @@ const POSTED: Record<Locale, (x: string) => string> = { uk: (x) => `Опублі
  * today's pick); the whole card is one link to the promo page; save / hide live under «⋯». Category, source, payout
  * form, the exchange's own headline and the combo list moved to the promo page (they are all there already).
  */
-export function PromoCard({ p, t, lang, now, index, fresh, pin }: { p: Promo; t: Dict; lang: Locale; now: number; index: number; fresh?: boolean; pin?: { tag: string; cls: string }; combos?: Combo[] }) {
+export function PromoCard({ p, t, lang, now, index, fresh, pin, cc }: { p: Promo; t: Dict; lang: Locale; now: number; index: number; fresh?: boolean; pin?: { tag: string; cls: string }; combos?: Combo[]; cc?: string }) {
   const left = p.endsAt ? p.endsAt - now : undefined;
   const notStarted = p.startsAt && p.startsAt > now;
   const m = p.meta ?? {};
@@ -109,9 +111,12 @@ export function PromoCard({ p, t, lang, now, index, fresh, pin }: { p: Promo; t:
   // audit 07.12 (wave 3): ONE badge, the most decisive first — an ad must say so, can't join, ending, big entry, region,
   // then today's pick (the pin), then «new for you»
   const big = need !== undefined && need > BIG_ENTRY_USD;
+  const notIn = !!cc && cc !== "any" && cc !== "UA" && availability(m.geo, cc) === "no";
   const badge: [string, Tone] | undefined =
     p.sponsored ? [t.card.sponsored, "neutral"]
-    : m.geo?.noUA ? [NO_UA[lang].replace(/^⚠\s*/, ""), "danger"]
+    // 16.12: with a country picked in the catalog the badge speaks about that country ("Недоступно: Нідерланди")
+    : notIn ? [NOT_IN[lang](countryName(cc!, lang)), "danger"]
+    : m.geo?.noUA && (!cc || cc === "any" || cc === "UA") ? [NO_UA[lang].replace(/^⚠\s*/, ""), "danger"]
     : st === "ending" && !m.standing ? [cap(t.status.ending), "danger"]
     : big ? [ENTRY[lang].big(needTxt), "warning"]
     : m.geo?.only ? [GEO_ONLY[lang](m.geo.only), "warning"]

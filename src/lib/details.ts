@@ -1,5 +1,6 @@
 import { readStore, writeStore } from "./store";
 import { regionName } from "./regions";
+import { countriesIn } from "./countries";
 import JUNK_JSON from "@/config/rules-junk.json";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -490,7 +491,7 @@ export function aprOf(title: string, lines: string[]): number | undefined {
 /** weekly audit 26.11: "✓ no restriction for Ukraine" was shown whenever nothing was found — even under "Geo restrictions
  *  apply". Now: "checked" = the rules name the restricted countries and Ukraine is not among them (only then the ✓);
  *  "vague" = the rules say there are country limits without naming them; "occupied" = only the occupied areas are out. */
-export interface Geo { only?: string; noUA?: boolean; noEU?: boolean; text?: string; checked?: boolean; vague?: boolean; occupied?: boolean }
+export interface Geo { only?: string; noUA?: boolean; noEU?: boolean; text?: string; checked?: boolean; vague?: boolean; occupied?: boolean; ex?: string[]; inc?: string[]; other?: boolean }
 const REGION = "MENA|SEA|LATAM|CIS(?:\\s*(?:&|and)\\s*CEE)?|CEE|APAC|South Asia|Southeast Asia|Middle East|Africa|Türkiye|Turkey|India|Indonesia|Vietnam|Philippines|Nigeria|Kenya|Brazil|Pakistan|Bangladesh|Korea|Japan|Thailand|Argentina|Mexico|Europe|EEA|Ukraine|Kazakhstan|Uzbekistan|Russia";
 const REGION_TITLE = new RegExp(`(?:^|[\\[(\\s])(${REGION})\\b`, "i");
 const RESTRICT = /\b(not (be )?(available|eligible|open|permitted)|excluded|prohibited|restricted|ineligible|cannot participate|may not participate|(?:will )?not be able to (?:participate|join)|unable to participate)\b/i;   // audit 06.12: Binance "will not be able to participate"
@@ -533,8 +534,35 @@ export function geoOf(title: string, d?: PromoDetails): Geo {
     if (/\b(EEA|European Economic Area|European Union|EU member states?|EU (users|residents)|users (in|from) (the )?(EU|Europe))\b/i.test(x)) { g.noEU = true; g.text ??= b.x; }
   }
   if (g.checked) g.vague = undefined;   // the named list is the answer
+  // 16.12 (country eligibility): ISO codes, sentence by sentence — "not open to residents of the US, the UK, the EEA…" → ex,
+  // "Only verified users from Mozambique, Uganda… are eligible" → inc; "…and other restricted regions" → the list is incomplete
+  const ex = new Set<string>(), inc = new Set<string>();
+  for (let bi = 0; bi < bl.length; bi++) {
+    const b0 = bl[bi], nx = bl[bi + 1];
+    const joined = nx && /\b(following|these|below) (countries|regions|jurisdictions)\b|[:：]\s*$/i.test(b0.x);
+    const text = joined ? `${b0.x} ${nx.x}` : b0.x;
+    for (const raw of text.split(/(?<=[.;!?])\s+(?=[A-Z0-9(])/)) {
+      const s = raw.replace(/\b(crimea|donetsk|luhansk|sevastopol|kherson|zaporizh\w*)\b[^,;.]*/gi, "")
+        .replace(/\b(occupied|non-government[- ]controlled|certain|temporarily occupied) (areas|regions|territories) of ukraine/gi, "");
+      // generic disclaimers: limits exist, the countries are not named ("may not be available in your region")
+      if (/\bmay not be available in (your|users['’]?|the user['’]?s?) (region|country|jurisdiction)|\bregional (restrictions|requirements)\b|\brequirements (that )?apply in their country\b|\b(restricted|eligible) (regions?|jurisdictions?)\b|\bcertain (countries|regions|jurisdictions)\b/i.test(s)) g.vague = true;
+      if (/\b(any )?other\b[^.]{0,40}\b(countries|regions|jurisdictions)\b|\blist of (prohibited|restricted|excluded)\b|\bprohibited (countries|jurisdictions) list\b/i.test(s)) g.other = true;
+      const cs = countriesIn(s);
+      if (!cs.length) continue;
+      if (RESTRICT.test(s) || NOT_SUPPORTED.test(s)) cs.forEach((c) => ex.add(c));
+      else if ((/\b(only|exclusively|solely)\b/i.test(s) && /\b(available|eligible|open|valid|participate|users|residents)\b/i.test(s))
+        || (bi >= allow && allow >= 0 && bi <= allow + 3)) cs.forEach((c) => inc.add(c));
+    }
+  }
+  inc.forEach((c) => ex.has(c) && inc.delete(c));
+  if (ex.size) g.ex = [...ex];
+  if (inc.size) g.inc = [...inc];
+  if (ex.has("UA")) g.noUA = true;
+  if (g.ex && g.ex.length >= 3) g.vague = undefined;
   return g;
 }
+
+const NOT_SUPPORTED = /\b(not supported|unsupported|not allowed|disqualified|cannot (join|use|access)|unable to (use|join|access|sign up)|may not have access|not intended for)\b/i;
 
 /* ------------------------------------------------------------------ per-source fetchers */
 const ZENDESK: Record<string, string> = { xt: "xtsupport.zendesk.com", bitunix: "support.bitunix.com", weex: "weexsupport.zendesk.com", bitbase: "bitbase-support.zendesk.com", biconomy: "biconomy.zendesk.com", hibt: "support.hibt.com", bitvavo: "support.bitvavo.com", zoomex: "zoomex.zendesk.com", websea: "webseahelp.zendesk.com" };

@@ -40,6 +40,7 @@ const FACT_ICON: Record<FactKey, IconName> = { period: "clock", who: "user", min
 // DefiLlama pool — «Винагорода —», «Дані DefiLlama», no rules; only the DefiLlama feed's own cards are pools
 const isPool = (p: { id: string; category: string }) => p.category === "farming" && p.id.startsWith("llama:");
 import { SaveButton } from "@/components/SaveButton";
+import { CountryCheck } from "@/components/CountryCheck";
 import { HideButton } from "@/components/HideButton";
 import { Share } from "@/components/Share";
 import { PromoCard, honestLabel, honestTitle } from "@/components/PromoCard";
@@ -628,19 +629,15 @@ export default async function PromoPage({ params }: { params: Params }) {
 
         {/* who can join: region-exclusive / restricted countries / new users only — visible, not folded (audit 07.12: it replaced
             the "Хто може" tile) */}
-        {!isPool(p) && (m.geo || m.forNew || m.audience || kycNeeded || det) && (
+        {!isPool(p) && (
           <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white/[0.02] px-4 py-3 text-sm">
             <span className="text-sm font-bold text-ink-3">{R.geoTitle}:</span>
-            {m.geo?.only && <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber"><Icon name="globe" /> {R.geoOnly(m.geo.only)}</span>}
-            {m.geo?.noUA && <span className="rounded-md bg-rose/10 px-2 py-0.5 font-bold text-rose"><Icon name="alert" /> {R.geoNoUA}</span>}
-            {m.geo?.noEU && <span className="rounded-md bg-rose/10 px-2 py-0.5 font-bold text-rose"><Icon name="alert" /> {R.geoNoEU}</span>}
             {m.forNew && <span className="rounded-md bg-white/5 px-2 py-0.5 font-bold text-ink-2">{R.forNew}</span>}
             {/* (from the removed "Хто може" tile, audit 07.12) */}
             {m.audience && <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber">{({ uk: "Лише окремі користувачі", en: "Only some users", ru: "Только отдельные пользователи" } as const)[lang]}</span>}
             {kycNeeded && <span className="rounded-md bg-white/5 px-2 py-0.5 font-bold text-ink-2"><AutoTerms text="KYC" lang={lang} /></span>}
-            {!m.geo?.only && !m.geo?.noUA && det && (m.geo?.checked ? <span className="font-bold text-ink-2">✓ {R.geoAll}{m.geo.occupied ? ` (${R.geoOcc})` : ""}</span>
-              : m.geo?.vague ? <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber"><Icon name="alert" /> {R.geoVague}</span>
-              : <span className="text-ink-3">{R.geoNone}</span>)}
+            {/* 16.12 (country eligibility): the reader's country → Available / Not available / Restricted / Unknown */}
+            <CountryCheck geo={m.geo} lang={lang} />
             {m.geo?.text && <span className="block w-full text-sm text-ink-3">“{m.geo.text}”</span>}
           </div>
         )}
