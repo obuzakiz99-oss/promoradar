@@ -1,5 +1,5 @@
 {
- "at": 1797420326013,
+ "at": 1797422157441,
  "items": [
   {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
@@ -313,6 +313,13 @@
    "url": "https://t.me/Phemex_Announcements/8112",
    "why": "ended",
    "of": "2026-12-06T23:59"
+  },
+  {
+   "id": "tg:Kucoin_News/37453",
+   "venue": "KuCoin",
+   "title": "Register and complete over 300 USDT in Futures trading volume for your chance to win!",
+   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
+   "why": "news"
   },
   {
    "id": "tg:Toobit_announcements/6319",
@@ -1171,7 +1178,7 @@
    "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a",
    "why": "small",
-   "perUserUsd": 3427.2,
+   "perUserUsd": 3418.4,
    "netUsd": 0.5
   },
   {
@@ -1189,8 +1196,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 905.321693625,
-   "netUsd": -0.05
+   "perUserUsd": 954.3573123,
+   "netUsd": -0.02
   },
   {
    "id": "gate:103348",
@@ -1207,7 +1214,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.3
+   "netUsd": 1.46
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1239,7 +1246,7 @@
    "title": "Get ready for a magical trading season packed with incredible rewards!",
    "url": "https://www.bitrue.com/christmas-2026?cn=555504",
    "why": "raffle",
-   "perUserUsd": 43976,
+   "perUserUsd": 43999.5,
    "netUsd": 5
   },
   {
@@ -1359,8 +1366,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 438.34,
-   "netUsd": 1.93
+   "perUserUsd": 491.67999999999995,
+   "netUsd": 2.2
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1444,8 +1451,8 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 886.66452850394,
-   "netUsd": -0.06
+   "perUserUsd": 864.55420137216,
+   "netUsd": -0.07
   },
   {
    "id": "tg:btsenews/5769",
@@ -1570,7 +1577,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 43976,
+   "perUserUsd": 43999.5,
    "netUsd": 1.25
   },
   {
@@ -1579,7 +1586,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1750.0000000000002,
+   "perUserUsd": 1765.5,
    "netUsd": -4.12
   },
   {
@@ -1808,8 +1815,8 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 930.41586561115,
-   "netUsd": -0.03
+   "perUserUsd": 925.5893959158,
+   "netUsd": -0.04
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16004",
@@ -1908,7 +1915,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 118.03200000000001,
+   "perUserUsd": 117.92,
    "netUsd": 0.24
   },
   {
@@ -1926,7 +1933,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.35
+   "netUsd": 4.39
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2030,8 +2037,8 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 857.59945479,
-   "netUsd": -0.07
+   "perUserUsd": 848.93450004,
+   "netUsd": -0.08
   },
   {
    "id": "bitget:12560603902761",
@@ -2143,14 +2150,6 @@
    "why": "social"
   },
   {
-   "id": "tg:Kucoin_News/37453",
-   "venue": "KuCoin",
-   "title": "Register and complete over 300 USDT in Futures trading volume for your chance to win!",
-   "url": "https://www.kucoin.com/campaigns/Trade_Friday?utm_source=Trade_Friday&utm_medium=Community&utm_campaign=Trade_Friday",
-   "why": "raffle",
-   "netUsd": 0.18
-  },
-  {
    "id": "bydfi:17827791534801",
    "venue": "BYDFi",
    "title": "BYDFi Christmas Mystery Party: 200K in Prizes, Including 100g Gold!",
@@ -2191,14 +2190,6 @@
    "why": "raffle",
    "perUserUsd": 900,
    "netUsd": 29.17
-  },
-  {
-   "id": "tg:MEXCofficialNews/38937",
-   "venue": "MEXC",
-   "title": "VVIP Exclusive: Win an iPhone Duo & More!",
-   "url": "https://www.mexc.com/futures-activity/trading-protection/2132?utm_source=community&utm_medium=tg&utm_campaign=vvipalways",
-   "why": "raffle",
-   "perUserUsd": 2000
   },
   {
    "id": "kraken:https://blog.kraken.com/product/promotions/win-a-signed-atlassian-williams-f1-team-car-replica-halo",
