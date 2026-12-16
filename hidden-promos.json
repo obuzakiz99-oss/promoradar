@@ -1,5 +1,5 @@
 {
- "at": 1797433150694,
+ "at": 1797433928501,
  "items": [
   {
    "id": "binance:40fbc25784bc4752a55f8fb5e9e06d4f",
@@ -848,13 +848,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Kucoin_News/37399",
-   "venue": "KuCoin",
-   "title": "Join below to earn up to 7% APR (limited spots!)",
-   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?utm_source=global_StablecoinYieldBoost_2&appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "news"
-  },
-  {
    "id": "toobit:1006166",
    "venue": "Toobit",
    "title": "Xmas Trading Matchup: Piece together your share of $1 million",
@@ -981,13 +974,6 @@
    "why": "news"
   },
   {
-   "id": "kraken:https://blog.kraken.com/product/krak/credit-card-up-to-4-cashback-on-all-purchases",
-   "venue": "Kraken",
-   "title": "Meet the new Krak Credit Card: up to 4% cashback on all purchases¹",
-   "url": "https://blog.kraken.com/product/krak/credit-card-up-to-4-cashback-on-all-purchases",
-   "why": "region"
-  },
-  {
    "id": "binance:ee97d525160e4eb8b8b3ac40bda48323",
    "venue": "Binance",
    "title": "Brazil New User Exclusive: Subscribe to USDT Simple Earn to Enjoy 15% APR!",
@@ -1074,6 +1060,13 @@
    "title": "Nigeria P2P Featured Ads Program Update",
    "url": "https://announcements.bybit.com/en-US/article/nigeria-p2p-featured-ads-program-update--art94fce56bd86d/",
    "why": "region"
+  },
+  {
+   "id": "tg:WhiteBIT/13667",
+   "venue": "WhiteBIT",
+   "title": "Joining the giveaway is easy: every purchase of WBT on WhiteBIT with a total value of at least 10 USDT (or…",
+   "url": "https://blog.whitebit.com/en/wbt-x-tangem/",
+   "why": "raffle"
   },
   {
    "id": "gate:103356",
@@ -1185,8 +1178,8 @@
    "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a",
    "why": "small",
-   "perUserUsd": 3381.6,
-   "netUsd": 0.49
+   "perUserUsd": 3369.6,
+   "netUsd": 0.48
   },
   {
    "id": "tg:HotsCoinAnnouncements/2888",
@@ -1203,17 +1196,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 962.3398548749999,
-   "netUsd": -0.02
-  },
-  {
-   "id": "gate:103348",
-   "venue": "Gate",
-   "title": "Play CFD Copy Trading Phase 10, Split 55,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103348",
-   "why": "small",
-   "perUserUsd": 500,
-   "netUsd": 4.9
+   "perUserUsd": 971.3360536499999,
+   "netUsd": -0.01
   },
   {
    "id": "bitget:12560603903359",
@@ -1221,7 +1205,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.16
+   "netUsd": 1.1
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1283,15 +1267,6 @@
    "netUsd": 1
   },
   {
-   "id": "gate:103343",
-   "venue": "Gate",
-   "title": "Gate Event Contracts Consecutive Wins Challenge Phase 4, Super Consecutive Wins Champion to Receive..",
-   "url": "https://www.gate.com/announcements/article/103343",
-   "why": "small",
-   "perUserUsd": 200,
-   "netUsd": 2.54
-  },
-  {
    "id": "tg:HotsCoinAnnouncements/2885",
    "venue": "Hibt",
    "title": "Hibt Event Contracts Winning Streak Challenge Is Now Live!",
@@ -1306,6 +1281,15 @@
    "why": "raffle",
    "perUserUsd": 2026,
    "netUsd": 101.3
+  },
+  {
+   "id": "gate:103336",
+   "venue": "Gate",
+   "title": "Trenches Surprise Scratch Card Phase 3: Guaranteed Win, Win Up to 100 USDT",
+   "url": "https://www.gate.com/announcements/article/103336",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 2.83
   },
   {
    "id": "tg:coinstore_global/10485",
@@ -1363,8 +1347,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 391.15999999999997,
-   "netUsd": 1.7
+   "perUserUsd": 369.18,
+   "netUsd": 1.59
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1448,7 +1432,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 860.05131490668,
+   "perUserUsd": 860.97498392524,
    "netUsd": -0.07
   },
   {
@@ -1574,7 +1558,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 43401.6,
+   "perUserUsd": 43210.3,
    "netUsd": 1.25
   },
   {
@@ -1583,8 +1567,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1654.5,
-   "netUsd": -4.17
+   "perUserUsd": 1681.5,
+   "netUsd": -4.16
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1788,7 +1772,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 932.3282403961,
+   "perUserUsd": 932.41930586205,
    "netUsd": -0.03
   },
   {
@@ -1888,7 +1872,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 116.432,
+   "perUserUsd": 116.08000000000001,
    "netUsd": 0.23
   },
   {
@@ -1897,7 +1881,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.31
+   "netUsd": 4.3
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2001,7 +1985,7 @@
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65199079201817--TokenSpark-Biconomy-Numeraire-Share-1-200-NMR",
    "why": "small",
-   "perUserUsd": 844.08212538,
+   "perUserUsd": 845.81511633,
    "netUsd": -0.08
   },
   {
