@@ -11,7 +11,7 @@ import { notFound } from "next/navigation";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
 import { getPromos } from "@/lib/promos";
 import { findBySlug, slugOf, statusOf } from "@/lib/slug";
-import { compactUsd, dmyText, duration, fixWording, fmtLabel, localNums, money, nfLocale, noEmoji, num, sentenceCase } from "@/lib/format";
+import { compactUsd, shortDate, dmyText, duration, fixWording, fmtLabel, localNums, money, nfLocale, noEmoji, num, sentenceCase } from "@/lib/format";
 import { SITE, VENUES, HAS_TG } from "@/config/site";
 import { VenueLogo } from "@/components/VenueLogo";
 import { PromoTldr, headlineOf } from "@/components/PromoTldr";
@@ -261,6 +261,11 @@ function Rules({ blocks: all, more, lang }: { blocks: Block[]; more: string; lan
 const dateFull = (ts: number, lang: Locale) =>
   new Date(ts).toLocaleString(lang === "uk" ? "uk-UA" : lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
 
+const SUM: Record<Locale, { title: string; reward: string; kyc: string; end: string; who: string; checked: string; notStated: string; notConfirmed: string; kycYes: string; standing: string; newOnly: string; some: string }> = {
+  uk: { title: "Коротко про умови", reward: "Тип нагороди", kyc: "Верифікація (KYC)", end: "Завершення", who: "Для кого", checked: "Правила перевірено", notStated: "не вказано", notConfirmed: "не підтверджено", kycYes: "потрібна", standing: "діє постійно", newOnly: "лише нові користувачі", some: "лише окремі користувачі" },
+  en: { title: "Key conditions at a glance", reward: "Reward type", kyc: "Verification (KYC)", end: "Ends", who: "Who can join", checked: "Rules checked", notStated: "not stated", notConfirmed: "not confirmed", kycYes: "required", standing: "ongoing", newOnly: "new users only", some: "selected users only" },
+  ru: { title: "Коротко об условиях", reward: "Тип награды", kyc: "Верификация (KYC)", end: "Окончание", who: "Для кого", checked: "Правила проверены", notStated: "не указано", notConfirmed: "не подтверждено", kycYes: "нужна", standing: "действует постоянно", newOnly: "только новые пользователи", some: "только отдельные пользователи" },
+};
 const PAY_TX: Record<Locale, { title: string; unknown: string; quote: string; more: string; remind: string; calTitle: string; calDesc: (claim?: number) => string }> = {
   uk: { title: "Що ви реально отримаєте", unknown: "Тип нагороди не вказано", quote: "Що сказано в правилах:", more: "Що таке ваучери, бонуси й бали →",
     remind: "Нагадати забрати нагороду:", calTitle: "🎁 Забрати нагороду", calDesc: (c) => `Перевірте Центр нагород на біржі й заберіть нагороду${c ? ` — на це є ${c} дн., потім вона згорає` : ""}.` },
@@ -624,6 +629,33 @@ export default async function PromoPage({ params }: { params: Params }) {
                   <ul className="mt-2 space-y-1.5 text-sm text-ink-2">{warn.map((x) => <li key={x} className="flex gap-2"><span className="text-amber">•</span><span className="min-w-0 [overflow-wrap:anywhere]">{x}</span></li>)}</ul>
                 </div>
               )}
+            </section>
+          );
+        })()}
+
+        {/* 16.12 (ChatGPT audit): the key conditions in one place — anything the rules don't state says so, instead of being
+            buried in the full text */}
+        {!isPool(p) && (() => {
+          const S = SUM[lang];
+          const form = m.payout?.form;
+          const cells: Array<[string, string, boolean]> = [
+            [S.reward, form ? FORM_BADGE[lang][form] : S.notConfirmed, !!form],
+            [S.kyc, kycNeeded ? S.kycYes : S.notStated, kycNeeded],
+            [S.end, m.standing ? S.standing : p.endsAt ? shortDate(p.endsAt, lang) + ` ${new Date(p.endsAt).getUTCFullYear()}` : S.notStated, !!(m.standing || p.endsAt)],
+            [S.who, m.forNew ? S.newOnly : m.audience ? S.some : S.notStated, !!(m.forNew || m.audience)],
+            [S.checked, det?.at ? shortDate(det.at, lang) + ` ${new Date(det.at).getUTCFullYear()}` : S.notStated, !!det?.at],
+          ];
+          return (
+            <section className="mt-4 rounded-2xl border border-line bg-white/[0.02] px-4 py-3">
+              <h2 className="text-sm font-bold text-ink-3">{S.title}</h2>
+              <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-5">
+                {cells.map(([k, v, known]) => (
+                  <div key={k} className="min-w-0">
+                    <dt className="text-ink-3">{k}</dt>
+                    <dd className={`font-bold ${known ? "text-ink" : "text-ink-3"}`}>{known ? v : `? ${v}`}</dd>
+                  </div>
+                ))}
+              </dl>
             </section>
           );
         })()}
