@@ -9,6 +9,7 @@ import { useEffect } from "react";
  *  search/<section>/<text>  — what people look for in the site's search boxes (short, letters and digits only)
  *  calc/<section>           — someone typed an amount into a calculator (once per page view)
  *  stay/<section>           — the page stayed open and visible 30 s (views minus these ≈ who left at once)
+ *  select/<section>/<field>/<value> — a drop-down choice (country, exchange, sort), codes only
  */
 type GC = { count: (o: { path: string; title?: string; event: boolean }) => void };
 
@@ -43,6 +44,15 @@ export function Track() {
     };
     const calcSeen = new Set<string>();
     const onChange = (e: Event) => {
+      // 17.12 (phase 3 brief): drop-down choices — country, exchange, sort — as select/<section>/<field>/<value>
+      // (option values are codes such as "UA" or "deadline", never typed text)
+      const sel = e.target as HTMLSelectElement | null;
+      if (sel?.tagName === "SELECT") {
+        const field = clean(sel.getAttribute("aria-label") || sel.name || sel.id || "select");
+        const v = sel.value.replace(/[^\p{L}\d_-]+/gu, "").slice(0, 20);
+        if (v) send(`select/${section()}/${field}/${v}`);
+        return;
+      }
       const i = e.target as HTMLInputElement | null;
       if (!i || i.tagName !== "INPUT") return;
       if (i.type === "number") {

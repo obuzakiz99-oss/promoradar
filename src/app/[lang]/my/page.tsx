@@ -8,6 +8,7 @@ import { getPromos } from "@/lib/promos";
 import { slugOf } from "@/lib/slug";
 import { withBase } from "@/lib/base";
 import { MyBoard, type MyPromo } from "@/components/MyBoard";
+import { MyRadar, type RadarPromo } from "@/components/MyRadar";
 import { PageHeader } from "@/components/PageHeader";
 import { Footer } from "@/components/Sections";
 import { SiteTour, TourButton } from "@/components/SiteTour";
@@ -31,11 +32,17 @@ export default async function My({ params }: { params: Params }) {
   const light: MyPromo[] = promos.map((p) => ({
     id: p.id, title: p.title, venue: p.venue, url: p.url, href: withBase(`/${lang}/p/${slugOf(p)}/`), endsAt: p.endsAt, category: p.category, reward: p.reward?.label && fmtLabel(p.reward.label, lang),
   }));
+  // 17.12 «Мій радар»: what is new for the reader's exchanges / types since the last visit (exchange promos only)
+  const radar: RadarPromo[] = promos.filter((p) => !p.sponsored && p.category !== "farming").map((p) => ({
+    id: p.id, title: p.title, venue: p.venue, href: withBase(`/${lang}/p/${slugOf(p)}/`), category: p.category, publishedAt: p.publishedAt,
+    endsAt: p.endsAt, reward: p.reward?.label && fmtLabel(p.reward.label, lang), geo: p.meta?.geo,
+  }));
   return (
     <>
       <main className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6">
         <PageHeader lang={lang} title={T.myTitle} sub={T.mySub} nav={<a href={withBase(`/${lang}/promos/`)} className="inline-flex min-h-11 items-center text-sm font-bold text-ink-3 hover:text-ink">← {({"uk":"Усі акції","en":"All promos","ru":"Все акции"} as Record<string, string>)[lang]}</a>} />
         <TourButton lang={lang} className="mt-2" />
+        <MyRadar promos={radar} lang={lang} now={fetchedAt} />
         <MyBoard promos={light} lang={lang} />
       </main>
       <Footer t={t} fetchedAt={fetchedAt} lang={lang} />

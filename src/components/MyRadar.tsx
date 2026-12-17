@@ -1,0 +1,141 @@
+"use client";
+import { useEffect, useMemo, useState } from "react";
+import type { Locale } from "@/lib/i18n";
+import { getDict } from "@/lib/i18n";
+import type { Promo, Venue } from "@/lib/types";
+import { geoAllowed, readCountry } from "@/lib/geo";
+import { duration } from "@/lib/format";
+import { VenueLogo } from "./VenueLogo";
+
+/**
+ * «Мій радар» (phase 3 brief, FREE retention, 17.12): the reader picks exchanges and promo types once; the page then
+ * shows what is NEW for them since the last visit and what of theirs ends soon. Everything stays in this browser
+ * (localStorage "pr:radar"), no account, nothing sent anywhere. Country comes from the site-wide choice (pr:cc).
+ */
+export interface RadarPromo {
+  id: string; title: string; venue: Venue; href: string; category: string; publishedAt: number; endsAt?: number;
+  reward?: string; geo?: NonNullable<Promo["meta"]>["geo"];
+}
+interface Prefs { venues: string[]; cats: string[] }
+const KEY = "pr:radar", SEEN = "pr:radar:seen";
+const CATS = ["bonus", "competition", "airdrop", "earn", "referral", "listing", "other"];
+const L: Record<Locale, {
+  title: string; sub: string; ex: string; types: string; allEx: string; allTypes: string; country: (c: string) => string; anyCountry: string;
+  newT: (n: number) => string; none: string; soonT: string; first: string; since: (s: string) => string; more: (n: number) => string; reset: string; endsIn: string;
+}> = {
+  uk: {
+    title: "Мій радар", sub: "Оберіть біржі й типи акцій — тут з'являтиметься нове саме для вас. Налаштування зберігаються лише в цьому браузері.",
+    ex: "Біржі", types: "Типи акцій", allEx: "усі біржі", allTypes: "усі типи", country: (c) => `Країна: ${c}`, anyCountry: "будь-яка",
+    newT: (n) => `Нове для вас: ${n}`, none: "Нових акцій за вашими налаштуваннями з минулого візиту немає.", soonT: "Скоро закінчуються",
+    first: "Перший візит — показуємо нове за 3 дні.", since: (s) => `з ${s}`, more: (n) => `і ще ${n} у каталозі`, reset: "Скинути", endsIn: "залишилось",
+  },
+  en: {
+    title: "My radar", sub: "Pick exchanges and promo types — new promos for you will show up here. Settings stay in this browser only.",
+    ex: "Exchanges", types: "Promo types", allEx: "all exchanges", allTypes: "all types", country: (c) => `Country: ${c}`, anyCountry: "any",
+    newT: (n) => `New for you: ${n}`, none: "No new promos matching your settings since your last visit.", soonT: "Ending soon",
+    first: "First visit — showing the last 3 days.", since: (s) => `since ${s}`, more: (n) => `and ${n} more in the catalog`, reset: "Reset", endsIn: "left",
+  },
+  ru: {
+    title: "Мой радар", sub: "Выберите биржи и типы акций — здесь будет появляться новое именно для вас. Настройки хранятся только в этом браузере.",
+    ex: "Биржи", types: "Типы акций", allEx: "все биржи", allTypes: "все типы", country: (c) => `Страна: ${c}`, anyCountry: "любая",
+    newT: (n) => `Новое для вас: ${n}`, none: "Новых акций по вашим настройкам с прошлого визита нет.", soonT: "Скоро заканчиваются",
+    first: "Первый визит — показываем новое за 3 дня.", since: (s) => `с ${s}`, more: (n) => `и ещё ${n} в каталоге`, reset: "Сбросить", endsIn: "осталось",
+  },
+};
+
+export function MyRadar({ promos, lang, now }: { promos: RadarPromo[]; lang: Locale; now: number }) {
+  const T = L[lang], t = getDict(lang);
+  const [prefs, setPrefs] = useState<Prefs>({ venues: [], cats: [] });
+  const [since, setSince] = useState<number | null>(null);
+  const [first, setFirst] = useState(false);
+  const [cc, setCc] = useState("any");
+  useEffect(() => {
+    try { const p = JSON.parse(localStorage.getItem(KEY) || "null"); if (p) setPrefs({ venues: p.venues ?? [], cats: p.cats ?? [] }); } catch { /* blocked */ }
+    // "since last visit": frozen for this tab session, so reloading the page doesn't empty the list
+    try {
+      let s = sessionStorage.getItem(SEEN);
+      if (s === null) { s = localStorage.getItem(SEEN) ?? ""; sessionStorage.setItem(SEEN, s); localStorage.setItem(SEEN, String(Date.now())); }
+      if (s) setSince(Number(s)); else { setFirst(true); setSince(Date.now() - 3 * 86400_000); }
+    } catch { setFirst(true); setSince(Date.now() - 3 * 86400_000); }
+    setCc(readCountry("any"));
+    const on = (e: Event) => setCc((e as CustomEvent<string>).detail);
+    window.addEventListener("pr:cc", on);
+    return () => window.removeEventListener("pr:cc", on);
+  }, []);
+  const save = (p: Prefs) => { setPrefs(p); try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* blocked */ } };
+  const flip = (k: keyof Prefs, v: string) => save({ ...prefs, [k]: prefs[k].includes(v) ? prefs[k].filter((x) => x !== v) : [...prefs[k], v] });
+
+  // exchanges with the most live promos first (the chips would be too many otherwise)
+  const venues = useMemo(() => {
+    const n = new Map<string, { v: Venue; n: number }>();
+    for (const p of promos) if (p.venue.kind === "cex") n.set(p.venue.id, { v: p.venue, n: (n.get(p.venue.id)?.n ?? 0) + 1 });
+    return [...n.values()].sort((a, b) => b.n - a.n).slice(0, 16).map((x) => x.v);
+  }, [promos]);
+  const mine = useMemo(() => promos.filter((p) =>
+    (!prefs.venues.length || prefs.venues.includes(p.venue.id))
+    && (!prefs.cats.length || prefs.cats.includes(p.category))
+    && geoAllowed({ venue: p.venue, meta: { geo: p.geo } } as unknown as Promo, cc)
+    && (!p.endsAt || p.endsAt > now)), [promos, prefs, cc, now]);
+  const fresh = since === null ? [] : mine.filter((p) => p.publishedAt > since).sort((a, b) => b.publishedAt - a.publishedAt);
+  const soon = mine.filter((p) => p.endsAt && p.endsAt - now < 3 * 86400_000).sort((a, b) => a.endsAt! - b.endsAt!).slice(0, 5);
+  const day = (ms: number) => new Date(ms).toLocaleDateString(lang === "en" ? "en-GB" : lang === "uk" ? "uk-UA" : "ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const chip = (on: boolean) => `inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-bold ${on ? "border-lime bg-lime/10 text-ink" : "border-line text-ink-3 hover:text-ink"}`;
+
+  const Row = ({ p, right }: { p: RadarPromo; right?: string }) => (
+    <li>
+      <a href={p.href} className="flex min-h-12 items-center gap-3 rounded-xl px-2 py-2 hover:bg-white/[0.04]">
+        <VenueLogo v={p.venue} size={28} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm font-bold text-ink">{p.title}</span>
+          <span className="block text-sm text-ink-3">{p.venue.name} · {t.cat[p.category as keyof typeof t.cat] ?? p.category}{p.reward ? ` · ${p.reward}` : ""}</span>
+        </span>
+        {right && <span className="shrink-0 text-sm text-ink-3">{right}</span>}
+      </a>
+    </li>
+  );
+
+  return (
+    <section id="radar" className="mt-6 rounded-2xl border border-line bg-white/[0.02] p-4 sm:p-5" aria-labelledby="radar-h">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="radar-h" className="text-lg font-bold">{T.title}</h2>
+        <span className="text-sm text-ink-3">{T.country(cc === "any" ? T.anyCountry : cc)}</span>
+      </div>
+      <p className="mt-1 text-sm text-ink-3">{T.sub}</p>
+
+      <div className="mt-4 text-sm font-bold text-ink-3">{T.ex}{!prefs.venues.length && <span className="font-normal"> · {T.allEx}</span>}</div>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {venues.map((v) => (
+          <button key={v.id} type="button" aria-pressed={prefs.venues.includes(v.id)} onClick={() => flip("venues", v.id)} className={chip(prefs.venues.includes(v.id))}>
+            <VenueLogo v={v} size={18} /> {v.name}
+          </button>
+        ))}
+      </div>
+      <div className="mt-4 text-sm font-bold text-ink-3">{T.types}{!prefs.cats.length && <span className="font-normal"> · {T.allTypes}</span>}</div>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {CATS.map((c) => (
+          <button key={c} type="button" aria-pressed={prefs.cats.includes(c)} onClick={() => flip("cats", c)} className={chip(prefs.cats.includes(c))}>
+            {t.cat[c as keyof typeof t.cat]}
+          </button>
+        ))}
+        {(prefs.venues.length > 0 || prefs.cats.length > 0) && <button type="button" onClick={() => save({ venues: [], cats: [] })} className="min-h-10 px-2 text-sm text-ink-3 underline">{T.reset}</button>}
+      </div>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        <div>
+          <h3 className="text-base font-bold">{T.newT(fresh.length)} {since !== null && !first && <span className="text-sm font-normal text-ink-3">{T.since(day(since))}</span>}</h3>
+          {first && <p className="text-sm text-ink-3">{T.first}</p>}
+          {fresh.length ? (
+            <ul className="mt-2">{fresh.slice(0, 8).map((p) => <Row key={p.id} p={p} />)}</ul>
+          ) : <p className="mt-2 text-sm text-ink-3">{T.none}</p>}
+          {fresh.length > 8 && <p className="mt-1 text-sm text-ink-3">{T.more(fresh.length - 8)}</p>}
+        </div>
+        {soon.length > 0 && (
+          <div>
+            <h3 className="text-base font-bold">{T.soonT}</h3>
+            <ul className="mt-2">{soon.map((p) => <Row key={p.id} p={p} right={`${T.endsIn} ${duration(p.endsAt! - now, t.time)}`} />)}</ul>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
