@@ -82,7 +82,8 @@ export function evidenceInput(p: Promo, d?: PromoDetails): string {
 
 // --- validation (deterministic) -------------------------------------------------------------------------------------
 
-const norm = (s: string) => s.toLowerCase().normalize("NFKC").replace(/[‘’`´]/g, "'").replace(/[“”«»„]/g, "\"").replace(/[‐-―−]/g, "-")
+// "§H§" marks highlighted table cells in the rules cache — not part of the words
+const norm = (s: string) => s.replace(/§\w*§/g, "").toLowerCase().normalize("NFKC").replace(/[‘’`´]/g, "'").replace(/[“”«»„]/g, "\"").replace(/[‐-―−]/g, "-")
   .replace(/\s+/g, " ").trim();
 /** A quote counts when every part of it (split at "…") is in the source text. */
 export function quoteFound(q: string | undefined, text: string): boolean {
@@ -131,7 +132,7 @@ export function checkEvidence(raw: Evidence, text: string, now = Date.now()): Ch
   // a rate is not an amount ("35 % APR" put into the per-person maximum — gold test 17.12)
   for (const k of ["adMax", "guaranteed", "perUserMax", "pool", "minDeposit", "volume"] as const) {
     const v = ev[k].v as Amt | null;
-    if (v && typeof v === "object" && /%|apr|apy/i.test(v.unit ?? "")) flag(k, "a rate (%) given as an amount");
+    if (v && typeof v === "object" && /%|apr|apy/i.test(v.unit ?? "")) ev[k] = { v: null, s: "na", n: `a rate, not an amount: ${v.amount} ${v.unit}` } as never;
   }
   // eligibility: "available" needs a quote that names the country (absence from a list is not availability)
   for (const c of ["ua", "eu", "us"] as const) {

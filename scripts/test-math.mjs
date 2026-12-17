@@ -201,7 +201,8 @@ eq("classify withdrawal notice is not promo", parse.isPromo("Resumption of Depos
   eq("critical contradiction → blocked", E.gateOf(E.checkEvidence({ ...full, contradictions: [{ text: "headline 100K, rules 50K", critical: true }] }, text, NOW), true, NOW).gate, "blocked");
   eq("minor contradiction → stays ready, listed for review", E.gateOf(E.checkEvidence({ ...full, contradictions: [{ text: "21 vs 22 days", critical: false }] }, text, NOW), true, NOW).gate, "ready");
   eq("not a promo → blocked", E.gateOf(E.checkEvidence({ ...full, isPromo: false }, text, NOW), true, NOW).gate, "blocked");
-  eq("a % rate in an amount field → needs_review", E.checkEvidence(ev({ adMax: { v: { amount: 35, unit: "% APR" }, s: "calc", n: "x" } }), text, NOW).ev.adMax.s, "needs_review");
+  eq("a % rate in an amount field → not applicable", E.checkEvidence(ev({ adMax: { v: { amount: 35, unit: "% APR" }, s: "calc", n: "x" } }), text, NOW).ev.adMax.s, "na");
+  eq("table cell markers do not break a quote", E.quoteFound("APR | 8.11% | 30.42 %", "APR | §H§8.11% | §H§30.42 %"), true);
   eq("a broken AI field becomes unknown, not a crash", E.checkEvidence({ ...ev({}), kyc: undefined }, text, NOW).ev.kyc.s, "unknown");
 }
 

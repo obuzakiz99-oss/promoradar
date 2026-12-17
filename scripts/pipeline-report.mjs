@@ -44,7 +44,8 @@ for (const p of promos) {
   const row = { p, isNew: NOW - p.publishedAt < 36 * 3600_000, official: !/^https:\/\/t\.me\//.test(p.url) && !!d?.blocks?.length, hand: !!verified[p.id] };
   if (!e) { rows.push({ ...row, state: pending ? "waiting" : "no-evidence" }); continue; }
   // the text the AI read: rebuilt the same way as the site does, to check quotes against it
-  const text = E.evidenceInput(p, d);
+  const readF = path.join(work, "evidence-text", fileOf(p.id) + ".txt");
+  const text = fs.existsSync(readF) ? fs.readFileSync(readF, "utf8") : E.evidenceInput(p, d);
   const c = E.checkEvidence(e.data, text, NOW);
   const g = E.gateOf(c, row.official, NOW);
   // change history: compare with the last run, keep the old value

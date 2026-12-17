@@ -273,6 +273,9 @@ def do_evidence():
         e = clean_evidence(by_id.get(i["id"]))
         if e:
             write_hand("evidence", i, ver, e)
+            # the exact text the AI read: the report checks quotes against it, not against a rebuilt one
+            os.makedirs(os.path.join(WORK, "evidence-text"), exist_ok=True)
+            open(os.path.join(WORK, "evidence-text", os.path.basename(hand_path("evidence", i["id"])) + ".txt"), "w", encoding="utf-8").write(i["text"])
             n += 1
     log(f"evidence: {n} of {len(items)}")
     return n
