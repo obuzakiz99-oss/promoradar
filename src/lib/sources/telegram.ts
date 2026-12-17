@@ -73,7 +73,8 @@ function pickTitle(text: string): string {
 const STORE = () => path.join(process.cwd(), "data", "telegram.json");
 const BACK_MS = 14 * 86400_000;
 type TgStore = { v?: number; backfilled: Record<string, number>; promos: Record<string, Promo> };
-const TG_VER = 11;   // 11: reply posts read their own text, not the quoted parent (audit 11.12)  10: "register a new account" posts are bonuses (audit 10.12)  9: dates-label and "How to claim" lines, "Total Prize Pool" labels (audit 10.12)  8: plural promo words in headlines, "Maximum reward:" label lines named (26.11)  7: re-read 14 days with the fixed footer cut  6: footer cut, campaign links (audit 2)  5: raw headline kept for the AI  4: tidy headlines (25.11)  3: referral landing pages are never the campaign link (23.11)   // bump when post parsing changes → stored promos are re-read from Telegram
+const TG_VER = 12;   // 12: no /feedback pages as the campaign link, utm_* stripped (audit 17.12)
+//      11: reply posts read their own text, not the quoted parent (audit 11.12)  10: "register a new account" posts are bonuses (audit 10.12)  9: dates-label and "How to claim" lines, "Total Prize Pool" labels (audit 10.12)  8: plural promo words in headlines, "Maximum reward:" label lines named (26.11)  7: re-read 14 days with the fixed footer cut  6: footer cut, campaign links (audit 2)  5: raw headline kept for the AI  4: tidy headlines (25.11)  3: referral landing pages are never the campaign link (23.11)   // bump when post parsing changes → stored promos are re-read from Telegram
 let STORE_MEM: TgStore | null = null;
 function loadStore(): TgStore {
   if (STORE_MEM) return STORE_MEM;
@@ -165,12 +166,14 @@ export function parsePage(html: string, venue: string, ch: string): { promos: Pr
     // audit 23.11 (round 5): Bitrue "/referral/landing?inviteCode=…" won over "/land/Bitrue-Thanksgiving-Month" — referral pages never count
     // audit 25.11: OKX posts end with a "verify our channel" link — never the campaign page
     // audit 2 (25.11): MEXC "/campaigns/ReferralRush" is the campaign page — only real referral / invite landings are skipped
-    const ref = (u: string) => /\/referral(\/landing)?\b|[?&]invite(code)?=|\/invite\b|register|sign-?up|channel-verification|verify|\/rewards\/mobile|\/rewards\/?$|\/download|\/app\/?$/i.test(path(u));   // + footer links every post carries (Bitrue /rewards/mobile)
+    const ref = (u: string) => /\/referral(\/landing)?\b|[?&]invite(code)?=|\/invite\b|register|sign-?up|channel-verification|verify|\/rewards\/mobile|\/rewards\/?$|\/download|\/app\/?$|\/feedback\b/i.test(path(u));   // + footer links every post carries (Bitrue /rewards/mobile)
     const url0 = mine.find((u) => !ref(u) && /support|announce|activit|event|campaign|promo|article|help|zendesk|landing|\/land\/|\/news\//i.test(path(u)))
       ?? mine.find((u) => !ref(u) && !/deposit|download|\/assets|wallet|m-score|\/trade\/|\/futures\/[A-Z]/i.test(path(u)))
       ?? `https://t.me/${post}`;
     // a site's home page is not the campaign (MEXC Referral Rush linked mexc.com/) — the post itself is better
-    const url = /^https?:\/\/[^/]+\/?$/.test(path(url0)) ? `https://t.me/${post}` : url0;
+    // audit 17.12: utm_* tags from the Telegram post are tracking, not part of the campaign address — drop them
+    const clean = (u: string) => { try { const x = new URL(u); for (const k of [...x.searchParams.keys()]) if (/^utm_/i.test(k)) x.searchParams.delete(k); return x.toString(); } catch { return u; } };
+    const url = /^https?:\/\/[^/]+\/?$/.test(path(url0)) ? `https://t.me/${post}` : clean(url0);
     out.push({
       id: `tg:${post}`, venue: venueOf(venue), title, url, joinUrl: VENUES[venue].refUrl || site,
       category: (() => {

@@ -67,6 +67,18 @@ for (const p of P) {
   else if (!p.sponsored && /^https:\/\/[^/]+\/?$/.test(String(p.url).split(/[?#]/)[0])) E(p, `links to the exchange's home page, not the campaign: ${p.url}`);
 }
 
+/* ---------- 4a) readiness audit 17.12: classes found by the phase-2 data audit ---------- */
+for (const p of P) {
+  const m = p.meta ?? {}, v = m.value;
+  const real = !!v && v.net !== undefined && v.basis !== "chance" && v.basis !== "max" && !v.unsure;
+  let u = null; try { u = new URL(p.url); } catch { /* */ }
+  if (u && /\/feedback\b/i.test(u.pathname)) E(p, `source link is a feedback page, not the promo rules: ${p.url}`);
+  if (u && [...u.searchParams.keys()].some((k) => /^utm_/i.test(k))) W(p, "source link still carries utm_* tracking tags");
+  if (u && u.host === "t.me" && p.category !== "farming") W(p, "source is a Telegram post, not the exchange's rules page");
+  if (p.endsAt) { const d = new Date(p.endsAt); if (d.getUTCHours() === 0 && d.getUTCMinutes() === 0) W(p, `deadline exactly 00:00 UTC (${d.toISOString().slice(0, 10)}) — date without a time, the exchange's time zone is unknown`); }
+  if ((m.perUser?.usd ?? 0) > 20000 && !real) W(p, `"up to $${m.perUser.usd} per person" with no realistic estimate`);
+}
+
 /* ---------- 4b) teasers and estimates (audit 2) ---------- */
 for (const p of P) {
   const head = p.meta?.rawTitle ?? p.titleOrig ?? p.title ?? "";
