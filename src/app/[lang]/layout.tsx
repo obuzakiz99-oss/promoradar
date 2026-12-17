@@ -1,4 +1,5 @@
 import { alt, OG_LOCALE } from "@/lib/seo";
+import { CSP } from "@/lib/csp";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 // self-hosted variable fonts (Latin + Cyrillic), preloaded — see lib/fonts.ts
@@ -59,6 +60,8 @@ export default async function LangLayout({ children, params }: { children: React
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
+        {/* static site only: `next dev` needs eval, which this policy blocks */}
+        {process.env.NEXT_PUBLIC_STATIC === "1" ? <meta httpEquiv="Content-Security-Policy" content={CSP} /> : null}
         {fontPreloads(lang).map((href) => <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />)}
         <style dangerouslySetInnerHTML={{ __html: FONT_CSS }} />
         {/* beginner mode was removed 06.11 — this clears it for visitors who had switched it on */}
