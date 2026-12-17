@@ -1,5 +1,5 @@
 {
- "at": 1797514150717,
+ "at": 1797516092524,
  "items": [
   {
    "id": "bybit:mena-exclusive-mena-vip-festive-weekend-boost-a-weekend-worth-unwrapping--art69938219ea69",
@@ -901,13 +901,6 @@
    "why": "region"
   },
   {
-   "id": "kraken:https://blog.kraken.com/product/promotions/bstocks-for-xstocks-exchange-bonus",
-   "venue": "Kraken",
-   "title": "Exchange your bStocks for xStocks and get a 0.25% monthly promotional bonus, paid in xStocks",
-   "url": "https://blog.kraken.com/product/promotions/bstocks-for-xstocks-exchange-bonus",
-   "why": "region"
-  },
-  {
    "id": "kucoin:361772",
    "venue": "KuCoin",
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
@@ -922,13 +915,6 @@
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US",
    "why": "ended",
    "of": "2026-12-15T08:00"
-  },
-  {
-   "id": "kraken:https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
-   "venue": "Kraken",
-   "title": "Compete for up to $100,000 in the xStocks Trading Challenge on Kraken Pro",
-   "url": "https://blog.kraken.com/product/promotions/100000-kraken-pro-xstocks-trading-challenge",
-   "why": "region"
   },
   {
    "id": "binance:04011e0d153f456897322f70dea20a92",
@@ -1032,14 +1018,6 @@
    "title": "[SEA New User Exclusive] Use Bybit P2P — Win from 30,000 USDT!",
    "url": "https://announcements.bybit.com/en-US/article/sea-new-user-exclusive-use-bybit-p2p-complete-tasks-win-from-30-000-usdt--art8e574d71fba1/",
    "why": "region"
-  },
-  {
-   "id": "kucoin:357101",
-   "venue": "KuCoin",
-   "title": "InfiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
-   "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US",
-   "why": "ended",
-   "of": "2026-12-03T08:00"
   },
   {
    "id": "bybit:mena-exclucsive-vip-welcome-rewards-deposit-trade-for-up-to-1-750-usdt--art10376399e577",
@@ -1173,8 +1151,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1698,
-   "netUsd": -4.15
+   "perUserUsd": 1661,
+   "netUsd": -4.17
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1182,8 +1160,8 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 1218.8,
-   "netUsd": 0.07
+   "perUserUsd": 1209,
+   "netUsd": 0.06
   },
   {
    "id": "gate:103374",
@@ -1236,15 +1214,6 @@
    "why": "raffle",
    "perUserUsd": 10,
    "netUsd": 0.04
-  },
-  {
-   "id": "tg:Kucoin_News/37628",
-   "venue": "KuCoin",
-   "title": "Finish your trade on KuCoin today and claim your 100 USDT reward before the express departs!",
-   "url": "https://www.kucoin.com/campaigns/KuKu_Winter",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 4.9
   },
   {
    "id": "hotcoin:predict1217",
@@ -1357,7 +1326,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 895.5652527,
+   "perUserUsd": 907.7291271,
    "netUsd": -0.05
   },
   {
@@ -1366,7 +1335,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.17
+   "netUsd": 1.18
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1492,8 +1461,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 392.56,
-   "netUsd": 1.7
+   "perUserUsd": 396.48,
+   "netUsd": 1.72
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1568,7 +1537,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 920.66709424968,
+   "perUserUsd": 918.0115458213199,
    "netUsd": -0.04
   },
   {
@@ -1679,7 +1648,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45588,
+   "perUserUsd": 45508.7,
    "netUsd": 1.25
   },
   {
@@ -1688,7 +1657,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1822,
+   "perUserUsd": 1828,
    "netUsd": -4.09
   },
   {
@@ -1860,7 +1829,7 @@
    "title": "720,000 CT Launchpool",
    "url": "https://mexc.com/events/star/Concrete",
    "why": "small",
-   "netUsd": 4.34
+   "netUsd": 4.31
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -1892,7 +1861,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 914.1151472061,
+   "perUserUsd": 911.4742486935501,
    "netUsd": -0.04
   },
   {
@@ -1992,8 +1961,8 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 1534.4,
-   "netUsd": -4.23
+   "perUserUsd": 1525.4,
+   "netUsd": -4.24
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2250,6 +2219,14 @@
    "netUsd": 6.9
   },
   {
+   "id": "tg:Kucoin_News/37628",
+   "venue": "KuCoin",
+   "title": "Finish your trade on KuCoin today and claim your 100 USDT reward before the express departs!",
+   "url": "https://www.kucoin.com/campaigns/KuKu_Winter",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37640 (url)"
+  },
+  {
    "id": "tg:LBanknews/21158",
    "venue": "LBank",
    "title": "LBank VIPs, have you claimed your Weekly Mystery Box yet?",
@@ -2262,9 +2239,8 @@
    "venue": "KuCoin",
    "title": "Ticket printed — Reward within reach",
    "url": "https://www.kucoin.com/campaigns/KuKu_Winter",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 4.9
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37640 (url)"
   },
   {
    "id": "tg:Kucoin_News/37616",
@@ -2340,9 +2316,8 @@
    "venue": "KuCoin",
    "title": "Never fold the cold! — Stay focused, take your shot, and chase the rewards!",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37639 (url)"
   },
   {
    "id": "tg:Kucoin_News/37588",
@@ -2502,9 +2477,8 @@
    "venue": "KuCoin",
    "title": "Make your winter getaway even more rewarding with a 20,000 USDT prize pool!",
    "url": "https://www.kucoin.com/campaigns/KuKu_Winter",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 4.9
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37640 (url)"
   },
   {
    "id": "tg:Bitget_Announcements/18729",
@@ -2668,18 +2642,16 @@
    "venue": "KuCoin",
    "title": "KuKu's cozy winter train is rolling, and the reward is the ticket",
    "url": "https://www.kucoin.com/campaigns/KuKu_Winter",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 4.9
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37640 (url)"
   },
   {
    "id": "tg:Kucoin_News/37484",
    "venue": "KuCoin",
    "title": "Consider this your personal invite to kick off the holidays in the green",
    "url": "https://www.kucoin.com/campaigns/Happy_Holidays",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.33
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37511 (url)"
   },
   {
    "id": "tg:Kucoin_News/37483",
