@@ -185,7 +185,8 @@ export function PromoTldr({ p, m, lang, now, lock, steps, stepsEn, facts, rules,
     : m.noDeposit ? (t.chance ? greyR(T.luck) : lowR(T.lowFree))
     : m.minEntry ? lowR(T.low)
     // the steps put money in: a dollar coin keeps the risk low, any other coin (Bitget "deposit BTC") carries its price
-    : known && putsMoney ? (stableIn ? lowR(T.lowStable) : midR(T.price))
+    // audit 17.12: on a referral the deposit in the steps is the invited friend's, not yours — HTX "invite a friend… (реєстрація, внесок, торгівля)" read "Середній: ціна монети може впасти, ніж принесуть відсотки"
+    : known && putsMoney && p.category !== "referral" ? (stableIn ? lowR(T.lowStable) : midR(T.price))
     : known ? (t.chance ? greyR(T.luck) : lowR(T.lowSteps))
     : greyR(T.unknown);
   // a big entry is said once, at the end of the risk line (owner 07.12: "потрібно $X")
