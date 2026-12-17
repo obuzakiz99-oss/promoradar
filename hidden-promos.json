@@ -1,5 +1,5 @@
 {
- "at": 1797484843759,
+ "at": 1797485174507,
  "items": [
   {
    "id": "binance:40fbc25784bc4752a55f8fb5e9e06d4f",
@@ -43,14 +43,6 @@
    "venue": "KuCoin",
    "title": "KuCoin KCUSD: Last day to start your 15-day holding task and lock in up to 7% APR on KCUSD!",
    "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "ended",
-   "of": "2026-12-13T23:59"
-  },
-  {
-   "id": "tg:Kucoin_News/37567",
-   "venue": "KuCoin",
-   "title": "Earn up to 7% APR with eligible net deposits",
-   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&transparentTitle=true&loading=2",
    "why": "ended",
    "of": "2026-12-13T23:59"
   },
@@ -155,6 +147,14 @@
    "url": "https://www.bitget.com/events/candy-bomb",
    "why": "ended",
    "of": "2026-12-17T04:00"
+  },
+  {
+   "id": "tg:Kucoin_News/37526",
+   "venue": "KuCoin",
+   "title": "Register a new account and complete your first futures trade with at least $300 in total volume on any futures pair to unlock an instant 100 USDT reward. 🎁",
+   "url": "https://www.kucoin.com/campaigns/Be_Kind_1",
+   "why": "ended",
+   "of": "2026-12-12T23:59"
   },
   {
    "id": "tg:Bitget_Announcements/18694",
@@ -382,13 +382,6 @@
    "of": "2026-12-12T15:59"
   },
   {
-   "id": "tg:ourbitofficial/4308",
-   "venue": "Ourbit",
-   "title": "Earn Golden Tickets through eligible Futures trading or valid referrals",
-   "url": "https://www.ourbit.com/activity/xp-arena/task",
-   "why": "news"
-  },
-  {
    "id": "tg:Kucoin_News/37458",
    "venue": "KuCoin",
    "title": "Share your referral link, bring your crew onboard, and keep the momentum going",
@@ -453,13 +446,6 @@
    "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "ended",
    "of": "2026-12-13T23:59"
-  },
-  {
-   "id": "tg:Kucoin_News/37438",
-   "venue": "KuCoin",
-   "title": "Earn up to 7% APR for a limited time with KCUSD on KuCoin, Trust Built-in! Subscribe KCUSD 1:1 with USDT or…",
-   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "news"
   },
   {
    "id": "tg:Phemex_Announcements/8109",
@@ -1073,6 +1059,13 @@
    "why": "region"
   },
   {
+   "id": "tg:Phemex_Announcements/8176",
+   "venue": "Phemex",
+   "title": "Phemex 7th Anniversary — Lucky Draw Ticket Reminders",
+   "url": "https://t.me/Phemex_Announcements/8176",
+   "why": "raffle"
+  },
+  {
    "id": "tg:Bitget_Announcements/18780",
    "venue": "Bitget",
    "title": "Bitget Christmas Trading Lucky Draw — Share 500 USDT!",
@@ -1245,7 +1238,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 917.7389820750001,
+   "perUserUsd": 916.3452047999999,
    "netUsd": -0.04
   },
   {
@@ -1330,7 +1323,8 @@
    "venue": "KuCoin",
    "title": "New users can stack up to 100 USDT in Airdrop Positions plus a Lucky Draw entry across three onboarding…",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "raffle"
+   "why": "raffle",
+   "perUserUsd": 10
   },
   {
    "id": "tg:HotsCoinAnnouncements/2885",
@@ -1422,8 +1416,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 472.22,
-   "netUsd": 2.1
+   "perUserUsd": 474.32,
+   "netUsd": 2.11
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1498,8 +1492,8 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 911.08402818212,
-   "netUsd": -0.04
+   "perUserUsd": 909.5253367133001,
+   "netUsd": -0.05
   },
   {
    "id": "tg:btsenews/5769",
@@ -1617,7 +1611,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45120.3,
+   "perUserUsd": 45096.9,
    "netUsd": 1.25
   },
   {
@@ -1626,7 +1620,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1825.5,
+   "perUserUsd": 1829.4999999999998,
    "netUsd": -4.09
   },
   {
@@ -1709,7 +1703,8 @@
    "title": "Whether you’re starting your trading journey or rallying your referral team, make every second count",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "small",
-   "netUsd": 4.17
+   "perUserUsd": 100,
+   "netUsd": 0.22
   },
   {
    "id": "tg:Kucoin_News/37574",
@@ -1836,7 +1831,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 958.4640291237499,
+   "perUserUsd": 956.9159162026,
    "netUsd": -0.02
   },
   {
@@ -1936,7 +1931,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 1490.8,
+   "perUserUsd": 1491.4,
    "netUsd": -4.25
   },
   {
@@ -2255,7 +2250,7 @@
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
    "why": "small",
    "perUserUsd": 250,
-   "netUsd": 3.85
+   "netUsd": 6.85
   },
   {
    "id": "tg:Kucoin_News/37598",
@@ -2278,7 +2273,9 @@
    "venue": "KuCoin",
    "title": "Day 5: Reach 500 USDT in standard Futures volume (excluding copy and lead trades) today for 1 Futures Lucky…",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "raffle"
+   "why": "raffle",
+   "perUserUsd": 10,
+   "netUsd": 0.1
   },
   {
    "id": "tg:Kucoin_News/37592",
@@ -2296,7 +2293,7 @@
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "small",
    "perUserUsd": 15000,
-   "netUsd": 0.67
+   "netUsd": 0.64
   },
   {
    "id": "biconomy:65384758572313",
@@ -2371,7 +2368,7 @@
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
    "why": "small",
    "perUserUsd": 80,
-   "netUsd": 7.8
+   "netUsd": 13.8
   },
   {
    "id": "tg:Kucoin_News/37564",
@@ -2500,7 +2497,7 @@
    "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "raffle",
    "perUserUsd": 100,
-   "netUsd": 2
+   "netUsd": 0.5
   },
   {
    "id": "tg:Kucoin_News/37521",
@@ -2534,7 +2531,7 @@
    "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg",
    "why": "raffle",
    "perUserUsd": 900,
-   "netUsd": 90
+   "netUsd": 85
   },
   {
    "id": "tg:Bitget_Announcements/18691",
@@ -2550,6 +2547,23 @@
    "title": "Saturn (STRN) Listing Campaign — 483,333 STRN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-saturn-strn-listing-campaign-483333-strn-giveaway?lang=en_US",
    "why": "raffle"
+  },
+  {
+   "id": "tg:Kucoin_News/37500",
+   "venue": "KuCoin",
+   "title": "Next time your friends ask, “What’s happening?” send them your KuCoin referral link!",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
+   "why": "small",
+   "perUserUsd": 100,
+   "netUsd": 5
+  },
+  {
+   "id": "tg:Kucoin_News/37496",
+   "venue": "KuCoin",
+   "title": "Join now to earn up to 7% APR (Limited spots, don't miss out!)",
+   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37567 (url)"
   },
   {
    "id": "tg:ourbitofficial/4328",
@@ -2597,8 +2611,9 @@
    "venue": "KuCoin",
    "title": "Grab your referral link",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37576 (url)"
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 1.67
   },
   {
    "id": "tg:Bitget_Announcements/18652",
@@ -2640,8 +2655,9 @@
    "venue": "KuCoin",
    "title": "Invite them to KuCoin, help them get started, and race together for a chance to win rewards",
    "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37576 (url)"
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 1.67
   },
   {
    "id": "biconomy:65131002272409",
@@ -2658,6 +2674,22 @@
    "url": "https://www.bitget.com/campaigns/7b7bd5b325dd4e96beba1499f3ec9d3f",
    "why": "duplicate",
    "of": "bitget:12560603902591 (event)"
+  },
+  {
+   "id": "tg:ourbitofficial/4308",
+   "venue": "Ourbit",
+   "title": "Earn Golden Tickets through eligible Futures trading or valid referrals",
+   "url": "https://www.ourbit.com/activity/xp-arena/task",
+   "why": "duplicate",
+   "of": "tg:ourbitofficial/4342 (url)"
+  },
+  {
+   "id": "tg:Kucoin_News/37438",
+   "venue": "KuCoin",
+   "title": "Earn up to 7% APR for a limited time with KCUSD on KuCoin, Trust Built-in! Subscribe KCUSD 1:1 with USDT or…",
+   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37567 (url)"
   },
   {
    "id": "kucoin:363539",
