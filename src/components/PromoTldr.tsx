@@ -145,7 +145,8 @@ export function PromoTldr({ p, m, lang, now, lock, steps, stepsEn, facts, rules,
   const formTone = t.tradeBonus || m.payout?.form === "mixed" || m.payout?.form === "points" ? "bg-amber/10 text-amber" : "bg-white/[0.06] text-ink-2";
 
   // what to do: the first 2–3 AI steps, one line each; without them a plain line from the parsed threshold
-  const amt = m.minEntry ? money(m.minEntry.amount, m.minEntry.unit === "USD" ? "USD" : m.minEntry.unit, lang) : "";
+  // 17.12 (tools audit): Bitget Dual "100 USDT" to join, but the first reward needs 3 000 — the step names the amount that pays
+  const amt = m.minEntry ? money(Math.max(m.minEntry.amount, m.aprPct === undefined ? m.tiers?.[0]?.min ?? 0 : 0), m.minEntry.unit === "USD" ? "USD" : m.minEntry.unit, lang) : "";
   const fallback = p.category === "referral" ? T.ref
     : m.noDeposit ? T.free
     : m.minEntry ? T.act[m.minEntry.kind](amt)
