@@ -494,6 +494,8 @@ export const PRO = {
   priceMonthUsd: 9,
   priceYearUsd: 79,
   checkoutUrl: "",   // TODO: payment link once chosen
+  /** Brevo form address (…sibforms.com/serve/…) for the PRO early-access form; empty = the form stays hidden */
+  waitlistUrl: "",
 };
 
 /** Strip config-only fields so a venue can be embedded into a promo. */

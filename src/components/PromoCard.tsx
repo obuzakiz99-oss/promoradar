@@ -48,7 +48,8 @@ export function honestTitle(title: string | undefined, t: Traits, lang: Locale):
   if (t.transfer) x = x.replace(/^(Аірдроп|Airdrop|Аирдроп)(:\s*(токенізовані акції|tokenized stocks|токенизированные акции))?/u, TRANSFER_LABEL[lang]);
   // Bitget Dual Investment was titled "Застейкайте від 100 USDT" — it is not staking: you may get a coin back instead of USDT
   if (t.dual) x = x.replace(/^(Застейкайте|Stake) (від|from|от) /u, `${DUAL_LABEL[lang]} ${lang === "en" ? "from" : lang === "ru" ? "от" : "від"} `);
-  if (t.chance) x = x.replace(/(?<!\p{L})до (.+?) на 1 (людину|человека)/u, (_, a) => `${lang === "ru" ? "шанс выиграть" : "шанс виграти"} ${a}`).replace(/\bup to (.+?) per person/, "a chance to win $1");
+  // 17.12: the title says "рекламують до X на 1 людину" now — a draw becomes "шанс виграти X" without the advertising word
+  if (t.chance) x = x.replace(/(?:рекламують |рекламируют |advertised )?(?<!\p{L})(?:до|up to) (.+?) (?:на 1 (?:людину|человека)|per person)/u, (_, a) => `${lang === "ru" ? "шанс выиграть" : lang === "en" ? "a chance to win" : "шанс виграти"} ${a}`);
   return x;
 }
 const WIN: Record<Locale, string> = { uk: "Можна виграти", en: "You can win", ru: "Можно выиграть" };

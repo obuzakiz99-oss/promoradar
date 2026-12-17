@@ -21,7 +21,17 @@ const KIND: Record<L, Record<Promo["category"], string>> = {
   en: { competition: "Trading competition", airdrop: "Airdrop", bonus: "Bonus", earn: "Earn", listing: "Listing", referral: "Referral programme", other: "Promo", farming: "DeFi pool" },
   ru: { competition: "Торговое соревнование", airdrop: "Раздача токенов", bonus: "Бонус", earn: "Earn", listing: "Листинг", referral: "Реферальная программа", other: "Промоакция", farming: "DeFi-пул" },
 };
-const PER: Record<L, (x: string) => string> = { uk: (x) => `до ${x} на 1 людину`, en: (x) => `up to ${x} per person`, ru: (x) => `до ${x} на 1 человека` };
+// 17.12 (conversion brief §2, owner-approved ChatGPT advice): the realistic amount leads; without a reliable estimate the
+// per-person figure is labelled as the exchange's advertising — never presented as what you will get
+const REAL: Record<L, (x: string) => string> = { uk: (x) => `≈ ${x} реально`, en: (x) => `≈ ${x} realistic`, ru: (x) => `≈ ${x} реально` };
+const AD: Record<L, (x: string) => string> = { uk: (x) => `рекламують до ${x} на 1 людину`, en: (x) => `advertised up to ${x} per person`, ru: (x) => `рекламируют до ${x} на 1 человека` };
+/** Our estimate as the card prints it (same test as PromoCard «≈ $X»): a bonus / contest / airdrop, not a chance, not
+ *  the advertised max, not marked unsure, at least $1. Earn keeps its rate in the title. */
+export function realOf(p: Promo): number | undefined {
+  const v = p.meta?.value;
+  if (!v || v.net === undefined || v.gross === undefined || v.basis === "chance" || v.basis === "max" || v.unsure || v.mech === "apr") return undefined;
+  return v.net >= 1 ? Math.round(v.net) : undefined;
+}
 const TOP: Record<L, (x: string) => string> = { uk: (x) => `1-ше місце до ${x}`, en: (x) => `1st place up to ${x}`, ru: (x) => `1-е место до ${x}` };
 const POOL: Record<L, (x: string) => string> = { uk: (x) => `фонд ${x}`, en: (x) => `pool ${x}`, ru: (x) => `фонд ${x}` };
 
@@ -88,13 +98,15 @@ export function titleOf(p: Promo, lang: L): string | undefined {
   // audit 23.11: an Earn product is about its rate — "USDT до 10% APR" lost the 10 % when a per-person cap existed;
   // rates use the reader's decimal comma (4,25 %), like the translated headline next to them
   const rate = m.aprPct !== undefined ? `${upTo || "+"}${num(m.aprPct, lang)}% ${apy}` : undefined;
+  const real = realOf(p);
   const much = p.category === "earn" && rate ? rate
+    : real !== undefined && p.category !== "earn" ? REAL[lang](money(real, "USD", lang))
     // audit 2 (25.11): in a ranking contest the per-person figure is the 1st-place prize, not what one person gets
     // (BingX "ANTHROPIC → до 150 000 USDT на 1 людину")
     // audit 27.11 (accuracy): "1-ше місце" on contests with no ranking — Biconomy ELSA (tasks + volume ladder), CoinW
     // (welcome pack) — only a ranking (top_n or rank words in the rule/headline) gets the 1st-place wording
     : m.perUser && (m.value?.mech === "top_n" || (p.category === "competition" && /\b(1st|first place|top[\s-]?\d+|ranks?|ranking|leaderboard|places?)\b/i.test(`${m.perUser.text ?? ""} ${p.titleOrig ?? p.title}`))) ? TOP[lang](money(m.perUser.amount, m.perUser.unit, lang))
-    : m.perUser ? PER[lang](money(m.perUser.amount, m.perUser.unit, lang))
+    : m.perUser ? AD[lang](money(m.perUser.amount, m.perUser.unit, lang))
     : rate ?? (p.reward ? POOL[lang](poolLabel(p.reward, lang)) : undefined);
   const what = m.minEntry ? DO[lang][m.minEntry.kind](money(m.minEntry.amount, m.minEntry.unit, lang)) : m.noDeposit ? FREE[lang] : undefined;
   // an iPhone in an Earn headline is a side prize, not what the product pays

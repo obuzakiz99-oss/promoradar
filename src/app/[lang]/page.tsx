@@ -138,27 +138,34 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         {/* 1. hero: badge, two-tone promise, two actions + the illustration from the owner's mockup (17.12) */}
         <section className="relative overflow-hidden">
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_80%_40%,rgb(200_255_61/0.10),transparent_70%)]" />
-          <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 pb-10 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.15fr_1fr]">
+          <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 pb-6 pt-5 sm:px-6 sm:pb-10 sm:pt-16 lg:grid-cols-[1.15fr_1fr]">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-lime/40 bg-lime/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-lime"><Icon name="shield" className="size-4" /> {L.badge}</p>
-              <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">{L.h1} <span className="text-ink-3">{L.h1b}</span></h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg">{L.sub}</p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <h1 className="mt-3 text-3xl font-bold leading-[1.08] tracking-tight sm:mt-5 sm:text-6xl">{L.h1} <span className="text-ink-3">{L.h1b}</span></h1>
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-2 sm:mt-5 sm:text-lg">{L.sub}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
                 <a href={withBase(`/${lang}/promos/`)} className="btn btn-primary h-12 px-6 text-base">{L.explore} →</a>
-                <a href={withBase(`/${lang}/learn/how/`)} className="btn btn-ghost h-12 px-6 text-base"><Icon name="help" className="size-5" /> {L.how}</a>
+                <a href={withBase(`/${lang}/learn/how/`)} className="btn btn-ghost hidden h-12 px-6 text-base sm:inline-flex"><Icon name="help" className="size-5" /> {L.how}</a>
               </div>
-              <div className="mt-4 flex flex-wrap gap-x-6">
+              <div className="mt-4 hidden flex-wrap gap-x-6 sm:flex">
                 <a href={withBase(`/${lang}/learn/quiz/`)} className={link}>{L.quiz}</a>
                 <a href={withBase(`/${lang}/learn/start/`)} className={link}>{L.beginner}</a>
               </div>
-              <p className="mt-2 text-sm text-ink-3">{L.kicker}</p>
+              <p className="mt-2 hidden text-sm text-ink-3 sm:block">{L.kicker}</p>
             </div>
             <HeroArt className="mx-auto hidden aspect-[6/5] w-full max-w-lg sm:block" />
           </div>
         </section>
 
+        {/* 17.12 (conversion brief §1): on a phone the first promos come right after the short hero, «Акція дня» after them;
+            from sm up the order stays as designed (deal, then top promos) */}
+        <div className="flex flex-col">
+        <div className="order-2 sm:order-1">
         {/* 1b. «Акція дня» (owner 17.12): one promo read by hand from the official rules, shown while it runs */}
         <DealOfDay lang={lang} now={fetchedAt} />
+        </div>
+        <div className="order-1 sm:order-2">
+
 
         {/* 2. top opportunities: 3 cards, the same card as the catalog (realistic amount, who gets paid, country line);
             old #promos links land here (owner 17.12: five blocks — the latest list duplicated this one and left) */}
@@ -182,6 +189,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </div>
           </section>
         )}
+        </div>
+        </div>
 
         {/* 3. «find your opportunity»: categories and exchanges in one compact block (owner 17.12; replaces the separate
             category tiles and the exchange-radar teaser — the full radar is /exchanges/, Earn rates are /earn/) */}

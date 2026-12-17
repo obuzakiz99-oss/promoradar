@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { withBase } from "@/lib/base";
 import { Footer } from "@/components/Sections";
 import { SITE } from "@/config/site";
+import { ProWaitlist } from "@/components/ProWaitlist";
 import { currentDeal } from "@/lib/deal";
 
 /**
@@ -221,6 +222,8 @@ export default async function ProPage({ params }: { params: Params }) {
             ))}
           </ul>
         </section>
+
+        <ProWaitlist lang={lang} />
 
         <section className="mt-10 rounded-2xl border border-line bg-white/[0.02] p-5">
           <h2 className="text-sm font-bold text-ink-3">{L.priceTitle}</h2>

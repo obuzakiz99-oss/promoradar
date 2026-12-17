@@ -53,7 +53,7 @@ import { EarnCalc } from "@/components/EarnCalc";
 import { SiteTour, TourButton } from "@/components/SiteTour";
 import { PROMO_TOUR } from "@/lib/tours/promo";
 import { tourOf } from "@/lib/tours/types";
-import { titleOf } from "@/lib/titletpl";
+import { realOf, titleOf } from "@/lib/titletpl";
 import { combosFor, type ComboWhy } from "@/lib/combos";
 import { FORM_BADGE, FORM_CLS, FORM_TEXT, timingChips } from "@/lib/payout-i18n";
 import { withBase } from "@/lib/base";
@@ -382,6 +382,11 @@ function aprLabel(p: Promo, apr: number, lang: string): string {
   return `${plus}${num(apr, lang)}% ${/\bAPY\b/.test(h) && !/\bAPR\b/.test(h) ? "APY" : "APR"}`;
 }
 
+const ADV: Record<Locale, (x: string) => string> = {
+  uk: (x) => `Рекламний максимум: до ${x} на 1 людину. Фактична винагорода залежить від умов і результату участі.`,
+  en: (x) => `Advertised maximum: up to ${x} per person. Actual rewards depend on eligibility and how you take part.`,
+  ru: (x) => `Рекламный максимум: до ${x} на 1 человека. Фактическая награда зависит от условий и результата участия.`,
+};
 const JUMP: Record<Locale, string> = { uk: "Умови зрозумілі — до кнопки участі", en: "Got it — go to the join button", ru: "Условия понятны — к кнопке участия" };
 
 export default async function PromoPage({ params }: { params: Params }) {
@@ -534,6 +539,10 @@ export default async function PromoPage({ params }: { params: Params }) {
             <h1 className="mt-3 break-words text-[1.5rem] font-bold leading-snug sm:text-3xl" title={own ? p.title : undefined}>
               {own ? linkCoins(own) : sentenceCase(noEmoji(isAggregator ? `${p.title} — Airdrop` : p.title))}
             </h1>
+            {/* 17.12: the title leads with our realistic amount — the advertised figure stays visible right under it */}
+            {own && realOf(p) !== undefined && m.perUser && (
+              <p className="mt-2 text-sm leading-relaxed text-ink-2">{ADV[lang](money(m.perUser.amount, m.perUser.unit, lang))}</p>
+            )}
             {coins.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {coins.map((c) => (

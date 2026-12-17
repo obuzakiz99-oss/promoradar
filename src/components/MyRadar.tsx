@@ -15,29 +15,36 @@ import { VenueLogo } from "./VenueLogo";
 export interface RadarPromo {
   id: string; title: string; venue: Venue; href: string; category: string; publishedAt: number; endsAt?: number;
   reward?: string; geo?: NonNullable<Promo["meta"]>["geo"];
+  /** what taking part needs, from the parsed rules: nothing / a deposit or stake / trading; unknown when not stated */
+  need: Need;
 }
-interface Prefs { venues: string[]; cats: string[] }
+export type Need = "none" | "deposit" | "trade" | "unknown";
+type Part = "all" | "noDeposit" | "noTrade" | "deposit" | "trade";
+interface Prefs { venues: string[]; cats: string[]; part: Part }
 const KEY = "pr:radar", SEEN = "pr:radar:seen";
+const PARTS: Part[] = ["all", "noDeposit", "noTrade", "deposit", "trade"];
+// a strict choice never shows promos whose rules don't say what they need ("unknown")
+const fits = (n: Need, part: Part) => part === "all" || (part === "noDeposit" ? n === "none" : part === "noTrade" ? n === "none" || n === "deposit" : part === "deposit" ? n === "deposit" : n === "trade");
 const CATS = ["bonus", "competition", "airdrop", "earn", "referral", "listing", "other"];
 const L: Record<Locale, {
   title: string; sub: string; ex: string; types: string; allEx: string; allTypes: string; country: (c: string) => string; anyCountry: string;
-  newT: (n: number) => string; none: string; soonT: string; first: string; since: (s: string) => string; more: (n: number) => string; reset: string; endsIn: string;
+  part: string; parts: Record<Part, string>; newT: (n: number) => string; none: string; soonT: string; first: string; since: (s: string) => string; more: (n: number) => string; reset: string; endsIn: string;
 }> = {
   uk: {
     title: "Мій радар", sub: "Оберіть біржі й типи акцій — тут з'являтиметься нове саме для вас. Налаштування зберігаються лише в цьому браузері.",
-    ex: "Біржі", types: "Типи акцій", allEx: "усі біржі", allTypes: "усі типи", country: (c) => `Країна: ${c}`, anyCountry: "будь-яка",
+    ex: "Біржі", types: "Типи акцій", allEx: "усі біржі", allTypes: "усі типи", part: "Як готові брати участь", parts: { all: "Усі пропозиції", noDeposit: "Без депозиту", noTrade: "Без торгівлі", deposit: "З депозитом", trade: "З торговим обсягом" }, country: (c) => `Країна: ${c}`, anyCountry: "будь-яка",
     newT: (n) => `Нове для вас: ${n}`, none: "Нових акцій за вашими налаштуваннями з минулого візиту немає.", soonT: "Скоро закінчуються",
     first: "Перший візит — показуємо нове за 3 дні.", since: (s) => `з ${s}`, more: (n) => `і ще ${n} у каталозі`, reset: "Скинути", endsIn: "залишилось",
   },
   en: {
     title: "My radar", sub: "Pick exchanges and promo types — new promos for you will show up here. Settings stay in this browser only.",
-    ex: "Exchanges", types: "Promo types", allEx: "all exchanges", allTypes: "all types", country: (c) => `Country: ${c}`, anyCountry: "any",
+    ex: "Exchanges", types: "Promo types", allEx: "all exchanges", allTypes: "all types", part: "How you want to take part", parts: { all: "All offers", noDeposit: "No deposit", noTrade: "No trading", deposit: "Deposit required", trade: "Trading volume required" }, country: (c) => `Country: ${c}`, anyCountry: "any",
     newT: (n) => `New for you: ${n}`, none: "No new promos matching your settings since your last visit.", soonT: "Ending soon",
     first: "First visit — showing the last 3 days.", since: (s) => `since ${s}`, more: (n) => `and ${n} more in the catalog`, reset: "Reset", endsIn: "left",
   },
   ru: {
     title: "Мой радар", sub: "Выберите биржи и типы акций — здесь будет появляться новое именно для вас. Настройки хранятся только в этом браузере.",
-    ex: "Биржи", types: "Типы акций", allEx: "все биржи", allTypes: "все типы", country: (c) => `Страна: ${c}`, anyCountry: "любая",
+    ex: "Биржи", types: "Типы акций", allEx: "все биржи", allTypes: "все типы", part: "Как готовы участвовать", parts: { all: "Все предложения", noDeposit: "Без депозита", noTrade: "Без торговли", deposit: "С депозитом", trade: "С торговым объёмом" }, country: (c) => `Страна: ${c}`, anyCountry: "любая",
     newT: (n) => `Новое для вас: ${n}`, none: "Новых акций по вашим настройкам с прошлого визита нет.", soonT: "Скоро заканчиваются",
     first: "Первый визит — показываем новое за 3 дня.", since: (s) => `с ${s}`, more: (n) => `и ещё ${n} в каталоге`, reset: "Сбросить", endsIn: "осталось",
   },
@@ -45,12 +52,12 @@ const L: Record<Locale, {
 
 export function MyRadar({ promos, lang, now }: { promos: RadarPromo[]; lang: Locale; now: number }) {
   const T = L[lang], t = getDict(lang);
-  const [prefs, setPrefs] = useState<Prefs>({ venues: [], cats: [] });
+  const [prefs, setPrefs] = useState<Prefs>({ venues: [], cats: [], part: "all" });
   const [since, setSince] = useState<number | null>(null);
   const [first, setFirst] = useState(false);
   const [cc, setCc] = useState("any");
   useEffect(() => {
-    try { const p = JSON.parse(localStorage.getItem(KEY) || "null"); if (p) setPrefs({ venues: p.venues ?? [], cats: p.cats ?? [] }); } catch { /* blocked */ }
+    try { const p = JSON.parse(localStorage.getItem(KEY) || "null"); if (p) setPrefs({ venues: p.venues ?? [], cats: p.cats ?? [], part: PARTS.includes(p.part) ? p.part : "all" }); } catch { /* blocked */ }
     // "since last visit": frozen for this tab session, so reloading the page doesn't empty the list
     try {
       let s = sessionStorage.getItem(SEEN);
@@ -63,7 +70,7 @@ export function MyRadar({ promos, lang, now }: { promos: RadarPromo[]; lang: Loc
     return () => window.removeEventListener("pr:cc", on);
   }, []);
   const save = (p: Prefs) => { setPrefs(p); try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* blocked */ } };
-  const flip = (k: keyof Prefs, v: string) => save({ ...prefs, [k]: prefs[k].includes(v) ? prefs[k].filter((x) => x !== v) : [...prefs[k], v] });
+  const flip = (k: "venues" | "cats", v: string) => save({ ...prefs, [k]: prefs[k].includes(v) ? prefs[k].filter((x) => x !== v) : [...prefs[k], v] });
 
   // exchanges with the most live promos first (the chips would be too many otherwise)
   const venues = useMemo(() => {
@@ -74,6 +81,7 @@ export function MyRadar({ promos, lang, now }: { promos: RadarPromo[]; lang: Loc
   const mine = useMemo(() => promos.filter((p) =>
     (!prefs.venues.length || prefs.venues.includes(p.venue.id))
     && (!prefs.cats.length || prefs.cats.includes(p.category))
+    && fits(p.need, prefs.part)
     && geoAllowed({ venue: p.venue, meta: { geo: p.geo } } as unknown as Promo, cc)
     && (!p.endsAt || p.endsAt > now)), [promos, prefs, cc, now]);
   const fresh = since === null ? [] : mine.filter((p) => p.publishedAt > since).sort((a, b) => b.publishedAt - a.publishedAt);
@@ -117,7 +125,14 @@ export function MyRadar({ promos, lang, now }: { promos: RadarPromo[]; lang: Loc
             {t.cat[c as keyof typeof t.cat]}
           </button>
         ))}
-        {(prefs.venues.length > 0 || prefs.cats.length > 0) && <button type="button" onClick={() => save({ venues: [], cats: [] })} className="min-h-10 px-2 text-sm text-ink-3 underline">{T.reset}</button>}
+        {(prefs.venues.length > 0 || prefs.cats.length > 0 || prefs.part !== "all") && <button type="button" onClick={() => save({ venues: [], cats: [], part: "all" })} className="min-h-10 px-2 text-sm text-ink-3 underline">{T.reset}</button>}
+      </div>
+
+      <div className="mt-4 text-sm font-bold text-ink-3">{T.part}</div>
+      <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label={T.part}>
+        {PARTS.map((x) => (
+          <button key={x} type="button" role="radio" aria-checked={prefs.part === x} onClick={() => save({ ...prefs, part: x })} className={chip(prefs.part === x)}>{T.parts[x]}</button>
+        ))}
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
