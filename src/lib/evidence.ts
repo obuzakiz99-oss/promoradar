@@ -220,7 +220,7 @@ export function getEvidence(promos: Promo[], details: Record<string, PromoDetail
  * Fills the fields the cards and promo pages show from the laptop's evidence — only facts whose verbatim quote was found
  * in the official text (checkEvidence turns the rest into needs_review), never from a blocked promo, never over a value
  * that is already there (hand checks in verified.json and the site's own parsers win). Measured against the 60 hand
- * checks on 18.12: KYC 11 of 11, minimum deposit 5 of 6, audience "new" 3 of 3 — the fields taken here.
+ * checks on 18.12: KYC 11 of 11, minimum deposit 5 of 6, audience "new" 3 of 3, reward form 14 of 17 — the fields taken here.
  */
 export function applyEvidence(promos: Promo[], rows: Record<string, EvidenceRow>): Promo[] {
   return promos.map((p0) => {
@@ -237,6 +237,14 @@ export function applyEvidence(promos: Promo[], rows: Record<string, EvidenceRow>
       from.push("minEntry");
     }
     if (!m.forNew && fact(ev.audience) && ev.audience.v === "new") { m.forNew = true; from.push("forNew"); }
+    // reward form (owner 18.12, Bybit Card: "як може не бути вказано?"): 14 of 17 hand checks, and the 3 misses call cash
+    // a voucher — never the other way round; a project token counts as money, margin that can't be withdrawn as a voucher
+    const rf = ev.rewardForm.v;
+    if (!m.payout?.form && fact(ev.rewardForm) && rf) {
+      const form = rf === "token" ? "cash" : rf === "futures_bonus" ? "voucher" : rf;
+      m.payout = { quotes: [], ...m.payout, form };
+      from.push("rewardForm");
+    }
     const out = (c: "ua" | "eu" | "us") => fact(ev[c]) && ev[c].v === "unavailable" && COUNTRY[c].test(ev[c].q!);
     if (out("ua") || out("eu") || out("us")) {
       const g = { ...(m.geo ?? {}) };

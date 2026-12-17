@@ -292,10 +292,10 @@ const SCORE_TX: Record<Locale, { title: string; none: string; noneWhy: string; n
   ru: { title: "Оценка PromoRadar", none: "не хватает данных", noneWhy: "Оценку не ставим: в правилах не нашли, сколько реально получит один человек, или не хватает других ключевых условий.", note: "Не гарантия прибыли: оценка по известным условиям акции. Неизвестные части не учитываются.", how: "Как считаем", part: { benefit: "Выгода", entry: "Вход", ease: "Шанс получить", form: "Форма награды", data: "Надёжность данных" } },
 };
 
-const SUM: Record<Locale, { ad: string; real: string; entry: string; winners: string; check: string; checkYes: string; checkAuto: string; title: string; reward: string; kyc: string; end: string; who: string; checked: string; notStated: string; notConfirmed: string; kycYes: string; standing: string; newOnly: string; some: string }> = {
-  uk: { ad: "Рекламують", real: "Реально (наша оцінка)", entry: "Мінімум для нагороди", winners: "Скільки отримають", check: "Звірено з правилами", checkYes: "так (Claude, AI)", checkAuto: "лише автоматично", title: "Коротко про умови", reward: "Тип нагороди", kyc: "Верифікація (KYC)", end: "Завершення", who: "Для кого", checked: "Правила перевірено", notStated: "не вказано", notConfirmed: "не підтверджено", kycYes: "потрібна", standing: "діє постійно", newOnly: "лише нові користувачі", some: "лише окремі користувачі" },
-  en: { ad: "Advertised", real: "Realistic (our estimate)", entry: "Minimum for a reward", winners: "How many get paid", check: "Checked against the rules", checkYes: "yes (Claude, AI)", checkAuto: "automatic only", title: "Key conditions at a glance", reward: "Reward type", kyc: "Verification (KYC)", end: "Ends", who: "Who can join", checked: "Rules checked", notStated: "not stated", notConfirmed: "not confirmed", kycYes: "required", standing: "ongoing", newOnly: "new users only", some: "selected users only" },
-  ru: { ad: "Рекламируют", real: "Реально (наша оценка)", entry: "Минимум для награды", winners: "Сколько получат", check: "Сверено с правилами", checkYes: "да (Claude, AI)", checkAuto: "только автоматически", title: "Коротко об условиях", reward: "Тип награды", kyc: "Верификация (KYC)", end: "Окончание", who: "Для кого", checked: "Правила проверены", notStated: "не указано", notConfirmed: "не подтверждено", kycYes: "нужна", standing: "действует постоянно", newOnly: "только новые пользователи", some: "только отдельные пользователи" },
+const SUM: Record<Locale, { ad: string; real: string; entry: string; winners: string; check: string; checkYes: string; checkAuto: string; title: string; reward: string; kyc: string; end: string; who: string; checked: string; notStated: string; notConfirmed: string; kycYes: string; standing: string; newOnly: string; some: string; unknownLine: string; tgOnly: (v: string) => string }> = {
+  uk: { ad: "Рекламують", real: "Реально (наша оцінка)", entry: "Мінімум для нагороди", winners: "Скільки отримають", check: "Звірено з правилами", checkYes: "так (Claude, AI)", checkAuto: "лише автоматично", title: "Коротко про умови", reward: "Тип нагороди", kyc: "Верифікація (KYC)", end: "Завершення", who: "Для кого", checked: "Правила перевірено", notStated: "не вказано", notConfirmed: "не підтверджено", kycYes: "потрібна", standing: "діє постійно", newOnly: "лише нові користувачі", some: "лише окремі користувачі", unknownLine: "Джерело не вказує", tgOnly: (v) => `Наше джерело — короткий пост ${v} у Telegram, а не сторінка правил: повні умови дивіться на сайті біржі.` },
+  en: { ad: "Advertised", real: "Realistic (our estimate)", entry: "Minimum for a reward", winners: "How many get paid", check: "Checked against the rules", checkYes: "yes (Claude, AI)", checkAuto: "automatic only", title: "Key conditions at a glance", reward: "Reward type", kyc: "Verification (KYC)", end: "Ends", who: "Who can join", checked: "Rules checked", notStated: "not stated", notConfirmed: "not confirmed", kycYes: "required", standing: "ongoing", newOnly: "new users only", some: "selected users only", unknownLine: "The source does not state", tgOnly: (v) => `Our source is a short ${v} post on Telegram, not a rules page: see the full terms on the exchange site.` },
+  ru: { ad: "Рекламируют", real: "Реально (наша оценка)", entry: "Минимум для награды", winners: "Сколько получат", check: "Сверено с правилами", checkYes: "да (Claude, AI)", checkAuto: "только автоматически", title: "Коротко об условиях", reward: "Тип награды", kyc: "Верификация (KYC)", end: "Окончание", who: "Для кого", checked: "Правила проверены", notStated: "не указано", notConfirmed: "не подтверждено", kycYes: "нужна", standing: "действует постоянно", newOnly: "только новые пользователи", some: "только отдельные пользователи", unknownLine: "Источник не указывает", tgOnly: (v) => `Наш источник — короткий пост ${v} в Telegram, а не страница правил: полные условия смотрите на сайте биржи.` },
 };
 const PAY_TX: Record<Locale, { title: string; unknown: string; quote: string; more: string; remind: string; calTitle: string; calDesc: (claim?: number) => string }> = {
   uk: { title: "Що ви реально отримаєте", unknown: "Тип нагороди не вказано", quote: "Що сказано в правилах:", more: "Що таке ваучери, бонуси й бали →",
@@ -326,14 +326,14 @@ const COMBO_TX: Record<Locale, { title: string; sub: (v: string) => string; why:
 const UI_TX: Record<Locale, {
   reward: string; action: string; time: string; who: string; allUsers: string; cat: Record<"competition" | "referral" | "airdrop" | "listing" | "bonus" | "earn" | "other", string>; fund: string; noAmount: string; noDeposit: string; tasks: string; seeRules: string;
   left: string; startsIn: string; noEnd: string; forAll: string; uaOk: string; notUA: string; onlyNew: string; kyc: string; region: (r: string) => string;
-  todo: string; good: string; more: string; ex: string; exTasks: string; quote: string;
+  stepsAll: (n: number) => string; todo: string; good: string; more: string; ex: string; exTasks: string; quote: string;
   s: { reg: (v: string, kyc: boolean, nw: boolean) => string; act: Record<"trade" | "deposit" | "stake" | "hold" | "buy", (a: string, fut: boolean) => string>; free: string; rank: string; join: string; auto: string; manual: string; unknown: string };
 }> = {
   uk: {
     reward: "Нагорода", action: "Що зробити", time: "Час", who: "Хто може", allUsers: "Усі користувачі",
     cat: { competition: "Торгувати — рейтинг", referral: "Запросити друзів", airdrop: "Виконати завдання", listing: "Торгувати новим токеном", bonus: "Виконати умови бонусу", earn: "Покласти в Earn", other: "Виконати умови" }, fund: "фонд", noAmount: "не вказано", noDeposit: "Без вкладень", tasks: "Завдання", seeRules: "див. умови",
     left: "залишилось", startsIn: "старт через", noEnd: "без дати", forAll: "Обмежень не знайдено", uaOk: "Україна", notUA: "Не для України", onlyNew: "Лише нові", kyc: "KYC", region: (r) => (r === "region" ? "Окремі регіони" : `Лише ${regionName(r, "uk")}`),
-    todo: "Що зробити", good: "Що варто знати", more: "Показати умови повністю", ex: "Завдання на сторінці біржі", exTasks: "Кожне завдання — окрема нагорода", quote: "Як написано в правилах",
+    stepsAll: (n) => `Покроково: ${n} ${n === 1 ? "крок" : n < 5 ? "кроки" : "кроків"}`, todo: "Що зробити", good: "Що варто знати", more: "Показати умови повністю", ex: "Завдання на сторінці біржі", exTasks: "Кожне завдання — окрема нагорода", quote: "Як написано в правилах",
     s: {
       reg: (v, kyc, nw) => `Зареєструйтесь на ${v}${nw ? " (новий акаунт)" : ""}${kyc ? " і пройдіть KYC" : ""}`,
       act: { trade: (a, f) => `Торгуйте на суму від ${a}${f ? " на ф'ючерсах" : ""}`, deposit: (a) => `Внесіть депозит від ${a}`, stake: (a) => `Застейкайте від ${a}`, hold: (a) => `Тримайте на рахунку від ${a}`, buy: (a) => `Купіть на суму від ${a}` },
@@ -344,7 +344,7 @@ const UI_TX: Record<Locale, {
     reward: "Reward", action: "What to do", time: "Time", who: "Who can join", allUsers: "All users",
     cat: { competition: "Trade — leaderboard", referral: "Invite friends", airdrop: "Do the tasks", listing: "Trade the new token", bonus: "Meet the bonus conditions", earn: "Put in Earn", other: "Meet the conditions" }, fund: "pool", noAmount: "not stated", noDeposit: "No deposit", tasks: "Tasks", seeRules: "see the rules",
     left: "left", startsIn: "starts in", noEnd: "no end date", forAll: "No restrictions found", uaOk: "Ukraine", notUA: "Not for Ukraine", onlyNew: "New users only", kyc: "KYC", region: (r) => (r === "region" ? "Some regions" : `${r} only`),
-    todo: "What to do", good: "Good to know", more: "Show the full conditions", ex: "Tasks on the exchange page", exTasks: "Each task is a separate reward", quote: "As written in the rules",
+    stepsAll: (n) => `Step by step: ${n} ${n === 1 ? "step" : "steps"}`, todo: "What to do", good: "Good to know", more: "Show the full conditions", ex: "Tasks on the exchange page", exTasks: "Each task is a separate reward", quote: "As written in the rules",
     s: {
       reg: (v, kyc, nw) => `Sign up on ${v}${nw ? " (new account)" : ""}${kyc ? " and pass KYC" : ""}`,
       act: { trade: (a, f) => `Trade from ${a}${f ? " in futures" : ""}`, deposit: (a) => `Deposit from ${a}`, stake: (a) => `Stake from ${a}`, hold: (a) => `Hold from ${a} on your account`, buy: (a) => `Buy for ${a} or more` },
@@ -355,7 +355,7 @@ const UI_TX: Record<Locale, {
     reward: "Награда", action: "Что сделать", time: "Время", who: "Кто может", allUsers: "Все пользователи",
     cat: { competition: "Торговать — рейтинг", referral: "Пригласить друзей", airdrop: "Выполнить задания", listing: "Торговать новым токеном", bonus: "Выполнить условия бонуса", earn: "Положить в Earn", other: "Выполнить условия" }, fund: "фонд", noAmount: "не указано", noDeposit: "Без вложений", tasks: "Задания", seeRules: "см. условия",
     left: "осталось", startsIn: "старт через", noEnd: "без даты", forAll: "Ограничений не найдено", uaOk: "Украина", notUA: "Не для Украины", onlyNew: "Только новые", kyc: "KYC", region: (r) => (r === "region" ? "Отдельные регионы" : `Только ${regionName(r, "ru")}`),
-    todo: "Что сделать", good: "Что стоит знать", more: "Показать условия полностью", ex: "Задания на странице биржи", exTasks: "Каждое задание — отдельная награда", quote: "Как написано в правилах",
+    stepsAll: (n) => `Пошагово: ${n} ${n === 1 ? "шаг" : n < 5 ? "шага" : "шагов"}`, todo: "Что сделать", good: "Что стоит знать", more: "Показать условия полностью", ex: "Задания на странице биржи", exTasks: "Каждое задание — отдельная награда", quote: "Как написано в правилах",
     s: {
       reg: (v, kyc, nw) => `Зарегистрируйтесь на ${v}${nw ? " (новый аккаунт)" : ""}${kyc ? " и пройдите KYC" : ""}`,
       act: { trade: (a, f) => `Торгуйте на сумму от ${a}${f ? " на фьючерсах" : ""}`, deposit: (a) => `Внесите депозит от ${a}`, stake: (a) => `Застейкайте от ${a}`, hold: (a) => `Держите на счёте от ${a}`, buy: (a) => `Купите на сумму от ${a}` },
@@ -662,8 +662,20 @@ export default async function PromoPage({ params }: { params: Params }) {
           const warn = (ex?.watch?.length ? ex.watch : (det?.facts ?? []).map((f) => f.text).filter((x) => /\b(first|only|exclusive|not eligible|excluded|cannot|limited)\b|перш|лише|виключно|не можуть|обмежен|только|первых/i.test(x)))
             .map((x) => x.replace(/^\s*[-–•]\s*/, "")).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
           return (
-            <section data-tour="promo-steps" className="card mt-4 p-5 hover:transform-none sm:p-6">
-              <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight"><Icon name="checkCircle" className="size-5 text-ink-3" /> {U.todo}</h2>
+            <>
+              {/* owner 18.12 ("менше тексту, лише основне"): the short version of the steps is in «Коротко» above — the full
+                  list folds into one line, the warnings stay in sight */}
+              {warn.length > 0 && (
+                <div className="mt-4 rounded-xl border border-amber/25 bg-amber/[0.05] p-3">
+                  <h3 className="flex items-center gap-1.5 text-sm font-bold text-amber"><Icon name="alert" /> {U.good}</h3>
+                  <ul className="mt-2 space-y-1.5 text-sm text-ink-2">{warn.map((x) => <li key={x} className="flex gap-2"><span className="text-amber">•</span><span className="min-w-0 [overflow-wrap:anywhere]">{x}</span></li>)}</ul>
+                </div>
+              )}
+            <details data-tour="promo-steps" className="group card mt-4 p-5 hover:transform-none sm:p-6">
+              <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                <h2 className="flex items-center gap-2 text-base font-bold tracking-tight"><Icon name="checkCircle" className="size-5 text-ink-3" /> {U.stepsAll(steps.length)}</h2>
+                <Icon name="chevronDown" className="size-4 text-ink-3 transition-transform group-open:rotate-180" />
+              </summary>
               <ol className={`mt-4 grid gap-3 sm:grid-cols-2 ${steps.length % 3 === 0 || steps.length === 5 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
                 {steps.map(([ic, x], i) => (
                   <li key={i} className="flex gap-3 rounded-xl bg-white/[0.03] p-3">
@@ -682,13 +694,8 @@ export default async function PromoPage({ params }: { params: Params }) {
                   </ul>
                 </div>
               )}
-              {warn.length > 0 && (
-                <div className="mt-5 rounded-xl border border-amber/25 bg-amber/[0.05] p-3">
-                  <h3 className="flex items-center gap-1.5 text-sm font-bold text-amber"><Icon name="alert" /> {U.good}</h3>
-                  <ul className="mt-2 space-y-1.5 text-sm text-ink-2">{warn.map((x) => <li key={x} className="flex gap-2"><span className="text-amber">•</span><span className="min-w-0 [overflow-wrap:anywhere]">{x}</span></li>)}</ul>
-                </div>
-              )}
-            </section>
+            </details>
+            </>
           );
         })()}
 
@@ -709,19 +716,23 @@ export default async function PromoPage({ params }: { params: Params }) {
             [S.end, m.standing ? S.standing : p.endsAt ? shortDate(p.endsAt, lang) + ` ${new Date(p.endsAt).getUTCFullYear()}` : S.notStated, !!(m.standing || p.endsAt)],
             [S.who, m.forNew ? S.newOnly : m.audience ? S.some : S.notStated, !!(m.forNew || m.audience)],
             [S.checked, det?.at ? shortDate(det.at, lang) + ` ${new Date(det.at).getUTCFullYear()}` : S.notStated, !!det?.at],
-            [S.check, m.verified ? S.checkYes : S.checkAuto, !!m.verified],
+            [S.check, m.verified ? S.checkYes : S.checkAuto, true],   // "automatic only" is an answer, not a gap
           ];
           return (
             <section className="mt-4 rounded-2xl border border-line bg-white/[0.02] px-4 py-3">
               <h2 className="text-sm font-bold text-ink-3">{S.title}</h2>
+              {/* owner 18.12 (Bybit Card: a wall of "? не вказано"): known terms only; the unknown ones in one quiet line */}
               <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-5">
-                {cells.map(([k, v, known]) => (
+                {cells.filter(([, , known]) => known).map(([k, v]) => (
                   <div key={k} className="min-w-0">
                     <dt className="text-ink-3">{k}</dt>
-                    <dd className={`font-bold ${known ? "text-ink" : "text-ink-3"}`}>{known ? v : `? ${v}`}</dd>
+                    <dd className="font-bold text-ink">{v}</dd>
                   </div>
                 ))}
               </dl>
+              {cells.some(([, , known]) => !known) && (
+                <p className="mt-2 text-sm text-ink-3">{S.unknownLine}: {cells.filter(([, , known]) => !known).map(([k]) => k.charAt(0).toLowerCase() + k.slice(1)).join(", ")}.{/^https:\/\/t\.me\//.test(p.url) ? ` ${S.tgOnly(p.venue.name)}` : ""}</p>
+              )}
             </section>
           );
         })()}
@@ -748,10 +759,6 @@ export default async function PromoPage({ params }: { params: Params }) {
           );
         })()}
 
-        {!isPool(p) && <WhyPromo p={p} lang={lang} now={now} lock={lock} kycNeeded={kycNeeded} />}
-
-        {/* 17.12 (stage 2): the fields hand-checked against the official rules, each with its source, date and status */}
-        <VerifiedFacts p={p} lang={lang} />
 
         {/* who can join: region-exclusive / restricted countries / new users only — visible, not folded (audit 07.12: it replaced
             the "Хто може" tile) */}
@@ -771,6 +778,26 @@ export default async function PromoPage({ params }: { params: Params }) {
 
         {!isPool(p) && actions}
 
+
+        {/* "how much would I get" — only when the amount you put in changes the result (audit 14.11: a calculator on fixed
+            vouchers and points airdrops said "✓ threshold passed" for any number) */}
+        {!isPool(p) && p.category !== "competition" && p.category !== "referral" && !/\b(giveaway|lucky draw|raffle|spin|mystery box|jackpot|competition|contest|leaderboard|tournament|creator)\b/i.test(p.titleOrig ?? p.title) && !m.noDeposit && !/\bpoints?\b|\bXP\b/i.test(p.titleOrig ?? p.title) && (m.aprPct !== undefined || (m.tiers?.length ?? 0) > 1 || (m.minEntry?.amount ?? 0) > 0) && (
+          <div data-tour="promo-calc"><EarnCalc lang={lang} m={m} startsAt={p.startsAt} endsAt={p.endsAt} now={now} lock={lock} /></div>
+        )}
+
+        {/* everything below is detail: folded by default (audit 12.11); #rules opens it (Chrome expands <details> on a fragment) */}
+        <details data-tour="promo-more" className="group mt-6 rounded-2xl border border-line bg-white/[0.015]">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-sm font-bold text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-2"><Icon name="scroll" className="size-5 text-ink-3" /> {UI_TX[lang].more}</span>
+            <Icon name="chevronDown" className="size-4 transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="px-1 pb-1 sm:px-2 sm:pb-2">
+            <p className="px-4 pt-1 text-sm text-ink-2">{/* audit 23.11: "OKX: OKX: 0% комісії" */}{!p.title.toLowerCase().startsWith(p.venue.name.toLowerCase()) && <span className="text-ink-3">{p.venue.name}: </span>}{sentenceCase(p.title)}</p>
+            {/* owner 18.12: moved here from the top — detail for those who want it */}
+        {!isPool(p) && <WhyPromo p={p} lang={lang} now={now} lock={lock} kycNeeded={kycNeeded} />}
+
+        {/* 17.12 (stage 2): the fields hand-checked against the official rules, each with its source, date and status */}
+        <VerifiedFacts p={p} lang={lang} />
         {/* mix promos (audit 12.11): same exchange, same time, the same action counts in each */}
         {combos.length > 0 && (
           <section id="combo" data-tour="promo-combo" className="card mt-6 scroll-mt-24 p-5 hover:transform-none sm:p-6">
@@ -790,21 +817,6 @@ export default async function PromoPage({ params }: { params: Params }) {
             <p className="mt-2 text-sm text-ink-3"><Icon name="alert" /> {C.note}</p>
           </section>
         )}
-
-        {/* "how much would I get" — only when the amount you put in changes the result (audit 14.11: a calculator on fixed
-            vouchers and points airdrops said "✓ threshold passed" for any number) */}
-        {!isPool(p) && p.category !== "competition" && p.category !== "referral" && !/\b(giveaway|lucky draw|raffle|spin|mystery box|jackpot|competition|contest|leaderboard|tournament|creator)\b/i.test(p.titleOrig ?? p.title) && !m.noDeposit && !/\bpoints?\b|\bXP\b/i.test(p.titleOrig ?? p.title) && (m.aprPct !== undefined || (m.tiers?.length ?? 0) > 1 || (m.minEntry?.amount ?? 0) > 0) && (
-          <div data-tour="promo-calc"><EarnCalc lang={lang} m={m} startsAt={p.startsAt} endsAt={p.endsAt} now={now} lock={lock} /></div>
-        )}
-
-        {/* everything below is detail: folded by default (audit 12.11); #rules opens it (Chrome expands <details> on a fragment) */}
-        <details data-tour="promo-more" className="group mt-6 rounded-2xl border border-line bg-white/[0.015]">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-sm font-bold text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
-            <span className="flex items-center gap-2"><Icon name="scroll" className="size-5 text-ink-3" /> {UI_TX[lang].more}</span>
-            <Icon name="chevronDown" className="size-4 transition-transform group-open:rotate-180" />
-          </summary>
-          <div className="px-1 pb-1 sm:px-2 sm:pb-2">
-            <p className="px-4 pt-1 text-sm text-ink-2">{/* audit 23.11: "OKX: OKX: 0% комісії" */}{!p.title.toLowerCase().startsWith(p.venue.name.toLowerCase()) && <span className="text-ink-3">{p.venue.name}: </span>}{sentenceCase(p.title)}</p>
         {/* what the reward really is (cash / voucher / points) and how it is paid — read from the official rules */}
         {/* audit 2 (25.11): "type not stated — the exchange doesn't say if it is money" is noise for interest (APR / Earn)
             and referral rebates — they are paid in the coin; the block stays when the rules do say something */}
@@ -960,7 +972,7 @@ export default async function PromoPage({ params }: { params: Params }) {
             <h2 className="text-xl font-bold tracking-tight"><Icon name="help" className="size-5 text-ink-3" /> {FQ.title}</h2>
             <div className="mt-4 divide-y divide-line">
               {faq.map((x, i) => (
-                <details key={i} className="group py-3" open={i === 0}>
+                <details key={i} className="group py-3">
                   <summary className="cursor-pointer list-none text-sm font-bold text-ink [overflow-wrap:anywhere] marker:hidden">
                     <span className="mr-2 inline-block text-ink-3 transition-transform group-open:rotate-90">›</span>{x.q}
                   </summary>
