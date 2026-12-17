@@ -46,6 +46,15 @@ export default async function Bonuses({ params }: { params: Params }) {
     const sorted = [...list].sort((a, b) => perHead(b) - perHead(a));
     return { id, list: sorted, best: sorted[0] };
   }).sort((a, b) => perHead(b.best) - perHead(a.best) || b.list.length - a.list.length);
+  // ChatGPT review 18.12: with one exchange listed the page looked empty or stale — say why it is short and show the
+  // other bonuses (open to everyone, deposit bonuses), which stay off the list above because they are not for newcomers
+  const shown = new Set(rows.flatMap((r) => r.list.map((p) => p.id)));
+  const others = promos.filter((p) => p.category === "bonus" && !shown.has(p.id)).sort((a, b) => perHead(b) - perHead(a));
+  const W = ({
+    uk: { why: (n: number) => `Чому тут ${n === 1 ? "лише одна біржа" : `лише ${n} ${plural(n, "uk", "venue")}`}: ми показуємо акцію як бонус для новачків, лише коли правила прямо кажуть, що вона для нових користувачів, і вона не потребує ф'ючерсів. Сумнівні акції сюди не потрапляють, щоб список не обіцяв зайвого.`, other: "Інші бонуси бірж", all: "Усі бонуси з фільтрами" },
+    en: { why: (n: number) => `Why only ${n} ${plural(n, "en", "venue")} here: we list a promo as a new-user bonus only when its rules say it is for new users and it needs no futures trading. Doubtful ones stay off, so the list never promises more than it gives.`, other: "Other exchange bonuses", all: "All bonuses with filters" },
+    ru: { why: (n: number) => `Почему здесь ${n === 1 ? "только одна биржа" : `только ${n} ${plural(n, "ru", "venue")}`}: мы показываем акцию как бонус для новичков, только когда правила прямо говорят, что она для новых пользователей, и она не требует фьючерсов. Сомнительные акции сюда не попадают, чтобы список не обещал лишнего.`, other: "Другие бонусы бирж", all: "Все бонусы с фильтрами" },
+  } as const)[lang];
 
   return (
     <>
@@ -82,6 +91,21 @@ export default async function Bonuses({ params }: { params: Params }) {
           </div>
         )}
         {/* beginner walkthrough 27.11: the disclaimer was printed twice — the footer already has it */}
+        {rows.length > 0 && rows.length < 4 && <p className="mt-6 max-w-3xl text-sm text-ink-3">{W.why(rows.length)}</p>}
+        {others.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-xl font-bold">{W.other} <span className="text-ink-3">· {others.length}</span></h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              {others.slice(0, 8).map((p) => (
+                <li key={p.id} className="flex gap-2">
+                  <span className="text-ink-3">•</span>
+                  <Link href={`/${lang}/p/${slugOf(p)}`} className="break-words font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink"><span className="text-ink-2">{p.venue.name}:</span> {noEmoji(p.title)}{perHead(p) > 0 ? <span className="ml-1.5 font-mono text-sm font-bold text-ink-2">({({ uk: "до", en: "up to", ru: "до" } as const)[lang]} {compactUsd(perHead(p), lang)})</span> : null}</Link>
+                </li>
+              ))}
+            </ul>
+            <a href={withBase(`/${lang}/promos/?cat=bonus`)} className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-ink-2 hover:text-ink">{W.all} →</a>
+          </section>
+        )}
         <SeoFaq lang={lang} id="bonuses" />
       </main>
       <Footer t={t} fetchedAt={fetchedAt} lang={lang} />
