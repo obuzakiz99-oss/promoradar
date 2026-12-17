@@ -1,5 +1,5 @@
 {
- "at": 1797471908428,
+ "at": 1797472195679,
  "items": [
   {
    "id": "binance:40fbc25784bc4752a55f8fb5e9e06d4f",
@@ -42,7 +42,7 @@
    "id": "tg:Kucoin_News/37579",
    "venue": "KuCoin",
    "title": "KuCoin KCUSD: Last day to start your 15-day holding task and lock in up to 7% APR on KCUSD!",
-   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?amp%3BappNeedLang=true&amp%3Bloading=2&amp%3BtransparentTitle=true",
+   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "ended",
    "of": "2026-12-13T23:59"
   },
@@ -50,7 +50,7 @@
    "id": "tg:Kucoin_News/37567",
    "venue": "KuCoin",
    "title": "Earn up to 7% APR with eligible net deposits",
-   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&transparentTitle=true&loading=2&utm_source=global_StablecoinYieldBoost_2",
+   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&transparentTitle=true&loading=2",
    "why": "ended",
    "of": "2026-12-13T23:59"
   },
@@ -74,7 +74,7 @@
    "id": "tg:Kucoin_News/37542",
    "venue": "KuCoin",
    "title": "Still have friends sitting on the sidelines? — Pass the baton, complete your referral milestones, and make…",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?amp%3Butm_medium=Community&amp%3Butm_campaign=Relay_Game&amp%3Brcode=CXEEPG3P",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "ended",
    "of": "2026-12-13T11:01"
   },
@@ -356,7 +356,7 @@
    "id": "tg:Kucoin_News/37458",
    "venue": "KuCoin",
    "title": "Share your referral link, bring your crew onboard, and keep the momentum going",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?amp%3Butm_medium=Community&amp%3Butm_campaign=Relay_Game&amp%3Brcode=CXEEPG3P",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "news"
   },
   {
@@ -371,7 +371,7 @@
    "id": "tg:Kucoin_News/37453",
    "venue": "KuCoin",
    "title": "Register and complete over 300 USDT in Futures trading volume for your chance to win!",
-   "url": "https://www.kucoin.com/campaigns/Trade_Friday?amp%3Butm_medium=Community&amp%3Butm_campaign=Trade_Friday",
+   "url": "https://www.kucoin.com/campaigns/Trade_Friday",
    "why": "news"
   },
   {
@@ -385,7 +385,7 @@
    "id": "tg:Kucoin_News/37452",
    "venue": "KuCoin",
    "title": "Every crypto win deserves a toast, kufam!",
-   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?amp%3Butm_medium=Community&amp%3Butm_campaign=Crypto_Celebration_Week",
+   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week",
    "why": "news"
   },
   {
@@ -407,14 +407,14 @@
    "id": "tg:Kucoin_News/37442",
    "venue": "KuCoin",
    "title": "Trade Friday brings 20,000 USDT in Futures Trial Funds and 200 chances to win!",
-   "url": "https://www.kucoin.com/campaigns/Trade_Friday?amp%3Butm_medium=Community&amp%3Butm_campaign=Trade_Friday",
+   "url": "https://www.kucoin.com/campaigns/Trade_Friday",
    "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37441",
    "venue": "KuCoin",
    "title": "Five friends — Bigger rewards!",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?amp%3Butm_medium=Community&amp%3Butm_campaign=Relay_Game&amp%3Brcode=CXEEPG3P",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "ended",
    "of": "2026-12-13T23:59"
   },
@@ -422,7 +422,7 @@
    "id": "tg:Kucoin_News/37438",
    "venue": "KuCoin",
    "title": "Earn up to 7% APR for a limited time with KCUSD on KuCoin, Trust Built-in! Subscribe KCUSD 1:1 with USDT or…",
-   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?amp%3BappNeedLang=true&amp%3Bloading=2&amp%3BtransparentTitle=true",
+   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "news"
   },
   {
@@ -444,7 +444,7 @@
    "id": "tg:MEXCofficialNews/38954",
    "venue": "MEXC",
    "title": "Got a MEXC Daily Scratch Card result? — You could win an extra 40 USDT!",
-   "url": "https://mexc.com/futures-activity/golden-age/2130?amp%3Butm_medium=tg&amp%3Butm_campaign=goldbtcrush",
+   "url": "https://mexc.com/futures-activity/golden-age/2130",
    "why": "ended",
    "of": "2026-12-16T23:59"
   },
@@ -504,7 +504,7 @@
    "id": "tg:MEXCofficialNews/38950",
    "venue": "MEXC",
    "title": "Share 200,000 USDT — MEXC Quantum Fever Is Live!",
-   "url": "https://www.mexc.com/events/star/Quantum-Fever?amp%3Butm_medium=tg&amp%3Butm_campaign=fever_quantumevent",
+   "url": "https://www.mexc.com/events/star/Quantum-Fever",
    "why": "news"
   },
   {
@@ -546,14 +546,14 @@
    "id": "tg:Kucoin_News/37434",
    "venue": "KuCoin",
    "title": "Class is in session — And holiday rewards are on the menu!",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?amp%3Butm_medium=Community&amp%3Butm_campaign=Happy_Holidays",
+   "url": "https://www.kucoin.com/campaigns/Happy_Holidays",
    "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37432",
    "venue": "KuCoin",
    "title": "Pass the baton, build your relay team, and unlock more chances to win!",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?amp%3Butm_medium=Community&amp%3Butm_campaign=Relay_Game&amp%3Brcode=CXEEPG3P",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "news"
   },
   {
@@ -584,7 +584,7 @@
    "id": "tg:Kucoin_News/37429",
    "venue": "KuCoin",
    "title": "Register via campaign page",
-   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?amp%3Butm_medium=Community&amp%3Butm_campaign=Crypto_Celebration_Week",
+   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week",
    "why": "news"
   },
   {
@@ -620,7 +620,7 @@
    "id": "tg:Kucoin_News/37425",
    "venue": "KuCoin",
    "title": "One message — One invite",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?amp%3Butm_medium=Community&amp%3Butm_campaign=Relay_Game&amp%3Brcode=CXEEPG3P",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "news"
   },
   {
@@ -657,7 +657,7 @@
    "id": "tg:MEXCofficialNews/38946",
    "venue": "MEXC",
    "title": "BTC Launchpad Round 2: 5 hours left!",
-   "url": "https://mexc.com/launchpad/bitcoin/94?amp%3Butm_medium=tg&amp%3Butm_campaign=better_launchpad2_btc",
+   "url": "https://mexc.com/launchpad/bitcoin/94",
    "why": "ended",
    "of": "2026-12-04T08:00"
   },
@@ -672,7 +672,7 @@
    "id": "tg:Kucoin_News/37421",
    "venue": "KuCoin",
    "title": "Register a new KuCoin account and complete your first futures trade with at least $300 in total trading volume on any futures pair to unlock an instant 100 USDT reward.",
-   "url": "https://www.kucoin.com/campaigns/Be_Kind_1?amp%3Butm_medium=Community&amp%3Butm_campaign=Be_Kind",
+   "url": "https://www.kucoin.com/campaigns/Be_Kind_1",
    "why": "ended",
    "of": "2026-12-12T23:59"
   },
@@ -680,7 +680,7 @@
    "id": "tg:Kucoin_News/37419",
    "venue": "KuCoin",
    "title": "The holiday decorations aren’t finished yet, and neither are the rewards!",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?amp%3Butm_medium=Community&amp%3Butm_campaign=Happy_Holidays",
+   "url": "https://www.kucoin.com/campaigns/Happy_Holidays",
    "why": "news"
   },
   {
@@ -724,7 +724,7 @@
    "id": "tg:Kucoin_News/37412",
    "venue": "KuCoin",
    "title": "Trade over 300 USDT in Futures to qualify for a chance to win",
-   "url": "https://www.kucoin.com/campaigns/Trade_Friday?amp%3Butm_medium=Community&amp%3Butm_campaign=Trade_Friday",
+   "url": "https://www.kucoin.com/campaigns/Trade_Friday",
    "why": "news"
   },
   {
@@ -752,7 +752,7 @@
    "id": "tg:Kucoin_News/37409",
    "venue": "KuCoin",
    "title": "KuKu's Jungle Rescue: Herd of Kindness Community Challenge is here!",
-   "url": "https://www.kucoin.com/campaigns/Be_Kind_1?amp%3Butm_medium=Community&amp%3Butm_campaign=Be_Kind",
+   "url": "https://www.kucoin.com/campaigns/Be_Kind_1",
    "why": "ended",
    "of": "2026-12-12T23:59"
   },
@@ -833,7 +833,7 @@
    "id": "tg:coinwofficialchannel/8183",
    "venue": "CoinW",
    "title": "Join now and grab your exclusive community bonus",
-   "url": "https://www.coinw.com/event/futures-protection-program?amp%3Butm_medium=GroupMember&amp%3Butm_campaign=futuresprotection&amp%3Butm_id=001",
+   "url": "https://www.coinw.com/event/futures-protection-program",
    "why": "ended",
    "of": "2026-12-10T23:59"
   },
@@ -1224,8 +1224,8 @@
    "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a",
    "why": "small",
-   "perUserUsd": 3491.2,
-   "netUsd": 0.52
+   "perUserUsd": 3475.2,
+   "netUsd": 0.51
   },
   {
    "id": "tg:HotsCoinAnnouncements/2888",
@@ -1242,7 +1242,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 926.8618878750001,
+   "perUserUsd": 923.314091175,
    "netUsd": -0.04
   },
   {
@@ -1260,7 +1260,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.23
+   "netUsd": 1.2
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1274,7 +1274,7 @@
    "id": "tg:Kucoin_News/37621",
    "venue": "KuCoin",
    "title": "Ticket printed — Reward within reach",
-   "url": "https://www.kucoin.com/campaigns/KuKu_Winter?amp%3Butm_medium=Community&amp%3Butm_campaign=KuKu_Winter",
+   "url": "https://www.kucoin.com/campaigns/KuKu_Winter",
    "why": "raffle",
    "netUsd": 3.33
   },
@@ -1391,7 +1391,7 @@
    "id": "tg:CEXIO_Announcements/3559",
    "venue": "CEX.IO",
    "title": "Teams in the $10K Christmas Competition are pooling volume and climbing the leaderboard",
-   "url": "https://cex.io/competition-margin-december-2026?amp%3Butm_medium=social&amp%3Butm_campaign=link%2C%2Cexchange%2C%2Cchristmas_trading_competition%2C%2Cweb%2C%2Cpromo%2C%2Cpromo%2C%2C20261207%2C%2Cnone&amp%3Bc=7&amp%3Ba=17&amp%3Bo=2&amp%3Bs=sc",
+   "url": "https://cex.io/competition-margin-december-2026?c=7&a=17&o=2&s=sc",
    "why": "raffle",
    "perUserUsd": 5000,
    "netUsd": 5
@@ -1407,7 +1407,7 @@
    "id": "tg:Kucoin_News/37608",
    "venue": "KuCoin",
    "title": "There’s still a chance to score a 100 USDT Airdrop",
-   "url": "https://www.kucoin.com/campaigns/CyberRock?amp%3Butm_medium=Community&amp%3Butm_campaign=CyberRock",
+   "url": "https://www.kucoin.com/campaigns/CyberRock",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.23
@@ -1418,8 +1418,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 412.71999999999997,
-   "netUsd": 1.8
+   "perUserUsd": 404.04,
+   "netUsd": 1.76
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1494,7 +1494,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 897.80628604032,
+   "perUserUsd": 899.48043613646,
    "netUsd": -0.05
   },
   {
@@ -1518,14 +1518,14 @@
    "id": "tg:WhiteBIT/13643",
    "venue": "WhiteBIT",
    "title": "This battle is going to be worth its weight in “gold”! Especially with a total prize pool of up to 22 XAU₮…",
-   "url": "https://whitebit.com/battle-of-the-bullion?amp%3Butm_medium=social&amp%3Butm_campaign=botb_2026&amp%3Butm_content=eng",
+   "url": "https://whitebit.com/battle-of-the-bullion",
    "why": "raffle"
   },
   {
    "id": "tg:Kucoin_News/37591",
    "venue": "KuCoin",
    "title": "Jingle All the Yield: Share 30,000 U with BoostEarn",
-   "url": "https://www.kucoin.com/campaigns/BoostEarn_11_U?amp%3BappNeedLang=true&amp%3Bloading=2&amp%3BtransparentTitle=true",
+   "url": "https://www.kucoin.com/campaigns/BoostEarn_11_U?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "small",
    "netUsd": 1.25
   },
@@ -1612,7 +1612,7 @@
    "id": "tg:MEXCofficialNews/39017",
    "venue": "MEXC",
    "title": "7 days left for a chance to win gold, BTC and more",
-   "url": "https://mexc.com/futures-activity/golden-age/2130?amp%3Butm_medium=tg&amp%3Butm_campaign=goldbtcrush",
+   "url": "https://mexc.com/futures-activity/golden-age/2130",
    "why": "raffle"
   },
   {
@@ -1621,7 +1621,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45259.4,
+   "perUserUsd": 44914.6,
    "netUsd": 1.25
   },
   {
@@ -1630,8 +1630,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1907.5000000000002,
-   "netUsd": -4.05
+   "perUserUsd": 1921.5,
+   "netUsd": -4.04
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1702,7 +1702,7 @@
    "id": "tg:MEXCofficialNews/39013",
    "venue": "MEXC",
    "title": "Share Your Crypto Journey & Win an Extra 20 USDT!",
-   "url": "https://www.mexc.com/better-is-built?amp%3Butm_medium=tg&amp%3Butm_campaign=Betterisbuilt",
+   "url": "https://www.mexc.com/better-is-built",
    "why": "raffle",
    "perUserUsd": 20,
    "netUsd": 0.08
@@ -1711,7 +1711,7 @@
    "id": "tg:Kucoin_News/37576",
    "venue": "KuCoin",
    "title": "Whether you’re starting your trading journey or rallying your referral team, make every second count",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?amp%3Butm_medium=Community&amp%3Butm_campaign=Relay_Game&amp%3Brcode=CXEEPG3P",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "small",
    "netUsd": 4.17
   },
@@ -1733,7 +1733,7 @@
    "id": "tg:MEXCofficialNews/39005",
    "venue": "MEXC",
    "title": "Join TradFi Flip Fest, part of the MEXC Daily Renewal Initiative, for a chance to share 1,000,000 USDT in…",
-   "url": "https://www.mexc.com/events/star/tradfi-flip-card?amp%3Butm_medium=tg&amp%3Butm_campaign=daily-renewal",
+   "url": "https://www.mexc.com/events/star/tradfi-flip-card",
    "why": "raffle",
    "netUsd": 166.17
   },
@@ -1802,15 +1802,6 @@
    "why": "news"
   },
   {
-   "id": "tg:MEXCofficialNews/38997",
-   "venue": "MEXC",
-   "title": "$1,000 Giveaway — Share Your Fee Savings & Win!",
-   "url": "https://www.mexc.com/daily-renewal?amp%3Butm_medium=tg&amp%3Butm_campaign=daily-renewal",
-   "why": "raffle",
-   "perUserUsd": 200,
-   "netUsd": 0.07
-  },
-  {
    "id": "tg:Bitget_Announcements/18721",
    "venue": "Bitget",
    "title": "Year-end futures trading competition! — Trade any coin for a share of 120,000 USDT",
@@ -1840,7 +1831,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 951.90731557535,
+   "perUserUsd": 952.9090357007999,
    "netUsd": -0.02
   },
   {
@@ -1856,7 +1847,7 @@
    "id": "tg:MEXCofficialNews/38992",
    "venue": "MEXC",
    "title": "Opportunity Compass Season 4 Weekly Quiz #2 is live!",
-   "url": "https://www.mexc.com/campaigns/opportunitycompass?amp%3Butm_medium=tg",
+   "url": "https://www.mexc.com/campaigns/opportunitycompass",
    "why": "raffle",
    "netUsd": 0.03
   },
@@ -1940,7 +1931,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 1485.8,
+   "perUserUsd": 1480.8,
    "netUsd": -4.26
   },
   {
@@ -1963,7 +1954,7 @@
    "id": "tg:Kucoin_News/37511",
    "venue": "KuCoin",
    "title": "Fresh rewards on the table! — The holiday season is in full swing at KuCoin, and we’ve saved the sweetest…",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?amp%3Butm_medium=Community&amp%3Butm_campaign=Happy_Holidays",
+   "url": "https://www.kucoin.com/campaigns/Happy_Holidays",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.33
@@ -1987,7 +1978,7 @@
    "id": "tg:Kucoin_News/37506",
    "venue": "KuCoin",
    "title": "Good trades, great company, and rewards worth celebrating, kufam!",
-   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?amp%3Butm_medium=Community&amp%3Butm_campaign=Crypto_Celebration_Week",
+   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.23
@@ -2138,7 +2129,7 @@
    "id": "tg:Kucoin_News/37462",
    "venue": "KuCoin",
    "title": "$100K Prize Pool — Start with as little as 100 USDT and 500 USDT in daily TradFi futures volume (up to 2…",
-   "url": "https://www.kucoin.com/campaigns/futures_lego_tradfi261030?amp%3BappNeedLang=true&amp%3Bloading=2&amp%3BtransparentTitle=true",
+   "url": "https://www.kucoin.com/campaigns/futures_lego_tradfi261030?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "raffle",
    "netUsd": 6.42
   },
@@ -2245,7 +2236,7 @@
    "id": "tg:Kucoin_News/37604",
    "venue": "KuCoin",
    "title": "KuKu is waiting for the big catch. Cast your trading line and complete the entry mission to join the reward draw.",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?amp%3Butm_medium=Community&amp%3Butm_campaign=Winter_Trader_Bootcamp",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37609 (url)"
   },
@@ -2285,7 +2276,7 @@
    "id": "tg:Kucoin_News/37592",
    "venue": "KuCoin",
    "title": "Never fold the cold! — Stay focused, take your shot, and chase the rewards!",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?amp%3Butm_medium=Community&amp%3Butm_campaign=Winter_Trader_Bootcamp",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37609 (url)"
   },
@@ -2293,7 +2284,7 @@
    "id": "tg:Kucoin_News/37588",
    "venue": "KuCoin",
    "title": "Over 200,000 USDT in Trader Pro rewards (A 15,000 USDT #1 P&L unlock when there are 10,000+ eligible…",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?amp%3BappNeedLang=true&amp%3Bloading=2&amp%3BtransparentTitle=true",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "small",
    "perUserUsd": 15000,
    "netUsd": 0.67
@@ -2350,7 +2341,7 @@
    "id": "tg:Kucoin_News/37571",
    "venue": "KuCoin",
    "title": "Let the snowballs fly — Let the rewards roll!",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?amp%3Butm_medium=Community&amp%3Butm_campaign=Winter_Trader_Bootcamp",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37609 (url)"
   },
@@ -2358,7 +2349,7 @@
    "id": "tg:Kucoin_News/37570",
    "venue": "KuCoin",
    "title": "Dig through the ice — Discover your reward!",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?amp%3Butm_medium=Community&amp%3Butm_campaign=Winter_Trader_Bootcamp",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37609 (url)"
   },
@@ -2375,7 +2366,7 @@
    "id": "tg:Kucoin_News/37564",
    "venue": "KuCoin",
    "title": "Sign up for the campaign",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?amp%3Butm_medium=Community&amp%3Butm_campaign=Winter_Trader_Bootcamp",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37609 (url)"
   },
@@ -2383,7 +2374,7 @@
    "id": "tg:Kucoin_News/37563",
    "venue": "KuCoin",
    "title": "While the music keeps playing, your chance to join the reward lineup is still here",
-   "url": "https://www.kucoin.com/campaigns/CyberRock?amp%3Butm_medium=Community&amp%3Butm_campaign=CyberRock",
+   "url": "https://www.kucoin.com/campaigns/CyberRock",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.23
@@ -2392,7 +2383,7 @@
    "id": "tg:MEXCofficialNews/39003",
    "venue": "MEXC",
    "title": "It’s Gold O’Clock on MEXC! — The Golden Gratitude Gala is part of the MEXC Daily Renewal Initiative, with up to 10,000,000 USDT in rewards. Prizes include BTC and a…",
-   "url": "https://www.mexc.com/futures-activity/golden-age/2130?amp%3Butm_medium=tg&amp%3Butm_campaign=daily-renewal",
+   "url": "https://www.mexc.com/futures-activity/golden-age/2130",
    "why": "raffle",
    "netUsd": 1666.67
   },
@@ -2409,7 +2400,7 @@
    "id": "tg:MEXCofficialNews/39000",
    "venue": "MEXC",
    "title": "Share your 2027 wish for a chance to win 40 USDT!",
-   "url": "https://mexc.com/futures-activity/golden-age/2130?amp%3Butm_medium=tg&amp%3Butm_campaign=goldbtcrush",
+   "url": "https://mexc.com/futures-activity/golden-age/2130",
    "why": "raffle",
    "perUserUsd": 40,
    "netUsd": 2
@@ -2426,7 +2417,7 @@
    "id": "tg:Kucoin_News/37545",
    "venue": "KuCoin",
    "title": "Make your winter getaway even more rewarding with a 20,000 USDT prize pool!",
-   "url": "https://www.kucoin.com/campaigns/KuKu_Winter?amp%3Butm_medium=Community&amp%3Butm_campaign=KuKu_Winter",
+   "url": "https://www.kucoin.com/campaigns/KuKu_Winter",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.33
@@ -2460,7 +2451,7 @@
    "id": "tg:Kucoin_News/37536",
    "venue": "KuCoin",
    "title": "KuKu has your mission coordinates ready — Complete the requirements and secure your chance to win!",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?amp%3Butm_medium=Community&amp%3Butm_campaign=Winter_Trader_Bootcamp",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37609 (url)"
   },
@@ -2476,7 +2467,7 @@
    "id": "tg:Kucoin_News/37531",
    "venue": "KuCoin",
    "title": "CyberRock is here to shake things up, and your next trading move could put you in line for some serious rewards.",
-   "url": "https://www.kucoin.com/campaigns/CyberRock?amp%3Butm_medium=Community&amp%3Butm_campaign=CyberRock",
+   "url": "https://www.kucoin.com/campaigns/CyberRock",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.23
@@ -2493,7 +2484,7 @@
    "id": "tg:Kucoin_News/37527",
    "venue": "KuCoin",
    "title": "Your next friend could help you reach the 5-referral milestone",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?amp%3Butm_medium=Community&amp%3Butm_campaign=Relay_Game&amp%3Brcode=CXEEPG3P",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 2
@@ -2502,7 +2493,7 @@
    "id": "tg:Kucoin_News/37521",
    "venue": "KuCoin",
    "title": "BoostEarn Phase 11 is live — Put idle USDT or U to work with a 30,000 U reward pool!",
-   "url": "https://www.kucoin.com/campaigns/BoostEarn_11_U?amp%3BappNeedLang=true&amp%3Bloading=2&amp%3BtransparentTitle=true",
+   "url": "https://www.kucoin.com/campaigns/BoostEarn_11_U?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37591 (recap)"
   },
@@ -2510,7 +2501,7 @@
    "id": "tg:Kucoin_News/37516",
    "venue": "KuCoin",
    "title": "Prove Your Season, Multiply Your Points, and Share the Rewards with a lineup of trading competitions, daily…",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?amp%3BappNeedLang=true&amp%3Bloading=2&amp%3BtransparentTitle=true",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37616 (url)"
   },
@@ -2518,7 +2509,7 @@
    "id": "tg:Kucoin_News/37509",
    "venue": "KuCoin",
    "title": "Sign up and complete a Futures trade of more than 200 USDT for a chance to win a 100 USDT",
-   "url": "https://www.kucoin.com/campaigns/CyberRock?amp%3Butm_medium=Community&amp%3Butm_campaign=CyberRock",
+   "url": "https://www.kucoin.com/campaigns/CyberRock",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.23
@@ -2559,14 +2550,14 @@
    "id": "tg:MEXCofficialNews/38975",
    "venue": "MEXC",
    "title": "Your daily Futures trade could unlock a 1-day Earn APR booster of up to 50%",
-   "url": "https://mexc.com/futures-activity/golden-age/2130?amp%3Butm_medium=tg&amp%3Butm_campaign=goldbtcrush",
+   "url": "https://mexc.com/futures-activity/golden-age/2130",
    "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37490",
    "venue": "KuCoin",
    "title": "KuKu's cozy winter train is rolling, and the reward is the ticket",
-   "url": "https://www.kucoin.com/campaigns/KuKu_Winter?amp%3Butm_medium=Community&amp%3Butm_campaign=KuKu_Winter",
+   "url": "https://www.kucoin.com/campaigns/KuKu_Winter",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 4.8
@@ -2583,7 +2574,7 @@
    "id": "tg:Kucoin_News/37484",
    "venue": "KuCoin",
    "title": "Consider this your personal invite to kick off the holidays in the green",
-   "url": "https://www.kucoin.com/campaigns/Happy_Holidays?amp%3Butm_medium=Community&amp%3Butm_campaign=Happy_Holidays",
+   "url": "https://www.kucoin.com/campaigns/Happy_Holidays",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.33
@@ -2592,7 +2583,7 @@
    "id": "tg:Kucoin_News/37483",
    "venue": "KuCoin",
    "title": "Grab your referral link",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?amp%3Butm_medium=Community&amp%3Butm_campaign=Relay_Game&amp%3Brcode=CXEEPG3P",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37576 (url)"
   },
@@ -2608,7 +2599,7 @@
    "id": "tg:CEXIO_Announcements/3546",
    "venue": "CEX.IO",
    "title": "$10K Christmas Team Competition starts December 10",
-   "url": "https://cex.io/competition-margin-december-2026?amp%3Butm_medium=social&amp%3Butm_campaign=link%2C%2Cexchange%2C%2Cchristmas_trading_competition%2C%2Cweb%2C%2Cpromo%2C%2Cpromo%2C%2C20261207%2C%2Cnone&amp%3Bc=7&amp%3Ba=17&amp%3Bo=2&amp%3Bs=sc",
+   "url": "https://cex.io/competition-margin-december-2026?c=7&a=17&o=2&s=sc",
    "why": "raffle",
    "perUserUsd": 5000,
    "netUsd": 5
@@ -2617,7 +2608,7 @@
    "id": "tg:Kucoin_News/37470",
    "venue": "KuCoin",
    "title": "Your crypto adventure — Your rewards",
-   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week?amp%3Butm_medium=Community&amp%3Butm_campaign=Crypto_Celebration_Week",
+   "url": "https://www.kucoin.com/campaigns/Crypto_Celebration_Week",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.33
@@ -2626,7 +2617,7 @@
    "id": "tg:Kucoin_News/37469",
    "venue": "KuCoin",
    "title": "Here’s your backstage pass to the rewards",
-   "url": "https://www.kucoin.com/campaigns/CyberRock?amp%3Butm_medium=Community&amp%3Butm_campaign=CyberRock",
+   "url": "https://www.kucoin.com/campaigns/CyberRock",
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.23
@@ -2635,7 +2626,7 @@
    "id": "tg:Kucoin_News/37467",
    "venue": "KuCoin",
    "title": "Invite them to KuCoin, help them get started, and race together for a chance to win rewards",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?amp%3Butm_medium=Community&amp%3Butm_campaign=Relay_Game&amp%3Brcode=CXEEPG3P",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37576 (url)"
   },
