@@ -50,7 +50,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     ru: `${n}: бонус за регистрацию, промокод — ${month}`,
   } as const)[lang];
   void t;
-  return withOg({ title, description, alternates: alt(lang, `/v/${id}`) });
+  // readiness audit 17.12 (week 3): an exchange with no active promos is a thin page — keep it for visitors, out of the index
+  const live = (await getPromos(lang)).promos.some((p) => p.venue.id === id);
+  return withOg({ title, description, alternates: alt(lang, `/v/${id}`), ...(live ? {} : { robots: { index: false, follow: true } }) });
 }
 
 export default async function VenuePage({ params }: { params: Params }) {

@@ -31,7 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     out.push({ url: `${base}/${l}`, lastModified: newest });
     for (const s of ["calc", "launchpools", "earn", "dex", "calendar", "bonuses", "history", "hedge", "learn", "learn/start", "learn/how", "learn/safety", "learn/rewards", "check", "learn/quiz", "learn/glossary", "fixed", "drops", "zero-fees", "unlocks", "sales", "about", "trust", "privacy", "terms", "api", "more", "pro", "promos", "deal"])
       out.push({ url: `${base}/${l}/${s}`, lastModified: s === "more" ? MORE_DATE : TEXT.has(s) ? TEXT_DATE : newest });
-    for (const id of Object.keys(VENUES)) out.push({ url: `${base}/${l}/v/${id}`, lastModified: byVenue(id) });
+    // readiness audit 17.12: exchanges with no active promos are noindex, so they are not listed either
+    for (const id of Object.keys(VENUES)) if (promos.some((p) => p.venue.id === id)) out.push({ url: `${base}/${l}/v/${id}`, lastModified: byVenue(id) });
     out.push({ url: `${base}/${l}/t`, lastModified: newest });
     for (const id of GUIDE_IDS) out.push({ url: `${base}/${l}/learn/guide/${id}`, lastModified: TEXT_DATE });
     for (const id of ARTICLE_IDS) out.push({ url: `${base}/${l}/learn/a/${id}`, lastModified: new Date(articleDate(id)) });   // search articles (27.11)
