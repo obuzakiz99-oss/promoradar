@@ -1,5 +1,5 @@
 {
- "at": 1797504862447,
+ "at": 1797505321801,
  "items": [
   {
    "id": "mexc:17827791540414",
@@ -814,27 +814,6 @@
    "of": "2026-12-09T06:00"
   },
   {
-   "id": "tg:Kucoin_News/37412",
-   "venue": "KuCoin",
-   "title": "Trade over 300 USDT in Futures to qualify for a chance to win",
-   "url": "https://www.kucoin.com/campaigns/Trade_Friday",
-   "why": "news"
-  },
-  {
-   "id": "tg:Toobit_announcements/6294",
-   "venue": "Toobit",
-   "title": "Share your crypto wish for 2027 and stand a chance to win a share of 1,000 USDT in bonus vouchers!",
-   "url": "https://t.me/Toobit_announcements/6294",
-   "why": "news"
-  },
-  {
-   "id": "tg:HotsCoinAnnouncements/2844",
-   "venue": "Hibt",
-   "title": "Keywords: HiBT Competition, Bitcoin, ETH, Warren Buffett, ApeCoin, Whales, Crypto Tax",
-   "url": "https://t.me/HotsCoinAnnouncements/2844",
-   "why": "news"
-  },
-  {
    "id": "biconomy:64999699779097",
    "venue": "Biconomy.com",
    "title": "MEME Trading Competition — Share 5,800,000 MEME!",
@@ -1064,14 +1043,6 @@
    "why": "region"
   },
   {
-   "id": "binance:57cb3a4f4c2f43d6bf0641ec6c7f82e8",
-   "venue": "Binance",
-   "title": "Hold RLUSD in Any Binance Accounts to Earn Up to 1.3x the Base APR",
-   "url": "https://www.binance.com/en/support/announcement/detail/57cb3a4f4c2f43d6bf0641ec6c7f82e8",
-   "why": "small",
-   "netUsd": 2.08
-  },
-  {
    "id": "binance:ce7964d1416048c39a987a0d9a4e1caf",
    "venue": "Binance",
    "title": "MU Bell Rush: Trade the Earnings and Share Up to 20,000 USDT in Rewards",
@@ -1131,7 +1102,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1670.5,
+   "perUserUsd": 1673,
    "netUsd": -4.16
   },
   {
@@ -1140,7 +1111,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 1227.6,
+   "perUserUsd": 1228,
    "netUsd": 0.07
   },
   {
@@ -1460,8 +1431,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 413.97999999999996,
-   "netUsd": 1.81
+   "perUserUsd": 412.44,
+   "netUsd": 1.8
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1536,7 +1507,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 920.37844768138,
+   "perUserUsd": 910.7376523001599,
    "netUsd": -0.04
   },
   {
@@ -1655,7 +1626,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45428,
+   "perUserUsd": 45586.2,
    "netUsd": 1.25
   },
   {
@@ -1664,7 +1635,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1812,
+   "perUserUsd": 1818.0000000000002,
    "netUsd": -4.09
   },
   {
@@ -1960,7 +1931,7 @@
    "title": "XRP Trading Competition — Share 10,000 XRP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65244206758297--XRP-Trading-Competition-Share-10-000-XRP",
    "why": "small",
-   "perUserUsd": 1526.2,
+   "perUserUsd": 1527.6000000000001,
    "netUsd": -4.24
   },
   {
