@@ -74,5 +74,78 @@ eq("classify withdrawal notice is not promo", parse.isPromo("Resumption of Depos
   eq("equity at liq = maintenance margin", N / L - N * u, mmr * N * (1 + u));
 }
 
+/* ---- manual verification layer (src/lib/verified.ts, 17.12) ---- */
+{
+  const V = await load("src/lib/verified.ts");
+  const file = JSON.parse(fs.readFileSync("src/config/verified.json", "utf8"));
+  eq("verified.json passes validation", V.validate(file).length, 0);
+  const NOW = Date.parse("2026-12-18T00:00:00Z");
+  const promo = (geo, extra = {}) => ({ id: "x:1", venue: { id: "x", name: "X" }, title: "t", url: "https://x.com/a", category: "bonus", publishedAt: 0, meta: { geo, perUser: { amount: 100, unit: "USDT", text: "" } }, ...extra });
+  const det = (region) => ({ blocks: [], at: 0, facts: region ? [{ k: "region", text: region }] : [] });
+  const pol = { version: 1, policy: { ttlDays: { default: 14, byField: { ua: 30 }, byType: { earn: { estimate: 3 } } } }, promos: {} };
+  const rec = (p, d, fields) => ({ ...pol, promos: { [p.id]: { fields: Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, { checked: "2026-12-17", method: "official_rules_read", by: "claude", source: "https://x.com/a", fp: V.fingerprints(p, d)[k], ...f }])) } } });
+
+  // automatic data never says "available"
+  eq("auto: UA listed as included → review, not available", V.autoElig(promo({ inc: ["UA"] }), "UA"), "review");
+  eq("auto: no geo → unknown", V.autoElig(promo(undefined), "UA"), "unknown");
+  eq("auto: noUA → unavailable", V.autoElig(promo({ noUA: true }), "UA"), "unavailable");
+
+  // a manual field overrides only itself
+  const p1 = promo(undefined), d1 = det();
+  const m1 = V.mergePromo(p1, d1, rec(p1, d1, { adMax: { value: 50, status: "fact", quote: "q" } }), NOW);
+  eq("manual adMax wins", m1.adMax.value, 50);
+  eq("…and keeps the automatic value", m1.adMax.auto, 100);
+  eq("other fields stay automatic", m1.ends.from, "auto");
+
+  // "available" without a quote is downgraded
+  const m2 = V.mergePromo(p1, d1, rec(p1, d1, { ua: { value: "available", status: "fact" } }), NOW);
+  eq("available without quote → review", m2.ua.value, "review");
+  const m3 = V.mergePromo(p1, d1, rec(p1, d1, { ua: { value: "available", status: "fact", quote: "Users from Ukraine are eligible" } }), NOW);
+  eq("available with fact+source+quote → available", m3.ua.value, "available");
+  eq("…source level 3 (Claude-read), not owner", m3.ua.level, 3);
+
+  // the automatic data finds a restriction → the stricter status wins, flagged as conflict
+  const p4 = promo({ noUA: true }), d4 = det("Not available in Ukraine");
+  const f4 = rec(p4, d4, { ua: { value: "available", status: "fact", quote: "q" } });
+  const m4 = V.mergePromo(p4, d4, f4, NOW);
+  eq("auto restriction beats manual available", m4.ua.value, "unavailable");
+  eq("…flagged conflict", m4.ua.flags.includes("conflict"), true);
+
+  // a change in the region text flags ONLY the country fields
+  const p5 = promo(undefined), d5a = det("Global"), d5b = det("Excluded: Ukraine, Russia");
+  const f5 = rec(p5, d5a, { ua: { value: "unknown", status: "unknown" }, adMax: { value: 100, status: "fact", quote: "q" } });
+  const m5 = V.mergePromo(p5, d5b, f5, NOW);
+  eq("region text changed → ua flagged changed", m5.ua.flags.includes("changed"), true);
+  eq("…adMax untouched", m5.adMax.flags.length, 0);
+  eq("changed country never becomes available", m5.ua.value === "available", false);
+
+  // a changed source for a non-country field shows the new automatic value, the manual one is kept
+  const p6a = promo(undefined), p6b = promo(undefined, { meta: { perUser: { amount: 300, unit: "USDT", text: "" } } });
+  const f6 = rec(p6a, d1, { adMax: { value: 100, status: "fact", quote: "q" } });
+  const m6 = V.mergePromo(p6b, d1, f6, NOW);
+  eq("adMax changed → new automatic value shown", m6.adMax.value, 300);
+  eq("…manual kept for review", m6.adMax.manual?.value, 100);
+
+  // expiry by field and by type
+  eq("ttl by field", V.ttlFor(pol, "ua", "bonus"), 30);
+  eq("ttl by type", V.ttlFor(pol, "estimate", "earn"), 3);
+  eq("ttl default", V.ttlFor(pol, "kyc", "bonus"), 14);
+  const m7 = V.mergePromo(p1, d1, rec(p1, d1, { kyc: { value: true, status: "fact", quote: "q", checked: "2026-11-01" } }), NOW);
+  eq("old check → expired, value still shown", m7.kyc.flags.includes("expired") && m7.kyc.value === true, true);
+
+  // validation catches the dangerous mistakes
+  const bad1 = { ...pol, promos: { a: { fields: { estimate: { value: 20, status: "fact", checked: "2026-12-17", method: "calc", by: "claude", source: "s" } } } } };
+  eq("an estimate marked as fact is rejected", V.validate(bad1).length > 0, true);
+  const bad2 = { ...pol, promos: { a: { fields: { ua: { value: "available", status: "fact", checked: "2026-12-17", method: "owner_confirmed", by: "claude", source: "s", quote: "q" } } } } };
+  eq("owner_confirmed by Claude is rejected", V.validate(bad2).some((e) => /owner_confirmed/.test(e)), true);
+
+  // metrics stay separate
+  const m8 = V.mergePromo(p1, d1, pol, NOW);
+  const c8 = V.completeness(p1, m8);
+  eq("completeness counts unknown Ukraine as missing", c8.missing.includes("ua"), true);
+  eq("source level of an automatic official page = 2", V.sourceLevel(p1, m8), 2);
+  eq("eligibility is per country", JSON.stringify(V.eligibility(m8)), JSON.stringify({ ua: "unknown", eu: "unknown", us: "unknown" }));
+}
+
 console.log(`\nRESULT: ${ok} ok, ${bad} failed`);
 fs.rmSync(tmp, { recursive: true, force: true });
