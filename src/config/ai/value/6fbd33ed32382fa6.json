@@ -1,1 +1,1 @@
-{"id":"tg:Kucoin_News/37521","h":"9aomeROSDqBe355z","v":1,"at":1796877485842,"data":{"isPromo":true,"socialOnly":false,"mech":"pool_share","act":{"kind":"stake","lockDays":30},"pool":{"amount":30000,"unit":"U"}}}
+{"id":"tg:Kucoin_News/37521","h":"3NAJFt1EraZ9NcUR","v":1,"at":1797484213914,"data":{"isPromo":true,"socialOnly":false,"mech":"apr","act":{"kind":"stake","lockDays":30},"pool":{"amount":30000,"unit":"U"},"aprPct":30,"days":30}}
