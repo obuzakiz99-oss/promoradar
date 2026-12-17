@@ -1,5 +1,5 @@
 {
- "at": 1797475485185,
+ "at": 1797477054119,
  "items": [
   {
    "id": "binance:40fbc25784bc4752a55f8fb5e9e06d4f",
@@ -328,6 +328,13 @@
    "url": "https://www.ourbit.com/activity/xp-arena/task",
    "why": "ended",
    "of": "2026-12-08T03:59"
+  },
+  {
+   "id": "tg:Kucoin_News/37462",
+   "venue": "KuCoin",
+   "title": "$100K Prize Pool — Start with as little as 100 USDT and 500 USDT in daily TradFi futures volume (up to 2…",
+   "url": "https://www.kucoin.com/campaigns/futures_lego_tradfi261030?appNeedLang=true&loading=2&transparentTitle=true",
+   "why": "news"
   },
   {
    "id": "tg:HotsCoinAnnouncements/2853",
@@ -660,14 +667,6 @@
    "url": "https://mexc.com/launchpad/bitcoin/94",
    "why": "ended",
    "of": "2026-12-04T08:00"
-  },
-  {
-   "id": "bitget:12560603902247",
-   "venue": "Bitget",
-   "title": "Crypto Loans Carnival round 29—limited-time 40% off interest, plus USDT for net new loans!",
-   "url": "https://www.bitget.com/support/articles/12560603902247",
-   "why": "ended",
-   "of": "2026-12-17T02:00"
   },
   {
    "id": "tg:Bitget_Announcements/18615",
@@ -1232,7 +1231,7 @@
    "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a",
    "why": "small",
-   "perUserUsd": 3480,
+   "perUserUsd": 3479.2,
    "netUsd": 0.51
   },
   {
@@ -1250,8 +1249,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 930.156270525,
-   "netUsd": -0.03
+   "perUserUsd": 915.8383767,
+   "netUsd": -0.04
   },
   {
    "id": "gate:103348",
@@ -1268,7 +1267,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.19
+   "netUsd": 1.22
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1426,8 +1425,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 399,
-   "netUsd": 1.74
+   "perUserUsd": 410.2,
+   "netUsd": 1.79
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1502,7 +1501,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 902.82873632874,
+   "perUserUsd": 904.5606157385399,
    "netUsd": -0.05
   },
   {
@@ -1629,7 +1628,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44928.4,
+   "perUserUsd": 44928,
    "netUsd": 1.25
   },
   {
@@ -1638,8 +1637,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1875.5,
-   "netUsd": -4.06
+   "perUserUsd": 1858.5,
+   "netUsd": -4.07
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1848,7 +1847,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 946.6255185502499,
+   "perUserUsd": 947.08084588,
    "netUsd": -0.03
   },
   {
@@ -1957,7 +1956,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.42
+   "netUsd": 4.4
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2141,14 +2140,6 @@
    "title": "Ourbit Weekly Active + Prediction Challenge！",
    "url": "https://t.me/ourbitofficial/4311",
    "why": "raffle"
-  },
-  {
-   "id": "tg:Kucoin_News/37462",
-   "venue": "KuCoin",
-   "title": "$100K Prize Pool — Start with as little as 100 USDT and 500 USDT in daily TradFi futures volume (up to 2…",
-   "url": "https://www.kucoin.com/campaigns/futures_lego_tradfi261030?appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "raffle",
-   "netUsd": 6.42
   },
   {
    "id": "bydfi:17827791534801",
