@@ -127,8 +127,9 @@ function shortStep(x: string): string {
   // audit 10.12 (accuracy): "з 2026/11/26 20:00 до 2026/12/16 20:00" lost its "(UTC+8)" — a bracket naming the time zone stays
   const s = x.replace(/\s*\([^()]*\)/g, (b) => (/\b(UTC|GMT)\b|за київським|по киевскому|Kyiv|Київ|Киев/i.test(b) ? b : "")).replace(/\s+/g, " ").trim();
   const first = s.split(/(?<=[.!?])\s+(?=[A-ZА-ЯІЇЄҐ0-9«"(])/u)[0] ?? s;
-  const cut = first.length > 100 ? `${first.slice(0, 92).replace(/[\s,;:—–-]+\S*$/, "")}…` : first;
-  return cut.replace(/[.;:]$/, "");
+  // owner 18.12 (Bitget CFD: "…щоб…" — the step lost what it is for): a step is never cut mid-sentence; the first sentence
+  // goes whole (the AI steps are one sentence each), only the bracketed asides above are left for the full list
+  return first.replace(/[.;:]$/, "");
 }
 
 export function PromoTldr({ p, m, lang, now, lock, steps, stepsEn, facts, rules, calendar, id }: {

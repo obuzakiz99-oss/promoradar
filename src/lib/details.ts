@@ -529,7 +529,8 @@ export function geoOf(title: string, d?: PromoDetails): Geo {
     const b0 = bl[bi], nx = bl[bi + 1];
     const b = nx && /\b(following|these|below) (countries|regions|jurisdictions)\b|[:：]\s*$/i.test(b0.x) ? { ...b0, x: `${b0.x} ${nx.x}` } : b0;
     // audit 23.11: "Only available to users in France, Italy, Spain…" (OKX), "for users in South Asia" (Binance) left no mark
-    const only = !g.only && b.x.match(/\b(?:only (?:available|open|eligible) (?:to|for)|exclusively (?:available )?for|open only to) (?:users|residents|customers|participants) (?:in|from|of|located in|residing in) (?:the )?([A-Z][^.;:!?]{2,70})/);
+    // 18.12: Bybit Souq "Only eligible users from the Middle East and North Africa (MENA) region … may participate" left no mark
+    const only = !g.only && b.x.match(/\b(?:only (?:available|open|eligible) (?:to|for)|exclusively (?:available )?for|open only to|[Oo]nly (?:eligible |verified |qualified )?(?=users|residents|customers|participants))\s*(?:users|residents|customers|participants) (?:in|from|of|located in|residing in) (?:the )?([A-Z][^.;:!?]{2,70})/);
     // the card says "Лише для окремих регіонів"; the exact list is the quoted line (g.text), translated on the promo page
     if (only) { const r = only[1].replace(/\s+(?:who|and who|with|that)\b.*$/, "").trim(); g.only = regionName(r, "uk") !== r ? r : "region"; g.text ??= b.x; }
     // "Geo restrictions apply", "certain jurisdictions", "subject to local laws" — limits exist, the countries are not named

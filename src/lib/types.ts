@@ -63,6 +63,7 @@ export interface Promo {
     zeroFee?: boolean;         // a 0% trading-fee offer (the "0 fees" tab)
     standing?: boolean;        // a standing policy with no end date (the `until` of a hand-added entry is only our re-check date)
     forNew?: boolean;          // only for new users
+    forAll?: boolean;          // the rules say every user may join (lib/evidence.ts, quote-checked)
     officialFound?: boolean;   // a Telegram promo whose exchange page was found by search (lib/official.ts)
     fromRules?: string[];      // fields filled from the quote-checked reading of the official rules (lib/evidence.ts applyEvidence)
     tiers?: Array<{ min: number; reward: string; amount: number; unit: string }>;   // threshold → reward table from the rules

@@ -237,6 +237,10 @@ export function applyEvidence(promos: Promo[], rows: Record<string, EvidenceRow>
       from.push("minEntry");
     }
     if (!m.forNew && fact(ev.audience) && ev.audience.v === "new") { m.forNew = true; from.push("forNew"); }
+    // owner 18.12 ("щоб не було «не вказано»"): who may join and a promo with no end, when the rules say so in words
+    else if (!m.forNew && !m.audience && fact(ev.audience) && (ev.audience.v === "vip" || ev.audience.v === "affiliate" || ev.audience.v === "existing")) { m.audience = true; from.push("audience"); }
+    else if (!m.forNew && !m.audience && fact(ev.audience) && ev.audience.v === "all") { m.forAll = true; from.push("forAll"); }
+    if (!m.standing && !p.endsAt && fact(ev.standing) && ev.standing.v === true) { m.standing = true; from.push("standing"); }
     // reward form (owner 18.12, Bybit Card: "як може не бути вказано?"): 14 of 17 hand checks, and the 3 misses call cash
     // a voucher — never the other way round; a project token counts as money, margin that can't be withdrawn as a voucher
     const rf = ev.rewardForm.v;
