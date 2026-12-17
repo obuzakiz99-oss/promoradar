@@ -214,8 +214,10 @@ const KEEP_CAPS = /^(USDT|USDC|USDE|USD1|USD|FDUSD|DAI|APR|APY|BTC|ETH|SOL|XRP|B
  */
 export function unshout(t: string): string {
   const shouty = (x: string, min: number, share: number) => { const l = x.replace(/[^A-Za-z]/g, ""); return l.length >= min && (l.match(/[A-Z]/g)?.length ?? 0) / l.length >= share; };
+  // audit 17.12 (texts): "UP TO 20% APR ON #LBank FLEXIBLE EARN" → "…on lbank flexible earn" — a word the source wrote in
+  // mixed case (LBank, KuCoin, BingX, CoinW) is a brand and keeps its spelling
   const fix = (x: string) => x.replace(/[$#]?[A-Za-z][A-Za-z0-9'’]*/g, (w) =>
-    /^[$#]/.test(w) || /\d/.test(w) || (w === w.toUpperCase() && KEEP_CAPS.test(w.replace(/['’]S$/i, "").toUpperCase())) ? w
+    /^[$#]/.test(w) || /\d/.test(w) || /[a-z][A-Z]|^[A-Z]{2,}[a-z]/.test(w) || (w === w.toUpperCase() && KEEP_CAPS.test(w.replace(/['’]S$/i, "").toUpperCase())) ? w
       : PROPER.test(w) ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase());
   // the whole headline, or one shouted part of it ("$ANTON EARN: UP TO 30% APR! — LBank's limited-time…")
   const out = shouty(t, 15, 0.75) ? fix(t) : t.split(/(\s+—\s+|:\s+|[!?]\s+)/).map((x) => (shouty(x, 6, 0.9) ? fix(x) : x)).join("");

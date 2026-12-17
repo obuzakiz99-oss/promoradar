@@ -72,10 +72,12 @@ const META_TX: Record<"uk" | "ru", Array<[RegExp, string]>> = {
   uk: [[/\bFor LP\b/gi, "для LP"], [/\bFor buying (PT)-\S+/gi, "купівля $1"], [/\bMaturity\b/gi, "погашення"], [/\bExpert Mode\b/gi, "експертний режим"], [/\bConcentrated\b/gi, "концентрована ліквідність"], [/\bStable\b/g, "стабільний"], [/\bVolatile\b/g, "волатильний"],
     [/\bCL range\b/gi, "діапазон CL"], [/(\d%) fee\b/gi, "$1 комісія"], [/\bfee (\d)/gi, "комісія $1"], [/\b(\d+)-epoch withdrawal\b/gi, "виведення: $1 еп."], [/\bJunior\b/g, "молодший транш"], [/\bSenior\b/g, "старший транш"], [/\bMezzanine\b/g, "мезонін"],
     // audit 06.12 (texts): /uk/p/…-sky-… <title> "SKY Staking Engine (USDS rewards)" (the product name stays)
-    [/\(([A-Z0-9]{2,10}) rewards\)/g, "(нагороди в $1)"]],
+    [/\(([A-Z0-9]{2,10}) rewards\)/g, "(нагороди в $1)"],
+    // audit 17.12 (texts): similar-pools cards on /uk/p/ read "USDC-USDT · CL1 · dynamic fee"
+    [/\bdynamic fee\b/gi, "динамічна комісія"]],
   ru: [[/\bFor LP\b/gi, "для LP"], [/\bFor buying (PT)-\S+/gi, "покупка $1"], [/\bMaturity\b/gi, "погашение"], [/\bExpert Mode\b/gi, "экспертный режим"], [/\bConcentrated\b/gi, "концентрированная ликвидность"], [/\bStable\b/g, "стабильный"], [/\bVolatile\b/g, "волатильный"],
     [/\bCL range\b/gi, "диапазон CL"], [/(\d%) fee\b/gi, "$1 комиссия"], [/\bfee (\d)/gi, "комиссия $1"], [/\b(\d+)-epoch withdrawal\b/gi, "вывод: $1 эп."], [/\bJunior\b/g, "младший транш"], [/\bSenior\b/g, "старший транш"], [/\bMezzanine\b/g, "мезонин"],
-    [/\(([A-Z0-9]{2,10}) rewards\)/g, "(награды в $1)"]],
+    [/\(([A-Z0-9]{2,10}) rewards\)/g, "(награды в $1)"], [/\bdynamic fee\b/gi, "динамическая комиссия"]],
 };
 export function poolMetaText(m: string, lang: string): string {
   let s = m.replace(/\s*\|\s*/g, " · ").replace(/\s+-\s+/g, " · ");
@@ -161,7 +163,8 @@ function sentenceCase1(s: string, min: number): string {
   if (letters.length < min) return s;
   const upper = letters.filter((c) => c !== c.toLowerCase() && c === c.toUpperCase()).length;
   if (upper / letters.length < 0.7) return s;
-  const low = s.replace(/\p{L}+/gu, (w) => (/^[A-Z0-9]{2,5}$/.test(w) ? w : w.toLowerCase()));
+  // audit 17.12 (texts): a mixed-case brand inside a shouted line (LBank, KuCoin) keeps its spelling
+  const low = s.replace(/\p{L}+/gu, (w) => (/^[A-Z0-9]{2,5}$/.test(w) || /[a-z][A-Z]|^[A-Z]{2,}[a-z]/.test(w) ? w : w.toLowerCase()));
   // audit 23.11: "ПРИЗОВИЙ ФОНД 500 000 USDT. ТРЕЙДЕРИ, ВАШ ХІД." — a new sentence starts with a capital too
   return low.replace(/\p{L}/u, (c) => c.toUpperCase()).replace(/([.!?]\s+)(\p{Ll})/gu, (_, a: string, c: string) => a + c.toUpperCase());
 }

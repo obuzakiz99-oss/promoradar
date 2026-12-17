@@ -396,6 +396,8 @@ async function getPromosLive(): Promise<Collected> {
       }
       if (p.endsAt) p.meta = { ...(p.meta ?? {}), datesFromRules: true };
     }
+    // audit 17.12 (texts): titles stored before the unshout fix read "Up to 20% APR on lbank flexible earn" — the venue keeps its own spelling
+    if (p.venue.name.length >= 3 && /[A-Z]/.test(p.venue.name)) p.title = p.title.replace(new RegExp(`(?<![\\p{L}\\p{N}.])${p.venue.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "giu"), p.venue.name);
     if (p.endsAt && p.endsAt < now) { hidden.push({ id: p.id, venue: p.venue.name, title: p.title, url: p.url, why: "ended", of: p.endsAt ? new Date(p.endsAt).toISOString().slice(0, 16) : undefined }); continue; }          // the rules say it has already ended
     // closed early: exchanges put an "UPDATE: this campaign has ended early" line at the top of the rules
     const ENDED = /\b(has ended( early)?|ended early|campaign (is )?(now )?(closed|over|concluded)|has (been )?(concluded|terminated|suspended))\b/i;
