@@ -21,6 +21,8 @@ export interface RadarPromo {
   futures?: boolean;
   /** identity check: true / false only when the checked rules say so; undefined = unknown (almost always) */
   kyc?: boolean;
+  /** our realistic estimate in $ (the card's «≈ $X»), only when reliable */
+  real?: number;
 }
 export type Need = "none" | "deposit" | "trade" | "unknown";
 type Part = "all" | "noDeposit" | "noTrade" | "deposit" | "trade";
@@ -41,7 +43,7 @@ const fits = (n: Need, part: Part) => part === "all" || (part === "noDeposit" ? 
 const CATS = ["bonus", "competition", "airdrop", "earn", "referral", "listing", "other"];
 const L: Record<Locale, {
   title: string; sub: string; ex: string; types: string; allEx: string; allTypes: string; country: (c: string) => string; anyCountry: string;
-  part: string; parts: Record<Part, string>; aimT: string; aimSub: string; aims: Record<Aim, [string, string]>; kyc: string; saved: (n: number) => string; emptyAll: string; newT: (n: number) => string; none: string; soonT: string; first: string; since: (s: string) => string; more: (n: number) => string; reset: string; endsIn: string;
+  part: string; parts: Record<Part, string>; aimT: string; aimSub: string; aims: Record<Aim, [string, string]>; kyc: string; saved: (n: number) => string; emptyAll: string; bestT: string; bestSub: string; newT: (n: number) => string; none: string; soonT: string; first: string; since: (s: string) => string; more: (n: number) => string; reset: string; endsIn: string;
 }> = {
   uk: {
     title: "Мій радар", sub: "Оберіть біржі й типи акцій — тут з'являтиметься нове саме для вас. Налаштування зберігаються лише в цьому браузері.",
@@ -49,7 +51,7 @@ const L: Record<Locale, {
     aimT: "Мої інтереси", aimSub: "можна кілька",
     aims: { exchange: ["Користуюся біржами", "Earn, бонуси новачкам, лаунчпули, реферали"], hunter: ["Шукаю бонуси", "без депозиту, роздачі, реферали, ті, що скоро закінчуються"], trader: ["Торгую", "змагання, ф'ючерси, бонуси за обсяг"] },
     kyc: "Перевірка особи (KYC): у правилах акцій її майже ніколи не вказують — у списку стоїть «KYC: невідомо», доки ми не перевіримо загальні правила біржі.",
-    saved: (n) => `Збережені акції: ${n} — список нижче`, emptyAll: "За цими налаштуваннями зараз немає жодної акції. Приберіть частину фільтрів.",
+    saved: (n) => `Збережені акції: ${n} — список нижче`, bestT: "Найкраще для вас зараз", bestSub: "найбільша реальна оцінка серед акцій за вашими налаштуваннями; акції без оцінки сюди не потрапляють", emptyAll: "За цими налаштуваннями зараз немає жодної акції. Приберіть частину фільтрів.",
     newT: (n) => `Нове для вас: ${n}`, none: "Нових акцій за вашими налаштуваннями з минулого візиту немає.", soonT: "Скоро закінчуються",
     first: "Перший візит — показуємо нове за 3 дні.", since: (s) => `з ${s}`, more: (n) => `і ще ${n} у каталозі`, reset: "Скинути", endsIn: "залишилось",
   },
@@ -59,7 +61,7 @@ const L: Record<Locale, {
     aimT: "My interests", aimSub: "pick any",
     aims: { exchange: ["I use exchanges", "Earn, welcome bonuses, launchpools, referrals"], hunter: ["I hunt bonuses", "no deposit, airdrops, referrals, ending soon"], trader: ["I trade", "contests, futures, volume rewards"] },
     kyc: "Identity check (KYC): promo rules almost never state it — the list says \"KYC: unknown\" until we check the exchange's general terms.",
-    saved: (n) => `Saved promos: ${n} — list below`, emptyAll: "No promo matches these settings right now. Remove some filters.",
+    saved: (n) => `Saved promos: ${n} — list below`, bestT: "Best for you right now", bestSub: "the highest realistic estimate among promos matching your settings; promos without an estimate are left out", emptyAll: "No promo matches these settings right now. Remove some filters.",
     newT: (n) => `New for you: ${n}`, none: "No new promos matching your settings since your last visit.", soonT: "Ending soon",
     first: "First visit — showing the last 3 days.", since: (s) => `since ${s}`, more: (n) => `and ${n} more in the catalog`, reset: "Reset", endsIn: "left",
   },
@@ -69,7 +71,7 @@ const L: Record<Locale, {
     aimT: "Мои интересы", aimSub: "можно несколько",
     aims: { exchange: ["Пользуюсь биржами", "Earn, бонусы новичкам, лаунчпулы, рефералы"], hunter: ["Ищу бонусы", "без депозита, раздачи, рефералы, скоро заканчивающиеся"], trader: ["Торгую", "соревнования, фьючерсы, бонусы за объём"] },
     kyc: "Проверка личности (KYC): в правилах акций её почти никогда не указывают — в списке стоит «KYC: неизвестно», пока мы не проверим общие правила биржи.",
-    saved: (n) => `Сохранённые акции: ${n} — список ниже`, emptyAll: "По этим настройкам сейчас нет ни одной акции. Уберите часть фильтров.",
+    saved: (n) => `Сохранённые акции: ${n} — список ниже`, bestT: "Лучшее для вас сейчас", bestSub: "самая большая реальная оценка среди акций по вашим настройкам; акции без оценки сюда не попадают", emptyAll: "По этим настройкам сейчас нет ни одной акции. Уберите часть фильтров.",
     newT: (n) => `Новое для вас: ${n}`, none: "Новых акций по вашим настройкам с прошлого визита нет.", soonT: "Скоро заканчиваются",
     first: "Первый визит — показываем новое за 3 дня.", since: (s) => `с ${s}`, more: (n) => `и ещё ${n} в каталоге`, reset: "Сбросить", endsIn: "осталось",
   },
@@ -117,6 +119,9 @@ export function MyRadar({ promos, lang, now }: { promos: RadarPromo[]; lang: Loc
     && geoAllowed({ venue: p.venue, meta: { geo: p.geo } } as unknown as Promo, cc)
     && (!p.endsAt || p.endsAt > now)), [promos, prefs, cc, now]);
   const fresh = since === null ? [] : mine.filter((p) => p.publishedAt > since).sort((a, b) => b.publishedAt - a.publishedAt);
+  // 17.12 (PRO brief, personal recommendations): ranked only by our realistic estimate — never by partner links
+  const tuned = prefs.venues.length > 0 || prefs.cats.length > 0 || prefs.part !== "all" || prefs.aims.length > 0;
+  const best = tuned ? mine.filter((p) => p.real !== undefined).sort((a, b) => b.real! - a.real!).slice(0, 3) : [];
   const soon = mine.filter((p) => p.endsAt && p.endsAt - now < 3 * 86400_000).sort((a, b) => a.endsAt! - b.endsAt!).slice(0, 5);
   const day = (ms: number) => new Date(ms).toLocaleDateString(lang === "en" ? "en-GB" : lang === "uk" ? "uk-UA" : "ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const chip = (on: boolean) => `inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-bold ${on ? "border-lime bg-lime/10 text-ink" : "border-line text-ink-3 hover:text-ink"}`;
@@ -180,6 +185,14 @@ export function MyRadar({ promos, lang, now }: { promos: RadarPromo[]; lang: Loc
       <p className="mt-2 text-sm text-ink-3">{T.kyc}</p>
       {saved > 0 && <a href="#saved" className="mt-3 inline-flex min-h-10 items-center text-sm font-bold text-ink-2 underline hover:text-ink">{T.saved(saved)} ↓</a>}
       {mine.length === 0 && <p role="status" className="mt-4 rounded-xl border border-amber/30 bg-amber/[0.06] px-3 py-2 text-sm text-amber">{T.emptyAll}</p>}
+
+      {best.length > 0 && (
+        <div className="mt-5 min-w-0 rounded-xl border border-lime/30 bg-lime/[0.04] p-3">
+          <h3 className="text-base font-bold">{T.bestT}</h3>
+          <p className="text-sm text-ink-3">{T.bestSub}</p>
+          <ul className="mt-2">{best.map((p) => <Row key={p.id} p={p} right={`≈ $${p.real}`} />)}</ul>
+        </div>
+      )}
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
         <div>
