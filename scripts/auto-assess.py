@@ -13,7 +13,7 @@ Each run:
   5. commits and pushes — the push triggers the site build, which reads those files (src/lib/ai-hand.ts).
 Log: %LOCALAPPDATA%\\promoradar-assess\\log.txt
 """
-import datetime, hashlib, json, os, re, subprocess, time
+import datetime, hashlib, json, os, re, shutil, subprocess, time
 
 REPO_URL = "https://github.com/obuzakiz99-oss/promoradar.git"
 WORK = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "promoradar-assess")
@@ -22,6 +22,7 @@ LOG = os.path.join(WORK, "log.txt")
 LOCK = os.path.join(WORK, "run.lock")
 VALUE_BATCH = 40       # small JSON per promo — cheap on the plan's limits
 FAQ_BATCH = 8          # three languages of prose per promo — kept small per run
+EVIDENCE_BATCH = 12    # field-by-field facts with quotes (17.12 pipeline) — newest promos first
 NOWIN = 0x08000000 if os.name == "nt" else 0
 CLAUDE = os.path.join(os.environ.get("APPDATA", ""), "npm", "claude.cmd") if os.name == "nt" else "claude"
 MODEL = os.environ.get("PROMORADAR_MODEL", "claude-opus-5-5")   # pinned: the CLI default follows whatever /model was last set to
@@ -178,6 +179,44 @@ def clean_faq(f):
     return out
 
 
+EVIDENCE_IO = """
+Read the file in_evidence.json in the current folder: a JSON array of {"id", "text"} — one promotion per item.
+For EVERY item write one object into out_evidence.json (a JSON array, same order):
+{"id": "<same id>", "isPromo": bool, "kind": "...", "starts": F, "ends": F, "standing": F, "adMax": F, "guaranteed": F,
+ "perUserMax": F, "pool": F, "winners": F, "distribution": F, "rewardForm": F, "withdrawable": F, "lockDays": F,
+ "rewardExpiryDays": F, "aprPct": F, "audience": F, "kyc": F, "minDeposit": F, "volume": F, "market": F, "tasks": F,
+ "excluded": F, "ua": F, "eu": F, "us": F, "costs": F, "risks": [...], "contradictions": [...]}
+where F = {"v": value or null, "s": "fact|calc|unknown|na", "q": "verbatim quote or empty", "n": "note or empty"}.
+Read each item's text fully before answering. Valid JSON only. Write the file with the Write tool, then stop."""
+
+EV_FIELDS = ["starts", "ends", "standing", "adMax", "guaranteed", "perUserMax", "pool", "winners", "distribution", "rewardForm",
+             "withdrawable", "lockDays", "rewardExpiryDays", "aprPct", "audience", "kyc", "minDeposit", "volume", "market", "tasks",
+             "excluded", "ua", "eu", "us", "costs"]
+EV_KIND = {"welcome", "deposit_bonus", "no_deposit", "competition", "futures_bonus", "airdrop", "launchpool", "earn", "defi_pool",
+           "referral", "zero_fee", "points", "other"}
+
+
+def clean_evidence(o):
+    """Shape only — the site code (src/lib/evidence.ts) checks quotes, numbers and countries itself."""
+    if not isinstance(o, dict) or not isinstance(o.get("isPromo"), bool):
+        return None
+    out = {"isPromo": o["isPromo"], "kind": o.get("kind") if o.get("kind") in EV_KIND else "other"}
+    for k in EV_FIELDS:
+        f = o.get(k)
+        if not isinstance(f, dict) or f.get("s") not in ("fact", "calc", "unknown", "na"):
+            f = {"v": None, "s": "unknown"}
+        x = {"v": f.get("v"), "s": f["s"]}
+        if x["v"] is None and x["s"] in ("fact", "calc"):
+            x["s"] = "unknown"
+        for t in ("q", "n"):
+            if isinstance(f.get(t), str) and f[t].strip():
+                x[t] = f[t].strip()[:400]
+        out[k] = x
+    out["risks"] = [{"kind": str(r.get("kind", "other"))[:20], "text": str(r.get("text", ""))[:200]} for r in o.get("risks", []) if isinstance(r, dict) and r.get("text")][:8]
+    out["contradictions"] = [str(c)[:300] for c in o.get("contradictions", []) if isinstance(c, str) and c.strip()][:5]
+    return out
+
+
 def write_hand(kind, item, ver, data):
     p = hand_path(kind, item["id"])
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -220,6 +259,24 @@ def do_faq():
     return n
 
 
+def do_evidence():
+    ver = version("evidence.ts")
+    items = [i for i in todo("evidence") if not done_already("evidence", i, ver)][:EVIDENCE_BATCH]
+    if not items:
+        return 0
+    json.dump([{"id": i["id"], "text": i["text"]} for i in items], open(os.path.join(WORK, "in_evidence.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    got = ask_claude(system_prompt("evidence.ts") + "\n\n" + SAFETY + "\n" + EVIDENCE_IO, ["in_evidence.json"], "out_evidence.json")
+    by_id = {o.get("id"): o for o in got if isinstance(o, dict)} if isinstance(got, list) else {}
+    n = 0
+    for i in items:
+        e = clean_evidence(by_id.get(i["id"]))
+        if e:
+            write_hand("evidence", i, ver, e)
+            n += 1
+    log(f"evidence: {n} of {len(items)}")
+    return n
+
+
 def main():
     os.makedirs(WORK, exist_ok=True)
     if os.path.exists(LOCK) and time.time() - os.path.getmtime(LOCK) < 50 * 60:
@@ -228,17 +285,17 @@ def main():
     open(LOCK, "w").write(str(os.getpid()))
     try:
         prepare_repo()
-        nv, nf = do_value(), do_faq()
-        if not nv and not nf:
+        nv, nf, ne = do_value(), do_faq(), do_evidence()
+        if not nv and not nf and not ne:
             log("nothing new")
             return
         run([GIT, "add", "src/config/ai"])
-        msg = (f"Auto hand-assessment: {nv} promo facts, {nf} FAQ (Claude Code, owner's plan)\n\n"
+        msg = (f"Auto hand-assessment: {nv} promo facts, {nf} FAQ, {ne} evidence (Claude Code, owner's plan)\n\n"
                "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
         run([GIT, "commit", "-q", "-m", msg])
         for _ in range(3):
             if run([GIT, "push", "-q", "origin", "HEAD:main"], check=False).returncode == 0:
-                log(f"pushed {nv} facts, {nf} faq")
+                log(f"pushed {nv} facts, {nf} faq, {ne} evidence")
                 return
             # one small file per promo: a clash means another run wrote the same promo — keep ours
             if run([GIT, "pull", "-q", "--rebase", "-X", "theirs", "origin", "main"], check=False).returncode != 0:
@@ -247,6 +304,13 @@ def main():
     except Exception as e:
         log(f"error: {e}")
     finally:
+        # private quality report + field change history, outside the repo (17.12): %LOCALAPPDATA%\\promoradar-assess\\report.html
+        try:
+            node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
+            r = run([node, os.path.join(REPO, "scripts", "pipeline-report.mjs"), REPO, WORK], check=False, timeout=300)
+            log((r.stdout or r.stderr).strip()[-200:])
+        except Exception as e:
+            log(f"report: {e}")
         try:
             os.remove(LOCK)
         except OSError:

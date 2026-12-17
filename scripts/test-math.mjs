@@ -147,5 +147,61 @@ eq("classify withdrawal notice is not promo", parse.isPromo("Resumption of Depos
   eq("eligibility is per country", JSON.stringify(V.eligibility(m8)), JSON.stringify({ ua: "unknown", eu: "unknown", us: "unknown" }));
 }
 
+/* ---- automatic evidence: code checks + publication gate (src/lib/evidence.ts, 17.12) ---- */
+{
+  const E = await load("src/lib/evidence.ts", { 'from "./ai-hand"': 'from "data:text/javascript,export const readHand=()=>new Map();export const textHash=(t)=>t;export const writeTodo=()=>{};"' });
+  const NOW = Date.parse("2026-12-17T00:00:00Z");
+  const U = { v: null, s: "unknown" };
+  const base = () => Object.fromEntries(E.FIELDS.map((k) => [k, { ...U }]));
+  const ev = (o) => ({ isPromo: true, kind: "competition", risks: [], contradictions: [], ...base(), ...o });
+  const text = "Event period: 2026-12-10 00:00 to 2026-12-24 23:59 (UTC). The top 20 traders share 50,000 USDT. Rewards are Futures Coupons. Users in Ukraine may participate.";
+  const q = (x) => ({ s: "fact", q: x });
+
+  const c1 = E.checkEvidence(ev({ pool: { v: { amount: 50000, unit: "USDT" }, ...q("The top 20 traders share 50,000 USDT.") } }), text, NOW);
+  eq("a real quote keeps the fact", c1.ev.pool.s, "fact");
+  const c2 = E.checkEvidence(ev({ pool: { v: { amount: 80000, unit: "USDT" }, ...q("The pool is 80,000 USDT") } }), text, NOW);
+  eq("an invented quote → needs_review", c2.ev.pool.s, "needs_review");
+  eq("quote matching ignores case and spacing", E.quoteFound("the TOP 20   traders share 50,000 usdt", text), true);
+  eq("a quote with … must match every part", E.quoteFound("Event period: 2026-12-10 … Futures Coupons", text), true);
+  eq("…and fails if one part is made up", E.quoteFound("Event period: 2026-12-10 … paid in cash daily", text), false);
+
+  const c3 = E.checkEvidence(ev({ ua: { v: "available", ...q("Rewards are Futures Coupons.") } }), text, NOW);
+  eq("Ukraine available without a quote naming Ukraine → needs_review", c3.ev.ua.s, "needs_review");
+  const c4 = E.checkEvidence(ev({ ua: { v: "available", ...q("Users in Ukraine may participate.") } }), text, NOW);
+  eq("Ukraine available with a quote naming it → kept", c4.ev.ua.s, "fact");
+
+  const c5 = E.checkEvidence(ev({ perUserMax: { v: { amount: 60000, unit: "USDT" }, s: "calc", n: "sum", q: "x" }, pool: { v: { amount: 50000, unit: "USDT" }, ...q("The top 20 traders share 50,000 USDT.") } }), text, NOW);
+  eq("one person's max above the pool → needs_review", c5.ev.perUserMax.s, "needs_review");
+  eq("…and it is critical", c5.issues.some((i) => i.critical), true);
+  eq("…the pool itself is untouched", c5.ev.pool.s, "fact");
+  const c6 = E.checkEvidence(ev({ perUserMax: { v: { amount: 50000, unit: "USDT" }, s: "calc", n: "n" }, pool: { v: { amount: 50000, unit: "USDT" }, ...q("The top 20 traders share 50,000 USDT.") }, winners: { v: 20, ...q("The top 20 traders share 50,000 USDT.") } }), text, NOW);
+  eq("pool shared by 20 shown as one person's max → needs_review", c6.ev.perUserMax.s, "needs_review");
+  const c7 = E.checkEvidence(ev({ starts: { v: "2026-12-24T00:00:00Z", ...q("Event period: 2026-12-10 00:00 to 2026-12-24 23:59 (UTC).") }, ends: { v: "2026-12-10T00:00:00Z", ...q("Event period: 2026-12-10 00:00 to 2026-12-24 23:59 (UTC).") } }), text, NOW);
+  eq("end before start → needs_review", c7.ev.ends.s, "needs_review");
+  const c8 = E.checkEvidence(ev({ kyc: { v: true, s: "calc" } }), text, NOW);
+  eq("calc without arithmetic → needs_review", c8.ev.kyc.s, "needs_review");
+
+  // gate: different requirements per kind
+  const full = ev({ ends: { v: "2026-12-24T23:59:00Z", ...q("Event period: 2026-12-10 00:00 to 2026-12-24 23:59 (UTC).") }, pool: { v: { amount: 50000, unit: "USDT" }, ...q("The top 20 traders share 50,000 USDT.") },
+    distribution: { v: "top_n", ...q("The top 20 traders share 50,000 USDT.") }, tasks: { v: "trade futures", s: "calc", n: "from rules" }, rewardForm: { v: "voucher", ...q("Rewards are Futures Coupons.") } });
+  eq("competition with all core facts → ready", E.gateOf(E.checkEvidence(full, text, NOW), true, NOW).gate, "ready");
+  eq("same promo from Telegram only → limited", E.gateOf(E.checkEvidence(full, text, NOW), false, NOW).gate, "limited");
+  eq("competition without an end date → limited", E.gateOf(E.checkEvidence({ ...full, ends: { ...U } }, text, NOW), true, NOW).gate, "limited");
+  const earn = ev({ kind: "earn", aprPct: { v: 5, s: "fact", q: "Flexible USDT at 5% APR." }, standing: { v: true, s: "calc", n: "flexible product" } });
+  const earnText = "Flexible USDT at 5% APR.";
+  eq("a number missing from its quote → needs_review", E.checkEvidence(ev({ kind: "earn", aprPct: { v: 8, s: "fact", q: "Flexible USDT at 5% APR." } }), earnText, NOW).ev.aprPct.s, "needs_review");
+  eq("50000 is found as 50,000", E.numberInQuote(50000, "share 50,000 USDT"), true);
+  eq("50000 is found as 50K", E.numberInQuote(50000, "a $50K pool"), true);
+  eq("5 is not found inside 50,000", E.numberInQuote(5, "share 50,000 USDT"), false);
+  eq("1.5 is found", E.numberInQuote(1.5, "about 1.5% APR"), true);
+  eq("50 is not found inside 50,000", E.numberInQuote(50, "share 50,000 USDT"), false);
+  eq("50 is found at the end of a sentence", E.numberInQuote(50, "max 50."), true);
+  eq("earn needs a rate, not an end date → ready", E.gateOf(E.checkEvidence(earn, earnText, NOW), true, NOW).gate, "ready");
+  eq("ended campaign → blocked", E.gateOf(E.checkEvidence(full, text, Date.parse("2027-01-05T00:00:00Z")), true, Date.parse("2027-01-05T00:00:00Z")).gate, "blocked");
+  eq("contradiction → blocked", E.gateOf(E.checkEvidence({ ...full, contradictions: ["headline 100K, rules 50K"] }, text, NOW), true, NOW).gate, "blocked");
+  eq("not a promo → blocked", E.gateOf(E.checkEvidence({ ...full, isPromo: false }, text, NOW), true, NOW).gate, "blocked");
+  eq("a broken AI field becomes unknown, not a crash", E.checkEvidence({ ...ev({}), kyc: undefined }, text, NOW).ev.kyc.s, "unknown");
+}
+
 console.log(`\nRESULT: ${ok} ok, ${bad} failed`);
 fs.rmSync(tmp, { recursive: true, force: true });
