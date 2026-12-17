@@ -1,1 +1,1 @@
-{"id":"tg:Kucoin_News/37516","h":"kAPfVgD_-FJgOmfP","v":1,"at":1797017946121,"data":{"isPromo":true,"socialOnly":false,"mech":"lucky_draw","act":{"kind":"trade_futures"},"pool":{"amount":1500000,"unit":"USDT"}}}
+{"id":"tg:Kucoin_News/37516","h":"-gnGj1bjjF1CHVqC","v":1,"at":1797486065285,"data":{"isPromo":true,"socialOnly":false,"mech":"fixed","act":{"kind":"trade_futures","usd":200},"typical":{"amount":10,"unit":"USDT"},"pool":{"amount":1500000,"unit":"USDT"},"winners":1500,"days":15}}

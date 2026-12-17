@@ -1,1 +1,1 @@
-{"id":"tg:LBanknews/21072","h":"puG-95igoPPTJngJ","v":1,"at":1796743205356,"data":{"isPromo":true,"socialOnly":false,"mech":"unknown","act":{"kind":"other"},"max":{"amount":900,"unit":"USDT"},"aprPct":25}}
+{"id":"tg:LBanknews/21072","h":"fKKR8_JHED3G3gKU","v":1,"at":1797486065293,"data":{"isPromo":true,"socialOnly":false,"mech":"fixed","act":{"kind":"trade_spot"},"typical":{"amount":100,"unit":"USD"},"max":{"amount":900,"unit":"USDT"}}}
