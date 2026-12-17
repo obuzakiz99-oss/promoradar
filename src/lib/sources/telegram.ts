@@ -166,7 +166,8 @@ export function parsePage(html: string, venue: string, ch: string): { promos: Pr
     // audit 23.11 (round 5): Bitrue "/referral/landing?inviteCode=…" won over "/land/Bitrue-Thanksgiving-Month" — referral pages never count
     // audit 25.11: OKX posts end with a "verify our channel" link — never the campaign page
     // audit 2 (25.11): MEXC "/campaigns/ReferralRush" is the campaign page — only real referral / invite landings are skipped
-    const ref = (u: string) => /\/referral(\/landing)?\b|[?&]invite(code)?=|\/invite\b|register|sign-?up|channel-verification|verify|\/rewards\/mobile|\/rewards\/?$|\/download|\/app\/?$|\/feedback\b/i.test(path(u));   // + footer links every post carries (Bitrue /rewards/mobile)
+    // audit 17.12 (accuracy): Bitget Cash+ posts linked "bitget.com/aboutus" (footer) as the campaign page — about / careers / privacy pages never count
+    const ref = (u: string) => /\/referral(\/landing)?\b|[?&]invite(code)?=|\/invite\b|register|sign-?up|channel-verification|verify|\/rewards\/mobile|\/rewards\/?$|\/download|\/app\/?$|\/feedback\b|\/about-?us\b|\/careers?\b|\/privacy\b/i.test(path(u));   // + footer links every post carries (Bitrue /rewards/mobile)
     const url0 = mine.find((u) => !ref(u) && /support|announce|activit|event|campaign|promo|article|help|zendesk|landing|\/land\/|\/news\//i.test(path(u)))
       ?? mine.find((u) => !ref(u) && !/deposit|download|\/assets|wallet|m-score|\/trade\/|\/futures\/[A-Z]/i.test(path(u)))
       ?? `https://t.me/${post}`;

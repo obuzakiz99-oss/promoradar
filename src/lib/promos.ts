@@ -173,8 +173,9 @@ async function getPromosLive(): Promise<Collected> {
       if (!p.endsAt) {
         // audit 23.11 (round 5): the end time is optional ("2026/10/31 00:00 – 2026/12/01 (UTC+8)" → end of that day) and
         // KuCoin's US-style "10/28/2026 08:00 ~ 11/27/2026 15:59:59 (UTC)" is read too
-        const R = /(\d{4})[./-](\d{1,2})[./-](\d{1,2})[^\d]{0,4}(?:\d{1,2}:\d{2}(?::\d{2})?)?\s*[-–~]\s*(\d{4})[./-](\d{1,2})[./-](\d{1,2})\s*(?:(\d{1,2}):(\d{2})(?::\d{2})?)?\s*[(（]?\s*(?:UTC|GMT)\s*([+-]\d{1,2})?/i;
-        const US = /(\d{1,2})\/(\d{1,2})\/(\d{4})[^\d]{0,4}(?:\d{1,2}:\d{2}(?::\d{2})?)?\s*[-–~]\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(?:(\d{1,2}):(\d{2})(?::\d{2})?)?\s*[(（]?\s*(?:UTC|GMT)\s*([+-]\d{1,2})?/i;
+        // audit 17.12 (accuracy): Toobit "2026-12-15 10:00 UTC – 2026-12-17 10:00 UTC" (a zone after each date) did not match
+        const R = /(\d{4})[./-](\d{1,2})[./-](\d{1,2})[^\d]{0,4}(?:\d{1,2}:\d{2}(?::\d{2})?)?(?:\s*[(（]?\s*(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\s*[)）]?)?\s*[-–~]\s*(\d{4})[./-](\d{1,2})[./-](\d{1,2})\s*(?:(\d{1,2}):(\d{2})(?::\d{2})?)?\s*[(（]?\s*(?:UTC|GMT)\s*([+-]\d{1,2})?/i;
+        const US = /(\d{1,2})\/(\d{1,2})\/(\d{4})[^\d]{0,4}(?:\d{1,2}:\d{2}(?::\d{2})?)?(?:\s*[(（]?\s*(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\s*[)）]?)?\s*[-–~]\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(?:(\d{1,2}):(\d{2})(?::\d{2})?)?\s*[(（]?\s*(?:UTC|GMT)\s*([+-]\d{1,2})?/i;
         // the range is often split over two lines ("⏰ 2026.10.20 00:00:00 -" / "2026.10.27 23:59:59（UTC+8）")
         const txt0 = d.blocks.slice(0, 40).map((b) => b.x).join(" ");
         const r = txt0.match(R), u = r ? null : txt0.match(US);
@@ -397,6 +398,8 @@ async function getPromosLive(): Promise<Collected> {
       if (p.endsAt) p.meta = { ...(p.meta ?? {}), datesFromRules: true };
     }
     // audit 17.12 (texts): titles stored before the unshout fix read "Up to 20% APR on lbank flexible earn" — the venue keeps its own spelling
+    // audit 17.12 (accuracy): stored Telegram promos kept a footer "bitget.com/aboutus" as the campaign link — the post itself is better
+    if (p.id.startsWith("tg:") && /\/(about-?us|careers?)\/?(?:[?#]|$)/i.test(p.url)) p.url = `https://t.me/${p.id.slice(3)}`;
     if (p.venue.name.length >= 3 && /[A-Z]/.test(p.venue.name)) p.title = p.title.replace(new RegExp(`(?<![\\p{L}\\p{N}.])${p.venue.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "giu"), p.venue.name);
     if (p.endsAt && p.endsAt < now) { hidden.push({ id: p.id, venue: p.venue.name, title: p.title, url: p.url, why: "ended", of: p.endsAt ? new Date(p.endsAt).toISOString().slice(0, 16) : undefined }); continue; }          // the rules say it has already ended
     // closed early: exchanges put an "UPDATE: this campaign has ended early" line at the top of the rules
