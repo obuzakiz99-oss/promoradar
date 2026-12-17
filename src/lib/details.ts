@@ -339,6 +339,10 @@ function perUserOf(lines: string[], poolAmount?: number): PerUser | undefined {
       // headline style "earn up to 600%" / "earn 10 USDT APR…" isn't a per-person amount
       if (re === PER_USER[3] && /^\s*(%|apr|apy)/i.test(line.slice(m.index! + m[0].length, m.index! + m[0].length + 8))) continue;
       // audit 27.11 (evening): Gate "0.017 QQQG" showed as "до 0,02 QQQG" — amounts under 1 keep 3 significant digits
+      // 18.12: Bybit Card "spend 1 USDT and get 1 USDT back. Then unlock more tasks to earn up to 26 USDT" read «1 USDT на
+      // людину» — a bigger "up to" amount later in the same line is the per-person maximum
+      const later = line.slice(m.index! + m[0].length).match(/\b(?:earn|get|win|receive|claim)\s+up to\s+\$?\s?(\d[\d,]*(?:\.\d+)?)\s*(USDT|USDC|USD)?\b/i);
+      if (later && (later[2] ? (/^usd$/i.test(later[2]) ? "USD" : later[2].toUpperCase()) === unit : unit === "USD")) amount = Math.max(amount, Number(later[1].replace(/,/g, "")));
       amount = amount >= 1 ? Math.round(amount * 100) / 100 : +amount.toPrecision(3);
       if (NEWCOMER_LINE.test(line) && !NEWCOMER_LINE.test(lines[0] ?? "")) { newcomer ??= { amount, unit, text: line }; continue; }
       return { amount, unit, text: line };
@@ -687,10 +691,14 @@ const UI = /^(log ?in|sign ?up|register( now)?|download( app| now)?|share|hide|v
  * leaderboards. Start at the first block that names the campaign (shares ≥ 2 title words) — a page that never does is
  * not about this promo and is ignored — and drop countdown / UI / leaderboard pieces.
  */
-export function campaignBlocks(blocks: Block[], title: string): Block[] {
+export function campaignBlocks(blocks: Block[], title: string, wholePage = false): Block[] {
   const tw = words(title);
   const hits = (x: string) => { let n = 0; for (const w of words(x)) if (tw.has(w)) n++; return n; };
-  let start = blocks.findIndex((b) => hits(b.x) >= Math.min(2, tw.size));
+  // 18.12: a page found by search for a Telegram promo (lib/official.ts) IS the campaign — Bitget Cash+ opens with
+  // "Cash Plus balance as futures margin · Promotion period: …" and matching the post's words started at the how-to
+  // section half-way down, so the dates were lost
+  let start = wholePage ? blocks.findIndex((b) => b.t === "h" && b.x.trim().length >= 8) : -1;
+  if (start < 0) start = blocks.findIndex((b) => hits(b.x) >= Math.min(2, tw.size));
   // the Telegram headline and the page can be worded differently ("Your wave of airdrops starts now!" → page
   // "Market Tsunami: Sign Up…", the task list with 40 / 60 / 100 USDT got dropped): start at the page's first heading
   if (start < 0) start = blocks.findIndex((b) => b.t === "h" && b.x.trim().length >= 8);
@@ -799,7 +807,7 @@ export async function getDetails(promos: Promo[]): Promise<Record<string, PromoD
   // at output time, so cleanup changes apply to pages already read; the store keeps only the post
   const pageOf = (p: Promo) => {
     const rr = p.id.startsWith("tg:") ? RR[browserKey(p.url)] : undefined;
-    return rr?.html ? campaignBlocks(htmlToBlocks(rr.html), p.title) : [];
+    return rr?.html ? campaignBlocks(htmlToBlocks(rr.html), p.title, !!p.meta?.officialFound) : [];
   };
   for (const p of promos) {
     const post = store[p.id];

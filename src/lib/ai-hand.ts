@@ -12,7 +12,7 @@ import { writeStore } from "./store";
  *  3. the next build reads those files here.
  * A file is used while its hash matches the current text (rules changed → the promo is listed again).
  */
-export type HandKind = "value" | "faq" | "evidence";
+export type HandKind = "value" | "faq" | "evidence" | "official";
 export interface HandEntry<T> { id: string; h: string; v: number; at?: number; data: T }
 
 const DIR = (kind: HandKind) => path.join(process.cwd(), "src", "config", "ai", kind);

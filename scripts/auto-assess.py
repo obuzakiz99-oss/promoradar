@@ -113,13 +113,13 @@ def done_already(kind, item, ver):
         return False
 
 
-def ask_claude(prompt, files_in, file_out):
+def ask_claude(prompt, files_in, file_out, tools=()):
     for f in (*files_in, file_out):
         p = os.path.join(WORK, f)
         if os.path.exists(p) and f == file_out:
             os.remove(p)
     # the prompt goes through stdin: claude.cmd (cmd.exe) cuts a multi-line argument at the first line break
-    r = run([CLAUDE, "-p", "--model", MODEL, "--allowedTools", "Read", "Write", "--permission-mode", "acceptEdits"],
+    r = run([CLAUDE, "-p", "--model", MODEL, "--allowedTools", "Read", "Write", *tools, "--permission-mode", "acceptEdits"],
             cwd=WORK, check=False, timeout=2400, input=prompt)
     log(f"claude exit {r.returncode}: {(r.stdout or r.stderr).strip()[-160:]}")
     try:
@@ -225,6 +225,57 @@ def write_hand(kind, item, ver, data):
               open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
+# --- official pages for Telegram promos (owner 18.12: "навіть якщо з телеграму — перевірялась на біржі") --------------------
+OFFICIAL_BATCH = 6
+OFFICIAL_PROMPT = """You find the OFFICIAL web page of a crypto exchange promotion that was announced in a Telegram post.
+Read in_official.json in the current folder: a JSON array of {"id", "text"}; each text names the exchange, its official
+domain(s), the publish date and the Telegram post. For each item search the web (WebSearch, then WebFetch to check) for
+the campaign's own page on the exchange's OWN domain or its sub-domains: an announcement, a support / help article, an
+event or activity page. Never a news site, aggregator, blog of another company, social network or mirror domain.
+The page must be about THIS campaign (same reward, same product, same period) — not a similar older one.
+Write out_official.json: a JSON array, same order, each {"id": "<same id>", "status": "found" | "not_found",
+"url": "https://..." or null, "quote": "a short sentence copied from that page that shows it is the same campaign"}.
+When unsure, answer not_found: a wrong page is worse than none.
+""" + SAFETY + """
+Valid JSON only. Write the file with the Write tool, then stop."""
+
+
+def own_domain(text, url):
+    """The same check as src/lib/official.ts ownDomain: https and a host on one of the domains the todo text names."""
+    m = re.match(r"https://([^/?#:]+)", url or "")
+    if not m:
+        return False
+    host = m.group(1).lower().removeprefix("www.")
+    doms = [d.lower().removeprefix("www.") for d in re.findall(r"official site https?://([^\s,)/]+)", text)]
+    extra = re.search(r"also ([a-z0-9., -]+)\)", text)
+    if extra:
+        doms += [d.strip().lower() for d in extra.group(1).split(",") if d.strip()]
+    return any(host == d or host.endswith("." + d) for d in doms if d)
+
+def do_official():
+    items = [i for i in todo("official") if not os.path.exists(hand_path("official", i["id"]))
+             or time.time() * 1000 - json.load(open(hand_path("official", i["id"]), encoding="utf-8")).get("at", 0) > 7 * 86400_000][:OFFICIAL_BATCH]
+    if not items:
+        return 0
+    json.dump([{"id": i["id"], "text": i["text"]} for i in items], open(os.path.join(WORK, "in_official.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    got = ask_claude(OFFICIAL_PROMPT, ["in_official.json"], "out_official.json", tools=("WebSearch", "WebFetch"))
+    by_id = {o.get("id"): o for o in (got or []) if isinstance(o, dict)}
+    n = 0
+    for i in items:
+        o = by_id.get(i["id"])
+        if not o or o.get("status") not in ("found", "not_found"):
+            continue
+        url = o.get("url") if o.get("status") == "found" else None
+        if url and not own_domain(i["text"], url):
+            log(f"official: {i['id']} — {url} is not on the exchange's domain, dropped")
+            url = None
+        data = {"url": url, "status": "found" if url else "not_found", "quote": str(o.get("quote") or "")[:300]}
+        write_hand("official", {"id": i["id"], "h": ""}, 1, data)
+        n += 1
+    log(f"official: {n} of {len(items)}")
+    return n
+
+
 def do_value():
     ver = version("value.ts")
     items = [i for i in todo("value") if not done_already("value", i, ver)][:VALUE_BATCH]
@@ -289,12 +340,13 @@ def main():
     open(LOCK, "w").write(str(os.getpid()))
     try:
         prepare_repo()
+        no = do_official()   # first: a found page changes the rules text the other steps read
         nv, nf, ne = do_value(), do_faq(), do_evidence()
-        if not nv and not nf and not ne:
+        if not nv and not nf and not ne and not no:
             log("nothing new")
             return
         run([GIT, "add", "src/config/ai"])
-        msg = (f"Auto hand-assessment: {nv} promo facts, {nf} FAQ, {ne} evidence (Claude Code, owner's plan)\n\n"
+        msg = (f"Auto hand-assessment: {nv} promo facts, {nf} FAQ, {ne} evidence, {no} official pages (Claude Code, owner's plan)\n\n"
                "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
         run([GIT, "commit", "-q", "-m", msg])
         for _ in range(3):

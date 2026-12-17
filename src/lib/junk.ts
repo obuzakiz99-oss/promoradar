@@ -62,6 +62,12 @@ export function junkReason(p: Promo, blocks: Block[] | undefined, handAdded = fa
   if (p.category === "competition" || pu === undefined || pu >= MIN_PER_USER_USD) return undefined;
   // the per-person figure read from the rules is sometimes one task of several ("Earn 5 USDT: …" in a package worth
   // up to 3,100 USDT): keep the promo when the headline or any rules line names a bigger per-person amount
-  const best = Math.max(pu, ...personAmounts(p.title, true), ...[p.meta?.perUser?.text ?? "", ...lines].flatMap((x) => personAmounts(x, false)));
-  return best < MIN_PER_USER_USD ? "small" : undefined;
+  return bestPerPerson(p, blocks) < MIN_PER_USER_USD ? "small" : undefined;
+}
+
+/** The biggest per-person amount the headline or rules name (the perUser figure is sometimes the first task only:
+ *  Bybit Card "spend 1 USDT, get 1 USDT back. Then … earn up to 26 USDT"). */
+export function bestPerPerson(p: Promo, blocks: Block[] | undefined): number {
+  const lines = (blocks ?? []).map((b) => (b.t === "tr" ? (b.cells ?? []).join(" · ") : b.x));
+  return Math.max(p.meta?.perUser?.usd ?? 0, ...personAmounts(p.title, true), ...[p.meta?.perUser?.text ?? "", ...lines].flatMap((x) => personAmounts(x, false)));
 }

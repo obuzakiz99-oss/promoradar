@@ -10,13 +10,14 @@ import { prices } from "./pools";
 import { translateAll } from "./translate";
 import { getFaqs } from "./faq";
 import { payoutOf } from "./payout";
-import { junkReason, MIN_MAX_PER_USER_USD, RAFFLE, type JunkReason } from "./junk";
+import { bestPerPerson, junkReason, MIN_MAX_PER_USER_USD, RAFFLE, type JunkReason } from "./junk";
 import { isZeroFee } from "./zerofee";
 import { poolMetaText } from "./format";
 import { getAssessments, usdOf, valueOf, valueJunk } from "./value";
 import type { Promo, Venue } from "./types";
-import { applyVerified } from "./verified-apply";
+import { applyVerified, VERIFIED } from "./verified-apply";
 import { applyEvidence, getEvidence } from "./evidence";
+import { applyOfficial, ownDomain } from "./official";
 
 /** All live promos (exchange & DeFi feeds + paid placements). */
 /**
@@ -135,6 +136,10 @@ async function getPromosLive(): Promise<Collected> {
     } satisfies Promo;
   });
   const all = [...sponsored, ...manual, ...data.promos];
+  // 18.12 (owner: Telegram promos must be checked on the exchange): the exchange's own page replaces the bare post link
+  // BEFORE the rules are read — found by search on the laptop (lib/official.ts) or set by hand (verified.json officialUrl)
+  applyOfficial(all);
+  for (const p of all) { const u = VERIFIED.promos[p.id]?.officialUrl; if (u && p.id.startsWith("tg:") && ownDomain(p.venue.id, u)) p.url = u; }
   // full rules from the exchanges' own announcements (cached across builds in data/details.json)
   const details: Record<string, PromoDetails> = { ...(await getDetails(all.filter((p) => !manualDetails[p.id])).catch(() => ({}))), ...manualDetails };
   const px = await prices().then((x) => x.px).catch(() => ({} as Record<string, number>));
@@ -686,7 +691,7 @@ async function getPromosLive(): Promise<Collected> {
     // audit 24.11: a "0 fees" line somewhere in the rules let a MEXC lucky draw ($0.08) and a KCEX $0.10 promo through —
     // only an offer whose headline IS the fee cut is exempt from the small / raffle checks
     const feeOffer = !!p.meta?.zeroFee && isZeroFee(p.titleOrig ?? p.title, undefined);
-    const tiny = !p.sponsored && !handAdded && !feeOffer && v?.mech !== "apr" && ((maxPer.length > 0 && Math.max(...maxPer) < MIN_MAX_PER_USER_USD) || (pu !== undefined && pu < MIN_MAX_PER_USER_USD));
+    const tiny = !p.sponsored && !handAdded && !feeOffer && v?.mech !== "apr" && ((maxPer.length > 0 && Math.max(...maxPer) < MIN_MAX_PER_USER_USD) || (pu !== undefined && pu < MIN_MAX_PER_USER_USD && bestPerPerson(p, details[p.id]?.blocks) < MIN_MAX_PER_USER_USD));
     // owner 17.11: the card's estimate line ("У середньому на учасника ≈ $X" — expected net for an ordinary participant)
     // under $15 hides the promo too, hand-added ones included; APR products (that line is "+$X on $1,000") and 0% fee
     // offers are exempt
