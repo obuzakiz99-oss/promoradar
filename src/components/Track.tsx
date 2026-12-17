@@ -5,6 +5,8 @@ import { useEffect } from "react";
  * What visitors DO on the site (owner 27.11: "немає трекінгу як користуються"), counted as GoatCounter events — no cookies,
  * no ids, nothing personal; the owner sees totals per event on promoradar.goatcounter.com:
  *  out/<host>               — a click to an exchange / outside site ("Взяти участь", Telegram …)
+ *  promo/<join|ref|source>/<slug> — the same click made from a promo page: which promo, and which button
+ *  open/<section>/<slug>    — a promo page opened from a card elsewhere on the site (home, promos, exchange page …)
  *  click/<section>/<label>  — buttons, tabs, filter chips, FAQ items (numbers stripped: "Бонуси 13" → "Бонуси")
  *  search/<section>/<text>  — what people look for in the site's search boxes (short, letters and digits only)
  *  calc/<section>           — someone typed an amount into a calculator (once per page view)
@@ -12,6 +14,8 @@ import { useEffect } from "react";
  *  select/<section>/<field>/<value> — a drop-down choice (country, exchange, sort), codes only
  */
 type GC = { count: (o: { path: string; title?: string; event: boolean }) => void };
+/** "/promoradar/uk/p/13t27je-toobit-tuesday-…/" → "13t27je-toobit-tuesday-…" (cut to fit GoatCounter's path), else undefined */
+const promoSlug = (path: string) => /\/p\/([a-z0-9-]+)\/?$/.exec(path)?.[1].slice(0, 70);
 
 export function Track() {
   useEffect(() => {
@@ -33,7 +37,18 @@ export function Track() {
       if (a) {
         try {
           const u = new URL(a.href, location.href);
-          if (/^https?:$/.test(u.protocol) && u.host !== location.host) send(`out/${u.host.replace(/^www\./, "")}`, `${section()}: ${clean(a.textContent ?? "")}`);
+          const external = /^https?:$/.test(u.protocol) && u.host !== location.host;
+          // 17.12 (audit §4): WHICH promo — outside clicks from a promo page as promo/<join|ref|source>/<slug>, and promo pages
+          // opened from inside the site as open/<section it was opened from>/<slug>, so the owner sees which cards and
+          // which promos lead to the exchanges (the slug is public: it is the page address itself)
+          const here = promoSlug(location.pathname);
+          if (external && here) {
+            const kind = /\bsponsored\b/.test(a.rel) ? "ref" : a.classList.contains("btn-primary") ? "join" : "source";
+            send(`promo/${kind}/${here}`);
+          }
+          const target = !external && u.host === location.host ? promoSlug(u.pathname) : undefined;
+          if (target && target !== here) send(`open/${section()}/${target}`);
+          if (external) send(`out/${u.host.replace(/^www\./, "")}`, `${section()}: ${clean(a.textContent ?? "")}`);
           // 17.12 (PRO brief §8): FREE → PRO steps — any link to the PRO page, and links marked data-cta
           else if (u.host === location.host && (/\/pro\/?$/.test(u.pathname) || a.dataset.cta)) send(`cta/${section()}/${clean(a.dataset.cta || "pro")}`);
         } catch { /* bad href */ }
