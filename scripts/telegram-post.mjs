@@ -125,6 +125,29 @@ for (const o of read("earn").offers) {
   msgs.push([key, `<b>${L.earn} · ${esc(o.exchange)}</b>\n${esc(o.coin)} — <b>${o.apr}%</b>${o.days ? ` (${o.days}d)` : ""}\n${SITE ? `<a href="${SITE}/${LANG}/earn/">APR Radar →</a>` : ""}`]);
 }
 
+// 17.12 (owner): «Акція дня» — written by hand in src/config/deal.json from the official rules; posted once, first in the run
+try {
+  const d = JSON.parse(fs.readFileSync(path.join("src", "config", "deal.json"), "utf8")).deals?.[0];
+  const key = d && `deal:${d.date}:${d.promoId}`;
+  if (d && !seen.has(key) && !(d.ends && Date.parse(d.ends) <= Date.now()) && d[LANG]) {
+    const X = d[LANG];
+    const DT = {
+      uk: { head: "⭐ <b>Акція дня</b>", ad: "Реклама", real: "Реально", ua: "Україна", uaV: { yes: "доступна за правилами", conditions: "є умови — перевірте", unknown: "невідомо" }, v: "Вердикт", more: "Повний розрахунок", tag: "#акціядня" },
+      en: { head: "⭐ <b>Promo of the day</b>", ad: "Advertised", real: "Realistically", ua: "Ukraine", uaV: { yes: "available by the rules", conditions: "has conditions — check", unknown: "unknown" }, v: "Verdict", more: "Full breakdown", tag: "#promooftheday" },
+      ru: { head: "⭐ <b>Акция дня</b>", ad: "Реклама", real: "Реально", ua: "Украина", uaV: { yes: "доступна по правилам", conditions: "есть условия — проверьте", unknown: "неизвестно" }, v: "Вердикт", more: "Полный расчёт", tag: "#акциядня" },
+    }[LANG];
+    const text = [
+      `${DT.head} · ${esc(d.venue)}`, `<b>${esc(X.title)}</b>`, "",
+      `📣 ${DT.ad}: ${esc(d.adMax)}`, `💰 ${DT.real}: <b>≈ $${d.real}</b>`, "",
+      ...X.why.slice(0, 3).map((w) => `• ${esc(w)}`), "",
+      `🧭 ${DT.v}: ${esc(X.verdict)}`, `🌍 ${DT.ua}: ${DT.uaV[d.ua] ?? DT.uaV.unknown}`, "",
+      SITE ? `👉 <a href="${SITE}/${LANG}/deal/?ref=tg-channel">${DT.more}</a>` : `👉 <a href="${esc(d.rules)}">${DT.more}</a>`,
+      `${tag(d.venue)} ${DT.tag}`,
+    ].join("\n");
+    msgs.unshift([key, text]);
+  }
+} catch (e) { console.log("telegram: deal.json unreadable —", String(e?.message ?? e).slice(0, 120)); }
+
 let backedUp = false;
 const saveState = () => {
   state.ids = [...seen].slice(-5000); fs.mkdirSync("data", { recursive: true });

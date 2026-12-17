@@ -178,7 +178,7 @@ type FootLink = [href: string, label: Record<"uk" | "en" | "ru", string>];
 const FL = (uk: string, en: string, ru: string) => ({ uk, en, ru });
 const FOOT_GROUPS: Array<[Record<"uk" | "en" | "ru", string>, FootLink[]]> = [
   [FL("Акції", "Promotions", "Акции"), [
-    ["/promos/", FL("Усі акції", "All promotions", "Все акции")], ["/bonuses/", FL("Бонуси новачкам", "Welcome bonuses", "Бонусы новичкам")],
+    ["/deal/", FL("Акція дня", "Promo of the day", "Акция дня")], ["/promos/", FL("Усі акції", "All promotions", "Все акции")], ["/bonuses/", FL("Бонуси новачкам", "Welcome bonuses", "Бонусы новичкам")],
     ["/drops/", FL("Роздачі токенів", "Airdrops", "Раздачи токенов")], ["/zero-fees/", FL("0% комісії", "0% fees", "0% комиссии")],
     ["/calendar/", FL("Календар акцій", "Promo calendar", "Календарь акций")], ["/exchanges/", FL("Рейтинг бірж", "Exchange ranking", "Рейтинг бирж")],
   ]],

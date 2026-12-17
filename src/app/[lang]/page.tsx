@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
 import { getPromos, topVenues } from "@/lib/promos";
 import { HeroArt, ProArt } from "@/components/HeroArt";
+import { DealOfDay } from "@/components/DealOfDay";
 import { VenueLogo } from "@/components/VenueLogo";
 import { HAS_ADS, HAS_TG, SITE, VENUES } from "@/config/site";
 import { todayPins } from "@/components/TodayTop";
@@ -155,6 +156,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <HeroArt className="mx-auto hidden aspect-[6/5] w-full max-w-lg sm:block" />
           </div>
         </section>
+
+        {/* 1b. «Акція дня» (owner 17.12): one promo read by hand from the official rules, shown while it runs */}
+        <DealOfDay lang={lang} now={fetchedAt} />
 
         {/* 2. top opportunities: 3 cards, the same card as the catalog (realistic amount, who gets paid, country line);
             old #promos links land here (owner 17.12: five blocks — the latest list duplicated this one and left) */}

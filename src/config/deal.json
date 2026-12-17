@@ -1,0 +1,107 @@
+{
+  "_readme": "«Акція дня» (owner 17.12). Filled BY HAND after reading the exchange's official rules page — never from the parser alone. Newest first. The home block and /deal/ show deals[0] while it runs; scripts/telegram-post.mjs posts each new deal once (key deal:<date>:<promoId>). ua: yes | conditions | unknown — 'unknown' unless the rules or the exchange's terms say it.",
+  "deals": [
+    {
+      "date": "2026-12-17",
+      "checked": "2026-12-17",
+      "promoId": "biconomy:65447261527833",
+      "venue": "Biconomy",
+      "rules": "https://biconomy.zendesk.com/hc/en-us/articles/65447261527833--ORCL-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+      "starts": "2026-12-17T00:00:00Z",
+      "ends": "2026-12-23T23:59:00Z",
+      "adMax": "2 130 USDT",
+      "real": 20,
+      "ua": "unknown",
+      "uk": {
+        "title": "Biconomy: ф'ючерсна акція ORCL «до 2 130 USDT»",
+        "hook": "Біржа обіцяє до 2 130 USDT. Реально звичайний учасник отримає близько $20. Розбираємо чому.",
+        "why": [
+          "Усі нагороди — ф'ючерсні купони, а не гроші. Купон не можна вивести: ним можна лише торгувати, виводиться тільки прибуток з нього.",
+          "2 020 USDT із 2 130 дають лише за обсяг торгівлі 38 000 USDT на одному ф'ючерсі ORCLUSDT за 7 днів.",
+          "Обсяг рахується і за відкриття, і за закриття угоди — тобто це близько 19 угод по $1 000 туди-назад, з комісією й ризиком ціни на кожній.",
+          "Найпростіший шлях — депозит 200 USDT і одна угода — дає 105 USDT купонів, але це купони, а не 105 доларів."
+        ],
+        "calc": [
+          ["Депозит від 100 USDT", "купон-знижка на комісію 5 USDT"],
+          ["Депозит від 200 USDT", "+ ф'ючерсний купон 50 USDT"],
+          ["Перша угода ORCLUSDT", "+ купон 50 USDT"],
+          ["Запросити 1 друга", "+ купон-знижка 5 USDT"],
+          ["Обсяг 3 000 USDT", "+ 50 USDT купонів"],
+          ["Обсяг 10 000 USDT", "разом 380 USDT купонів за обсяг"],
+          ["Обсяг 38 000 USDT (максимум)", "разом 2 020 USDT купонів за обсяг"]
+        ],
+        "cost": "Комісія за обсяг: при комісії 0,05% за угоду (приклад — точну ставку дивіться на біржі) кожні 10 000 USDT обсягу коштують ≈ $5, а 38 000 USDT — ≈ $19. Головний ризик не комісія, а сама торгівля ф'ючерсами: рух ціни може забрати більше, ніж коштують купони.",
+        "realWhy": "Купон як маржа в середньому вартий набагато менше за номінал: торгуючи ним, можна і заробити, і втратити, а вивести сам купон не можна. Реальна економія — купони-знижки на комісію. Тому наша оцінка — близько $20 на звичайного учасника. Оцінка груба.",
+        "verdict": "Брати варто лише тим, хто й так торгує ф'ючерсами і розуміє ризик. Новачкам — ні: максимум потребує 38 000 USDT обсягу, а нагороди не виводяться.",
+        "suits": "Тим, хто вже торгує ф'ючерсами на Biconomy.",
+        "notFor": "Новачкам і тим, хто шукає «безкоштовні гроші».",
+        "risks": [
+          "Ф'ючерси з плечем: можна втратити депозит швидше, ніж зібрати купони.",
+          "Купони не виводяться — виводиться тільки прибуток, зароблений з ними.",
+          "Біржа залишає за собою право остаточного тлумачення умов."
+        ],
+        "uaNote": "Правила акції не називають країн. Чи доступна біржа для України, перевірте під час реєстрації."
+      },
+      "en": {
+        "title": "Biconomy: ORCL futures campaign \"up to 2,130 USDT\"",
+        "hook": "The exchange promises up to 2,130 USDT. A typical participant realistically gets about $20. Here is why.",
+        "why": [
+          "Every reward is a futures coupon, not money. A coupon can't be withdrawn: you can only trade with it, and only the profit from it is withdrawable.",
+          "2,020 of the 2,130 USDT require 38,000 USDT of trading volume on a single futures pair, ORCLUSDT, within 7 days.",
+          "Volume counts both opening and closing a trade — roughly 19 round trips of $1,000, each with a fee and price risk.",
+          "The easiest path — a 200 USDT deposit and one trade — gives 105 USDT in coupons, but that is coupons, not 105 dollars."
+        ],
+        "calc": [
+          ["Deposit 100 USDT or more", "5 USDT fee-deduction coupon"],
+          ["Deposit 200 USDT or more", "+ 50 USDT futures coupon"],
+          ["First ORCLUSDT trade", "+ 50 USDT coupon"],
+          ["Invite 1 friend", "+ 5 USDT fee-deduction coupon"],
+          ["Volume 3,000 USDT", "+ 50 USDT in coupons"],
+          ["Volume 10,000 USDT", "380 USDT in volume coupons in total"],
+          ["Volume 38,000 USDT (maximum)", "2,020 USDT in volume coupons in total"]
+        ],
+        "cost": "Volume fees: at a 0.05% fee per trade (an example — check the exchange's actual rate) every 10,000 USDT of volume costs ≈ $5, and 38,000 USDT ≈ $19. The main risk is not the fee but futures trading itself: a price move can take more than the coupons are worth.",
+        "realWhy": "Used as margin, a coupon is worth far less than its face value on average: trading it can win or lose, and the coupon itself can't be withdrawn. The real saving is the fee-deduction coupons. So our estimate is about $20 for a typical participant. The estimate is rough.",
+        "verdict": "Worth it only if you already trade futures and understand the risk. Not for beginners: the maximum needs 38,000 USDT of volume and the rewards can't be withdrawn.",
+        "suits": "People who already trade futures on Biconomy.",
+        "notFor": "Beginners and anyone looking for \"free money\".",
+        "risks": [
+          "Leveraged futures: you can lose the deposit faster than you collect coupons.",
+          "Coupons can't be withdrawn — only profit made with them can.",
+          "The exchange keeps the right of final interpretation of the terms."
+        ],
+        "uaNote": "The campaign rules name no countries. Check whether the exchange serves your country when you sign up."
+      },
+      "ru": {
+        "title": "Biconomy: фьючерсная акция ORCL «до 2 130 USDT»",
+        "hook": "Биржа обещает до 2 130 USDT. Реально обычный участник получит около $20. Разбираем почему.",
+        "why": [
+          "Все награды — фьючерсные купоны, а не деньги. Купон нельзя вывести: им можно только торговать, выводится только прибыль с него.",
+          "2 020 USDT из 2 130 дают только за объём торговли 38 000 USDT на одном фьючерсе ORCLUSDT за 7 дней.",
+          "Объём считается и за открытие, и за закрытие сделки — это около 19 сделок по $1 000 туда-обратно, с комиссией и риском цены на каждой.",
+          "Самый простой путь — депозит 200 USDT и одна сделка — даёт 105 USDT купонов, но это купоны, а не 105 долларов."
+        ],
+        "calc": [
+          ["Депозит от 100 USDT", "купон-скидка на комиссию 5 USDT"],
+          ["Депозит от 200 USDT", "+ фьючерсный купон 50 USDT"],
+          ["Первая сделка ORCLUSDT", "+ купон 50 USDT"],
+          ["Пригласить 1 друга", "+ купон-скидка 5 USDT"],
+          ["Объём 3 000 USDT", "+ 50 USDT купонов"],
+          ["Объём 10 000 USDT", "всего 380 USDT купонов за объём"],
+          ["Объём 38 000 USDT (максимум)", "всего 2 020 USDT купонов за объём"]
+        ],
+        "cost": "Комиссия за объём: при комиссии 0,05% за сделку (пример — точную ставку смотрите на бирже) каждые 10 000 USDT объёма стоят ≈ $5, а 38 000 USDT — ≈ $19. Главный риск не комиссия, а сама торговля фьючерсами: движение цены может забрать больше, чем стоят купоны.",
+        "realWhy": "Купон как маржа в среднем стоит намного меньше номинала: торгуя им, можно и заработать, и потерять, а вывести сам купон нельзя. Реальная экономия — купоны-скидки на комиссию. Поэтому наша оценка — около $20 на обычного участника. Оценка грубая.",
+        "verdict": "Брать стоит только тем, кто и так торгует фьючерсами и понимает риск. Новичкам — нет: максимум требует 38 000 USDT объёма, а награды не выводятся.",
+        "suits": "Тем, кто уже торгует фьючерсами на Biconomy.",
+        "notFor": "Новичкам и тем, кто ищет «бесплатные деньги».",
+        "risks": [
+          "Фьючерсы с плечом: можно потерять депозит быстрее, чем собрать купоны.",
+          "Купоны не выводятся — выводится только прибыль, заработанная с ними.",
+          "Биржа оставляет за собой право окончательного толкования условий."
+        ],
+        "uaNote": "Правила акции не называют стран. Доступна ли биржа в вашей стране, проверьте при регистрации."
+      }
+    }
+  ]
+}
