@@ -69,8 +69,8 @@ export default async function DocPage({ params }: { params: Params }) {
             <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-5xl">{LEGAL[lang][doc as Exclude<DocId, "api">].title}</h1>
             <p className="mt-3 text-ink-2 sm:text-lg">{LEGAL[lang][doc as Exclude<DocId, "api">].sub}</p>
             <div className="mt-10 space-y-8">
-              {LEGAL[lang][doc as Exclude<DocId, "api">].blocks.map(([h, b]) => (
-                <section key={h}>
+              {LEGAL[lang][doc as Exclude<DocId, "api">].blocks.map(([h, b, id]) => (
+                <section key={h} id={id} className="scroll-mt-24">
                   <h2 className="text-lg font-bold">{h}</h2>
                   <p className="mt-2 leading-relaxed text-ink-2">{linkify(b)}</p>
                 </section>

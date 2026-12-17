@@ -1,3 +1,4 @@
+import { promoScore } from "@/lib/promoscore";
 import type { Promo } from "@/lib/types";
 import { VerifiedFacts } from "@/components/VerifiedFacts";
 import { WhyPromo } from "@/components/WhyPromo";
@@ -283,6 +284,13 @@ function Rules({ blocks: all, more, lang }: { blocks: Block[]; more: string; lan
 
 const dateFull = (ts: number, lang: Locale) =>
   new Date(ts).toLocaleString(lang === "uk" ? "uk-UA" : lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+
+/** «Оцінка PromoRadar» labels (lib/promoscore.ts) */
+const SCORE_TX: Record<Locale, { title: string; none: string; noneWhy: string; note: string; how: string; part: Record<import("@/lib/promoscore").PartKey, string> }> = {
+  uk: { title: "Оцінка PromoRadar", none: "бракує даних", noneWhy: "Оцінку не ставимо: у правилах не знайшли, скільки реально отримає одна людина, або бракує інших ключових умов.", note: "Не гарантія прибутку: оцінка з відомих умов акції. Невідомі частини не рахуються.", how: "Як рахуємо", part: { benefit: "Вигода", entry: "Вхід", ease: "Шанс отримати", form: "Форма нагороди", data: "Надійність даних" } },
+  en: { title: "PromoRadar score", none: "not enough data", noneWhy: "No score: the rules do not show what one person really gets, or other key terms are missing.", note: "Not a promise of profit: the score comes from the promo's known terms. Unknown parts are left out.", how: "How it works", part: { benefit: "Value", entry: "Entry", ease: "Chance to get it", form: "Reward form", data: "Data quality" } },
+  ru: { title: "Оценка PromoRadar", none: "не хватает данных", noneWhy: "Оценку не ставим: в правилах не нашли, сколько реально получит один человек, или не хватает других ключевых условий.", note: "Не гарантия прибыли: оценка по известным условиям акции. Неизвестные части не учитываются.", how: "Как считаем", part: { benefit: "Выгода", entry: "Вход", ease: "Шанс получить", form: "Форма награды", data: "Надёжность данных" } },
+};
 
 const SUM: Record<Locale, { ad: string; real: string; entry: string; winners: string; check: string; checkYes: string; checkAuto: string; title: string; reward: string; kyc: string; end: string; who: string; checked: string; notStated: string; notConfirmed: string; kycYes: string; standing: string; newOnly: string; some: string }> = {
   uk: { ad: "Рекламують", real: "Реально (наша оцінка)", entry: "Мінімум для нагороди", winners: "Скільки отримають", check: "Звірено з правилами", checkYes: "так (Claude, AI)", checkAuto: "лише автоматично", title: "Коротко про умови", reward: "Тип нагороди", kyc: "Верифікація (KYC)", end: "Завершення", who: "Для кого", checked: "Правила перевірено", notStated: "не вказано", notConfirmed: "не підтверджено", kycYes: "потрібна", standing: "діє постійно", newOnly: "лише нові користувачі", some: "лише окремі користувачі" },
@@ -714,6 +722,28 @@ export default async function PromoPage({ params }: { params: Params }) {
                   </div>
                 ))}
               </dl>
+            </section>
+          );
+        })()}
+
+        {/* 18.12 (ChatGPT review, item 4): «Оцінка PromoRadar» — one number with its parts, or an honest "not enough data" */}
+        {!isPool(p) && (() => {
+          const sc = promoScore(p);
+          const L = SCORE_TX[lang];
+          return (
+            <section className="mt-4 rounded-2xl border border-line bg-white/[0.02] px-4 py-3 text-sm">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h2 className="text-sm font-bold text-ink-3">{L.title}</h2>
+                {sc ? <span className="font-mono text-xl font-bold text-ink">{sc.total}<span className="text-sm text-ink-3"> / 100</span></span> : <span className="font-bold text-ink-3">{L.none}</span>}
+                <a href={withBase(`/${lang}/trust/#score`)} className="ml-auto inline-flex min-h-8 items-center font-bold text-ink-2 underline decoration-line-2 underline-offset-4 hover:text-ink">{L.how}</a>
+              </div>
+              {sc && (
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {sc.parts.map((x) => <li key={x.k} className="rounded-lg border border-line px-2 py-1"><span className="text-ink-3">{L.part[x.k]}</span> <b className="font-mono">{Math.round(x.v * 100)}</b></li>)}
+                  {sc.missing.map((k) => <li key={k} className="rounded-lg border border-dashed border-line px-2 py-1 text-ink-3">{L.part[k]}: ?</li>)}
+                </ul>
+              )}
+              <p className="mt-2 text-ink-3">{sc ? L.note : L.noneWhy}</p>
             </section>
           );
         })()}
