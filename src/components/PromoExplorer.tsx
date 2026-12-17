@@ -106,6 +106,9 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
   // the home page ships only the first cards in its HTML; the full list (for filters and "show more") comes from the
   // cached JSON feed right after the page appears — the page is several times lighter on phones
   const [loaded, setPromos] = useState(initial);
+  // audit 17.12 (sections): /uk/promos/ HTML said "Усі 26 · Відсотки (Earn) 9" (counts of the first cards only) and flashed to
+  // "Усі 105 · Earn 32" — the chip numbers stay hidden until the full list has loaded
+  const [full, setFull] = useState(!src);
   const [now, setNow] = useState(serverNow);
   // audit 05.12: a promo that ended after the build stayed in the feed as "Завершується · 0хв" (Hibt CLAUDIA, ended 04.12 16:00)
   // — the page re-checks the clock every 30 s, so ended promos drop out of the cards and the counts on the reader's side
@@ -117,7 +120,8 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
       if (!alive || !Array.isArray(j.promos)) return;
       const tr = j.titles?.[lang] ?? {};
       setPromos(j.promos.map((p) => (tr[p.id] ? { ...p, title: tr[p.id], titleOrig: p.title } : p)));
-    }).catch(() => { /* keep the first cards */ });
+      setFull(true);
+    }).catch(() => { setFull(true); /* keep the first cards */ });
     return () => { alive = false; };
   }, [src, lang]);
   const saved = useSaved();
@@ -309,7 +313,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
   const shownVenues = allVenues ? venueList : venueList.slice(0, VENUE_CHIPS);
 
   return (
-    <div>
+    <div className={full ? undefined : "[&_.chip-count]:invisible"}>
       <HideToast lang={lang} />
       {/* toolbar */}
       {/* audit 07.12 (wave 2): one row — the plain chips and «Фільтри»; sticky only from lg up */}

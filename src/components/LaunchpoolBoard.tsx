@@ -168,7 +168,11 @@ export function LaunchpoolBoard({ projects: built, prices, changes = {}, hedge =
         row.belowMin = !!pool.minStake && coins < pool.minStake;
         const days = Math.max(0, ((p.status === "live" ? p.end - now : p.end - p.start) / 86400_000));
         row.stakeCoins = coins; row.usd = coins * price;
-        row.perDay = row.belowMin ? 0 : (row.usd * pool.apr) / 100 / 365;
+        // audit 17.12 (sections): the pool is shared pro rata, so your own stake dilutes it — KuCoin GEN→GEN (1,32 млн GEN for all,
+        // 2,58 млн staked) showed "$1 000 000 → +$489 тис. ≈ 16 млн GEN", twelve times the whole pool; the rate is scaled by
+        // staked ÷ (staked + yours), which also keeps the profit under your share of the pool
+        const dilute = pool.staked && pool.staked > 0 ? pool.staked / (pool.staked + coins) : 1;
+        row.perDay = row.belowMin ? 0 : (row.usd * pool.apr * dilute) / 100 / 365;
         row.profit = row.perDay * days;
         // stress test: rewards are paid in the new token and the stake keeps its own price risk —
         // what's left if both move once more like they did in the last 24h?

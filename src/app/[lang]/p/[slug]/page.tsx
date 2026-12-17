@@ -231,6 +231,7 @@ const CTA_VERB = /^[\s\p{Extended_Pictographic}\u{FE0F}\u{200D}→➡]*[\p{Exten
 const EDGE_EMOJI = "(?:(?![©®™])\\p{Extended_Pictographic}|[\\u{FE0F}\\u{200D}\\u{1F3FB}-\\u{1F3FF}])";
 const EMOJI_HEAD = new RegExp(`^(?:${EDGE_EMOJI}|\\s)+`, "u"), EMOJI_TAIL = new RegExp(`(?:\\s|${EDGE_EMOJI})+$`, "u");
 const trimEmoji = (x: string) => x.replace(EMOJI_HEAD, "").replace(EMOJI_TAIL, "") || x;
+const DUAL = /\bdual (investment|asset|currency)|двовалют|двухвалют/i;
 function Rules({ blocks: all, more, lang }: { blocks: Block[]; more: string; lang: string }) {
   // audit 02.12 (texts): en rules (and untranslated uk/ru lines) kept "NOW LIVE on #BitrueFutures!", "with #MEXC Earn Plus" —
   // fixWording strips the sigil only from translations; here every shown line loses it (a "#4" campaign number stays)
@@ -436,7 +437,9 @@ export default async function PromoPage({ params }: { params: Params }) {
   // audit 12.12 (accuracy): XT "Stablecoin Fixed Earn … 30-day and 60-day products … redemption at maturity" read «Гроші лишаються
   // вашими» — a fixed Earn / N-day product / redemption at maturity is locked too
   const lock: "lock" | "dual" | "futures" | undefined = m.futures || /\b(futures|perps?|perpetual|leverage)\b/i.test(p.titleOrig ?? p.title) ? "futures"
-    : /\bdual (investment|asset|currency)|двовалют|двухвалют/i.test(ruleText) ? "dual"
+    // audit 17.12 (sections): Binance "Yield Arena" (35% APR on flexible USDT) listed Dual Investment among a dozen products and got
+    // "Це не депозит: біржа може повернути іншу монету" — the rules decide only when they name no other Earn product
+    : DUAL.test(`${p.titleOrig ?? p.title} ${p.title}`) || (DUAL.test(ruleText) && !/\b(flexible|simple earn|savings|fixed|locked|staking|launchpool|hodler)\b/i.test(ruleText)) ? "dual"
     : !flexible && /\b(locked|fixed[- ]term|fixed (?:earn|savings|deposits?|products?)|lock[- ]?up|lock period|\d+[- ]day (fixed|locked|term|products?)|redemption at maturity|redeem(?:ed|able)? (?:only )?at maturity|early redemption|redeem(ed)? early|достроков|заблоков)/i.test(ruleText) ? "lock" : undefined;
   const ex = ex0?.[lang];
   const kycNeeded = !!m.requires?.includes("kyc") || !!det?.facts.some((f) => f.k === "kyc");

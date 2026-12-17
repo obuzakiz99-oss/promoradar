@@ -124,7 +124,9 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
     // term from the estimate (value.days, set only when shorter than 30) now limits the days; and the days round up like value.ts
     // (Biconomy: «27 днів» in the summary vs «26 дн.» here)
     const endLeft = endsAt && endsAt > from && !m.aprSubOnly ? Math.max(1, Math.ceil((endsAt - from) / 86400_000)) : undefined;
-    const rateDays = m.value?.basis === "apr" && m.value.days !== undefined && m.value.days > 0 && m.value.days < 30 ? m.value.days : undefined;
+    // audit 17.12 (sections): Binance Yield Arena "35% APR for 7 days" is a "stated" estimate of the same rate — the header said
+    // "$1 000 → ≈ +$6,71 за 7 днів", the calculator "+$44 до кінця акції (46 дн.)"; its term counts too
+    const rateDays = (m.value?.basis === "apr" || (m.value?.basis === "stated" && m.value.apr === m.aprPct)) && m.value?.days !== undefined && m.value.days > 0 && m.value.days < 30 ? m.value.days : undefined;
     const left = m.aprDays ?? (rateDays !== undefined ? Math.min(rateDays, endLeft ?? rateDays) : endLeft);
     // audit 28.11 (sections): the APR branch ignored the per-user cap — Bitget rToken S4 (20%, "up to 1,000 USDT per user")
     // showed "+$1 699 in total" on $100 000; income figures are now clipped to the cap with a note
