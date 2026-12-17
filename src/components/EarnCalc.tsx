@@ -73,6 +73,15 @@ const entryPay = (t?: string): number | undefined => {
   return Number.isFinite(n) ? n : undefined;
 };
 
+const VOUCHER = /coupon|voucher|bonus|credit|купон|ваучер|бонус/i;
+// 17.12 (PRO module 04): three amounts side by side — reward tier, exchange fee, net. Only for tier ladders paid in stablecoins,
+// where every figure comes from the rules; a "≤" ceiling or a share of a pool is never put in a table as if it were the payout
+const SC: Record<Locale, { title: string; amt: string; rew: string; fee: string; net: string; below: string; foot: string }> = {
+  uk: { title: "Три сценарії поруч", amt: "Сума", rew: "Нагорода", fee: "Комісія", net: "Чисто", below: "нижче порогу", foot: "Комісія — орієнтовна (0,1% спот, 0,05% ф'ючерси); ваша може бути іншою." },
+  en: { title: "Three scenarios side by side", amt: "Amount", rew: "Reward", fee: "Fee", net: "Net", below: "below the minimum", foot: "Fees are approximate (0.1% spot, 0.05% futures); yours may differ." },
+  ru: { title: "Три сценария рядом", amt: "Сумма", rew: "Награда", fee: "Комиссия", net: "Чисто", below: "ниже порога", foot: "Комиссия ориентировочная (0,1% спот, 0,05% фьючерсы); ваша может отличаться." },
+};
+
 /** "How much would I get" for one promo: threshold check, reward tier, exchange fees, net — or interest for APR promos. */
 /** `lock`: a fixed-term / locked product or Dual Investment (read from the title and rules on the page) — changes the risk line. */
 /* audit 07.12 (wave 3): no sky ring; presets use the lime active cue, the main result is the one lime number; 14px text. */
@@ -88,7 +97,11 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
   // 0.01 USDT minimum made every figure "$0" with no quick buttons — the APR minimum is a deposit-type rule of $100+
   const aprMin = m.aprPct !== undefined && m.minEntry && m.minEntry.kind !== "trade" ? m.minEntry : undefined;
   const raw0 = kind === "apr" ? aprMin?.amount : m.minEntry?.amount ?? m.tiers?.[0]?.min;
-  const start = raw0 !== undefined && raw0 >= (kind === "apr" ? 100 : 1) ? raw0 : 1000;
+  // 17.12 (tools audit): a minimum below the first reward tier (Bitget Dual: 100 USDT to join, first reward at 3 000) opened the
+  // calculator on "до порогу не вистачає $2 900" — it now opens on the first amount that earns something
+  const tier0 = kind !== "apr" ? m.tiers?.[0]?.min : undefined;
+  const raw1 = raw0 !== undefined && tier0 !== undefined ? Math.max(raw0, tier0) : raw0 ?? tier0;
+  const start = raw1 !== undefined && raw1 >= (kind === "apr" ? 100 : 1) ? raw1 : 1000;
   const [v, setV] = useState(start);
 
   const lines: Array<{ text: string; tone?: "good" | "bad" | "muted" }> = [];
@@ -156,7 +169,8 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
       if (mine) {
         big = mine.reward;
         lines.push({ text: T.tier(mine.reward) });
-        if (STABLE.test(mine.unit)) rewardUsd = mine.amount;
+        // 17.12 (tools audit): Poloniex "10 USDT Spot Coupon" showed "Чистими ≈ $9,5" — a coupon is not cash, so no net figure
+        if (STABLE.test(mine.unit) && !VOUCHER.test(mine.reward)) rewardUsd = mine.amount;
         if (next) lines.push({ text: T.next(usd(next.min - v), next.reward), tone: "muted" });
       } else if (m.perUser && entryPay(m.minEntry?.text) !== undefined && entryPay(m.minEntry?.text)! < m.perUser.amount && v < (m.minEntry?.amount ?? 0) * 2) {
         // weekly audit 26.11: Gate CFD at the 120,000 minimum showed "≤ $962" — the rules pay 2 USDT there; 962 is the top tier
@@ -200,6 +214,19 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
     }
   }
 
+  const presets = [...new Set([start, start * 2, start * 10].map((x) => Math.round(x)))].filter((x) => x > 0);
+  const paidTiers = m.aprPct === undefined && !["pool_share", "top_n", "lucky_draw", "first_n"].includes(m.value?.mech ?? "") && (m.tiers ?? []).some((t) => t.amount !== undefined && STABLE.test(t.unit));
+  // scenarios: the first three reward thresholds of the ladder (each is a real step in the rules), else the quick amounts
+  const steps = [...new Set((m.tiers ?? []).map((t) => t.min).filter((x) => x > 0))].slice(0, 3);
+  const scen = !paidTiers ? [] : (steps.length >= 2 ? steps : presets).map((x) => {
+    const min = Math.max(m.minEntry?.amount ?? 0, m.tiers?.[0]?.min ?? 0);
+    const fee = kind === "trade" ? x * (m.futures ? 0.0005 : 0.001) : undefined;
+    const tier = x >= min ? [...(m.tiers ?? [])].reverse().find((t) => t.min <= x) : undefined;
+    const cash = !!tier && tier.amount !== undefined && STABLE.test(tier.unit) && !VOUCHER.test(tier.reward);
+    const reward = x < min ? 0 : cash ? tier!.amount : undefined;
+    return { x, fee, reward, label: tier && !cash ? (tier.amount !== undefined && VOUCHER.test(tier.reward) ? `${amt(tier.amount, tier.unit)} (${({ uk: "не готівка", en: "not cash", ru: "не наличные" } as const)[lang]})` : tier.reward) : undefined, below: x < min, net: reward !== undefined ? reward - (fee ?? 0) : undefined };
+  });
+  const S2 = SC[lang];
   return (
     <section className="card mt-4 p-5 hover:transform-none sm:p-6">
       <h2 className="text-xl font-bold tracking-tight">{T.title}</h2>
@@ -211,7 +238,7 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
             className="w-28 bg-transparent font-mono text-xl font-bold text-ink focus:outline-none" />
         </label>
         <div className="flex gap-1.5">
-          {[...new Set([start, start * 2, start * 10].map((x) => Math.round(x)))].filter((x) => x > 0).map((x) => (
+          {presets.map((x) => (
             <button key={x} type="button" onClick={() => setV(x)} className={`h-8 rounded-lg px-2.5 font-mono text-sm font-bold ${v === x ? "bg-lime text-on-accent" : "bg-white/[0.05] text-ink-2 hover:text-ink"}`}>{usd(x)}</button>
           ))}
         </div>
@@ -225,6 +252,27 @@ export function EarnCalc({ lang, m, startsAt, endsAt, now, lock }: { lang: Local
       {m.aprPct === undefined && m.tiers && m.tiers.length > 1 && (
         <div className="mt-3 flex flex-wrap gap-1.5 text-sm font-mono">
           {m.tiers.map((t) => <span key={t.min} className={`rounded-md px-1.5 py-0.5 ${t.min <= v ? "bg-white/10 text-ink" : "bg-white/5 text-ink-3"}`}>≥{usd(t.min)} → {t.amount ? amt(t.amount, t.unit) : t.reward}</span>)}
+        </div>
+      )}
+      {scen.length > 0 && (
+        <div className="mt-4">
+          <h3 className="text-sm font-bold text-ink-3">{S2.title}</h3>
+          <div className="mt-1.5 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-ink-3"><tr><th className="py-1 pr-2 font-bold">{S2.amt}</th><th className="py-1 pr-2 font-bold">{S2.rew}</th>{kind === "trade" && <th className="py-1 pr-2 font-bold">{S2.fee}</th>}<th className="py-1 font-bold">{S2.net}</th></tr></thead>
+              <tbody className="font-mono">
+                {scen.map((r) => (
+                  <tr key={r.x} className={`border-t border-line ${r.x === v ? "text-ink" : "text-ink-2"}`}>
+                    <td className="py-1 pr-2">{usd(r.x)}</td>
+                    <td className="py-1 pr-2">{r.below ? <span className="font-sans text-ink-3">{S2.below}</span> : r.reward !== undefined ? usd(r.reward) : <span className="font-sans">{r.label ?? "?"}</span>}</td>
+                    {kind === "trade" && <td className="py-1 pr-2">{r.fee !== undefined ? `−${usd(r.fee)}` : "?"}</td>}
+                    <td className={`py-1 font-bold ${r.net === undefined ? "" : r.net >= 0 ? "text-success" : "text-rose"}`}>{r.net === undefined ? "?" : r.net >= 0 ? usd(r.net) : `−${usd(-r.net)}`}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {kind === "trade" && <p className="mt-1 text-xs text-ink-3">{S2.foot}</p>}
         </div>
       )}
       <p className="mt-3 text-xs text-ink-3">{T.note}</p>

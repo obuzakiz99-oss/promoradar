@@ -1,5 +1,6 @@
 import type { Promo } from "@/lib/types";
 import { VerifiedFacts } from "@/components/VerifiedFacts";
+import { WhyPromo } from "@/components/WhyPromo";
 import { catLabel } from "@/lib/catlabel";
 import { ldJson } from "@/lib/ldjson";
 import { endedBySlug, endedPromos } from "@/lib/archive";
@@ -705,6 +706,8 @@ export default async function PromoPage({ params }: { params: Params }) {
             </section>
           );
         })()}
+
+        {!isPool(p) && <WhyPromo p={p} lang={lang} now={now} lock={lock} kycNeeded={kycNeeded} />}
 
         {/* 17.12 (stage 2): the fields hand-checked against the official rules, each with its source, date and status */}
         <VerifiedFacts p={p} lang={lang} />
