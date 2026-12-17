@@ -15,7 +15,7 @@ import type { Promo } from "./types";
  * Statuses: "fact" here means "stated in the official text, read by AI" — it is NOT a hand verification. Hand checks
  * live in src/config/verified.json and are the only thing the site calls "verified".
  */
-export const VER = 1;
+export const VER = 2;   // 2: contradictions with severity, multi-part end dates, adMax copied not computed (gold test 17.12)
 
 export type Kind = "welcome" | "deposit_bonus" | "no_deposit" | "competition" | "futures_bonus" | "airdrop" | "launchpool"
   | "earn" | "defi_pool" | "referral" | "zero_fee" | "points" | "other";
@@ -35,7 +35,7 @@ export interface Evidence {
   minDeposit: F<Amt>; volume: F<Amt>; market: F<"spot" | "futures" | "both" | "none">; tasks: F<string>;
   excluded: F<string[]>; ua: F<Elig>; eu: F<Elig>; us: F<Elig>;
   costs: F<string>; risks: Array<{ kind: string; text: string }>;
-  contradictions: string[];
+  contradictions: Array<string | { text: string; critical?: boolean }>;
 }
 export type FieldName = Exclude<keyof Evidence, "isPromo" | "kind" | "risks" | "contradictions">;
 export const FIELDS: FieldName[] = ["starts", "ends", "standing", "adMax", "guaranteed", "perUserMax", "pool", "winners", "distribution",
@@ -54,11 +54,11 @@ Dates: ISO 8601 in UTC ("2026-12-20T23:59:00Z"); convert from the stated time zo
 Fields:
 - isPromo (plain boolean): a person can act now or soon and receive something. false for news, listings, results/winner lists, maintenance, product launches without a reward.
 - kind (plain string): welcome | deposit_bonus | no_deposit | competition | futures_bonus | airdrop | launchpool | earn | defi_pool | referral | zero_fee | points | other.
-- starts, ends: campaign period. standing: true only if the text says it is ongoing / permanent / until further notice.
-- adMax: the headline "up to" figure as advertised. perUserMax: the most ONE person can really receive under the rules (a per-user cap, the top prize, the highest tier). guaranteed: what EVERY qualifying participant receives (only if the rules promise it to all). pool: the total prize pool for everyone. NEVER put a pool into perUserMax or guaranteed. If the headline adds several parts (e.g. tasks 110 + milestones 1,800), perUserMax is s="calc" with the sum in "n".
+- starts, ends: campaign period. If the promotion has several parts with different dates (e.g. a contest that ended and zero fees that continue), ends = the LATEST end of a part that is still open, and name the parts in "n". standing: true only if the text says it is ongoing / permanent / until further notice.
+- adMax: the "up to" figure exactly as advertised in the headline or intro — copied, never computed (computed sums go to perUserMax). perUserMax: the most ONE person can really receive under the rules (a per-user cap, the top prize, the highest tier). guaranteed: what EVERY qualifying participant receives (only if the rules promise it to all). pool: the total prize pool for everyone. NEVER put a pool into perUserMax or guaranteed. If the headline adds several parts (e.g. tasks 110 + milestones 1,800), perUserMax is s="calc" with the sum in "n".
 - winners: number of reward slots (top 100, first 5,000 users, 500 lucky winners).
 - distribution: fixed | tiers | pool_share | top_n | lucky_draw | first_n | apr | referral | points | unknown — how an ordinary small participant gets paid.
-- rewardForm: cash (withdrawable stablecoin/coin) | token (a project token) | voucher (fee/trading coupon) | futures_bonus (margin that cannot be withdrawn) | points | mixed. withdrawable: true / false only if stated. lockDays, rewardExpiryDays: if stated.
+- rewardForm: cash (withdrawable stablecoin/coin) | token (a project token) | voucher (fee/trading coupon) | futures_bonus (margin that cannot be withdrawn) | points | mixed — "mixed" only when an ordinary participant receives several forms; otherwise the form of the main reward a small participant gets. withdrawable: true / false only if stated. lockDays, rewardExpiryDays: if stated.
 - aprPct: the advertised APR/APY of an Earn / staking product (the stablecoin rate if several, else the highest).
 - audience: all | new | existing | vip | affiliate (who may join). kyc: true if identity verification is required.
 - minDeposit: the smallest deposit / stake / purchase needed. volume: the smallest trading volume needed for the first reward. market: spot | futures | both | none.
@@ -66,7 +66,7 @@ Fields:
 - excluded: list of excluded countries/regions exactly as named. ua / eu / us: "available" ONLY if the text explicitly says that country/region may join (quote it); "unavailable" if it is excluded (quote it); "conditions" if allowed with conditions; "unknown" otherwise. The absence of a country from the excluded list is NOT availability — answer "unknown".
 - costs: fees or capital a participant must spend that the text states (one line), else unknown.
 - risks (plain array): [{"kind": "liquidation" | "volatility" | "non_withdrawable" | "lock" | "lottery" | "competition" | "other", "text": short English line}] only for risks that follow from the rules.
-- contradictions (plain array of strings): places where the headline and the rules, or two parts of the rules, disagree (dates, amounts, eligibility). Empty if none.`;
+- contradictions (plain array): [{"text": short English line, "critical": boolean}] where the headline and the rules, or two parts of the rules, disagree. critical = true ONLY if it changes how much one person can get, who may join, or when it ends; wording slips, rounding and day-count differences are critical = false. Empty if none.`;
 
 export const EVIDENCE_SYSTEM = SYSTEM;
 
@@ -128,6 +128,11 @@ export function checkEvidence(raw: Evidence, text: string, now = Date.now()): Ch
       if (n !== undefined && k !== "lockDays" && k !== "rewardExpiryDays" && !numberInQuote(n, f.q)) flag(k, `the number ${n} is not in its quote`);
     }
   }
+  // a rate is not an amount ("35 % APR" put into the per-person maximum — gold test 17.12)
+  for (const k of ["adMax", "guaranteed", "perUserMax", "pool", "minDeposit", "volume"] as const) {
+    const v = ev[k].v as Amt | null;
+    if (v && typeof v === "object" && /%|apr|apy/i.test(v.unit ?? "")) flag(k, "a rate (%) given as an amount");
+  }
   // eligibility: "available" needs a quote that names the country (absence from a list is not availability)
   for (const c of ["ua", "eu", "us"] as const) {
     const f = ev[c];
@@ -145,7 +150,8 @@ export function checkEvidence(raw: Evidence, text: string, now = Date.now()): Ch
   if (!isNaN(s) && !isNaN(e) && e <= s) flag("ends", "ends before it starts", true);
   if (!isNaN(e) && e > now + 400 * 86400_000) flag("ends", "end date more than 13 months ahead — likely a wrong year");
   if (ev.aprPct.v !== null && (ev.aprPct.v < 0 || ev.aprPct.v > 1000)) flag("aprPct", "rate outside 0–1000%", true);
-  for (const c of ev.contradictions ?? []) issues.push({ field: "contradiction", why: c, critical: true });
+  // only a contradiction that changes the amount, who may join or the end blocks publication; the rest goes to review
+  for (const c of ev.contradictions ?? []) issues.push(typeof c === "string" ? { field: "contradiction", why: c } : { field: "contradiction", why: c.text, critical: !!c.critical });
   return { ev, issues };
 }
 

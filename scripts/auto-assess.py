@@ -213,7 +213,8 @@ def clean_evidence(o):
                 x[t] = f[t].strip()[:400]
         out[k] = x
     out["risks"] = [{"kind": str(r.get("kind", "other"))[:20], "text": str(r.get("text", ""))[:200]} for r in o.get("risks", []) if isinstance(r, dict) and r.get("text")][:8]
-    out["contradictions"] = [str(c)[:300] for c in o.get("contradictions", []) if isinstance(c, str) and c.strip()][:5]
+    out["contradictions"] = [{"text": str(c.get("text"))[:300], "critical": bool(c.get("critical"))} if isinstance(c, dict) else {"text": str(c)[:300], "critical": False}
+                             for c in o.get("contradictions", []) if (isinstance(c, dict) and c.get("text")) or (isinstance(c, str) and c.strip())][:5]
     return out
 
 

@@ -198,8 +198,10 @@ eq("classify withdrawal notice is not promo", parse.isPromo("Resumption of Depos
   eq("50 is found at the end of a sentence", E.numberInQuote(50, "max 50."), true);
   eq("earn needs a rate, not an end date → ready", E.gateOf(E.checkEvidence(earn, earnText, NOW), true, NOW).gate, "ready");
   eq("ended campaign → blocked", E.gateOf(E.checkEvidence(full, text, Date.parse("2027-01-05T00:00:00Z")), true, Date.parse("2027-01-05T00:00:00Z")).gate, "blocked");
-  eq("contradiction → blocked", E.gateOf(E.checkEvidence({ ...full, contradictions: ["headline 100K, rules 50K"] }, text, NOW), true, NOW).gate, "blocked");
+  eq("critical contradiction → blocked", E.gateOf(E.checkEvidence({ ...full, contradictions: [{ text: "headline 100K, rules 50K", critical: true }] }, text, NOW), true, NOW).gate, "blocked");
+  eq("minor contradiction → stays ready, listed for review", E.gateOf(E.checkEvidence({ ...full, contradictions: [{ text: "21 vs 22 days", critical: false }] }, text, NOW), true, NOW).gate, "ready");
   eq("not a promo → blocked", E.gateOf(E.checkEvidence({ ...full, isPromo: false }, text, NOW), true, NOW).gate, "blocked");
+  eq("a % rate in an amount field → needs_review", E.checkEvidence(ev({ adMax: { v: { amount: 35, unit: "% APR" }, s: "calc", n: "x" } }), text, NOW).ev.adMax.s, "needs_review");
   eq("a broken AI field becomes unknown, not a crash", E.checkEvidence({ ...ev({}), kyc: undefined }, text, NOW).ev.kyc.s, "unknown");
 }
 

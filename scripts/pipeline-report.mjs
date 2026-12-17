@@ -88,7 +88,7 @@ td{border-top:1px solid #eee;padding:8px 10px;vertical-align:top}td.v{white-spac
 <div><b>${count((r) => !r.official)}</b>без офіційних правил</div><div><b>${todo.left ?? 0}</b>у черзі ШІ</div></div>
 ${sect("Змінилися умови", rows.filter((r) => r.changed?.length), (r) => r.changed.map((c) => `${esc(c.k)}: ${esc(show(c.was))} → <b>${esc(show(c.now))}</b>`).join("<br>") + (r.hand ? "<br>Ручна перевірка цих полів більше не діє, доки її не повторять." : ""))}
 ${sect("Заблоковано", rows.filter((r) => r.state === "blocked"), (r) => r.gate.reasons.map(esc).join("<br>"))}
-${sect("Суперечності в правилах", rows.filter((r) => r.ev?.contradictions?.length), (r) => r.ev.contradictions.map(esc).join("<br>"))}
+${sect("Суперечності в правилах", rows.filter((r) => r.ev?.contradictions?.length), (r) => r.ev.contradictions.map((c) => (typeof c === "string" ? esc(c) : (c.critical ? "<b>критична:</b> " : "") + esc(c.text))).join("<br>"))}
 ${sect("Потрібна ручна перевірка (поле не пройшло перевірку кодом)", rows.filter((r) => r.issues?.some((i) => !i.critical)), issuesOf)}
 ${sect("Без офіційних правил (лише Telegram або не вдалося прочитати сторінку)", rows.filter((r) => !r.official), (r) => r.state === "waiting" ? "ще не розібрано" : (r.gate?.missing ?? []).map(esc).join(", "))}
 ${sect("Обмежена інформація", rows.filter((r) => r.state === "limited"), (r) => "бракує: " + r.gate.missing.map(esc).join(", "))}
