@@ -46,7 +46,7 @@ export default async function My({ params }: { params: Params }) {
   // 17.12 «Мій радар»: what is new for the reader's exchanges / types since the last visit (exchange promos only)
   const radar: RadarPromo[] = promos.filter((p) => !p.sponsored && p.category !== "farming").map((p) => ({
     id: p.id, title: p.title, venue: p.venue, href: withBase(`/${lang}/p/${slugOf(p)}/`), category: p.category, publishedAt: p.publishedAt,
-    endsAt: p.endsAt, reward: p.reward?.label && fmtLabel(p.reward.label, lang), geo: p.meta?.geo, need: needOf(p),
+    endsAt: p.endsAt, reward: p.reward?.label && fmtLabel(p.reward.label, lang), geo: p.meta?.geo, need: needOf(p), futures: !!p.meta?.futures || undefined, kyc: p.meta?.requires?.includes("kyc") ? true : undefined,
   }));
   return (
     <>
@@ -54,7 +54,7 @@ export default async function My({ params }: { params: Params }) {
         <PageHeader lang={lang} title={T.myTitle} sub={T.mySub} nav={<a href={withBase(`/${lang}/promos/`)} className="inline-flex min-h-11 items-center text-sm font-bold text-ink-3 hover:text-ink">← {({"uk":"Усі акції","en":"All promos","ru":"Все акции"} as Record<string, string>)[lang]}</a>} />
         <TourButton lang={lang} className="mt-2" />
         <MyRadar promos={radar} lang={lang} now={fetchedAt} />
-        <MyBoard promos={light} lang={lang} />
+        <div id="saved" className="scroll-mt-20"><MyBoard promos={light} lang={lang} /></div>
       </main>
       <Footer t={t} fetchedAt={fetchedAt} lang={lang} />
       <SiteTour lang={lang} {...tourOf(MY_TOUR, lang)} />

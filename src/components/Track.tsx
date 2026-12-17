@@ -34,6 +34,8 @@ export function Track() {
         try {
           const u = new URL(a.href, location.href);
           if (/^https?:$/.test(u.protocol) && u.host !== location.host) send(`out/${u.host.replace(/^www\./, "")}`, `${section()}: ${clean(a.textContent ?? "")}`);
+          // 17.12 (PRO brief §8): FREE → PRO steps — any link to the PRO page, and links marked data-cta
+          else if (u.host === location.host && (/\/pro\/?$/.test(u.pathname) || a.dataset.cta)) send(`cta/${section()}/${clean(a.dataset.cta || "pro")}`);
         } catch { /* bad href */ }
         return;
       }
@@ -79,7 +81,10 @@ export function Track() {
     document.addEventListener("visibilitychange", onVis);
     document.addEventListener("click", onClick, true);
     document.addEventListener("change", onChange, true);
-    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", onVis); document.removeEventListener("click", onClick, true); document.removeEventListener("change", onChange, true); };
+    // 17.12 (PRO brief §8): a form sent (the waitlist) — only that it happened, never what was typed
+    const onSubmit = (e: Event) => { const f = e.target as HTMLFormElement | null; if (f?.dataset?.track) send(`submit/${section()}/${f.dataset.track}`); };
+    document.addEventListener("submit", onSubmit, true);
+    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", onVis); document.removeEventListener("click", onClick, true); document.removeEventListener("change", onChange, true); document.removeEventListener("submit", onSubmit, true); };
   }, []);
   return null;
 }

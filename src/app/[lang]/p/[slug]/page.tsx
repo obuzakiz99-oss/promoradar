@@ -274,10 +274,10 @@ function Rules({ blocks: all, more, lang }: { blocks: Block[]; more: string; lan
 const dateFull = (ts: number, lang: Locale) =>
   new Date(ts).toLocaleString(lang === "uk" ? "uk-UA" : lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
 
-const SUM: Record<Locale, { title: string; reward: string; kyc: string; end: string; who: string; checked: string; notStated: string; notConfirmed: string; kycYes: string; standing: string; newOnly: string; some: string }> = {
-  uk: { title: "Коротко про умови", reward: "Тип нагороди", kyc: "Верифікація (KYC)", end: "Завершення", who: "Для кого", checked: "Правила перевірено", notStated: "не вказано", notConfirmed: "не підтверджено", kycYes: "потрібна", standing: "діє постійно", newOnly: "лише нові користувачі", some: "лише окремі користувачі" },
-  en: { title: "Key conditions at a glance", reward: "Reward type", kyc: "Verification (KYC)", end: "Ends", who: "Who can join", checked: "Rules checked", notStated: "not stated", notConfirmed: "not confirmed", kycYes: "required", standing: "ongoing", newOnly: "new users only", some: "selected users only" },
-  ru: { title: "Коротко об условиях", reward: "Тип награды", kyc: "Верификация (KYC)", end: "Окончание", who: "Для кого", checked: "Правила проверены", notStated: "не указано", notConfirmed: "не подтверждено", kycYes: "нужна", standing: "действует постоянно", newOnly: "только новые пользователи", some: "только отдельные пользователи" },
+const SUM: Record<Locale, { ad: string; real: string; entry: string; winners: string; check: string; checkYes: string; checkAuto: string; title: string; reward: string; kyc: string; end: string; who: string; checked: string; notStated: string; notConfirmed: string; kycYes: string; standing: string; newOnly: string; some: string }> = {
+  uk: { ad: "Рекламують", real: "Реально (наша оцінка)", entry: "Мінімум для участі", winners: "Скільки отримають", check: "Звірено з правилами", checkYes: "так (Claude, AI)", checkAuto: "лише автоматично", title: "Коротко про умови", reward: "Тип нагороди", kyc: "Верифікація (KYC)", end: "Завершення", who: "Для кого", checked: "Правила перевірено", notStated: "не вказано", notConfirmed: "не підтверджено", kycYes: "потрібна", standing: "діє постійно", newOnly: "лише нові користувачі", some: "лише окремі користувачі" },
+  en: { ad: "Advertised", real: "Realistic (our estimate)", entry: "Minimum to take part", winners: "How many get paid", check: "Checked against the rules", checkYes: "yes (Claude, AI)", checkAuto: "automatic only", title: "Key conditions at a glance", reward: "Reward type", kyc: "Verification (KYC)", end: "Ends", who: "Who can join", checked: "Rules checked", notStated: "not stated", notConfirmed: "not confirmed", kycYes: "required", standing: "ongoing", newOnly: "new users only", some: "selected users only" },
+  ru: { ad: "Рекламируют", real: "Реально (наша оценка)", entry: "Минимум для участия", winners: "Сколько получат", check: "Сверено с правилами", checkYes: "да (Claude, AI)", checkAuto: "только автоматически", title: "Коротко об условиях", reward: "Тип награды", kyc: "Верификация (KYC)", end: "Окончание", who: "Для кого", checked: "Правила проверены", notStated: "не указано", notConfirmed: "не подтверждено", kycYes: "нужна", standing: "действует постоянно", newOnly: "только новые пользователи", some: "только отдельные пользователи" },
 };
 const PAY_TX: Record<Locale, { title: string; unknown: string; quote: string; more: string; remind: string; calTitle: string; calDesc: (claim?: number) => string }> = {
   uk: { title: "Що ви реально отримаєте", unknown: "Тип нагороди не вказано", quote: "Що сказано в правилах:", more: "Що таке ваучери, бонуси й бали →",
@@ -382,6 +382,12 @@ function aprLabel(p: Promo, apr: number, lang: string): string {
   return `${plus}${num(apr, lang)}% ${/\bAPY\b/.test(h) && !/\bAPR\b/.test(h) ? "APY" : "APR"}`;
 }
 
+const ENTRY_K: Record<Locale, Record<"trade" | "deposit" | "stake" | "hold" | "buy", string>> = {
+  uk: { trade: "обсяг торгівлі", deposit: "депозит", stake: "стейкінг", hold: "тримати", buy: "купівля" },
+  en: { trade: "trading volume", deposit: "deposit", stake: "stake", hold: "hold", buy: "purchase" },
+  ru: { trade: "объём торговли", deposit: "депозит", stake: "стейкинг", hold: "держать", buy: "покупка" },
+};
+const FREE_E: Record<Locale, string> = { uk: "без депозиту", en: "no deposit", ru: "без депозита" };
 const ADV: Record<Locale, (x: string) => string> = {
   uk: (x) => `Рекламний максимум: до ${x} на 1 людину. Фактична винагорода залежить від умов і результату участі.`,
   en: (x) => `Advertised maximum: up to ${x} per person. Actual rewards depend on eligibility and how you take part.`,
@@ -671,12 +677,19 @@ export default async function PromoPage({ params }: { params: Params }) {
         {!isPool(p) && (() => {
           const S = SUM[lang];
           const form = m.payout?.form;
+          // 17.12 (PRO brief §7): one place for every key field; a missing one says "не вказано", never a guess
+          const real = realOf(p), win = m.value?.winners;
           const cells: Array<[string, string, boolean]> = [
+            [S.ad, m.perUser ? `${lang === "en" ? "up to" : "до"} ${money(m.perUser.amount, m.perUser.unit, lang)}` : S.notStated, !!m.perUser],
+            [S.real, real !== undefined ? `≈ $${num(real, lang)}` : S.notStated, real !== undefined],
+            [S.entry, m.minEntry ? `${money(m.minEntry.amount, m.minEntry.unit, lang)} · ${ENTRY_K[lang][m.minEntry.kind]}` : m.noDeposit ? FREE_E[lang] : S.notStated, !!(m.minEntry || m.noDeposit)],
+            [S.winners, win ? num(win, lang) : S.notStated, !!win],
             [S.reward, form ? FORM_BADGE[lang][form] : S.notConfirmed, !!form],
             [S.kyc, kycNeeded ? S.kycYes : S.notStated, kycNeeded],
             [S.end, m.standing ? S.standing : p.endsAt ? shortDate(p.endsAt, lang) + ` ${new Date(p.endsAt).getUTCFullYear()}` : S.notStated, !!(m.standing || p.endsAt)],
             [S.who, m.forNew ? S.newOnly : m.audience ? S.some : S.notStated, !!(m.forNew || m.audience)],
             [S.checked, det?.at ? shortDate(det.at, lang) + ` ${new Date(det.at).getUTCFullYear()}` : S.notStated, !!det?.at],
+            [S.check, m.verified ? S.checkYes : S.checkAuto, !!m.verified],
           ];
           return (
             <section className="mt-4 rounded-2xl border border-line bg-white/[0.02] px-4 py-3">
