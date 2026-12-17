@@ -73,7 +73,7 @@ function pickTitle(text: string): string {
 const STORE = () => path.join(process.cwd(), "data", "telegram.json");
 const BACK_MS = 14 * 86400_000;
 type TgStore = { v?: number; backfilled: Record<string, number>; promos: Record<string, Promo> };
-const TG_VER = 12;   // 12: no /feedback pages as the campaign link, utm_* stripped (audit 17.12)
+const TG_VER = 13;   // 13: double-escaped 'amp;' query keys repaired, utm dropped (17.12)  12: no /feedback pages as the campaign link, utm_* stripped (audit 17.12)
 //      11: reply posts read their own text, not the quoted parent (audit 11.12)  10: "register a new account" posts are bonuses (audit 10.12)  9: dates-label and "How to claim" lines, "Total Prize Pool" labels (audit 10.12)  8: plural promo words in headlines, "Maximum reward:" label lines named (26.11)  7: re-read 14 days with the fixed footer cut  6: footer cut, campaign links (audit 2)  5: raw headline kept for the AI  4: tidy headlines (25.11)  3: referral landing pages are never the campaign link (23.11)   // bump when post parsing changes → stored promos are re-read from Telegram
 let STORE_MEM: TgStore | null = null;
 function loadStore(): TgStore {
@@ -172,7 +172,13 @@ export function parsePage(html: string, venue: string, ch: string): { promos: Pr
       ?? `https://t.me/${post}`;
     // a site's home page is not the campaign (MEXC Referral Rush linked mexc.com/) — the post itself is better
     // audit 17.12: utm_* tags from the Telegram post are tracking, not part of the campaign address — drop them
-    const clean = (u: string) => { try { const x = new URL(u); for (const k of [...x.searchParams.keys()]) if (/^utm_/i.test(k)) x.searchParams.delete(k); return x.toString(); } catch { return u; } };
+    const clean = (u: string) => { try {
+      const x = new URL(u);
+      // 17.12: links double-escaped in the post ("?amp%3Butm_medium=…", "&amp%3BfinancialId=…") — the real key is after "amp;"
+      for (const [k, v] of [...x.searchParams.entries()]) if (/^amp;/i.test(k)) { x.searchParams.delete(k); const real = k.slice(4); if (!x.searchParams.has(real)) x.searchParams.set(real, v); }
+      for (const k of [...x.searchParams.keys()]) if (/^utm_/i.test(k)) x.searchParams.delete(k);
+      return x.toString();
+    } catch { return u; } };
     const url = /^https?:\/\/[^/]+\/?$/.test(path(url0)) ? `https://t.me/${post}` : clean(url0);
     out.push({
       id: `tg:${post}`, venue: venueOf(venue), title, url, joinUrl: VENUES[venue].refUrl || site,

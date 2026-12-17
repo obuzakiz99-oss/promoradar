@@ -15,6 +15,7 @@ import { isZeroFee } from "./zerofee";
 import { poolMetaText } from "./format";
 import { getAssessments, usdOf, valueOf, valueJunk } from "./value";
 import type { Promo, Venue } from "./types";
+import { applyVerified } from "./verified-apply";
 
 /** All live promos (exchange & DeFi feeds + paid placements). */
 /**
@@ -742,8 +743,10 @@ async function getPromosLive(): Promise<Collected> {
   const i18n = await translateAll({ uk: [...texts, ...rules], ru: [...texts, ...rules] }).catch(() => undefined);
   // "Часті питання" written by Claude from the original rules (cached in data/faq.json), most valuable promos first
   const faq = await getFaqs([...promos].sort((a, b) => worth(b) - worth(a)), details).catch(() => undefined);
-  recordLive(promos, i18n);
-  return { ...data, promos, details, i18n, faq };
+  // 17.12: hand-checked fields (src/config/verified.json) override the automatic ones, field by field
+  const checked = applyVerified(promos, details, now);
+  recordLive(checked, i18n);
+  return { ...data, promos: checked, details, i18n, faq };
 }
 
 /** The public API shape: promos + source status, plus translated titles (id → title) — without the bulky rules texts. */

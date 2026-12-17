@@ -1,4 +1,5 @@
 import type { Promo } from "@/lib/types";
+import { VerifiedFacts } from "@/components/VerifiedFacts";
 import { catLabel } from "@/lib/catlabel";
 import { ldJson } from "@/lib/ldjson";
 import { endedBySlug, endedPromos } from "@/lib/archive";
@@ -671,6 +672,9 @@ export default async function PromoPage({ params }: { params: Params }) {
             </section>
           );
         })()}
+
+        {/* 17.12 (stage 2): the fields hand-checked against the official rules, each with its source, date and status */}
+        <VerifiedFacts p={p} lang={lang} />
 
         {/* who can join: region-exclusive / restricted countries / new users only — visible, not folded (audit 07.12: it replaced
             the "Хто може" tile) */}
