@@ -87,6 +87,15 @@ try {
   if (age(r.updatedAt) > 2) bad(`ретранслятор на ноутбуці не оновлювався ${age(r.updatedAt).toFixed(1)} год`);
 } catch (e) { bad(`ретранслятор: ${String(e.message ?? e).slice(0, 80)}`); }
 
+// 5b) the relay really reads the exchange pages Telegram posts link to (17.12: the server's browser failed silently for
+// three weeks — 2 of 121 pages read — while relay.json itself stayed fresh)
+try {
+  const pages = Object.values(JSON.parse((await get(`${RAW}/relay/rules.json`)).text)).filter((x) => Date.now() - x.at < 48 * 3600_000);
+  const empty = pages.filter((x) => !x.html).length;
+  if (pages.length >= 6 && empty / pages.length > 0.7) bad(`сервер не читає сторінки бірж: ${empty} з ${pages.length} за 48 год порожні`);
+  else notes.push(`сторінок бірж прочитано ${pages.length - empty} з ${pages.length} за 48 год`);
+} catch (e) { notes.push(`сторінки бірж не перевірено: ${String(e.message ?? e).slice(0, 60)}`); }
+
 // 7) quality of the cards (scripts/quality.mjs in every build, audit 25.11): estimates, duplicates, dates, links, texts
 try {
   const q = JSON.parse((await get(`${BASE}/api/quality.json`)).text);

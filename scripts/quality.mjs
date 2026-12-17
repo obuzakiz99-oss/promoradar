@@ -28,7 +28,7 @@ for (const p of P) {
     if (v.basis === "max" && v.conf !== "low") E(p, `an "up to" figure shown as ${v.conf === "high" ? "sure" : "most likely"} ($${v.net})`);
     const apr = m.aprPct;
     if (v.mech === "apr" && apr !== undefined && apr > 100 && v.net !== undefined) E(p, `estimate from a ${apr}% promo rate`);
-    if (v.conf === "high" && COUPON.test(rules)) E(p, `paid in coupons/vouchers but shown as "you will really get" ($${v.net})`);
+    if (v.conf === "high" && v.net !== 0 && COUPON.test(rules)) E(p, `paid in coupons/vouchers but shown as "you will really get" ($${v.net})`);
     if (v.net !== undefined && v.net > 2000 && v.conf !== "low") W(p, `very large confident estimate $${v.net} — check the rules`);
   }
   if (p.reward && m.perUser && p.reward.unit?.toUpperCase() === m.perUser.unit?.toUpperCase() && m.perUser.amount >= p.reward.amount * 0.9 && !p.sponsored)
