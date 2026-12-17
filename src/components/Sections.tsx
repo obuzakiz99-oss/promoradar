@@ -30,24 +30,21 @@ export function HowItWorks({ t }: { t: Dict }) {
 const TRUST: Record<"uk" | "en" | "ru", { title: string; more: string; items: Array<[string, string]> }> = {
   uk: { title: "Чому PromoRadar", more: "Як ми перевіряємо акції →", items: [
     ["Офіційні джерела", "Акції беремо з API, оголошень і офіційних каналів бірж. Біля кожної — посилання на правила."],
-    ["Прозорі умови", "Поріг входу, KYC, дедлайн і скільки людей отримають нагороду. Чого правила не кажуть — пишемо «невідомо»."],
+    ["Реальна вигода", "Скільки ймовірно отримає одна людина, а не рекламне «до»: поріг входу, KYC, скільки людей отримають нагороду. Чого правила не кажуть — пишемо «невідомо»."],
     ["Доступність у вашій країні", "Оберіть країну — бачите, де акція недоступна за правилами акції чи загальними умовами біржі."],
-    ["Реальна вигода", "Показуємо, скільки ймовірно отримає одна людина, а не рекламне «до», і відрізняємо гроші від ваучерів."],
   ] },
   en: { title: "Why PromoRadar", more: "How we check promos →", items: [
     ["Official sources", "Promos come from exchange APIs, announcements and official channels. Each one links to its rules."],
-    ["Transparent reward conditions", "Entry threshold, KYC, deadline and how many people get rewarded. What the rules don't say, we mark \"unknown\"."],
+    ["Real reward value", "What one person is likely to get, not the advertised \"up to\": entry threshold, KYC, how many people get rewarded. What the rules don't say, we mark \"unknown\"."],
     ["Country eligibility", "Pick your country to see where a promo is closed by its own rules or by the exchange's general terms."],
-    ["Real reward value", "We show what one person is likely to get, not the advertised \"up to\", and tell cash apart from vouchers."],
   ] },
   ru: { title: "Почему PromoRadar", more: "Как мы проверяем акции →", items: [
     ["Официальные источники", "Акции берём из API, объявлений и официальных каналов бирж. У каждой — ссылка на правила."],
-    ["Прозрачные условия", "Порог входа, KYC, дедлайн и сколько людей получат награду. Чего правила не говорят — пишем «неизвестно»."],
+    ["Реальная выгода", "Сколько вероятно получит один человек, а не рекламное «до»: порог входа, KYC, сколько людей получат награду. Чего правила не говорят — пишем «неизвестно»."],
     ["Доступность в вашей стране", "Выберите страну — видите, где акция недоступна по правилам акции или общим условиям биржи."],
-    ["Реальная выгода", "Показываем, сколько вероятно получит один человек, а не рекламное «до», и отличаем деньги от ваучеров."],
   ] },
 };
-const TRUST_ICONS = ["shield", "scroll", "globe", "chart"] as const;
+const TRUST_ICONS = ["shield", "chart", "globe"] as const;
 export function WhyTrust({ lang }: { lang: string }) {
   const L = (["uk", "en", "ru"].includes(lang) ? lang : "en") as "uk" | "en" | "ru";
   const T = TRUST[L];
@@ -55,9 +52,9 @@ export function WhyTrust({ lang }: { lang: string }) {
   return (
     <section id="trust" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-14 sm:px-6">
       <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{T.title}</h2>
-      <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
+      <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-line">
         {T.items.map(([title, body], i) => (
-          <li key={title} className="flex gap-4 lg:px-6 lg:first:pl-0 lg:last:pr-0">
+          <li key={title} className="flex gap-4 md:px-6 md:first:pl-0 md:last:pr-0">
             <Icon name={TRUST_ICONS[i] ?? "check"} className="size-10 shrink-0 text-lime" />
             <div>
               <h3 className="text-base font-bold">{title}</h3>

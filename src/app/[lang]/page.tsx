@@ -2,16 +2,10 @@ import { ldJson } from "@/lib/ldjson";
 import { friendlyRank } from "@/lib/rank";
 import { notFound } from "next/navigation";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
-import { getPromos } from "@/lib/promos";
-import { getEarn } from "@/lib/earn";
-import { HomeQuick } from "@/components/HomeQuick";
+import { getPromos, topVenues } from "@/lib/promos";
 import { HeroArt, ProArt } from "@/components/HeroArt";
 import { VenueLogo } from "@/components/VenueLogo";
-import { honestTitle } from "@/components/PromoCard";
-import { titleOf } from "@/lib/titletpl";
-import { promoTraits } from "@/lib/level";
-import { ago } from "@/lib/format";
-import { HAS_ADS, HAS_TG, SITE } from "@/config/site";
+import { HAS_ADS, HAS_TG, SITE, VENUES } from "@/config/site";
 import { todayPins } from "@/components/TodayTop";
 import { withBase } from "@/lib/base";
 import { geoAllowed } from "@/lib/geo";
@@ -26,26 +20,25 @@ import type { Promo } from "@/lib/types";
 export const revalidate = 900; // 15 min, same as SITE.revalidateSeconds
 
 /**
- * Home page, redesigned 16.12 (owner: "it looks heavy"; brief "Homepage UI simplification"). Order: hero → 3 featured
- * promos → categories → why PromoRadar → PRO teaser → latest 6 → footer. The full finder with filters moved to /promos/
- * (same component, same URL filters); the exchange radar, «Можна почати сьогодні» and the Launchpool teaser left the
- * home page — their pages (/promos/, /earn/, /launchpools/) and the menu still lead to them.
+ * Home page, redesigned 16.12–17.12 (owner: "it looks heavy"). FIVE blocks: hero → top 3 opportunities → «find your
+ * opportunity» (categories + exchanges in one block) → why PromoRadar (3 promises + Trust Center) → PRO teaser → footer.
+ * Everything else lives on its own page: the full finder /promos/, Earn rates /earn/, the exchange ranking /exchanges/,
+ * Launchpool /launchpools/, the newest promos (sorted in /promos/).
  */
 // tiles carry no counts: the catalog hides thin/low-value promos, so a raw count here would not match the list behind it
 type Cat = { icon: IconName; label: string; href: string };
 const TX: Record<Locale, {
   kicker: string; badge: string; h1: string; h1b: string; sub: string; details: string; whySub: string; catsSub: string; featuredMore: string; explore: string; how: string; quiz: string; beginner: string;
-  featured: string; featuredSub: string; catsTitle: string; cats: Cat[];
+  featured: string; featuredSub: string; catsTitle: string; cats: Cat[]; byVenue: string; allVenues: string;
   proTitle: string; proSub: string; proSoon: string; proFeat: string[]; proCta: string;
-  latest: string; all: string;
 }> = {
   uk: {
     kicker: `Оновлюється кожні ${REFRESH_MIN} хвилин`,
-    badge: "Криптобонуси, які варто брати", h1: "Найкращі бонуси криптобірж —", h1b: "і скільки вони реально варті", details: "Деталі", whySub: "Офіційні умови, доступність за країнами й реальна сума — на кожній акції.", catsSub: "Знайдіть саме те, що вам потрібно.", featuredMore: "Переглянути всі акції →",
+    badge: "Криптобонуси, які варто брати", h1: "Найкращі бонуси криптобірж —", h1b: "і скільки вони реально варті", details: "Деталі", whySub: "Офіційні умови, доступність за країнами й реальна сума — на кожній акції.", catsSub: "Оберіть тип акції або біржу.", featuredMore: "Переглянути всі акції →",
     sub: "Акції бірж з офіційних джерел: порівнюйте реальну винагороду й бачте приховані умови до того, як почнете.",
     explore: "Переглянути акції", how: "Як це працює", quiz: "Підібрати акцію за 4 питання →", beginner: "Вперше в крипті? Почніть тут →",
-    featured: "Варто уваги зараз", featuredSub: "Доступні, з реальною сумою на одну людину.",
-    catsTitle: "Категорії",
+    featured: "Топові можливості", featuredSub: "Доступні зараз, з реальною сумою на одну людину.", byVenue: "Біржі:", allVenues: "Рейтинг бірж →",
+    catsTitle: "Знайдіть свою можливість",
     cats: [
       { icon: "gift", label: "Бонуси бірж", href: "/promos/?cat=bonus" },
       { icon: "user", label: "Для нових користувачів", href: "/bonuses/" },
@@ -57,15 +50,14 @@ const TX: Record<Locale, {
     proTitle: "Не пропускайте вигідні акції", proSub: "Персональний радар бонусів: сповіщення, розширені фільтри й історія умов.", proSoon: "У розробці",
     proFeat: ["Розумні сповіщення", "Обране на всіх пристроях", "Розширені фільтри", "Персональний радар", "Калькулятор зі сценаріями"],
     proCta: "Детальніше про PRO",
-    latest: "Нові акції", all: "Усі акції →",
   },
   en: {
     kicker: `Updated every ${REFRESH_MIN} minutes`,
-    badge: "Crypto bonuses worth taking", h1: "Find the best crypto bonuses.", h1b: "Know what they're really worth.", details: "Details", whySub: "Official terms, country availability and the real amount — on every promo.", catsSub: "Find exactly what you need.", featuredMore: "View all promotions →",
+    badge: "Crypto bonuses worth taking", h1: "Find the best crypto bonuses.", h1b: "Know what they're really worth.", details: "Details", whySub: "Official terms, country availability and the real amount — on every promo.", catsSub: "Pick a promo type or an exchange.", featuredMore: "View all promotions →",
     sub: "Exchange promotions from official sources: compare real rewards and see hidden conditions before you start.",
     explore: "Explore promotions", how: "How it works", quiz: "Find a promo in 4 questions →", beginner: "New to crypto? Start here →",
-    featured: "Featured promotions", featuredSub: "Open to join, with a realistic amount per person.",
-    catsTitle: "Explore by category",
+    featured: "Top opportunities", featuredSub: "Open now, with a realistic amount per person.", byVenue: "Exchanges:", allVenues: "Exchange ranking →",
+    catsTitle: "Find your opportunity",
     cats: [
       { icon: "gift", label: "Exchange bonuses", href: "/promos/?cat=bonus" },
       { icon: "user", label: "Welcome bonuses", href: "/bonuses/" },
@@ -77,15 +69,14 @@ const TX: Record<Locale, {
     proTitle: "Never miss a good promo", proSub: "A personal bonus radar: alerts, advanced filters and terms history.", proSoon: "In development",
     proFeat: ["Smart alerts", "Watchlist on every device", "Advanced filters", "Personal bonus radar", "Calculator with scenarios"],
     proCta: "Explore PRO",
-    latest: "Latest promotions", all: "All promotions →",
   },
   ru: {
     kicker: `Обновляется каждые ${REFRESH_MIN} минут`,
-    badge: "Криптобонусы, которые стоит брать", h1: "Лучшие бонусы криптобирж —", h1b: "и сколько они реально стоят", details: "Подробнее", whySub: "Официальные условия, доступность по странам и реальная сумма — у каждой акции.", catsSub: "Найдите именно то, что вам нужно.", featuredMore: "Смотреть все акции →",
+    badge: "Криптобонусы, которые стоит брать", h1: "Лучшие бонусы криптобирж —", h1b: "и сколько они реально стоят", details: "Подробнее", whySub: "Официальные условия, доступность по странам и реальная сумма — у каждой акции.", catsSub: "Выберите тип акции или биржу.", featuredMore: "Смотреть все акции →",
     sub: "Акции бирж из официальных источников: сравнивайте реальную награду и видьте скрытые условия до того, как начнёте.",
     explore: "Смотреть акции", how: "Как это работает", quiz: "Подобрать акцию за 4 вопроса →", beginner: "Впервые в крипте? Начните здесь →",
-    featured: "Стоит внимания сейчас", featuredSub: "Доступные, с реальной суммой на одного человека.",
-    catsTitle: "Категории",
+    featured: "Топовые возможности", featuredSub: "Доступны сейчас, с реальной суммой на одного человека.", byVenue: "Биржи:", allVenues: "Рейтинг бирж →",
+    catsTitle: "Найдите свою возможность",
     cats: [
       { icon: "gift", label: "Бонусы бирж", href: "/promos/?cat=bonus" },
       { icon: "user", label: "Для новых пользователей", href: "/bonuses/" },
@@ -97,7 +88,6 @@ const TX: Record<Locale, {
     proTitle: "Не пропускайте выгодные акции", proSub: "Персональный радар бонусов: уведомления, расширенные фильтры и история условий.", proSoon: "В разработке",
     proFeat: ["Умные уведомления", "Избранное на всех устройствах", "Расширенные фильтры", "Персональный радар", "Калькулятор со сценариями"],
     proCta: "Подробнее о PRO",
-    latest: "Новые акции", all: "Все акции →",
   },
 };
 
@@ -105,15 +95,19 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDict(lang), L = TX[lang];
-  const [{ promos, fetchedAt }, earn] = await Promise.all([getPromos(lang), getEarn().catch(() => null)]);
+  const { promos, fetchedAt } = await getPromos(lang);
   // the Ukrainian page shows what a reader in Ukraine can join (as the catalog does by default)
   const open = (p: Promo) => p.category !== "farming" && (lang !== "uk" || geoAllowed(p, "UA")) && !(p.endsAt && p.endsAt < fetchedAt) && !(p.startsAt && p.startsAt > fetchedAt);
   const live = promos.filter(open);
   // featured: today's pins first (reachable, not region-only, no huge entry), then the best-ranked — 3 cards
   const pins = todayPins(promos, lang, fetchedAt);
-  const pinned = live.filter((p) => pins.some((x) => x.id === p.id));
-  const featured = [...pinned, ...live.filter((p) => !pinned.includes(p) && !p.meta?.thin && !p.sponsored).sort((a, b) => friendlyRank(b) - friendlyRank(a))].slice(0, 3);
-  const latest = live.filter((p) => !featured.includes(p) && !p.meta?.thin).sort((a, b) => b.publishedAt - a.publishedAt).slice(0, 5);
+  // 17.12: no advertised "up to $200,000 per person" pool shares in the top — a big figure must come with our realistic
+  // estimate (same test as the card's «≈ $X» line), otherwise the promo stays in the catalog but not on the first screen
+  const honest = (p: Promo) => { const v = p.meta?.value; const real = !!v && v.net !== undefined && v.basis !== "chance" && v.basis !== "max" && !v.unsure; const big = Math.max(p.reward?.usd ?? 0, p.meta?.perUser?.usd ?? 0); return real || big <= 2000; };
+  const pinned = live.filter((p) => pins.some((x) => x.id === p.id) && honest(p));
+  // one promo per exchange in the top (17.12: two KuCoin cards side by side looked like a list, not a choice)
+  const featured = [...pinned, ...live.filter((p) => !pinned.includes(p) && !p.meta?.thin && !p.sponsored && honest(p)).sort((a, b) => friendlyRank(b) - friendlyRank(a))].filter((p, i, a) => a.findIndex((x) => x.venue.id === p.venue.id) === i).slice(0, 3);
+  const venues = topVenues(live, 6).filter((v) => VENUES[v.id]);
   // owner 17.12: country status on the featured cards. uk → checked for Ukraine; en/ru don't know the reader's country,
   // so they say whether the rules list country limits at all. Never "available" unless the rules confirm it.
   const countryLine = (p: Promo) => {
@@ -162,12 +156,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </section>
 
-        {/* 2. featured: 4 cards, the same card as the catalog (realistic amount, who gets paid, country badge) */}
+        {/* 2. top opportunities: 3 cards, the same card as the catalog (realistic amount, who gets paid, country line);
+            old #promos links land here (owner 17.12: five blocks — the latest list duplicated this one and left) */}
         {featured.length > 0 && (
-          <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
+          <section id="promos" className="mx-auto max-w-7xl scroll-mt-16 px-4 pb-14 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
-                <h2 className="text-2xl font-bold tracking-tight">{L.featured}</h2>
+                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{L.featured}</h2>
                 <p className="mt-1 text-sm text-ink-3">{L.featuredSub}</p>
               </div>
               <a href={withBase(`/${lang}/promos/`)} className="inline-flex min-h-11 items-center text-sm font-bold text-ink-2 hover:text-ink">{L.featuredMore}</a>
@@ -184,23 +179,34 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </section>
         )}
 
-        {/* 2b. two one-line teasers: the best plain Earn rate today + a mini exchange radar (owner 17.12) */}
-        <HomeQuick promos={live} offers={earn?.offers} lang={lang} />
-
-        {/* 3. categories: six equal tiles with big lime icons (owner's mockup 17.12) */}
+        {/* 3. «find your opportunity»: categories and exchanges in one compact block (owner 17.12; replaces the separate
+            category tiles and the exchange-radar teaser — the full radar is /exchanges/, Earn rates are /earn/) */}
         <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{L.catsTitle}</h2>
           <p className="mt-1 text-sm text-ink-3">{L.catsSub}</p>
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {L.cats.map((c) => (
-              <li key={c.href}>
-                <a href={withBase(`/${lang}${c.href}`)} className="card flex h-full min-h-32 flex-col items-center justify-center gap-3 p-4 text-center">
-                  <Icon name={c.icon} className="size-10 text-ink-2" />
-                  <span className="text-sm font-bold leading-snug text-ink">{c.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-6 rounded-3xl border border-line bg-surface p-4 sm:p-6">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {L.cats.map((c) => (
+                <li key={c.href}>
+                  <a href={withBase(`/${lang}${c.href}`)} className="flex h-full min-h-28 flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-white/[0.02] p-4 text-center hover:border-line-2 hover:bg-white/[0.05]">
+                    <Icon name={c.icon} className="size-9 text-ink-2" />
+                    <span className="text-sm font-bold leading-snug text-ink">{c.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {venues.length > 0 && (
+              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5">
+                <span className="mr-1 text-sm font-bold text-ink-3">{L.byVenue}</span>
+                {venues.map((v) => (
+                  <a key={v.id} href={withBase(`/${lang}/v/${v.id}/`)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 text-sm font-bold text-ink-2 hover:border-line-2 hover:text-ink">
+                    <VenueLogo v={v} size={20} /> {v.name}
+                  </a>
+                ))}
+                <a href={withBase(`/${lang}/exchanges/`)} className="inline-flex min-h-11 items-center px-2 text-sm font-bold text-ink-2 underline decoration-line-2 underline-offset-4 hover:text-ink">{L.allVenues}</a>
+              </div>
+            )}
+          </div>
         </section>
 
         {/* 4. why PromoRadar (links to the Trust Center) */}
@@ -229,33 +235,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </section>
 
-        {/* 6. latest: a short preview; the full list with filters is /promos/ (old #promos links land here) */}
-        {latest.length > 0 && (
-          <section id="promos" className="mx-auto max-w-7xl scroll-mt-16 px-4 pb-16 sm:px-6">
-            <div className="flex flex-wrap items-end justify-between gap-2">
-              <h2 className="text-2xl font-bold tracking-tight">{L.latest}</h2>
-              <a href={withBase(`/${lang}/promos/`)} className={link}>{L.all}</a>
-            </div>
-            {/* 17.12 (mockup): compact rows instead of six big cards — logo, title, exchange · when, arrow */}
-            <ul className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line">
-              {latest.map((p) => (
-                <li key={p.id}>
-                  <a href={withBase(`/${lang}/p/${slugOf(p)}/`)} className="flex min-h-16 items-center gap-4 px-4 py-3 hover:bg-white/[0.03] sm:px-5">
-                    <VenueLogo v={p.venue} size={36} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-bold text-ink sm:text-base">{honestTitle(titleOf(p, lang), promoTraits(p), lang) ?? p.title}</span>
-                      <span className="mt-0.5 block text-sm text-ink-3">{p.venue.name} · {ago(fetchedAt - p.publishedAt, t.time)}</span>
-                    </span>
-                    <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-ink-3" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex justify-center">
-              <a href={withBase(`/${lang}/promos/`)} className="btn btn-primary h-12 px-6 text-base">{L.explore}</a>
-            </div>
-          </section>
-        )}
         {HAS_TG && HAS_ADS && <div className="adv"><AdsSection t={t} /></div>}
       </main>
       <Footer t={t} fetchedAt={fetchedAt} lang={lang} />
