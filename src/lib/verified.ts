@@ -39,7 +39,12 @@ export interface ManualField {
   unit?: string; kind?: string; withdrawable?: boolean;
   confidence?: "high" | "mid" | "low"; methodology?: string; assumptions?: string[];   // estimates
 }
-export interface ManualRecord { fields: Partial<Record<FieldKey, ManualField>>; notes?: string }
+export interface ManualRecord {
+  fields: Partial<Record<FieldKey, ManualField>>;
+  notes?: string;
+  officialUrl?: string;     // the exchange's own rules page when the promo was found through a Telegram post
+  duplicateOf?: string;     // the same campaign is already listed under this id (e.g. a "coming soon" post and the start post)
+}
 export interface VerifiedFile {
   version: number;
   policy: { ttlDays: { default: number; byField?: Partial<Record<FieldKey, number>>; byType?: Record<string, Partial<Record<FieldKey, number>>> } };
@@ -181,6 +186,7 @@ export function validate(f: VerifiedFile): string[] {
   const err: string[] = [];
   const METHODS: Method[] = ["official_rules_read", "official_tos_read", "participant_report", "owner_confirmed", "calc"];
   for (const [id, r] of Object.entries(f.promos ?? {})) {
+    if (r.officialUrl && !/^https:\/\/(?!t\.me\/)/.test(r.officialUrl)) err.push(`${id}: officialUrl must be an https exchange page, not Telegram`);
     for (const [k, x] of Object.entries(r.fields ?? {}) as Array<[FieldKey, ManualField]>) {
       const at = `${id}.${k}`;
       if (!x.checked || !/^\d{4}-\d{2}-\d{2}$/.test(x.checked)) err.push(`${at}: checked must be YYYY-MM-DD`);

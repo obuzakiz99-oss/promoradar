@@ -4,8 +4,29 @@
   "policy": {
     "ttlDays": {
       "default": 14,
-      "byField": { "ua": 30, "eu": 30, "us": 30, "kyc": 30, "starts": 7, "ends": 7, "adMax": 7, "pool": 7, "winners": 7, "rewardForm": 14, "minDeposit": 14, "volume": 14, "estimate": 7 },
-      "byType": { "earn": { "estimate": 3 }, "competition": { "estimate": 5 } }
+      "byField": {
+        "ua": 30,
+        "eu": 30,
+        "us": 30,
+        "kyc": 30,
+        "starts": 7,
+        "ends": 7,
+        "adMax": 7,
+        "pool": 7,
+        "winners": 7,
+        "rewardForm": 14,
+        "minDeposit": 14,
+        "volume": 14,
+        "estimate": 7
+      },
+      "byType": {
+        "earn": {
+          "estimate": 3
+        },
+        "competition": {
+          "estimate": 5
+        }
+      }
     }
   },
   "promos": {
@@ -13,59 +34,3370 @@
       "notes": "ORCL Futures Carnival. The full 2,020 USDT of volume coupons needs 38,000 USDT of ORCLUSDT futures volume in 7 days.",
       "fields": {
         "starts": {
-          "value": "2026-12-17T00:00:00.000Z", "status": "fact",
+          "value": "2026-12-17T00:00:00.000Z",
+          "status": "fact",
           "source": "https://biconomy.zendesk.com/hc/en-us/articles/65447261527833--ORCL-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
           "quote": "December 17 — December 23, 2026 (UTC)",
-          "checked": "2026-12-17", "method": "official_rules_read", "by": "claude", "auto": "2026-12-17T00:00:00.000Z", "fp": "1n1lzvm"
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-17T00:00:00.000Z",
+          "fp": "1n1lzvm"
         },
         "ends": {
-          "value": "2026-12-23T23:59:00.000Z", "status": "fact",
+          "value": "2026-12-23T23:59:00.000Z",
+          "status": "fact",
           "source": "https://biconomy.zendesk.com/hc/en-us/articles/65447261527833--ORCL-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
           "quote": "December 17 — December 23, 2026 (UTC)",
-          "checked": "2026-12-17", "method": "official_rules_read", "by": "claude", "auto": "2026-12-23T23:59:00.000Z", "fp": "16w00p6"
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-23T23:59:00.000Z",
+          "fp": "16w00p6"
         },
         "adMax": {
-          "value": 2130, "unit": "USDT", "kind": "per_person", "status": "fact",
+          "value": 2130,
+          "unit": "USDT",
+          "kind": "per_person",
+          "status": "fact",
           "source": "https://biconomy.zendesk.com/hc/en-us/articles/65447261527833--ORCL-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
           "quote": "Each eligible user can receive up to 2,130 USDT in total rewards during the campaign.",
-          "checked": "2026-12-17", "method": "official_rules_read", "by": "claude", "auto": 2130, "fp": "1xzodm6"
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 2130,
+          "fp": "1xzodm6"
         },
         "rewardForm": {
-          "value": "voucher", "withdrawable": false, "status": "fact",
+          "value": "voucher",
+          "withdrawable": false,
+          "status": "fact",
           "source": "https://biconomy.zendesk.com/hc/en-us/articles/65447261527833--ORCL-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
           "quote": "Futures Coupons may be used as trading margin. Profits generated using Futures Coupons are withdrawable, while the coupons themselves are non-withdrawable.",
-          "checked": "2026-12-17", "method": "official_rules_read", "by": "claude", "auto": "voucher", "fp": "rwghi2"
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "voucher",
+          "fp": "rwghi2"
         },
         "minDeposit": {
-          "value": 100, "unit": "USDT", "status": "fact",
+          "value": 100,
+          "unit": "USDT",
+          "status": "fact",
           "source": "https://biconomy.zendesk.com/hc/en-us/articles/65447261527833--ORCL-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
           "quote": "Cumulative Deposit ≥ 100 USDT — 5 USDT Futures Deduction Coupon",
-          "checked": "2026-12-17", "method": "official_rules_read", "by": "claude", "auto": 100, "fp": "1duzd4a"
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 100,
+          "fp": "1duzd4a"
         },
         "volume": {
-          "value": 3000, "unit": "USDT", "kind": "first_tier", "status": "fact",
+          "value": 3000,
+          "unit": "USDT",
+          "kind": "first_tier",
+          "status": "fact",
           "source": "https://biconomy.zendesk.com/hc/en-us/articles/65447261527833--ORCL-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
           "quote": "Tier 1 — 3,000 USDT volume — 50 USDT; Tier 10 — 38,000 USDT — 380 USDT",
           "note": "Volume counts opening and closing orders on ORCLUSDT perpetual futures only.",
-          "checked": "2026-12-17", "method": "official_rules_read", "by": "claude", "auto": null, "fp": "116wn7s"
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
         },
         "kyc": {
-          "value": "unknown", "status": "unknown",
+          "value": "unknown",
+          "status": "unknown",
           "source": "https://biconomy.zendesk.com/hc/en-us/articles/65447261527833--ORCL-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
           "note": "The campaign rules do not mention identity verification.",
-          "checked": "2026-12-17", "method": "official_rules_read", "by": "claude", "auto": null, "fp": "116wn7s"
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
         },
         "ua": {
-          "value": "unknown", "status": "unknown",
+          "value": "unknown",
+          "status": "unknown",
           "source": "https://biconomy.zendesk.com/hc/en-us/articles/65447261527833--ORCL-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
           "note": "The campaign rules name no countries.",
-          "checked": "2026-12-17", "method": "official_rules_read", "by": "claude", "auto": "unknown", "fp": "1gkekjb"
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
         },
         "estimate": {
-          "value": 20, "unit": "USD", "status": "estimate", "confidence": "low",
+          "value": 20,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "low",
           "methodology": "Every reward is a non-withdrawable futures coupon; used as margin its expected value is far below face value. The real saving is the fee-deduction coupons (5 + 5 USDT) plus a small expected value of the 50 USDT margin coupons.",
-          "assumptions": ["a typical participant deposits 100–200 USDT and does not reach 38,000 USDT of volume", "fee 0.05% per trade (example, not the exchange's published rate)"],
-          "checked": "2026-12-17", "method": "calc", "by": "claude", "auto": 19.95, "fp": "1r6dd4i"
+          "assumptions": [
+            "a typical participant deposits 100–200 USDT and does not reach 38,000 USDT of volume",
+            "fee 0.05% per trade (example, not the exchange's published rate)"
+          ],
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": 19.95,
+          "fp": "1r6dd4i"
+        }
+      }
+    },
+    "tg:Toobit_announcements/6422": {
+      "fields": {
+        "starts": {
+          "value": "2026-12-03T10:00:00.000Z",
+          "status": "fact",
+          "quote": "з 03.12.2026 10:00 UTC до 31.12.2026 10:00 UTC",
+          "source": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ends": {
+          "value": "2026-12-31T10:00:00.000Z",
+          "status": "fact",
+          "quote": "Period: 2026-12-08 10:00 UTC – 2026-12-31 10:00 UTC",
+          "source": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-31T23:59:00.000Z",
+          "fp": "2h19nr"
+        },
+        "pool": {
+          "value": 1000000,
+          "unit": "USDT",
+          "kind": "total_all_activities",
+          "status": "fact",
+          "quote": "Toobit Xmas Trading Matchup: Share $1 million",
+          "source": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 500000,
+          "fp": "89th70"
+        },
+        "winners": {
+          "value": 200,
+          "kind": "leaderboard",
+          "status": "fact",
+          "quote": "with up to 200 traders rewarded based on their final rankings",
+          "source": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 200,
+          "fp": "9uy8zz"
+        },
+        "rewardForm": {
+          "value": "mixed",
+          "status": "fact",
+          "quote": "Futures Position Vouchers … Leaderboard rewards will be distributed as USDT airdrops",
+          "note": "Puzzle and draw rewards are mostly vouchers, bonuses and trial funds; the leaderboard pays USDT.",
+          "source": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "minDeposit": {
+          "value": 30,
+          "unit": "USDT",
+          "status": "fact",
+          "quote": "Зареєструйтесь на Toobit та внесіть депозит ≥ 30 USDT",
+          "source": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "volume": {
+          "value": 30000,
+          "unit": "USDT",
+          "kind": "leaderboard_minimum",
+          "status": "fact",
+          "quote": "Reach at least 30,000 USDT in futures trading volume.",
+          "source": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "kyc": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The terms do not mention identity verification.",
+          "source": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The terms name only South Korea (one task).",
+          "source": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Rewards are mostly random draws and a P&L leaderboard — a typical amount can't be calculated.",
+          "source": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "officialUrl": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
+      "notes": "Xmas Trading Matchup: puzzle tasks (vouchers, mystery-box draws), a P&L% leaderboard (up to 200 traders, pool 50K–500K USDT by total volume) and social giveaways. Event-contract task not available in South Korea."
+    },
+    "tg:MEXCofficialNews/39030": {
+      "fields": {
+        "starts": {
+          "value": "2026-12-14T00:00:00.000Z",
+          "status": "fact",
+          "quote": "Submission Period: Dec 14–23, 2026",
+          "source": "https://t.me/MEXCofficialNews/39030",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "2dgpd5"
+        },
+        "ends": {
+          "value": "2026-12-23T23:59:00.000Z",
+          "status": "fact",
+          "quote": "Submission Period: Dec 14–23, 2026",
+          "note": "Submission deadline; voting runs Dec 28–30. Time of day not stated.",
+          "source": "https://t.me/MEXCofficialNews/39030",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-23T23:59:00.000Z",
+          "fp": "s7y7bv"
+        },
+        "adMax": {
+          "value": 2100,
+          "unit": "USDT",
+          "kind": "per_person",
+          "status": "fact",
+          "quote": "Build a Better MEXC, Win Up to 2,100 USDT!",
+          "source": "https://t.me/MEXCofficialNews/39030",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 2100,
+          "fp": "v9k2bk"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The post names no countries.",
+          "source": "https://t.me/MEXCofficialNews/39030",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": 0,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "low",
+          "methodology": "Rewards go only to ideas picked by the team and community vote; a typical participant gets nothing.",
+          "assumptions": [
+            "a typical idea is not among the winners"
+          ],
+          "source": "https://t.me/MEXCofficialNews/39030",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "Ideas contest (submissions Dec 14–23, team review, community vote). The post links only to a feedback form; no rules page found."
+    },
+    "tg:HotsCoinAnnouncements/2889": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-23T15:59:00.000Z",
+          "status": "fact",
+          "quote": "Event Ends: December 23, 23:59 (UTC+8)",
+          "source": "https://t.me/HotsCoinAnnouncements/2889",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-23T15:59:00.000Z",
+          "fp": "1te0gfr"
+        },
+        "winners": {
+          "value": 10,
+          "kind": "leaderboard_top",
+          "status": "fact",
+          "quote": "4th–10th Place: Up to 300 USDT in Futures Bonus",
+          "source": "https://t.me/HotsCoinAnnouncements/2889",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 10,
+          "fp": "cykv80"
+        },
+        "rewardForm": {
+          "value": "voucher",
+          "status": "fact",
+          "quote": "1st Place: ¥3,000 JD.com E-Gift Card … 4th–10th Place: Up to 300 USDT in Futures Bonus",
+          "source": "https://t.me/HotsCoinAnnouncements/2889",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "voucher",
+          "fp": "9s81df"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The post names no countries.",
+          "source": "https://t.me/HotsCoinAnnouncements/2889",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Milestone rewards are not listed in the post; ranking prizes go to 10 people.",
+          "source": "https://t.me/HotsCoinAnnouncements/2889",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "Hibt Event Contracts winning-streak challenge. Top 3 get JD.com gift cards (CNY), places 4–10 futures bonus; milestone rewards not detailed in the post."
+    },
+    "tg:HotsCoinAnnouncements/2882": {
+      "fields": {
+        "starts": {
+          "value": "2026-12-16T00:00:00.000Z",
+          "status": "fact",
+          "quote": "December 16 — The Challenge Begins!",
+          "note": "Time of day not stated.",
+          "source": "https://t.me/HotsCoinAnnouncements/2882",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "\"Coming soon\" post of the same Hibt winning-streak challenge (starts Dec 16).",
+      "duplicateOf": "tg:HotsCoinAnnouncements/2889"
+    },
+    "tg:coinwofficialchannel/8238": {
+      "fields": {
+        "rewardForm": {
+          "value": "voucher",
+          "status": "fact",
+          "quote": "Dec 15: 50–1,000 USDT Futures Super Bonus / Dec 16: 5–100 USDT Spot Fee Coupons",
+          "source": "https://t.me/coinwofficialchannel/8238",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "voucher",
+          "fp": "9s81df"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The post names no countries.",
+          "source": "https://t.me/coinwofficialchannel/8238",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Depends on the CWC holding tier, which the post does not give.",
+          "source": "https://t.me/coinwofficialchannel/8238",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 20,
+          "fp": "1o942gf"
+        }
+      },
+      "officialUrl": "https://www.coinw.com/event/cwc-holding-benefits",
+      "notes": "Weekly perks for CWC token holders by holding tier, not an open campaign. The benefits page describes tiers; amounts depend on the tier."
+    },
+    "tg:Bitrue_official/11361": {
+      "fields": {
+        "forNew": {
+          "value": true,
+          "status": "fact",
+          "quote": "Complete quick Mini App tasks as a new Bitrue user to unlock",
+          "source": "https://t.me/Bitrue_official/11361",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": true,
+          "fp": "2e67cx"
+        },
+        "rewardForm": {
+          "value": "voucher",
+          "withdrawable": false,
+          "status": "fact",
+          "quote": "200 USDT Futures Trial Fund (100% of trading profits withdrawable!)",
+          "source": "https://t.me/Bitrue_official/11361",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "voucher",
+          "fp": "9s81df"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The post names no countries.",
+          "source": "https://t.me/Bitrue_official/11361",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "A trial fund pays only trading profit; no dates or task list to calculate from.",
+          "source": "https://t.me/Bitrue_official/11361",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 20,
+          "fp": "1o942gf"
+        }
+      },
+      "notes": "Simulated (virtual) futures challenge in a Telegram Mini App; real rewards are newcomer rewards (trial fund, Rewards Center, new-user Earn)."
+    },
+    "tg:HTXGlobalAnnouncementChannel/15997": {
+      "fields": {
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "Earn up to 20% APY with subsidies",
+          "note": "Interest in the same token.",
+          "source": "https://t.me/HTXGlobalAnnouncementChannel/15997",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The post names no countries.",
+          "source": "https://t.me/HTXGlobalAnnouncementChannel/15997",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Paid in volatile tokens; the rate is a ceiling (\"up to 20%\") and no amount caps or dates are given.",
+          "source": "https://t.me/HTXGlobalAnnouncementChannel/15997",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "APY boost on flexible Earn for MINA, OSMO, MNT, NYM, PIEVERSE, VVV, MMT — no stablecoins, no dates in the post."
+    },
+    "tg:Bybit_Announcements/10267": {
+      "fields": {
+        "adMax": {
+          "value": 120,
+          "unit": "USDT",
+          "kind": "per_person_new_card_users",
+          "status": "fact",
+          "quote": "New Bybit Card users can also earn up to 120 USDT in their first 30 days.",
+          "source": "https://t.me/Bybit_Announcements/10267",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 120,
+          "fp": "14jinig"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The post names no countries; card availability is regional.",
+          "source": "https://t.me/Bybit_Announcements/10267",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Cashback depends on card spending; the post gives no tiers.",
+          "source": "https://t.me/Bybit_Announcements/10267",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "Bybit Card: up to 10% cashback; new card users up to 120 USDT in the first 30 days. Card availability depends on the region (not stated in the post)."
+    },
+    "tg:KCEX_announcements/5874": {
+      "fields": {
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "stay in the loop with your USDT Flexible Savings. Explore 5% APY on KCEX.",
+          "source": "https://t.me/KCEX_announcements/5874",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The post names no countries.",
+          "source": "https://t.me/KCEX_announcements/5874",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": 4.1,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "mid",
+          "methodology": "5% APY on $1,000 for 30 days = 1000 × 0.05 × 30/365 ≈ $4.1.",
+          "assumptions": [
+            "$1,000 kept for 30 days",
+            "the rate stays at 5% (not guaranteed)"
+          ],
+          "source": "https://t.me/KCEX_announcements/5874",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "USDT Flexible Savings at 5% APY; the post gives no dates or caps."
+    },
+    "bydfi:17827791534834": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-29T16:00:00.000Z",
+          "status": "fact",
+          "quote": "Event Period: 2026/12/14 20:00 – 2026/12/30 00:00 (UTC+8)",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-year-end-trading-challenge-17827791534834",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-29T16:00:00.000Z",
+          "fp": "11s4ebt"
+        },
+        "pool": {
+          "value": 30000,
+          "unit": "USDT",
+          "status": "fact",
+          "quote": "for a share of the 30,000 USDT prize pool",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-year-end-trading-challenge-17827791534834",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 30000,
+          "fp": "qr8op5"
+        },
+        "adMax": {
+          "value": 2000,
+          "unit": "USDT",
+          "kind": "per_person_daily_volume_board",
+          "status": "fact",
+          "quote": "Each user can receive up to 2,000 USDT in Bonus from the Daily Trading Volume Leaderboard",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-year-end-trading-challenge-17827791534834",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 2000,
+          "fp": "137fhqo"
+        },
+        "rewardForm": {
+          "value": "voucher",
+          "withdrawable": false,
+          "status": "fact",
+          "quote": "All rewards are issued as Futures Bonus.",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-year-end-trading-challenge-17827791534834",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "voucher",
+          "fp": "taocqw"
+        },
+        "volume": {
+          "value": 100000,
+          "unit": "USDT",
+          "kind": "leaderboard_entry",
+          "status": "fact",
+          "quote": "Total Futures trading volume ≥100,000 USDT during the event",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-year-end-trading-challenge-17827791534834",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 100000,
+          "fp": "po1ze6"
+        },
+        "minDeposit": {
+          "value": 100,
+          "unit": "USDT",
+          "kind": "futures_balance",
+          "status": "fact",
+          "quote": "Hold assets worth at least 100 USDT in your Futures Account.",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-year-end-trading-challenge-17827791534834",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "rtctqe"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "Register a BYDFi account and complete the required KYC verification.",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-year-end-trading-challenge-17827791534834",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "73t9ok"
+        },
+        "winners": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The announcement refers to the event page for ranks; the number of rewarded places is not stated.",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-year-end-trading-challenge-17827791534834",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "16b80xb"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The rules name no countries.",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-year-end-trading-challenge-17827791534834",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "d965ub"
+        },
+        "estimate": {
+          "value": 0,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "mid",
+          "methodology": "Only leaderboard places are paid, and entering a leaderboard needs ≥100,000 USDT of futures volume; a typical participant does not get a reward.",
+          "assumptions": [
+            "a typical participant trades far less than 100,000 USDT"
+          ],
+          "source": "https://www.bydfi.com/announcements/article/bydfi-year-end-trading-challenge-17827791534834",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": null,
+          "fp": "1bjk48v"
+        }
+      },
+      "notes": "Two leaderboards (futures profit; daily volume). Entry to either needs ≥100,000 USDT futures volume. Rewards are Futures Bonus."
+    },
+    "tg:Bitget_Announcements/18747": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-31T13:00:00.000Z",
+          "status": "fact",
+          "quote": "Campaign Period: Dec 14, 13:00 – Dec 31, 13:00 (UTC)",
+          "source": "https://www.bitget.com/support/articles/12560603903061",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-31T13:00:00.000Z",
+          "fp": "u53cgi"
+        },
+        "pool": {
+          "value": 75000,
+          "unit": "USDT",
+          "status": "fact",
+          "quote": "Share 75,000 USDT across four reward pools.",
+          "source": "https://www.bitget.com/support/articles/12560603903061",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "e1hk1t"
+        },
+        "volume": {
+          "value": 10000,
+          "unit": "USDT",
+          "kind": "new_user_first_trade",
+          "status": "fact",
+          "quote": "Complete your first CFD trade with a trading volume of at least 10,000 USDT to unlock 3 lucky draws.",
+          "source": "https://www.bitget.com/support/articles/12560603903061",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 10000,
+          "fp": "llauf5"
+        },
+        "winners": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Ranking places and the credit threshold are announced after the promotion ends.",
+          "source": "https://www.bitget.com/support/articles/12560603903061",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "vocd2z"
+        },
+        "rewardForm": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Rewards are credited to the spot account; the form (USDT or vouchers) is not stated in the cached rules.",
+          "source": "https://www.bitget.com/support/articles/12560603903061",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "e1hk1t"
+        },
+        "kyc": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The rules do not mention identity verification.",
+          "source": "https://www.bitget.com/support/articles/12560603903061",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Only a general note that access may be restricted in certain countries; see Bitget's terms.",
+          "source": "https://www.bitget.com/support/articles/12560603903061",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "bnsdx4"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Lucky draws and rankings; the credit threshold is unknown until the end.",
+          "source": "https://www.bitget.com/support/articles/12560603903061",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1t9c6jw"
+        }
+      },
+      "notes": "Bitget CFD Championship phase 26: four reward pools (lucky draws for new users, daily credits, ranking, referrals)."
+    },
+    "biconomy:65284779877017": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-26T23:59:00.000Z",
+          "status": "fact",
+          "quote": "December 12, 2026, 00:00 – December 26, 2026, 23:59 (UTC)",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65284779877017--Futures-League-S8-50-000-USDT-Prize-Pool-More-Plus-Up-to-8-APY",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-26T23:59:00.000Z",
+          "fp": "kkvwgn"
+        },
+        "adMax": {
+          "value": 1910,
+          "unit": "USDT",
+          "kind": "per_person_tasks_plus_milestones",
+          "status": "fact",
+          "quote": "Exclusive Task Rewards — Unlock Up to 110 USDT … Futures Milestone Challenge — Unlock Up to 1,800 USDT",
+          "note": "110 + 1,800; leaderboard prizes (top 20) come on top.",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65284779877017--Futures-League-S8-50-000-USDT-Prize-Pool-More-Plus-Up-to-8-APY",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 110,
+          "fp": "11l7a6c"
+        },
+        "pool": {
+          "value": 50000,
+          "unit": "USDT",
+          "kind": "leaderboard",
+          "status": "fact",
+          "quote": "The top 20 eligible traders will share a total prize pool of 50,000 USDT",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65284779877017--Futures-League-S8-50-000-USDT-Prize-Pool-More-Plus-Up-to-8-APY",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 50000,
+          "fp": "fbko5x"
+        },
+        "winners": {
+          "value": 20,
+          "kind": "leaderboard",
+          "status": "fact",
+          "quote": "The top 20 eligible traders will share a total prize pool of 50,000 USDT",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65284779877017--Futures-League-S8-50-000-USDT-Prize-Pool-More-Plus-Up-to-8-APY",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "g232zb"
+        },
+        "minDeposit": {
+          "value": 100,
+          "unit": "USDT",
+          "status": "fact",
+          "quote": "Cumulative Deposit ≥ 100 USDT · 5 USDT Percentage Deduction Coupon",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65284779877017--Futures-League-S8-50-000-USDT-Prize-Pool-More-Plus-Up-to-8-APY",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 100,
+          "fp": "1duzd4a"
+        },
+        "rewardForm": {
+          "value": "voucher",
+          "withdrawable": false,
+          "status": "fact",
+          "quote": "All other rewards will be issued as Futures Coupons",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65284779877017--Futures-League-S8-50-000-USDT-Prize-Pool-More-Plus-Up-to-8-APY",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "voucher",
+          "fp": "qw5hk"
+        },
+        "kyc": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The rules do not mention identity verification.",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65284779877017--Futures-League-S8-50-000-USDT-Prize-Pool-More-Plus-Up-to-8-APY",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The rules name no countries.",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65284779877017--Futures-League-S8-50-000-USDT-Prize-Pool-More-Plus-Up-to-8-APY",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1p7x761"
+        },
+        "estimate": {
+          "value": 20,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "low",
+          "methodology": "Same structure as the Biconomy ORCL carnival: rewards are non-withdrawable futures coupons; the real saving is the deduction coupons plus a small expected value of margin coupons.",
+          "assumptions": [
+            "a typical participant deposits 100–200 USDT and makes a first futures trade",
+            "does not reach the higher volume milestones"
+          ],
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65284779877017--Futures-League-S8-50-000-USDT-Prize-Pool-More-Plus-Up-to-8-APY",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": 19.95,
+          "fp": "1lcuvkg"
+        }
+      },
+      "notes": "Futures League S8: tasks (up to 110 USDT coupons), 9 volume milestones (up to 1,800 USDT coupons), top-20 volume leaderboard (50,000 USDT), Futures Earn up to 8% APY. Automatic data read only the 110 USDT task part."
+    },
+    "biconomy:65245764107545": {
+      "fields": {
+        "adMax": {
+          "value": 2130,
+          "unit": "USDT",
+          "kind": "per_person",
+          "status": "fact",
+          "quote": "Each eligible user can receive up to 2,130 USDT in total rewards during the campaign.",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65245764107545--WLD-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 2130,
+          "fp": "1xzodm6"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The rules name no countries.",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65245764107545--WLD-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        }
+      },
+      "notes": "WLD Futures Carnival — same structure as the ORCL carnival."
+    },
+    "kucoin:365571": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-24T16:00:00.000Z",
+          "status": "fact",
+          "quote": "From 12:00 on December 10, 2026 to 00:00 on December 25, 2026 (UTC+8)",
+          "source": "https://www.kucoin.com/announcement/PROOFTisTheSeasonAnnualFuturesContest?lang=en_US",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-24T16:00:00.000Z",
+          "fp": "u2vutz"
+        },
+        "pool": {
+          "value": 1500000,
+          "unit": "USDT",
+          "status": "fact",
+          "quote": "1,500,000 USDT Annual Futures Contest",
+          "source": "https://www.kucoin.com/announcement/PROOFTisTheSeasonAnnualFuturesContest?lang=en_US",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 1500000,
+          "fp": "1gktnjn"
+        },
+        "winners": {
+          "value": 200,
+          "kind": "volume_top",
+          "status": "fact",
+          "quote": "Climb the Futures volume ranks into the Top 200 to share 645,500 USDT.",
+          "note": "Plus a Sunshine Pool split among qualified users outside the top 200.",
+          "source": "https://www.kucoin.com/announcement/PROOFTisTheSeasonAnnualFuturesContest?lang=en_US",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "ocz7hl"
+        },
+        "volume": {
+          "value": 50,
+          "unit": "USDT",
+          "kind": "invitee_trade_for_referral_airdrop",
+          "status": "fact",
+          "quote": "Invite a new user to sign up and trade ≥ 50 USDT to earn a 50 USDT Futures Airdrop Position",
+          "source": "https://www.kucoin.com/announcement/PROOFTisTheSeasonAnnualFuturesContest?lang=en_US",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 50,
+          "fp": "wou8s"
+        },
+        "rewardForm": {
+          "value": "mixed",
+          "status": "fact",
+          "quote": "New users unlock up to 100 USDT in stacked vouchers + a lucky draw entry.",
+          "note": "Vouchers, trial funds and futures airdrop positions; the top-200 payout form is not stated in the cached text.",
+          "source": "https://www.kucoin.com/announcement/PROOFTisTheSeasonAnnualFuturesContest?lang=en_US",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "voucher",
+          "fp": "9s81df"
+        },
+        "kyc": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The cached rules do not mention identity verification.",
+          "source": "https://www.kucoin.com/announcement/PROOFTisTheSeasonAnnualFuturesContest?lang=en_US",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The cached rules name no countries.",
+          "source": "https://www.kucoin.com/announcement/PROOFTisTheSeasonAnnualFuturesContest?lang=en_US",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1ckygtm"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "The Sunshine Pool share depends on how many qualify; the qualifying threshold is not in the cached text.",
+          "source": "https://www.kucoin.com/announcement/PROOFTisTheSeasonAnnualFuturesContest?lang=en_US",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "Annual futures contest: Top 200 volume payouts (645,500 USDT), Sunshine Pool for qualified users outside the top 200 (54,500 USDT), PnL lead-trader challenge (up to 200,000 USDT), new-user vouchers and referral airdrops."
+    },
+    "binance:f15413555fda493e897364e5082fabb7": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-22T13:00:00.000Z",
+          "status": "fact",
+          "quote": "2nd BILL Trading Competition Promotion Period: 2026-12-15 13:00 (UTC) to 2026-12-22 13:00 (UTC)",
+          "source": "https://www.binance.com/en/support/announcement/detail/f15413555fda493e897364e5082fabb7",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-22T13:00:00.000Z",
+          "fp": "emfyoa"
+        },
+        "pool": {
+          "value": 25000000,
+          "unit": "BILL",
+          "kind": "per_competition",
+          "status": "fact",
+          "quote": "The top 2,000 users by purchase volume of BILL tokens during the Promotion Period will share 25,000,000 BILL tokens equally",
+          "source": "https://www.binance.com/en/support/announcement/detail/f15413555fda493e897364e5082fabb7",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 25000000,
+          "fp": "2qpusk"
+        },
+        "winners": {
+          "value": 2000,
+          "kind": "volume_top_equal_share",
+          "status": "fact",
+          "quote": "The top 2,000 users by purchase volume of BILL tokens during the Promotion Period will share 25,000,000 BILL tokens equally",
+          "source": "https://www.binance.com/en/support/announcement/detail/f15413555fda493e897364e5082fabb7",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 2000,
+          "fp": "dk5u1e"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "Eligible users must complete the claim within 14 days after rewards become claimable.",
+          "note": "Paid in BILL tokens (volatile); must be claimed within 14 days.",
+          "source": "https://www.binance.com/en/support/announcement/detail/f15413555fda493e897364e5082fabb7",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "volume": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The volume needed for the top 2,000 is not known in advance.",
+          "source": "https://www.binance.com/en/support/announcement/detail/f15413555fda493e897364e5082fabb7",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "kyc": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated in the cached text.",
+          "source": "https://www.binance.com/en/support/announcement/detail/f15413555fda493e897364e5082fabb7",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated in the cached text.",
+          "source": "https://www.binance.com/en/support/announcement/detail/f15413555fda493e897364e5082fabb7",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1wintzu"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "12,500 BILL per winner, but the volume needed to be in the top 2,000 and the BILL price are unknown.",
+          "source": "https://www.binance.com/en/support/announcement/detail/f15413555fda493e897364e5082fabb7",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "Two weekly Binance Alpha competitions on BILL; in each the top 2,000 by purchase volume share 25,000,000 BILL equally. Rewards must be claimed within 14 days."
+    },
+    "poloniex:35050084168260": {
+      "fields": {
+        "ends": {
+          "value": "2027-02-26T08:00:00.000Z",
+          "status": "fact",
+          "quote": "08:00 (UTC) on Nov 26, 2026 – 08:00 (UTC) on Feb 26, 2027",
+          "note": "This is the zero-maker-fee period; the contest ended 2026-12-11.",
+          "source": "https://www.poloniex.com/announcement/35050084168260",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2027-02-26T08:00:00.000Z",
+          "fp": "ez2rkq"
+        },
+        "pool": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The 50,000 USDT contest ended on 2026-12-11 10:00 UTC (\"Trading Contest Period: … 10:00 (UTC) on December 11, 2026\").",
+          "source": "https://www.poloniex.com/announcement/35050084168260",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 50000,
+          "fp": "1lc5b0l"
+        },
+        "winners": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Contest ended.",
+          "source": "https://www.poloniex.com/announcement/35050084168260",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "42m55n"
+        },
+        "volume": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Contest ended.",
+          "source": "https://www.poloniex.com/announcement/35050084168260",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 50,
+          "fp": "wou8s"
+        },
+        "rewardForm": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The running part is a fee discount, not a reward.",
+          "source": "https://www.poloniex.com/announcement/35050084168260",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "mixed",
+          "fp": "xlhi1z"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "Only participants with level 3 KYC verification or higher completed before the event ends are eligible for rewards.",
+          "source": "https://www.poloniex.com/announcement/35050084168260",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "146t6xt"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Restricted countries are not listed in the announcement.",
+          "source": "https://www.poloniex.com/announcement/35050084168260",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "823uq"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Zero maker fees save money only if you trade these tokenized stocks with limit orders.",
+          "source": "https://www.poloniex.com/announcement/35050084168260",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "edzpt7"
+        }
+      },
+      "notes": "Two parts: zero maker fees on tokenized stocks (until 2026-02-26 08:00 UTC for the second list) and a 50,000 USDT trading contest that ENDED on 2026-12-11 10:00 UTC. The card should not advertise the contest pool any more."
+    },
+    "tg:btsenews/5775": {
+      "fields": {
+        "ends": {
+          "value": "2027-01-15T07:59:00.000Z",
+          "status": "fact",
+          "quote": "start trading between Dec 16, 2026 (08:00 UTC) and Jan 15, 2027 (07:59 UTC).",
+          "source": "https://www.btse.com/en/events/hamsterbot",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2027-01-15T07:59:00.000Z",
+          "fp": "szq0p2"
+        },
+        "adMax": {
+          "value": 75,
+          "unit": "USDT",
+          "kind": "per_person",
+          "status": "fact",
+          "quote": "Trade futures with BTSE × Hamster Bot and earn up to $75 USDT!",
+          "source": "https://www.btse.com/en/events/hamsterbot",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 75,
+          "fp": "1ef2bgh"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://www.btse.com/en/events/hamsterbot",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Limited to the first 100 users; the reward conditions are on the event page.",
+          "source": "https://www.btse.com/en/events/hamsterbot",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "officialUrl": "https://www.btse.com/en/events/hamsterbot",
+      "notes": "Futures trading through Hamster Bot via a BTSE API key; first 100 users only. The stored link carries broken utm text (\"amp%3Butm_medium\")."
+    },
+    "tg:Kucoin_News/37609": {
+      "fields": {
+        "adMax": {
+          "value": 100,
+          "unit": "USDT",
+          "kind": "per_winner",
+          "status": "fact",
+          "quote": "100 USDT per winner 🏆 200 winners | 20,000 USDT total rewards",
+          "source": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 100,
+          "fp": "1duzd4a"
+        },
+        "pool": {
+          "value": 20000,
+          "unit": "USDT",
+          "status": "fact",
+          "quote": "100 USDT per winner 🏆 200 winners | 20,000 USDT total rewards",
+          "source": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "winners": {
+          "value": 200,
+          "status": "fact",
+          "quote": "100 USDT per winner 🏆 200 winners | 20,000 USDT total rewards",
+          "source": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Only 200 people win; how winners are picked is not in the cached text.",
+          "source": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "officialUrl": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
+      "notes": "Winter Trader Bootcamp: 200 winners × 100 USDT. The stored link carries broken utm text."
+    },
+    "tg:Kucoin_News/37602": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-31T23:59:00.000Z",
+          "status": "fact",
+          "quote": "From now until 23:59 on December 31, 2026(UTC)",
+          "source": "https://www.kucoin.com/announcement/KuCoin_VIP_Return_Program",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-31T23:59:00.000Z",
+          "fp": "2h19nr"
+        },
+        "adMax": {
+          "value": 10000,
+          "unit": "USDT",
+          "kind": "per_person_former_vip",
+          "status": "fact",
+          "quote": "an exclusive return package worth up to 10,000 USDT per user",
+          "source": "https://www.kucoin.com/announcement/KuCoin_VIP_Return_Program",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 10000,
+          "fp": "5xf576"
+        },
+        "rewardForm": {
+          "value": "mixed",
+          "status": "fact",
+          "quote": "Futures Trial Funds · Up to 3,000 USDT … Trading Fee Deduction Coupons · Up to 5,000 USDT",
+          "note": "Also BTC and stock tokens up to 2,000 USDT and an Earn boost.",
+          "source": "https://www.kucoin.com/announcement/KuCoin_VIP_Return_Program",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "voucher",
+          "fp": "9s81df"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Restricted regions are mentioned but not listed.",
+          "source": "https://www.kucoin.com/announcement/KuCoin_VIP_Return_Program",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "gcjis5"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Only former VIP users qualify; the package is set by the VIP team.",
+          "source": "https://www.kucoin.com/announcement/KuCoin_VIP_Return_Program",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "officialUrl": "https://www.kucoin.com/announcement/KuCoin_VIP_Return_Program",
+      "notes": "Only for FORMER KuCoin VIP users, by contacting the VIP team. Not for ordinary users."
+    },
+    "tg:btsenews/5770": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-22T23:59:00.000Z",
+          "status": "fact",
+          "quote": "all happening Dec 16–22 (UTC+0)",
+          "source": "https://www.btse.com/en/events/XmasCountdown",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-22T23:59:00.000Z",
+          "fp": "2yhabf"
+        },
+        "adMax": {
+          "value": 128,
+          "unit": "USD",
+          "kind": "daily_check_in",
+          "status": "fact",
+          "quote": "check in daily for up to $128",
+          "note": "Separate from up to $10 for sign-up and $30 extra.",
+          "source": "https://www.btse.com/en/events/XmasCountdown",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 128,
+          "fp": "10rqx00"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://www.btse.com/en/events/XmasCountdown",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Check-in amounts per day are not given in the cached text.",
+          "source": "https://www.btse.com/en/events/XmasCountdown",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "officialUrl": "https://www.btse.com/en/events/XmasCountdown",
+      "notes": "Xmas countdown: sign-up (up to $10), daily check-in (up to $128), $30 extra. The stored link carries broken utm text."
+    },
+    "tg:coinwofficialchannel/8189": {
+      "fields": {
+        "ends": {
+          "value": "2027-01-10T15:59:00.000Z",
+          "status": "fact",
+          "quote": "Dec 10, 2026 – Jan 10, 2027 (UTC+8)",
+          "source": "https://www.coinw.com/event/cwc-genesis-trading",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2027-01-10T15:59:00.000Z",
+          "fp": "d5j88k"
+        },
+        "adMax": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "\"Unlock up to 10,000 USDT in subscription quota\" is how much CWC you may buy, not a reward.",
+          "source": "https://www.coinw.com/event/cwc-genesis-trading",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "pwjjbx"
+        },
+        "rewardForm": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "A token purchase, not a reward.",
+          "source": "https://www.coinw.com/event/cwc-genesis-trading",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "pwjjbx"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://www.coinw.com/event/cwc-genesis-trading",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Result depends on the CWC price after the subscription.",
+          "source": "https://www.coinw.com/event/cwc-genesis-trading",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "pwjjbx"
+        }
+      },
+      "officialUrl": "https://www.coinw.com/event/cwc-genesis-trading",
+      "notes": "This is a CWC token SUBSCRIPTION (you buy CWC with USDT); \"up to 10,000 USDT\" is the subscription quota, not a reward."
+    },
+    "tg:Kucoin_News/37526": {
+      "fields": {
+        "forNew": {
+          "value": true,
+          "status": "fact",
+          "quote": "Register a new account and complete your first futures trade with at least $300 in total volume",
+          "source": "https://www.kucoin.com/campaigns/Be_Kind_1",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": true,
+          "fp": "2e67cx"
+        },
+        "adMax": {
+          "value": 100,
+          "unit": "USDT",
+          "kind": "per_person",
+          "status": "fact",
+          "quote": "to unlock an instant 100 USDT reward",
+          "source": "https://www.kucoin.com/campaigns/Be_Kind_1",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 100,
+          "fp": "138wwuq"
+        },
+        "volume": {
+          "value": 300,
+          "unit": "USD",
+          "kind": "first_futures_trade",
+          "status": "fact",
+          "quote": "complete your first futures trade with at least $300 in total volume on any futures pair",
+          "source": "https://www.kucoin.com/campaigns/Be_Kind_1",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 300,
+          "fp": "i1jsk4"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://www.kucoin.com/campaigns/Be_Kind_1",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "The form of the 100 USDT (cash or voucher) is not stated in the cached text.",
+          "source": "https://www.kucoin.com/campaigns/Be_Kind_1",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1i3bjsc"
+        }
+      },
+      "officialUrl": "https://www.kucoin.com/campaigns/Be_Kind_1",
+      "notes": "New-user offer. The stored link carries broken utm text."
+    },
+    "bitget:12560603902591": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-30T16:00:00.000Z",
+          "status": "fact",
+          "quote": "Promotion period: December 9, 2026, 12:00 AM – December 31, 2026, 12:00 AM (UTC+8)",
+          "source": "https://www.bitget.com/support/articles/12560603902591",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-30T16:00:00.000Z",
+          "fp": "llu5aq"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "Users must complete identity verification and meet the product and promotion eligibility requirements that apply in their country or region.",
+          "source": "https://www.bitget.com/support/articles/12560603902591",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "8luegm"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "earn an extra APR boost on top of the base APR",
+          "note": "Interest in the same coin.",
+          "source": "https://www.bitget.com/support/articles/12560603902591",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "minDeposit": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Net deposit thresholds are in a table the cache did not keep.",
+          "source": "https://www.bitget.com/support/articles/12560603902591",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 30000,
+          "fp": "1a8lly6"
+        },
+        "adMax": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "An APR boost, no fixed per-person amount.",
+          "source": "https://www.bitget.com/support/articles/12560603902591",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "f8272m"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Eligibility depends on the country; not listed.",
+          "source": "https://www.bitget.com/support/articles/12560603902591",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "bwo4lo"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Rates are adjusted weekly and thresholds are not in the cache.",
+          "source": "https://www.bitget.com/support/articles/12560603902591",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "f8272m"
+        }
+      },
+      "notes": "APR boost on Simple Earn Flexible for USDT/BTC/ETH/XAUT/SOL after reaching a NET DEPOSIT threshold; rates change weekly."
+    },
+    "binance:b9738c47408844a6a5545d7623eb394e": {
+      "fields": {
+        "ends": {
+          "value": "2027-01-31T23:59:00.000Z",
+          "status": "fact",
+          "quote": "Promotion Period: 2026-11-23 12:00:00 (UTC) to 2027-01-31 23:59:59 (UTC)",
+          "source": "https://www.binance.com/en/support/announcement/detail/b9738c47408844a6a5545d7623eb394e",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2027-01-31T23:59:00.000Z",
+          "fp": "ja6qez"
+        },
+        "forNew": {
+          "value": true,
+          "status": "fact",
+          "quote": "Eligible new users refers to users who are newly registered on the Binance platform after 2026-11-23 12:00:00 (UTC) and have passed identity verification.",
+          "source": "https://www.binance.com/en/support/announcement/detail/b9738c47408844a6a5545d7623eb394e",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": true,
+          "fp": "169xgki"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "Only users who complete identity verification during the Promotion Period can qualify for rewards in the Promotion",
+          "source": "https://www.binance.com/en/support/announcement/detail/b9738c47408844a6a5545d7623eb394e",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1j95vg0"
+        },
+        "minDeposit": {
+          "value": 1,
+          "unit": "USD",
+          "status": "fact",
+          "quote": "Complete your first deposit via Crypto Deposit with a minimum amount of $1 equivalent.",
+          "source": "https://www.binance.com/en/support/announcement/detail/b9738c47408844a6a5545d7623eb394e",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1gadp24"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "Bonus Tiered APR: Distributed to users’ Spot Accounts on a daily basis.",
+          "source": "https://www.binance.com/en/support/announcement/detail/b9738c47408844a6a5545d7623eb394e",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "cash",
+          "fp": "1bfkrio"
+        },
+        "adMax": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "No per-person amount is advertised; the bonus applies to the first 200 USDT for 7 days.",
+          "source": "https://www.binance.com/en/support/announcement/detail/b9738c47408844a6a5545d7623eb394e",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1gadp24"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Only a general note that the product may not be available in your region.",
+          "source": "https://www.binance.com/en/support/announcement/detail/b9738c47408844a6a5545d7623eb394e",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1aq6o7t"
+        },
+        "estimate": {
+          "value": 1.34,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "high",
+          "methodology": "200 USDT × 35% × 7/365 = 1.34 USDT bonus, plus the normal real-time APR.",
+          "assumptions": [
+            "the full 200 USDT is subscribed for the 7 bonus days"
+          ],
+          "source": "https://www.binance.com/en/support/announcement/detail/b9738c47408844a6a5545d7623eb394e",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": 1.15,
+          "fp": "4al510"
+        }
+      },
+      "notes": "New users (registered after 2026-11-23 12:00 UTC, verified): +35% bonus APR on the first 200 USDT in USDT Flexible for 7 days."
+    },
+    "tg:HTXGlobalAnnouncementChannel/16018": {
+      "fields": {
+        "adMax": {
+          "value": 3000,
+          "unit": "USDT",
+          "kind": "per_referrer",
+          "status": "fact",
+          "quote": "Invite more to earn more! Earn up to 3,000 USDT.",
+          "source": "https://www.htx.com/en-us/topic/activities/h5/inviteEarnCoin",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 3000,
+          "fp": "1qsekje"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://www.htx.com/en-us/topic/activities/h5/inviteEarnCoin",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Depends on how many friends you invite and what they do; conditions are not in the cached text.",
+          "source": "https://www.htx.com/en-us/topic/activities/h5/inviteEarnCoin",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "Referral: you and an invited friend can each earn up to 300 USDT; up to 3,000 USDT for many invites."
+    },
+    "binance:438d392f92a84049ad03fb4bfa99ebc5": {
+      "fields": {
+        "ends": {
+          "value": "2027-03-07T23:59:00.000Z",
+          "status": "fact",
+          "quote": "Promotion Period: 2026-12-07 00:00 (UTC) to 2027-03-07 23:59 (UTC)",
+          "source": "https://www.binance.com/en/support/announcement/detail/438d392f92a84049ad03fb4bfa99ebc5",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2027-03-07T23:59:00.000Z",
+          "fp": "jv7489"
+        },
+        "adMax": {
+          "value": 8000,
+          "unit": "USDC",
+          "kind": "per_affiliate",
+          "status": "fact",
+          "quote": "Binance KOL Introduction Program Season 3: Introduce KOLs and Earn Up to 8,000 USDC",
+          "source": "https://www.binance.com/en/support/announcement/detail/438d392f92a84049ad03fb4bfa99ebc5",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 4000,
+          "fp": "1ign6mt"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "All rewards will be distributed in token vouchers by 2027-03-30 after the Promotion ends.",
+          "note": "Token vouchers redeem into USDC; they expire 30 days after distribution.",
+          "source": "https://www.binance.com/en/support/announcement/detail/438d392f92a84049ad03fb4bfa99ebc5",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "cash",
+          "fp": "ldbfgu"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "Eligible existing Binance Affiliates and referred KOLs must complete account verification (KYC) during the Promotion Period",
+          "source": "https://www.binance.com/en/support/announcement/detail/438d392f92a84049ad03fb4bfa99ebc5",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1vyqb5o"
+        },
+        "minDeposit": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "No deposit; the requirement is the referred KOL's volume and first-time traders.",
+          "source": "https://www.binance.com/en/support/announcement/detail/438d392f92a84049ad03fb4bfa99ebc5",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Open to eligible affiliates only; countries not listed.",
+          "source": "https://www.binance.com/en/support/announcement/detail/438d392f92a84049ad03fb4bfa99ebc5",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1q1ay3x"
+        },
+        "estimate": {
+          "value": 0,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "high",
+          "methodology": "Only existing Binance Affiliates who bring a KOL meeting volume and first-time-trader targets can earn; an ordinary user cannot take part.",
+          "assumptions": [
+            "the reader is not a Binance Affiliate"
+          ],
+          "source": "https://www.binance.com/en/support/announcement/detail/438d392f92a84049ad03fb4bfa99ebc5",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": null,
+          "fp": "fmwr46"
+        }
+      },
+      "notes": "ONLY for existing Binance Affiliates who introduce KOLs; not for ordinary users. Automatic data read 4,000 — the headline says up to 8,000 USDC."
+    },
+    "binance:312acc8b0a4446fb88d4e7c074e3589d": {
+      "fields": {
+        "ends": {
+          "value": "2027-02-28T23:59:00.000Z",
+          "status": "fact",
+          "quote": "Promotion Period: 2026-11-27 10:00 (UTC) - 2027-02-28 23:59 (UTC)",
+          "source": "https://www.binance.com/en/support/announcement/detail/312acc8b0a4446fb88d4e7c074e3589d",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2027-02-28T23:59:00.000Z",
+          "fp": "jqhjr"
+        },
+        "adMax": {
+          "value": 5000,
+          "unit": "USDC",
+          "kind": "per_affiliate",
+          "status": "fact",
+          "quote": "Affiliates in the Sub-Affiliate Program can qualify for up to 5,000 USDC in token voucher rewards",
+          "source": "https://www.binance.com/en/support/announcement/detail/312acc8b0a4446fb88d4e7c074e3589d",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 5000,
+          "fp": "1421cg1"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "users will be able to log in and redeem their token voucher rewards via Profile > Rewards Hub",
+          "note": "Token vouchers expire 14 days after distribution.",
+          "source": "https://www.binance.com/en/support/announcement/detail/312acc8b0a4446fb88d4e7c074e3589d",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "cash",
+          "fp": "1nplje4"
+        },
+        "minDeposit": {
+          "value": 50,
+          "unit": "USD",
+          "kind": "invited_user_deposit",
+          "status": "fact",
+          "quote": "the invited new user must complete deposits of ≥ 50 USD via Fiat deposit, Buy Crypto or P2P",
+          "source": "https://www.binance.com/en/support/announcement/detail/312acc8b0a4446fb88d4e7c074e3589d",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 50,
+          "fp": "136z2in"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "Completed and passed KYC and all necessary account opening processes",
+          "source": "https://www.binance.com/en/support/announcement/detail/312acc8b0a4446fb88d4e7c074e3589d",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "15zkwxy"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Open to eligible affiliates only; countries not listed.",
+          "source": "https://www.binance.com/en/support/announcement/detail/312acc8b0a4446fb88d4e7c074e3589d",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "12teji9"
+        },
+        "estimate": {
+          "value": 0,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "high",
+          "methodology": "Only Binance Affiliates with a sub-affiliate team qualify; an ordinary user cannot take part.",
+          "assumptions": [
+            "the reader is not a Binance Affiliate"
+          ],
+          "source": "https://www.binance.com/en/support/announcement/detail/312acc8b0a4446fb88d4e7c074e3589d",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": null,
+          "fp": "j1eq1p"
+        }
+      },
+      "notes": "ONLY for Binance Affiliates building a sub-affiliate team; 150,000 USDC pool first-come-first-served."
+    },
+    "xt:65380732675993": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://xtsupport.zendesk.com/hc/en-us/articles/65380732675993-EarnShield-Is-Live-Earn-Interest-Access-Price-Difference-Compensation-Unlock-Referral-Rewards",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "11pyepo"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Rates and caps are per offering; not in the cached text.",
+          "source": "https://xtsupport.zendesk.com/hc/en-us/articles/65380732675993-EarnShield-Is-Live-Earn-Interest-Access-Price-Difference-Compensation-Unlock-Referral-Rewards",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "EarnShield: subscriptions need the designated asset deposited FROM BINANCE to XT."
+    },
+    "bydfi:17827791534828": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-31T10:00:00.000Z",
+          "status": "fact",
+          "quote": "Event Period: 2026/12/11 18:00 – 2026/12/31 18:00 (UTC+8)",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-futures-protection-plan-17827791534828",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-31T10:00:00.000Z",
+          "fp": "rvgytq"
+        },
+        "adMax": {
+          "value": 25000,
+          "unit": "USD",
+          "kind": "needs_10M_volume_and_5000_loss",
+          "status": "fact",
+          "quote": "≥ 10,000,000 · ≥ 5,000 USDT · $25,000 BTC Airdrop Position Voucher",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-futures-protection-plan-17827791534828",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 25000,
+          "fp": "g42gti"
+        },
+        "rewardForm": {
+          "value": "voucher",
+          "withdrawable": false,
+          "status": "fact",
+          "quote": "Rewards are issued as BTC Airdrop Position Vouchers, not equivalent cash compensation.",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-futures-protection-plan-17827791534828",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "voucher",
+          "fp": "9s81df"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "The rules name no countries.",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-futures-protection-plan-17827791534828",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1kidovb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "The first-trade reward equals that trade's own profit or loss (max 50 USDT, as a voucher or futures bonus), so it can't be fixed in advance. The big tiers need millions in volume and real losses.",
+          "source": "https://www.bydfi.com/announcements/article/bydfi-futures-protection-plan-17827791534828",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "\"Up to $25,000\" is a BTC Airdrop Position Voucher that needs ≥10,000,000 USDT futures volume AND ≥5,000 USDT of losses. The ordinary part: your first futures trade — profit → fee voucher equal to the profit (max 50 USDT), loss → futures bonus equal to the loss (max 50 USDT)."
+    },
+    "tg:Kucoin_News/37551": {
+      "fields": {
+        "ends": {
+          "value": "2027-01-09T16:00:00.000Z",
+          "status": "fact",
+          "quote": "Campaign Period: Dec 10, 2026, 16:00 – Jan 9, 2027, 16:00 (UTC)",
+          "source": "https://www.kucoin.com/campaigns/ThemeliaExclusiveBenefit",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2027-01-09T16:00:00.000Z",
+          "fp": "16dll45"
+        },
+        "adMax": {
+          "value": 550,
+          "unit": "USDT",
+          "kind": "per_new_user",
+          "status": "fact",
+          "quote": "Up to 550 USDT in New User Rewards",
+          "source": "https://www.kucoin.com/campaigns/ThemeliaExclusiveBenefit",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 550,
+          "fp": "19k1u6n"
+        },
+        "forNew": {
+          "value": true,
+          "status": "fact",
+          "quote": "Up to 550 USDT in New User Rewards",
+          "source": "https://www.kucoin.com/campaigns/ThemeliaExclusiveBenefit",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1v76fey"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://www.kucoin.com/campaigns/ThemeliaExclusiveBenefit",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1p75qtd"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Tasks and reward forms are not in the cached text.",
+          "source": "https://www.kucoin.com/campaigns/ThemeliaExclusiveBenefit",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "officialUrl": "https://www.kucoin.com/campaigns/ThemeliaExclusiveBenefit",
+      "notes": "KuCoin × Themelia new-user rewards; task list not in the cached text."
+    },
+    "tg:MEXCofficialNews/38990": {
+      "fields": {
+        "volume": {
+          "value": 15000000,
+          "unit": "USDT",
+          "kind": "to_unlock_zero_fees",
+          "status": "fact",
+          "quote": "Reach 15,000,000 USDT in eligible Stock Futures trading volume to unlock 0% maker and taker fees",
+          "source": "https://www.mexc.com/campaigns/0-Fee-Stock-Futures-Promotion",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "z0bsci"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://www.mexc.com/campaigns/0-Fee-Stock-Futures-Promotion",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": 0,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "high",
+          "methodology": "The fee waiver starts only after 15,000,000 USDT of volume; an ordinary trader never reaches it.",
+          "assumptions": [
+            "a typical trader trades far less than 15M USDT"
+          ],
+          "source": "https://www.mexc.com/campaigns/0-Fee-Stock-Futures-Promotion",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": null,
+          "fp": "z0bsci"
+        }
+      },
+      "officialUrl": "https://www.mexc.com/campaigns/0-Fee-Stock-Futures-Promotion",
+      "notes": "Zero fees on stock futures only after 15,000,000 USDT of stock-futures volume — for very large traders."
+    },
+    "bybit:new-on-bybit-pay-steam-top-up-with-up-to-10-cashback--artd767b35b0102": {
+      "fields": {
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "Enjoy zero top-up fees and up to 10% cashback on every top-up.",
+          "note": "Cashback; its form is not detailed.",
+          "source": "https://announcements.bybit.com/en-US/article/new-on-bybit-pay-steam-top-up-with-up-to-10-cashback--artd767b35b0102/",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://announcements.bybit.com/en-US/article/new-on-bybit-pay-steam-top-up-with-up-to-10-cashback--artd767b35b0102/",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "\"Up to 10%\" — the actual rate per top-up is not given.",
+          "source": "https://announcements.bybit.com/en-US/article/new-on-bybit-pay-steam-top-up-with-up-to-10-cashback--artd767b35b0102/",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      }
+    },
+    "binance:e39a4adb1f714308949d7362cff4d046": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-23T23:59:00.000Z",
+          "status": "fact",
+          "quote": "Promotion Period: 2026-11-26 00:00 (UTC) to 2026-12-23 23:59 (UTC)",
+          "source": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-23T23:59:00.000Z",
+          "fp": "1os75dp"
+        },
+        "adMax": {
+          "value": 0.01,
+          "unit": "SPCXB",
+          "kind": "per_person",
+          "status": "fact",
+          "quote": "User Reward is capped at 0.01 SPCXB per user.",
+          "source": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 0.01,
+          "fp": "5b7mzz"
+        },
+        "pool": {
+          "value": 50,
+          "unit": "SPCXB",
+          "status": "fact",
+          "quote": "share a reward pool of 50 SPCXB in token vouchers",
+          "source": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 50,
+          "fp": "13gxdki"
+        },
+        "winners": {
+          "value": 5000,
+          "kind": "first_come",
+          "status": "fact",
+          "quote": "the first 5,000 eligible users* who fulfill all of the following criteria",
+          "source": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 5000,
+          "fp": "k2gr80"
+        },
+        "minDeposit": {
+          "value": 75,
+          "unit": "USDC",
+          "kind": "recurring_purchases",
+          "status": "fact",
+          "quote": "Complete at least 75 USDC equivalent in cumulative bStock transactions through newly created Binance Convert Recurring plans",
+          "source": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "r41mif"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "Users will be able to log in and redeem their token voucher rewards via Profile > Rewards Hub.",
+          "note": "Token voucher valid 60 days.",
+          "source": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "mixed",
+          "fp": "obry4y"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "All users must complete account verification and register their participation by clicking [Sign Up Now]",
+          "source": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated in the cached text.",
+          "source": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "kcmhxx"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "0.01 SPCXB per person; its USD value depends on the SPCXB price, not stored here.",
+          "source": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "x3kg6v"
+        }
+      },
+      "notes": "First 5,000 users who buy ≥75 USDC of bStocks via a NEW recurring Convert plan and keep it running share 50 SPCXB (max 0.01 SPCXB each)."
+    },
+    "bybit:bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a": {
+      "fields": {
+        "pool": {
+          "value": 1000000,
+          "unit": "USDT",
+          "status": "fact",
+          "quote": "with up to 1,000,000 USDT in rewards",
+          "source": "https://announcements.bybit.com/en-US/article/bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a/",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 1000000,
+          "fp": "968j96"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated in the cached text.",
+          "source": "https://announcements.bybit.com/en-US/article/bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a/",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Weekly pools are shared among everyone with 8 points; the number of participants is unknown.",
+          "source": "https://announcements.bybit.com/en-US/article/bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a/",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "57zlt1"
+        }
+      },
+      "notes": "Pieces of 8: tasks → points; 8 points share weekly prize pools and lucky draws. Full rules not cached."
+    },
+    "tg:binance_announcements/9244": {
+      "fields": {
+        "eu": {
+          "value": "unavailable",
+          "status": "fact",
+          "quote": "Disclaimer: This is not available for users in the EEA.",
+          "source": "https://www.binance.com/en/support/announcement/detail/225a35d894ca4daeb1babe2820064473",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unavailable",
+          "fp": "1vqqg4r"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Only the EEA is excluded explicitly.",
+          "source": "https://www.binance.com/en/support/announcement/detail/225a35d894ca4daeb1babe2820064473",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "sh1faj"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "APR rewards are distributed from Binance’s own funds",
+          "note": "Interest in the same coin.",
+          "source": "https://www.binance.com/en/support/announcement/detail/225a35d894ca4daeb1babe2820064473",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "estimate": {
+          "value": 1.44,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "mid",
+          "methodology": "USDT Flexible for an existing user, $1,000 for 30 days: 1,000 × 1.15% × 30/365 ≈ $0.95 plus the 3% bonus on the first 200 USDT: 200 × 3% × 30/365 ≈ $0.49.",
+          "assumptions": [
+            "$1,000 USDT for 30 days",
+            "real-time APR stays ≈1.15%",
+            "not a new user (new users get a 35% bonus on 200 USDT for 7 days ≈ $1.34)"
+          ],
+          "source": "https://www.binance.com/en/support/announcement/detail/225a35d894ca4daeb1babe2820064473",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": 5.75,
+          "fp": "1si1jme"
+        }
+      },
+      "officialUrl": "https://www.binance.com/en/support/announcement/detail/225a35d894ca4daeb1babe2820064473",
+      "notes": "Weekly Earn offers. \"Up to 35%\" is IOTX (volatile) or a new-user USDT bonus for 7 days; plain USDT gets ≈1.15% + 3% bonus on the first 200 USDT. Not available in the EEA. The stored link carries broken utm text."
+    },
+    "ondoperps:points-season-1-claims-open": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-28T13:30:00.000Z",
+          "status": "fact",
+          "quote": "Claims close: Monday, December 28 at 13:30 UTC.",
+          "source": "https://app.ondoperps.xyz/announcements/points-season-1-claims-open",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-28T13:30:00.000Z",
+          "fp": "x6txpx"
+        },
+        "rewardForm": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Rewards are revealed during the claim and drop on January 7, 2027.",
+          "source": "https://app.ondoperps.xyz/announcements/points-season-1-claims-open",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://app.ondoperps.xyz/announcements/points-season-1-claims-open",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": 0,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "high",
+          "methodology": "Season 1 ended with a snapshot on 2026-11-30; anyone without points before it gets nothing now.",
+          "assumptions": [
+            "the reader did not earn Season 1 points"
+          ],
+          "source": "https://app.ondoperps.xyz/announcements/points-season-1-claims-open",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "Only for people who earned points before the 2026-11-30 snapshot; claim by hand on the official portal or lose the reward."
+    },
+    "tg:Kucoin_News/37566": {
+      "fields": {
+        "adMax": {
+          "value": 100,
+          "unit": "USDT",
+          "kind": "airdrop_positions",
+          "status": "fact",
+          "quote": "Claim up to 100 USDT in Airdrop Positions",
+          "source": "https://www.kucoin.com/competition/futures_proof_TisSeason261210",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 100,
+          "fp": "1duzd4a"
+        },
+        "rewardForm": {
+          "value": "voucher",
+          "withdrawable": false,
+          "status": "fact",
+          "quote": "Claim up to 100 USDT in Airdrop Positions",
+          "note": "An airdrop position is a futures position funded by the exchange, not cash.",
+          "source": "https://www.kucoin.com/competition/futures_proof_TisSeason261210",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "voucher",
+          "fp": "9s81df"
+        },
+        "volume": {
+          "value": 100,
+          "unit": "USDT",
+          "kind": "starter_trade",
+          "status": "fact",
+          "quote": "Sign up and deposit or complete a 100 USDT starter trade now.",
+          "source": "https://www.kucoin.com/competition/futures_proof_TisSeason261210",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://www.kucoin.com/competition/futures_proof_TisSeason261210",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Airdrop positions pay only the trade's profit; size per task not in the cached text.",
+          "source": "https://www.kucoin.com/competition/futures_proof_TisSeason261210",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "officialUrl": "https://www.kucoin.com/competition/futures_proof_TisSeason261210",
+      "notes": "New-to-futures part of the KuCoin PROOF holiday contest (see kucoin:365571)."
+    },
+    "biconomy:65457898759321": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65457898759321-Biconomy-com-Earn-LIT-AVNT-MEGA-BERA-Locked-Products-Enjoy-Up-to-22-81-APR-in-Rewards",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Interest is in volatile tokens; the token price risk outweighs the APR.",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65457898759321-Biconomy-com-Earn-LIT-AVNT-MEGA-BERA-Locked-Products-Enjoy-Up-to-22-81-APR-in-Rewards",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "Locked Earn in LIT, AVNT, MEGA, BERA — volatile tokens; no stablecoin."
+    },
+    "xt:65458493661977": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://xtsupport.zendesk.com/hc/en-us/articles/65458493661977-EarnShield-Is-Live-MUBARAK-with-Up-to-20-APR",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "15bxx9g"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Interest in a volatile meme token.",
+          "source": "https://xtsupport.zendesk.com/hc/en-us/articles/65458493661977-EarnShield-Is-Live-MUBARAK-with-Up-to-20-APR",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "MUBARAK (meme token) earn; must be deposited from Binance."
+    },
+    "tg:LBanknews/21161": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://t.me/LBanknews/21161",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Rates are ceilings on volatile assets.",
+          "source": "https://t.me/LBanknews/21161",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "\"Up to 20%\" is for US Oil and QRL, not stablecoins."
+    },
+    "binance:011fe5c97d71476881540e49e45aac37": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-30T23:59:00.000Z",
+          "status": "fact",
+          "quote": "Promotion Period: 2026-12-12 00:00:00 (UTC) to 2026-12-30 23:59:59 (UTC)",
+          "source": "https://www.binance.com/en/support/announcement/detail/011fe5c97d71476881540e49e45aac37",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-30T23:59:00.000Z",
+          "fp": "1lqiljt"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "Only users who complete identity verification during the Promotion Period can qualify for rewards in the Promotion.",
+          "source": "https://www.binance.com/en/support/announcement/detail/011fe5c97d71476881540e49e45aac37",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1u4y0ko"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "Bonus Tiered APR: Distributed to users’ Spot Accounts every day.",
+          "source": "https://www.binance.com/en/support/announcement/detail/011fe5c97d71476881540e49e45aac37",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "cash",
+          "fp": "1bfkrio"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Only a general regional disclaimer.",
+          "source": "https://www.binance.com/en/support/announcement/detail/011fe5c97d71476881540e49e45aac37",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "33k6yz"
+        },
+        "estimate": {
+          "value": 3.7,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "mid",
+          "methodology": "1,000 USDC × (1.5% real-time + 3% bonus) × 30/365 ≈ $3.70.",
+          "assumptions": [
+            "$1,000 USDC for 30 days",
+            "real-time APR stays ≈1.5% (it changes every minute)",
+            "the bonus pool is not exhausted"
+          ],
+          "source": "https://www.binance.com/en/support/announcement/detail/011fe5c97d71476881540e49e45aac37",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": 0,
+          "fp": "1l4dmyh"
+        }
+      },
+      "notes": "USDC Flexible: ≈1.5% real-time APR + 3% bonus on the first 5,000 USDC (non-VIP). Automatic estimate was $0 — wrong."
+    },
+    "bitget:12560603902987": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-29T15:59:00.000Z",
+          "status": "fact",
+          "quote": "Promotion period: December 16, 2026, 12:00 AM – December 29, 2026, 11:59 PM (UTC+8)",
+          "source": "https://www.bitget.com/support/articles/12560603902987",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-29T15:59:00.000Z",
+          "fp": "172mwpv"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "Users must complete identity verification and meet the eligibility requirements for the Cash Plus product and this promotion in their country or region.",
+          "source": "https://www.bitget.com/support/articles/12560603902987",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "13394ek"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "All daily rewards from the promotion will be combined and distributed in a single payment within 14 working days after the promotion ends.",
+          "source": "https://www.bitget.com/support/articles/12560603902987",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "cash",
+          "fp": "1wfvko6"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Depends on the country; not listed.",
+          "source": "https://www.bitget.com/support/articles/12560603902987",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "dx0prb"
+        },
+        "estimate": {
+          "value": 3.7,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "mid",
+          "methodology": "Base APR only (no futures trading): 1,000 USDT × 4.5% × 30/365 ≈ $3.70.",
+          "assumptions": [
+            "$1,000 for 30 days",
+            "base APR stays 4.5% (variable)",
+            "no futures volume, so no boost"
+          ],
+          "source": "https://www.bitget.com/support/articles/12560603902987",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": null,
+          "fp": "z3k56m"
+        }
+      },
+      "notes": "Cash Plus base APR 4.5%; the extra APR needs futures volume over the past 14 days."
+    },
+    "bitget:12560603902986": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-21T11:00:00.000Z",
+          "status": "fact",
+          "quote": "Promotion Period: 19:00 on December 15, 2026 - 19:00 on December 21, 2026 (UTC+8)",
+          "source": "https://www.bitget.com/support/articles/12560603902986",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-21T11:00:00.000Z",
+          "fp": "11lehpc"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://www.bitget.com/support/articles/12560603902986",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1cvduhg"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Interest in a volatile tokenized stock.",
+          "source": "https://www.bitget.com/support/articles/12560603902986",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "rSPCX is a tokenized stock — price risk outweighs the 8% APR."
+    },
+    "tg:coinstore_global/10478": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-19T09:00:00.000Z",
+          "status": "fact",
+          "quote": "Subscription ends Dec 19, 2026, at 17:00 (UTC+8).",
+          "source": "https://t.me/coinstore_global/10478",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-19T09:00:00.000Z",
+          "fp": "wk21iv"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://t.me/coinstore_global/10478",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Interest in a volatile token.",
+          "source": "https://t.me/coinstore_global/10478",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "Earn on ATH (volatile token)."
+    },
+    "tg:Bitget_Announcements/18722": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://t.me/Bitget_Announcements/18722",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Quant layer returns are not guaranteed.",
+          "source": "https://t.me/Bitget_Announcements/18722",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "The stored link goes to bitget.com/aboutus — not the product page. \"Expected combined returns of 8%–15%\" is a projection, not a fixed rate."
+    },
+    "tg:MEXCofficialNews/39011": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://t.me/MEXCofficialNews/39011",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "\"Up to\" rate with unknown caps.",
+          "source": "https://t.me/MEXCofficialNews/39011",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "\"Up to 13%\" on USDT in Earn Plus; tiers and caps not in the cached text. The stored link carries broken utm text."
+    },
+    "xt:65251329533721": {
+      "fields": {
+        "minDeposit": {
+          "value": 1000,
+          "unit": "USDT",
+          "status": "fact",
+          "quote": "The minimum subscription amount is 1,000 USDT or 1,000 USDC.",
+          "source": "https://xtsupport.zendesk.com/hc/en-us/articles/65251329533721-XT-Stablecoin-Fixed-Earn-Special-Enjoy-Up-to-8-APR",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1ig7xgi"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://xtsupport.zendesk.com/hc/en-us/articles/65251329533721-XT-Stablecoin-Fixed-Earn-Special-Enjoy-Up-to-8-APR",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        }
+      }
+    },
+    "binance:9806b3a10d50423aa9c3d18f2b358600": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-25T00:00:00.000Z",
+          "status": "fact",
+          "quote": "Campaign Period: 2026-11-27 00:00 (UTC) - 2026-12-25 00:00 (UTC)",
+          "source": "https://www.binance.com/en/support/announcement/detail/9806b3a10d50423aa9c3d18f2b358600",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-25T00:00:00.000Z",
+          "fp": "16a8fsp"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "Only users who complete identity verification can qualify for rewards in the Campaign.",
+          "source": "https://www.binance.com/en/support/announcement/detail/9806b3a10d50423aa9c3d18f2b358600",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "Weekly rewards will be distributed directly to eligible users' Spot Accounts of their Binance master accounts in U tokens",
+          "source": "https://www.binance.com/en/support/announcement/detail/9806b3a10d50423aa9c3d18f2b358600",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "cash",
+          "fp": "1bfkrio"
+        },
+        "estimate": {
+          "value": 5.31,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "mid",
+          "methodology": "1,000 U × 6.46% (base APR of the first distribution) × 30/365 ≈ $5.31.",
+          "assumptions": [
+            "$1,000 in U held for 30 days",
+            "the base APR stays near the first week's 6.46% (it is set weekly)",
+            "U keeps its $1 peg"
+          ],
+          "source": "https://www.binance.com/en/support/announcement/detail/9806b3a10d50423aa9c3d18f2b358600",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": 0.49,
+          "fp": "vktec"
+        }
+      },
+      "notes": "Weekly airdrop for holding U (United Stables) from a 1,500,000 U pool; base APR first week 6.46%, up to 1.8x with new holdings + U-pair trading."
+    },
+    "binance:8a562dd74bcc47f7bd5bb20f655e037d": {
+      "fields": {
+        "ends": {
+          "value": "2027-01-01T00:00:00.000Z",
+          "status": "fact",
+          "quote": "Campaign Period: 2026-12-04 00:00 (UTC) - 2027-01-01 00:00 (UTC)",
+          "source": "https://www.binance.com/en/support/announcement/detail/8a562dd74bcc47f7bd5bb20f655e037d",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2027-01-01T00:00:00.000Z",
+          "fp": "a0s7bb"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "Users must complete account verification (KYC) and also be from an eligible jurisdiction to participate in the campaign.",
+          "source": "https://www.binance.com/en/support/announcement/detail/8a562dd74bcc47f7bd5bb20f655e037d",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1awe6b6"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "Weekly rewards will be distributed by 18:00 (UTC) every Friday in USD1 tokens.",
+          "source": "https://www.binance.com/en/support/announcement/detail/8a562dd74bcc47f7bd5bb20f655e037d",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "cash",
+          "fp": "1racz0t"
+        },
+        "eu": {
+          "value": "conditions",
+          "status": "fact",
+          "quote": "In compliance with MiCA requirements, unauthorized stablecoins are subject to certain restrictions for EEA users.",
+          "source": "https://www.binance.com/en/support/announcement/detail/8a562dd74bcc47f7bd5bb20f655e037d",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unavailable",
+          "fp": "1pzxp8s"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "The effective APR is set weekly and was not in the cached text.",
+          "source": "https://www.binance.com/en/support/announcement/detail/8a562dd74bcc47f7bd5bb20f655e037d",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1slmz87"
+        }
+      },
+      "notes": "Weekly USD1 airdrop for holders; the effective APR is published after each distribution."
+    },
+    "binance:6d2f55a874044670a33a1153282eb34c": {
+      "fields": {
+        "ends": {
+          "value": "2026-12-30T23:59:00.000Z",
+          "status": "fact",
+          "quote": "From 2026-12-03 00:00 to 2026-12-30 23:59 (UTC), users can earn up to 6% APR on their incremental USDC balance",
+          "source": "https://www.binance.com/en/support/announcement/detail/6d2f55a874044670a33a1153282eb34c",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-30T23:59:00.000Z",
+          "fp": "14jm806"
+        },
+        "kyc": {
+          "value": true,
+          "status": "fact",
+          "quote": "Users must complete identity verification to be eligible.",
+          "source": "https://www.binance.com/en/support/announcement/detail/6d2f55a874044670a33a1153282eb34c",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "1f2044x"
+        },
+        "rewardForm": {
+          "value": "cash",
+          "status": "fact",
+          "quote": "Rewards for each promotion week will be distributed in USDC to eligible users' Spot Account (master account)",
+          "source": "https://www.binance.com/en/support/announcement/detail/6d2f55a874044670a33a1153282eb34c",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "cash",
+          "fp": "1bfkrio"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Only a general regional disclaimer.",
+          "source": "https://www.binance.com/en/support/announcement/detail/6d2f55a874044670a33a1153282eb34c",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "17yjc4n"
+        },
+        "estimate": {
+          "value": 0,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "mid",
+          "methodology": "Every tier is unlocked by weekly USDC-M futures volume; someone who only deposits USDC without trading futures gets nothing.",
+          "assumptions": [
+            "a typical user does not trade USDC-M futures every week"
+          ],
+          "source": "https://www.binance.com/en/support/announcement/detail/6d2f55a874044670a33a1153282eb34c",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "APR on NEW USDC in futures accounts, unlocked only by weekly USDC-M futures volume."
+    },
+    "biconomy:65125389056281": {
+      "fields": {
+        "rewardForm": {
+          "value": "voucher",
+          "withdrawable": false,
+          "status": "fact",
+          "quote": "Rewards from all three events can be combined, with a maximum total reward of 210 USDT in Percentage Deduction Coupons per user.",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65125389056281-Earn-Carnival-S1-Stablecoin-Edition-Up-to-8-APR-210-USDT-in-Extra-Rewards",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "voucher",
+          "fp": "1dxyhlb"
+        },
+        "minDeposit": {
+          "value": 100,
+          "unit": "USDT",
+          "status": "fact",
+          "quote": "First Deposit ≥ 100 USDT · 5 USDT Percentage Deduction Coupon",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65125389056281-Earn-Carnival-S1-Stablecoin-Edition-Up-to-8-APR-210-USDT-in-Extra-Rewards",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 100,
+          "fp": "1duzd4a"
+        },
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://biconomy.zendesk.com/hc/en-us/articles/65125389056281-Earn-Carnival-S1-Stablecoin-Edition-Up-to-8-APR-210-USDT-in-Extra-Rewards",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1hb9724"
+        }
+      },
+      "notes": "30-day fixed stablecoin Earn up to 8% + up to 210 USDT in percentage-deduction coupons (fee discounts)."
+    },
+    "tg:OKXAnnouncements/7454": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://t.me/OKXAnnouncements/7454",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": 0,
+          "unit": "USD",
+          "status": "estimate",
+          "confidence": "mid",
+          "methodology": "The post is a reminder for VIP users; ordinary users are not eligible.",
+          "assumptions": [
+            "the reader is not an OKX VIP"
+          ],
+          "source": "https://t.me/OKXAnnouncements/7454",
+          "checked": "2026-12-17",
+          "method": "calc",
+          "by": "claude",
+          "auto": null,
+          "fp": "dz802k"
+        }
+      },
+      "notes": "For OKX VIP users only."
+    },
+    "tg:Kucoin_News/37598": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://t.me/Kucoin_News/37598",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "A shared pool — the per-person boost falls as more people subscribe; \"Est. Initial Boost APR\" is not a fixed rate.",
+          "source": "https://t.me/Kucoin_News/37598",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": 20.55,
+          "fp": "ztetlj"
+        }
+      },
+      "notes": "Shared 30,000 U boost pool; the share depends on how many subscribe (\"subscribe early\")."
+    },
+    "tg:LBanknews/21072": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://t.me/LBanknews/21072",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Eligibility conditions are not in the post.",
+          "source": "https://t.me/LBanknews/21072",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      },
+      "notes": "VIP upgrade offer for eligible traders (typically those with VIP status elsewhere)."
+    },
+    "tg:Kucoin_News/37496": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://t.me/Kucoin_News/37496",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "\"Up to 7%\" with limited spots; tiers not in the post.",
+          "source": "https://t.me/Kucoin_News/37496",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      }
+    },
+    "tg:HTXGlobalAnnouncementChannel/15988": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://t.me/HTXGlobalAnnouncementChannel/15988",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "1gkekjb"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "No rates or caps in the post.",
+          "source": "https://t.me/HTXGlobalAnnouncementChannel/15988",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      }
+    },
+    "tg:Bitrue_official/11359": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://t.me/Bitrue_official/11359",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "jr71kr"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "Staking in volatile tokens.",
+          "source": "https://t.me/Bitrue_official/11359",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
+        }
+      }
+    },
+    "tg:Bitrue_official/11356": {
+      "fields": {
+        "ua": {
+          "value": "unknown",
+          "status": "unknown",
+          "note": "Not stated.",
+          "source": "https://t.me/Bitrue_official/11356",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "unknown",
+          "fp": "jr71kr"
+        },
+        "estimate": {
+          "value": null,
+          "status": "unknown",
+          "note": "BTC staking at 3.5% — paid in BTC; caps not in the post.",
+          "source": "https://t.me/Bitrue_official/11356",
+          "checked": "2026-12-17",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null,
+          "fp": "116wn7s"
         }
       }
     }
