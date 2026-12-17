@@ -18,6 +18,8 @@ export interface ScoreRow {
   perUserMedian?: number;   // median REALISTIC amount per person ($, our estimate) — only from >= MIN_N promos (17.12)
   perUserMax?: number;      // the largest advertised "up to … per person" (shown small, never scored)
   entryMedian?: number;     // median minimum to get anything ($) — only from >= MIN_N promos
+  perUserN: number;         // how many promos each median is taken from (shown next to it, 17.12)
+  entryN: number;
   noDepositPct: number;     // % of promos that need no money
   newUsersPct: number;      // % only for new users
   kycPct?: number;          // % of promos whose rules mention KYC (only promos with rules text)
@@ -41,7 +43,9 @@ const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
 const MIN_N = 3;
 const medianOf = (xs: number[]) => (xs.length >= MIN_N ? median(xs) : undefined);
 /** the same test as the card's «≈ $X»: our estimate, not a chance and not the advertised max */
-const realOf = (p: Promo) => { const v = p.meta?.value; return v && v.net !== undefined && v.basis !== "chance" && v.basis !== "max" && !v.unsure ? Math.max(0, v.net) : undefined; };
+// 17.12 (phase 3 audit): Earn interest ($1,000 for a month) is a different thing from a bonus — mixing them gave Binance
+// a «$1» median out of 12 promos; the ranking median is for bonuses / contests / airdrops only
+const realOf = (p: Promo) => { const v = p.meta?.value; return v && v.net !== undefined && v.mech !== "apr" && v.basis !== "chance" && v.basis !== "max" && !v.unsure ? Math.max(0, v.net) : undefined; };
 
 export function scorecards(promos: Promo[], details: Record<string, PromoDetails>, projects: PoolProject[], offers: EarnOffer[], now: number): Record<Country, ScoreRow[]> {
   const cex = promos.filter((p) => p.venue.kind === "cex" && !p.sponsored);
@@ -67,7 +71,7 @@ export function scorecards(promos: Promo[], details: Record<string, PromoDetails
         venue, promos: mine.length, hidden: all.length - mine.length,
         poolUsd: mine.reduce((s, p) => s + (p.reward?.usd ?? 0), 0),
         perUserMedian: medianOf(real), perUserMax: per.length ? Math.max(...per) : undefined,
-        entryMedian: medianOf(entry),
+        entryMedian: medianOf(entry), perUserN: real.length, entryN: entry.length,
         noDepositPct: pct(mine.filter((p) => p.meta?.noDeposit).length, mine.length),
         newUsersPct: pct(mine.filter((p) => p.meta?.forNew).length, mine.length),
         kycPct: withRules.length >= 3 ? pct(kyc.length, withRules.length) : undefined,

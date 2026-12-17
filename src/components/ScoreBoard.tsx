@@ -15,19 +15,19 @@ const TX: Record<Locale, {
     country: "Країна", any: "Будь-яка", ua: "Україна", eu: "ЄС",
     cols: { score: "Бал", promos: "Акцій", poolUsd: "Фонди", perUserMedian: "Реально на 1 людину (медіана)", entryMedian: "Поріг (медіана)", noDepositPct: "Без вкладень", launchpools: "Launchpool", usdtEarn: "USDT Earn" },
     kyc: "KYC у правилах", newUsers: "лише для нових", hidden: (n) => `${n} ${plural(n, "uk", "promo")} не для цієї країни`, none: "—", promos: "акцій", open: "Акції біржі →",
-    how: "Бал 0–100: кількість акцій (35%), скільки реально отримає одна людина за нашою оцінкою, а не рекламне «до» (30%), наскільки низький поріг (20%), частка акцій без вкладень (10%), Launchpool і ставка USDT Earn (5%). Медіани — лише якщо є щонайменше 3 акції з такими даними, інакше «—» і нейтральний бал. Рахується автоматично з поточних акцій — без платних місць.",
+    how: "Бал 0–100: кількість акцій (35%), скільки реально отримає одна людина за нашою оцінкою, а не рекламне «до» (30%), наскільки низький поріг (20%), частка акцій без вкладень (10%), Launchpool і ставка USDT Earn (5%). Медіани — лише якщо є щонайменше 3 акції з такими даними, інакше «—» і нейтральний бал. «Реально на 1 людину» — лише бонуси, конкурси й аірдропи: відсотки Earn рахуються окремо (колонка USDT Earn). «—» у фондах означає, що фонд не вказано. Період — акції, що діють зараз. Рахується автоматично з поточних акцій — без платних місць.",
   },
   en: {
     country: "Country", any: "Any", ua: "Ukraine", eu: "EU",
     cols: { score: "Score", promos: "Promos", poolUsd: "Pools", perUserMedian: "Realistic per person (median)", entryMedian: "Entry (median)", noDepositPct: "No deposit", launchpools: "Launchpool", usdtEarn: "USDT Earn" },
     kyc: "KYC in rules", newUsers: "new users only", hidden: (n) => `${n} promos not for this country`, none: "—", promos: "promos", open: "Exchange promos →",
-    how: "Score 0–100: number of promos (35%), what one person realistically gets by our estimate, not the advertised \"up to\" (30%), how low the entry is (20%), share of no-deposit promos (10%), Launchpools and USDT Earn rate (5%). Medians need at least 3 promos with that data, otherwise \"—\" and a neutral score. Calculated automatically from current promos — no paid placements.",
+    how: "Score 0–100: number of promos (35%), what one person realistically gets by our estimate, not the advertised \"up to\" (30%), how low the entry is (20%), share of no-deposit promos (10%), Launchpools and USDT Earn rate (5%). Medians need at least 3 promos with that data, otherwise \"—\" and a neutral score. \"Realistic per person\" covers bonuses, contests and airdrops only: Earn interest is counted separately (USDT Earn column). \"—\" under pools means no pool is stated. Period: promos running now. Calculated automatically from current promos — no paid placements.",
   },
   ru: {
     country: "Страна", any: "Любая", ua: "Украина", eu: "ЕС",
     cols: { score: "Балл", promos: "Акций", poolUsd: "Фонды", perUserMedian: "Реально на 1 человека (медиана)", entryMedian: "Порог (медиана)", noDepositPct: "Без вложений", launchpools: "Launchpool", usdtEarn: "USDT Earn" },
     kyc: "KYC в правилах", newUsers: "только для новых", hidden: (n) => `${n} ${plural(n, "ru", "promo")} не для этой страны`, none: "—", promos: "акций", open: "Акции биржи →",
-    how: "Балл 0–100: количество акций (35%), сколько реально получит один человек по нашей оценке, а не рекламное «до» (30%), насколько низкий порог (20%), доля акций без вложений (10%), Launchpool и ставка USDT Earn (5%). Медианы — только если есть минимум 3 акции с такими данными, иначе «—» и нейтральный балл. Считается автоматически по текущим акциям — без платных мест.",
+    how: "Балл 0–100: количество акций (35%), сколько реально получит один человек по нашей оценке, а не рекламное «до» (30%), насколько низкий порог (20%), доля акций без вложений (10%), Launchpool и ставка USDT Earn (5%). Медианы — только если есть минимум 3 акции с такими данными, иначе «—» и нейтральный балл. «Реально на 1 человека» — только бонусы, конкурсы и аирдропы: проценты Earn считаются отдельно (колонка USDT Earn). «—» в фондах значит, что фонд не указан. Период — акции, которые действуют сейчас. Считается автоматически по текущим акциям — без платных мест.",
   },
 };
 
@@ -38,6 +38,9 @@ const MAX = { uk: "макс.", en: "max", ru: "макс." } as const;
 export function ScoreBoard({ data, lang, venueBase }: { data: Record<Country, ScoreRow[]>; lang: Locale; venueBase: string }) {
   const T = TX[lang];
   const usd = (x?: number) => (x === undefined ? undefined : compactUsd(x, lang));
+  // 17.12: a sum of 0 means "no pool stated", not "$0"; each median says how many promos it is taken from
+  const pool = (x: number) => (x > 0 ? usd(x) : undefined);
+  const ofN = (n: number) => <span className="block text-sm text-ink-3">{N_OF[lang](n)}</span>;
   const [c, setC] = useState<Country>(lang === "uk" ? "ua" : "any");
   const [sort, setSort] = useState<Key>("score");
   useEffect(() => { try { const s = localStorage.getItem("pr:country"); if (s === "any" || s === "ua" || s === "eu") setC(s); } catch { /* blocked */ } }, []);
@@ -93,9 +96,9 @@ export function ScoreBoard({ data, lang, venueBase }: { data: Record<Country, Sc
                 </td>
                 <td className="px-3 py-3 text-right"><span className="rounded-lg bg-white/5 px-2 py-1 font-mono font-bold text-ink">{r.score}</span></td>
                 <td className="px-3 py-3 text-right font-mono">{r.promos}</td>
-                <td className="px-3 py-3 text-right font-mono">{usd(r.poolUsd) ?? T.none}</td>
-                <td className="px-3 py-3 text-right font-mono">{usd(r.perUserMedian) ?? T.none}{r.perUserMax ? <span className="block text-sm text-ink-3">{MAX[lang]} {usd(r.perUserMax)}</span> : null}</td>
-                <td className="px-3 py-3 text-right font-mono">{r.entryMedian === undefined ? T.none : r.entryMedian === 0 ? "$0" : usd(r.entryMedian)}</td>
+                <td className="px-3 py-3 text-right font-mono">{pool(r.poolUsd) ?? T.none}</td>
+                <td className="px-3 py-3 text-right font-mono">{usd(r.perUserMedian) ?? T.none}{r.perUserMedian !== undefined && ofN(r.perUserN)}{r.perUserMax ? <span className="block text-sm text-ink-3">{MAX[lang]} {usd(r.perUserMax)}</span> : null}</td>
+                <td className="px-3 py-3 text-right font-mono">{r.entryMedian === undefined ? T.none : r.entryMedian === 0 ? "$0" : usd(r.entryMedian)}{r.entryMedian !== undefined && ofN(r.entryN)}</td>
                 <td className="px-3 py-3 text-right font-mono">{r.noDepositPct}%</td>
                 {show.launchpools && <td className="px-3 py-3 text-right font-mono">{r.launchpools || T.none}</td>}
                 {show.usdtEarn && <td className="px-3 py-3 text-right font-mono">{r.usdtEarn ? `${num(r.usdtEarn, lang, 1)}%` : T.none}</td>}
@@ -124,7 +127,7 @@ export function ScoreBoard({ data, lang, venueBase }: { data: Record<Country, Sc
               <div><div className="text-sm text-ink-3">{T.cols.promos}</div>{r.promos}</div>
               <div><div className="text-sm text-ink-3">{T.cols.perUserMedian}</div>{usd(r.perUserMedian) ?? T.none}</div>
               <div><div className="text-sm text-ink-3">{T.cols.entryMedian}</div>{r.entryMedian === undefined ? T.none : r.entryMedian === 0 ? "$0" : usd(r.entryMedian)}</div>
-              <div><div className="text-sm text-ink-3">{T.cols.poolUsd}</div>{usd(r.poolUsd) ?? T.none}</div>
+              <div><div className="text-sm text-ink-3">{T.cols.poolUsd}</div>{pool(r.poolUsd) ?? T.none}</div>
               <div><div className="text-sm text-ink-3">{T.cols.noDepositPct}</div>{r.noDepositPct}%</div>
               {show.usdtEarn && <div><div className="text-sm text-ink-3">{T.cols.usdtEarn}</div>{r.usdtEarn ? `${num(r.usdtEarn, lang, 1)}%` : T.none}</div>}
             </div>
@@ -140,4 +143,11 @@ export function ScoreBoard({ data, lang, venueBase }: { data: Record<Country, Sc
       <p className="mt-5 max-w-3xl text-xs leading-relaxed text-ink-3">{T.how}</p>
     </div>
   );
-}
+}// "з 1 акції / з 3 акцій / з 21 акції" — genitive after з / из: singular for …1 (not 11), plural otherwise
+const gen1 = (n: number) => n % 10 === 1 && n % 100 !== 11;
+const N_OF: Record<Locale, (n: number) => string> = {
+  uk: (n) => `з ${n} ${gen1(n) ? "акції" : "акцій"}`,
+  en: (n) => `of ${n} promo${n === 1 ? "" : "s"}`,
+  ru: (n) => `из ${n} ${gen1(n) ? "акции" : "акций"}`,
+};
+
