@@ -1,5 +1,5 @@
 {
- "at": 1797481232644,
+ "at": 1797481499000,
  "items": [
   {
    "id": "binance:40fbc25784bc4752a55f8fb5e9e06d4f",
@@ -1220,7 +1220,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 922.300434975,
+   "perUserUsd": 921.9203139,
    "netUsd": -0.04
   },
   {
@@ -1388,8 +1388,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 445.90000000000003,
-   "netUsd": 1.97
+   "perUserUsd": 447.3,
+   "netUsd": 1.98
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -1464,7 +1464,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 910.3912764181999,
+   "perUserUsd": 912.23861445532,
    "netUsd": -0.04
   },
   {
@@ -1591,7 +1591,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45110,
+   "perUserUsd": 45050,
    "netUsd": 1.25
   },
   {
@@ -1600,8 +1600,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1875,
-   "netUsd": -4.06
+   "perUserUsd": 1859.9999999999998,
+   "netUsd": -4.07
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1919,7 +1919,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.4
+   "netUsd": 4.41
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
