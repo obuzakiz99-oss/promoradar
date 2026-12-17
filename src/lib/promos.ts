@@ -16,7 +16,7 @@ import { poolMetaText } from "./format";
 import { getAssessments, usdOf, valueOf, valueJunk } from "./value";
 import type { Promo, Venue } from "./types";
 import { applyVerified } from "./verified-apply";
-import { getEvidence } from "./evidence";
+import { applyEvidence, getEvidence } from "./evidence";
 
 /** All live promos (exchange & DeFi feeds + paid placements). */
 /**
@@ -753,9 +753,11 @@ async function getPromosLive(): Promise<Collected> {
   const checked = applyVerified(promos, details, now);
   // 17.12 (pipeline): field-level evidence read on the laptop — newest promos first on its reading list; the gate is
   // reported privately for now and shown on pages once its accuracy against the hand checks is measured
-  getEvidence([...checked].sort((x, y) => y.publishedAt - x.publishedAt), details, now);
-  recordLive(checked, i18n);
-  return { ...data, promos: checked, details, i18n, faq };
+  // 18.12: KYC, minimum deposit, "new users only" and country exclusions now reach the pages (quote-checked facts only)
+  const evidence = getEvidence([...checked].sort((x, y) => y.publishedAt - x.publishedAt), details, now);
+  const filled = applyEvidence(checked, evidence);
+  recordLive(filled, i18n);
+  return { ...data, promos: filled, details, i18n, faq };
 }
 
 /** The public API shape: promos + source status, plus translated titles (id → title) — without the bulky rules texts. */

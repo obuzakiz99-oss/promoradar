@@ -213,3 +213,40 @@ export function getEvidence(promos: Promo[], details: Record<string, PromoDetail
   } catch (e) { console.warn(`[evidence] ${e instanceof Error ? e.message : e}`); }
   return out;
 }
+
+// --- applying the checked facts to the site (owner 18.12: "дані — найважливіше") ---------------------------------------
+
+/**
+ * Fills the fields the cards and promo pages show from the laptop's evidence — only facts whose verbatim quote was found
+ * in the official text (checkEvidence turns the rest into needs_review), never from a blocked promo, never over a value
+ * that is already there (hand checks in verified.json and the site's own parsers win). Measured against the 60 hand
+ * checks on 18.12: KYC 11 of 11, minimum deposit 5 of 6, audience "new" 3 of 3 — the fields taken here.
+ */
+export function applyEvidence(promos: Promo[], rows: Record<string, EvidenceRow>): Promo[] {
+  return promos.map((p0) => {
+    const r = rows[p0.id];
+    if (!r || r.gate.gate === "blocked") return p0;
+    const ev = r.checked.ev, fact = (f: F) => f.s === "fact" && !!f.q;
+    const p: Promo = { ...p0, meta: { ...(p0.meta ?? {}) } };
+    const m = p.meta!, from: string[] = [];
+    if (fact(ev.kyc) && ev.kyc.v === true && !m.requires?.includes("kyc")) { m.requires = [...(m.requires ?? []), "kyc"]; from.push("kyc"); }
+    const dep = usdish(ev.minDeposit.v);
+    if (!m.minEntry && fact(ev.minDeposit) && dep !== undefined && dep > 0) {
+      const kind = ev.kind === "launchpool" || ev.kind === "earn" || ev.kind === "defi_pool" ? "stake" : "deposit";
+      m.minEntry = { amount: dep, unit: (ev.minDeposit.v as Amt).unit, kind, text: ev.minDeposit.q! };
+      from.push("minEntry");
+    }
+    if (!m.forNew && fact(ev.audience) && ev.audience.v === "new") { m.forNew = true; from.push("forNew"); }
+    const out = (c: "ua" | "eu" | "us") => fact(ev[c]) && ev[c].v === "unavailable" && COUNTRY[c].test(ev[c].q!);
+    if (out("ua") || out("eu") || out("us")) {
+      const g = { ...(m.geo ?? {}) };
+      if (out("ua") && !g.noUA) { g.noUA = true; g.ex = [...new Set([...(g.ex ?? []), "UA"])]; from.push("ua"); }
+      if (out("eu") && !g.noEU) { g.noEU = true; from.push("eu"); }
+      if (out("us") && !g.ex?.includes("US")) { g.ex = [...new Set([...(g.ex ?? []), "US"])]; from.push("us"); }
+      m.geo = g;
+    }
+    if (!from.length) return p0;
+    m.fromRules = [...new Set([...(m.fromRules ?? []), ...from])];
+    return p;
+  });
+}
