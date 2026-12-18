@@ -72,15 +72,19 @@ function pickTitle(text: string): string {
  */
 const STORE = () => path.join(process.cwd(), "data", "telegram.json");
 const BACK_MS = 14 * 86400_000;
-type TgStore = { v?: number; backfilled: Record<string, number>; promos: Record<string, Promo> };
+type TgStore = { v?: number; backfilled: Record<string, number>; promos: Record<string, Promo>; payouts?: Record<string, Payout> };
+/** 19.12 (owner: "перевіряли скільки можна було заробити після закінчення"): an exchange post that says a campaign's rewards
+ *  were distributed / winners announced — kept 120 days and matched to ended promos in lib/archive.ts */
+export interface Payout { post: string; venue: string; at: number; head: string; url: string; links: string[] }
+const PAYOUT = /\b(rewards?|prizes?|bonus(es)?|airdrops?|tokens?|vouchers?|coupons?)\s+(have|has|were|was|are|is)\s+(now\s+)?(been\s+)?(fully\s+)?(distributed|credited|sent out|airdropped|delivered)\b|\bdistribution\s+(is\s+|has\s+been\s+)?(complete|completed|done|finished)\b|\bwinners?\s+(list|announcement|announced|revealed|are\s+in)\b|\bcongratulations?\s+to\s+(all\s+)?(the\s+)?winners\b/i;
 const TG_VER = 13;   // 13: double-escaped 'amp;' query keys repaired, utm dropped (17.12)  12: no /feedback pages as the campaign link, utm_* stripped (audit 17.12)
 //      11: reply posts read their own text, not the quoted parent (audit 11.12)  10: "register a new account" posts are bonuses (audit 10.12)  9: dates-label and "How to claim" lines, "Total Prize Pool" labels (audit 10.12)  8: plural promo words in headlines, "Maximum reward:" label lines named (26.11)  7: re-read 14 days with the fixed footer cut  6: footer cut, campaign links (audit 2)  5: raw headline kept for the AI  4: tidy headlines (25.11)  3: referral landing pages are never the campaign link (23.11)   // bump when post parsing changes → stored promos are re-read from Telegram
 let STORE_MEM: TgStore | null = null;
 function loadStore(): TgStore {
   if (STORE_MEM) return STORE_MEM;
   try { STORE_MEM = JSON.parse(fs.readFileSync(STORE(), "utf8")); } catch { STORE_MEM = { backfilled: {}, promos: {} }; }
-  if (STORE_MEM!.v !== TG_VER) STORE_MEM = { v: TG_VER, backfilled: {}, promos: {} };
-  STORE_MEM!.backfilled ??= {}; STORE_MEM!.promos ??= {};
+  if (STORE_MEM!.v !== TG_VER) STORE_MEM = { v: TG_VER, backfilled: {}, promos: {}, payouts: STORE_MEM!.payouts };
+  STORE_MEM!.backfilled ??= {}; STORE_MEM!.promos ??= {}; STORE_MEM!.payouts ??= {};
   return STORE_MEM!;
 }
 function saveStore() {
@@ -102,8 +106,9 @@ async function channel(venue: string, ch: string): Promise<Promo[]> {
     }
     if (!html) break;
     failed = null;
-    const { promos, minId, oldest } = parsePage(html, venue, ch);
+    const { promos, minId, oldest, payouts } = parsePage(html, venue, ch);
     out.push(...promos);
+    for (const x of payouts) store.payouts![x.post] = x;
     if (!minId || oldest < Date.now() - BACK_MS) { done = true; break; }
     before = String(minId);
   }
@@ -120,7 +125,7 @@ async function channel(venue: string, ch: string): Promise<Promo[]> {
   return Object.values(store.promos).filter((p) => p.id.toLowerCase().startsWith(`tg:${ch.toLowerCase()}/`));
 }
 
-export function parsePage(html: string, venue: string, ch: string): { promos: Promo[]; minId: number; oldest: number } {
+export function parsePage(html: string, venue: string, ch: string): { promos: Promo[]; minId: number; oldest: number; payouts: Payout[] } {
   const posts = [...html.matchAll(/<div class="tgme_widget_message [^"]*"[^>]*data-post="([^"]+)"[\s\S]*?(?=<div class="tgme_widget_message_wrap|$)/g)];
   let minId = 0, oldest = Infinity;
   for (const [block, post] of posts) {
@@ -131,6 +136,7 @@ export function parsePage(html: string, venue: string, ch: string): { promos: Pr
   }
   void ch;
   const out: Promo[] = [];
+  const pays: Payout[] = [];
   const site = VENUES[venue].site;
   for (const [block, post] of posts) {
     // audit 11.12 (pm): a reply post's first text div is the QUOTED parent ("js-message_reply_text") — Toobit quiz
@@ -153,6 +159,12 @@ export function parsePage(html: string, venue: string, ch: string): { promos: Pr
     // audit 11.12 (pm): HTX "📣 People's Experience Officer – Weekly Wednesday Chat!" (join us tomorrow to discuss this week's
     // campaigns) became a promo with a borrowed headline — a post headed as a chat / AMA / livestream is a community event
     if (/\b(chat|AMA|ask me anything|(?:X |twitter )?spaces|livestream|live stream|community call)\s*[!.]?\s*$/i.test(text.split("\n").map((l) => l.trim()).find(Boolean) ?? "")) continue;
+    // 19.12: a "rewards distributed / winners announced" post is not a promo, but it tells how an ended one went
+    // only the headline counts: "Winners: …" lines inside a running campaign's post (checkpoints, daily picks) are not results
+    if (PAYOUT.test(postLines(text).slice(0, 2).join(" "))) {
+      const links = [...body.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => decodeEntities(m[1]).split(/[?#]/)[0].replace(/\/$/, "")).filter((u) => !/t\.me\//.test(u));
+      pays.push({ post, venue, at: date, head: cap(postLines(text)[0] ?? ""), url: `https://t.me/${post}`, links: [...new Set(links)].slice(0, 12) });
+    }
     const raw = pickTitle(text), tidy = tidyHeadline(raw);
     const title = tidy && isPromo(tidy) ? tidy : raw;   // never lose a promo to the tidying
     if (!title) continue;
@@ -199,8 +211,11 @@ export function parsePage(html: string, venue: string, ch: string): { promos: Pr
       meta: { source: `Telegram @${ch}`, ...(raw !== title ? { rawTitle: raw } : {}),...(() => { const k = links.map(path).find((u) => !/t\.me\/|twitter\.com|x\.com|youtu|discord|forms\.gle|docs\.google|apps\.apple|play\.google|deposit|download|\/assets|wallet|\/trade\/|\/futures\/[A-Z]/i.test(u) && !ref(u) && /^https?:\/\/[^/]+\/[^/?#]{3,}/.test(u)); return k ? { linkKey: k.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").toLowerCase() } : {}; })() },
     });
   }
-  return { promos: out, minId, oldest: oldest === Infinity ? 0 : oldest };
+  return { promos: out, minId, oldest: oldest === Infinity ? 0 : oldest, payouts: pays };
 }
+
+/** Payout posts kept from the exchanges' channels (newest builds' reads plus older ones), for the archive. */
+export function payoutPosts(): Payout[] { return Object.values(loadStore().payouts ?? {}); }
 
 export async function telegram(): Promise<{ promos: Promo[]; status: TgStatus }> {
   // channels one after another (a few at a time) — the deep first run makes ~10 requests per channel
@@ -208,6 +223,7 @@ export async function telegram(): Promise<{ promos: Promo[]; status: TgStatus }>
   for (let i = 0; i < TELEGRAM.length; i += 3) {
     res.push(...await Promise.allSettled(TELEGRAM.slice(i, i + 3).map((c) => channel(c.venue, c.channel))));
   }
+  { const st = loadStore(); for (const [k, x] of Object.entries(st.payouts!)) if (Date.now() - x.at > 120 * 86400_000) delete st.payouts![k]; }
   saveStore();
   const status: TgStatus = {};
   const promos: Promo[] = [];
