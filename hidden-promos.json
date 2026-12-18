@@ -1,5 +1,5 @@
 {
- "at": 1797591030044,
+ "at": 1797591662948,
  "items": [
   {
    "id": "toobit:1006612",
@@ -1057,12 +1057,30 @@
    "netUsd": 0.23
   },
   {
+   "id": "gate:103391",
+   "venue": "Gate",
+   "title": "CFD Trading Restart: Return for 200 USDx and Get Up to 612 USDT in Airdrops",
+   "url": "https://www.gate.com/announcements/article/103391",
+   "why": "small",
+   "perUserUsd": 612,
+   "netUsd": 6.57
+  },
+  {
+   "id": "gate:103390",
+   "venue": "Gate",
+   "title": "Stock Futures Comeback Rewards: Return to Trading and Unlock NVDA Position Airdrops",
+   "url": "https://www.gate.com/announcements/article/103390",
+   "why": "small",
+   "perUserUsd": 10,
+   "netUsd": 0.25
+  },
+  {
    "id": "hotcoin:stardrop-gen",
    "venue": "Hotcoin",
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 25.79,
+   "perUserUsd": 25.73,
    "netUsd": 1.2
   },
   {
@@ -1081,6 +1099,15 @@
    "url": "https://t.me/HotsCoinAnnouncements/2896",
    "why": "small",
    "netUsd": 0.05
+  },
+  {
+   "id": "gate:103387",
+   "venue": "Gate",
+   "title": "Trenches 7-Day Check-in Sprint Phase 7: Robinhood Chain Check-ins Continue, Share 20,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103387",
+   "why": "small",
+   "perUserUsd": 76.75200000000001,
+   "netUsd": -1.3
   },
   {
    "id": "biconomy:65527742723737",
@@ -1143,15 +1170,6 @@
    "netUsd": 1.76
   },
   {
-   "id": "gate:103379",
-   "venue": "Gate",
-   "title": "Gate ETF Christmas Trading Challenge: Climb the Leaderboard, Draw Daily & Share Up to 80,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103379",
-   "why": "raffle",
-   "perUserUsd": 2400,
-   "netUsd": 0.33
-  },
-  {
    "id": "tg:HTXGlobalAnnouncementChannel/16030",
    "venue": "HTX",
    "title": "Total event prize pool: 20,000 USDT",
@@ -1187,24 +1205,6 @@
    "netUsd": 3.5
   },
   {
-   "id": "gate:103377",
-   "venue": "Gate",
-   "title": "Gate Square Earn Rate-Up Week: Register for a 10 USDT Voucher and Post for a Share of 10,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103377",
-   "why": "social",
-   "perUserUsd": 70,
-   "netUsd": 0.3
-  },
-  {
-   "id": "gate:103376",
-   "venue": "Gate",
-   "title": "Gate Social Comment Challenge, 10 USDT for Your First Comment, Win Up to 100 USDT and Gate Merch",
-   "url": "https://www.gate.com/announcements/article/103376",
-   "why": "small",
-   "perUserUsd": 10,
-   "netUsd": 0.3
-  },
-  {
    "id": "tg:ourbitofficial/4364",
    "venue": "Ourbit",
    "title": "New User First Trade: Unwrap gift boxes for up to 15 USDT (100% win rate)",
@@ -1219,8 +1219,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1431.5,
-   "netUsd": -4.28
+   "perUserUsd": 1421.9999999999998,
+   "netUsd": -4.29
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1367,7 +1367,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 929.649442425,
+   "perUserUsd": 929.5227354,
    "netUsd": -0.04
   },
   {
@@ -1664,7 +1664,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44652.4,
+   "perUserUsd": 44647.1,
    "netUsd": 1.25
   },
   {
@@ -1673,7 +1673,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1853.0000000000002,
+   "perUserUsd": 1864,
    "netUsd": -4.07
   },
   {
@@ -1893,7 +1893,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 933.6031569194,
+   "perUserUsd": 930.05160374735,
    "netUsd": -0.03
   },
   {
@@ -1977,7 +1977,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.31
+   "netUsd": 4.32
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2321,8 +2321,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 361.06,
-   "netUsd": 1.55
+   "perUserUsd": 360.21999999999997,
+   "netUsd": 1.54
   },
   {
    "id": "kucoin:367074",
