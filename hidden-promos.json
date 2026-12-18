@@ -1,5 +1,5 @@
 {
- "at": 1797578213787,
+ "at": 1797578924197,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39042",
@@ -36,6 +36,14 @@
    "url": "https://xtsupport.zendesk.com/hc/en-us/articles/65444239136665-XT-Crazy-Wednesday-Phase-104-Earn-Up-to-100-APR-on-7-Day-Fixed-Term-Savings-Products",
    "why": "ended",
    "of": "2026-12-17T10:00"
+  },
+  {
+   "id": "tg:coinwofficialchannel/8238",
+   "venue": "CoinW",
+   "title": "Dec 15: 50–1,000 USDT Futures Super Bonus",
+   "url": "https://www.coinw.com/event/cwc-holding-benefits",
+   "why": "ended",
+   "of": "2026-12-15T23:59"
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -258,6 +266,14 @@
    "of": "2026-12-16T23:59"
   },
   {
+   "id": "tg:Bybit_Announcements/10267",
+   "venue": "Bybit",
+   "title": "Spend worldwide, enjoy up to 10% cashback and choose rewards in USDT, USDC or BTC",
+   "url": "https://www.bybit.com/en/cards/",
+   "why": "ended",
+   "of": "2026-11-11T10:00"
+  },
+  {
    "id": "binance:a8199869afcb4498bdee473ba2587464",
    "venue": "Binance",
    "title": "Binance VIP: Climb VIP Tiers for a Chance to Play Golf With A Pro in Dubai",
@@ -325,6 +341,13 @@
    "url": "https://kcex.com/hot-coin-special",
    "why": "ended",
    "of": "2026-12-15T00:00"
+  },
+  {
+   "id": "tg:ourbitofficial/4325",
+   "venue": "Ourbit",
+   "title": "Ourbit × Aave 90-day USDT Fixed Earn is open — Earn up to 6% APR!",
+   "url": "https://www.ourbit.com/activity/staking",
+   "why": "news"
   },
   {
    "id": "tg:HotsCoinAnnouncements/2862",
@@ -481,7 +504,7 @@
    "title": "MNR Earn closes in less than 48 hours",
    "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
    "why": "ended",
-   "of": "2026-12-09T07:01"
+   "of": "2026-12-09T04:00"
   },
   {
    "id": "biconomy:65125472667929",
@@ -853,6 +876,14 @@
    "why": "region"
   },
   {
+   "id": "poloniex:35050084168260",
+   "venue": "Poloniex",
+   "title": "Enjoy Zero Maker Fees for Spot Trading on Tokenized Stocks and Win a Share of the 50,000 USDT Prize Pool!",
+   "url": "https://www.poloniex.com/announcement/35050084168260",
+   "why": "ended",
+   "of": "2026-12-11T10:00"
+  },
+  {
    "id": "kucoin:361772",
    "venue": "KuCoin",
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
@@ -1149,8 +1180,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1417.5,
-   "netUsd": -4.29
+   "perUserUsd": 1405,
+   "netUsd": -4.3
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1158,7 +1189,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 1233.4,
+   "perUserUsd": 1235.8,
    "netUsd": 0.08
   },
   {
@@ -1297,7 +1328,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 965.127409425,
+   "perUserUsd": 965.634237525,
    "netUsd": -0.02
   },
   {
@@ -1432,7 +1463,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 372.96,
+   "perUserUsd": 373.38,
    "netUsd": 1.61
   },
   {
@@ -1508,7 +1539,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 916.22193709786,
+   "perUserUsd": 916.27966641152,
    "netUsd": -0.04
   },
   {
@@ -1619,7 +1650,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44840.9,
+   "perUserUsd": 44869.1,
    "netUsd": 1.25
   },
   {
@@ -1628,8 +1659,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1827.0000000000002,
-   "netUsd": -4.09
+   "perUserUsd": 1836.5,
+   "netUsd": -4.08
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1940,7 +1971,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.39
+   "netUsd": 4.38
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -1996,15 +2027,6 @@
    "title": "How does the year-end giveaway work?",
    "url": "https://support.bitvavo.com/hc/en-us/articles/53888340667793-How-does-the-year-end-giveaway-work",
    "why": "raffle"
-  },
-  {
-   "id": "tg:Bybit_Announcements/10267",
-   "venue": "Bybit",
-   "title": "Spend worldwide, enjoy up to 10% cashback and choose rewards in USDT, USDC or BTC",
-   "url": "https://www.bybit.com/en/cards/",
-   "why": "small",
-   "perUserUsd": 120,
-   "netUsd": 1
   },
   {
    "id": "bybit:2026-recap-is-ready-your-year-piece-by-piece--arta38f52430e5d",
