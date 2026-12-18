@@ -208,7 +208,9 @@ async function getPromosLive(): Promise<Collected> {
         // (event period to Jan 6), OKX Flash Earn the headline "| Dec 18-23, 2026" without the "Campaign Period: …, 07:00 UTC"
         // time; a range right after "Event / Campaign / Promotion / Activity period" wins over the others
         const ranges = [...txt.matchAll(new RegExp(String.raw`\b(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?(?:,? \d{1,2}(?::\d{2}\s?(?:[AaPp][Mm])?|\s?[AaPp][Mm]))?(?:\s*\(?(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\)?)?\s*(?:[-–—~～]|to|until|through)\s*(?:(${M})[a-z]*\.?\s?)?(\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`, "g"))];
-        const range = ranges.find((m) => /(?<![\w-])(?:event|campaign|promotion|activity|competition) (?:period|time|duration)\s*[:：]?\s*$/i.test(txt.slice(Math.max(0, (m.index ?? 0) - 40), m.index))) ?? ranges[0]
+        // (a labelled period that was over before the post belongs to another campaign on the same page)
+        const range = ranges.find((m) => /(?<![\w-])(?:event|campaign|promotion|activity|competition) (?:period|time|duration)\s*[:：]?\s*$/i.test(txt.slice(Math.max(0, (m.index ?? 0) - 40), m.index))
+            && Date.UTC(+(m[6] || m[3] || y0), mon(m[4] || m[1]), +m[5], 23, 59) > (p.publishedAt || 0)) ?? ranges[0]
           ?? txt.match(new RegExp(String.raw`\b(?:[Uu]ntil|[Tt]ill|[Tt]hrough|[Ee]nds?(?: on)?|[Ee]nding(?: on)?)\s+()()()(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`));
         // weekly audit 26.11: the end time and the offset count ("Dec 8, 14:00 (UTC+8)" showed 08:00 UTC instead of 06:00),
         // and a verification / payout period is not the campaign end (Bitbase "May 5 to May 18" verification)
