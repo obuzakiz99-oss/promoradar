@@ -1,5 +1,6 @@
 import { EEA, VENUE_RESTRICTED } from "./countries";
-import { recordLive } from "./archive";
+import { matchPayouts, recordLive } from "./archive";
+import { payoutPosts } from "./sources/telegram";
 import { buildShared } from "./sources/util";
 import fs from "node:fs";
 import path from "node:path";
@@ -808,7 +809,8 @@ async function getPromosLive(): Promise<Collected> {
   // 18.12: KYC, minimum deposit, "new users only" and country exclusions now reach the pages (quote-checked facts only)
   const evidence = getEvidence([...checked].sort((x, y) => y.publishedAt - x.publishedAt), details, now);
   const filled = applyEvidence(checked, evidence);
-  recordLive(filled, i18n);
+  recordLive(filled, i18n, details);
+  matchPayouts(payoutPosts());
   return { ...data, promos: filled, details, i18n, faq };
 }
 

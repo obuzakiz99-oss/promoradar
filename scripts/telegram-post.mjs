@@ -215,5 +215,30 @@ for (const [key, text] of msgs.slice(0, MAX_PER_RUN)) {
   }
 }
 
+// 19.12 (owner: "клод робить сповіщення в телеграм"): deadline reminder — once a day from 07:00 UTC (09:00 Kyiv), the
+// running promos that end within the next 30 hours (and not in the next 2), best realistic amount first, up to 5 in one post
+{
+  const R = {
+    uk: { head: "⏳ <b>Останній день акцій</b>", sub: "Закінчуються протягом доби — якщо брали участь, перевірте, чи виконали умови.", real: "реально", until: "до", none: "" },
+    en: { head: "⏳ <b>Last day for these promos</b>", sub: "They end within a day — if you joined, check that you met the terms.", real: "realistically", until: "until", none: "" },
+    ru: { head: "⏳ <b>Последний день акций</b>", sub: "Заканчиваются в течение суток — если участвовали, проверьте, что выполнили условия.", real: "реально", until: "до", none: "" },
+  }[LANG];
+  const now = new Date(), day = now.toISOString().slice(0, 10);
+  if (now.getUTCHours() >= 7 && state.remindDay !== day) {
+    const soon = feed.promos.filter((p) => !flagged.has(p.id) && p.venue.kind !== "airdrop" && !p.evergreen && !p.meta?.thin && p.meta?.community === undefined
+      && p.endsAt && p.endsAt - Date.now() > 2 * 3600_000 && p.endsAt - Date.now() < 30 * 3600_000 && !(p.startsAt && p.startsAt > Date.now()))
+      .filter((p) => (p.meta?.value?.net ?? 0) >= 1 || p.meta?.perUser?.amount)
+      .sort((a, b) => (b.meta?.value?.net ?? 0) - (a.meta?.value?.net ?? 0)).slice(0, 5);
+    if (soon.length) {
+      const hhmm = (ts) => new Date(ts).toLocaleString(LANG === "en" ? "en-GB" : LANG === "ru" ? "ru-RU" : "uk-UA", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Kyiv" });
+      const rows = soon.map((p) => { const n = p.meta?.value?.net; return `• <b>${esc(p.venue.name)}</b> — ${esc(trTitle(p).replace(/\s+/g, " ").trim())}\n  ${n && Math.round(n) >= 1 ? `💰 ${R.real} ≈ $${Math.round(n)} · ` : ""}⏳ ${R.until} ${hhmm(p.endsAt)}${SITE ? ` · <a href="${SITE}/${LANG}/p/${slugOf(p)}/?ref=tg-channel">${L.more}</a>` : ""}`; });
+      const text = [R.head, R.sub, "", rows.join("\n\n"), SITE ? `\n<a href="${SITE}/${LANG}/calendar/?ref=tg-channel">📅 ${({ uk: "Календар дедлайнів", en: "Deadline calendar", ru: "Календарь дедлайнов" })[LANG]} →</a>` : ""].join("\n");
+      const r = await send(text);
+      if (r.ok) { state.remindDay = day; saveState(); console.log(`telegram: deadline reminder sent (${soon.length})`); }
+      else console.log("telegram reminder error", r.status, r.why);
+    } else { state.remindDay = day; }
+  }
+}
+
 saveState(); // unsent items stay unseen and go out on the next run
 console.log(`telegram: ${msgs.length} new, ${sent} sent (cap ${MAX_PER_RUN}/run)`);
