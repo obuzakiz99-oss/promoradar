@@ -9,6 +9,9 @@ export const SITE = {
   telegram: "https://t.me/promoradarapp", // official channel (created 24.11)
   contact: "https://t.me/Arturkagtr",     // owner's personal Telegram: contact line, "report error", ads (27.11)
   contactEmail: "hello@promoradar.xyz",
+  // 18.12 personal Telegram alerts: the bot's username without "@" (server/alerts_bot.py runs it). Empty = the
+  // «Отримувати в Telegram» buttons are not shown.
+  alertsBot: "",
   revalidateSeconds: 900,                 // fetch cache for `next start` only; the live site rebuilds every 30 min (pages.yml)
   freshDays: 30,                          // dated promos older than this (and without an end date) are hidden
 };

@@ -1,3 +1,4 @@
+import { EEA, VENUE_RESTRICTED } from "./countries";
 import { recordLive } from "./archive";
 import { buildShared } from "./sources/util";
 import fs from "node:fs";
@@ -818,7 +819,9 @@ export function publicFeed(c: Collected) {
     const d = c.i18n?.[l] ?? {};
     titles[l] = Object.fromEntries(c.promos.filter((p) => d[p.title.trim()]).map((p) => [p.id, d[p.title.trim()]]));
   }
-  return { promos: c.promos, status: c.status, fetchedAt: c.fetchedAt, titles };
+  // 18.12: the Telegram alerts bot (server/alerts_bot.py) checks a reader's country with the same data the site uses
+  const restricted = Object.fromEntries(Object.entries(VENUE_RESTRICTED).map(([v, r]) => [v, r.codes]));
+  return { promos: c.promos, status: c.status, fetchedAt: c.fetchedAt, titles, restricted, eea: EEA };
 }
 
 /** Sum of prize pools denominated in dollars/stablecoins. */
