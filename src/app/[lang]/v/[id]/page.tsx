@@ -75,7 +75,7 @@ export default async function VenuePage({ params }: { params: Params }) {
             <VenueLogo v={v} size={80} rounded="rounded-2xl" />
             <div className="flex-1">
               {/* audit 07.12 (wave 3): no caps labels, 14px; lime only on the join button */}<div className="text-sm text-ink-3">{t.kinds[v.kind]}</div>
-              <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-5xl">{v.name}</h1>
+              <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-5xl">{v.name}{/* SEO 18.12: the H1 was the bare name; Search Console shows "<exchange> bonus / promo code" queries at positions 27–44 */}<span className="mt-1 block font-sans text-base font-normal tracking-normal text-ink-2 sm:text-lg">{({ uk: "бонус за реєстрацію і промокод", en: "sign-up bonus & promo code", ru: "бонус за регистрацию и промокод" } as const)[lang]}</span></h1>
               <p className="mt-2 font-mono text-sm text-ink-2">{mine.length} {plural(mine.length, lang, "promo")} {t.venue.count.split(" ").slice(1).join(" ")}</p>
               <TourButton lang={lang} className="mt-1" />
             </div>
