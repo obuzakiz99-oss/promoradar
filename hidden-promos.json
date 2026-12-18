@@ -1,5 +1,5 @@
 {
- "at": 1797582459601,
+ "at": 1797583701318,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39042",
@@ -310,6 +310,13 @@
    "url": "https://t.me/HTXGlobalAnnouncementChannel/15990",
    "why": "ended",
    "of": "2026-12-15T23:59"
+  },
+  {
+   "id": "tg:HTXGlobalAnnouncementChannel/15988",
+   "venue": "HTX",
+   "title": "Enjoy Earn Rewards This Winter on HTX!",
+   "url": "https://www.htx.com/en-us/financial/earn/h5/newDetail?activeTab=3",
+   "why": "news"
   },
   {
    "id": "bitget:12560603902243",
@@ -755,21 +762,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Kucoin_News/37432",
-   "venue": "KuCoin",
-   "title": "Pass the baton, build your relay team, and unlock more chances to win!",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
-   "why": "news"
-  },
-  {
-   "id": "tg:Bitrue_official/11348",
-   "venue": "Bitrue",
-   "title": "Win $30,000! — Flash Champion Challenge Is LIVE!",
-   "url": "https://www.bitrue.com/Futures-Fortune-airdrop/Flash-Champion?cn=399990",
-   "why": "ended",
-   "of": "2026-12-14T23:59"
-  },
-  {
    "id": "hibt:18644353471119",
    "venue": "Hibt",
    "title": "Hibt Spot Trading Incentive Campaign",
@@ -986,6 +978,24 @@
    "why": "region"
   },
   {
+   "id": "tg:LBanknews/21187",
+   "venue": "LBank",
+   "title": "20 USDT bonus for completing pilot tasks",
+   "url": "https://www.lbank.com/support/articles/2132825769645187072",
+   "why": "small",
+   "perUserUsd": 20,
+   "netUsd": 20
+  },
+  {
+   "id": "tg:Kucoin_News/37654",
+   "venue": "KuCoin",
+   "title": "KuKu is racing across the snow in search of rewards",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 0.23
+  },
+  {
    "id": "gate:103391",
    "venue": "Gate",
    "title": "CFD Trading Restart: Return for 200 USDx and Get Up to 612 USDT in Airdrops",
@@ -1009,7 +1019,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 27.09,
+   "perUserUsd": 27.169999999999998,
    "netUsd": 1.2
   },
   {
@@ -1079,15 +1089,6 @@
    "why": "raffle",
    "perUserUsd": 50,
    "netUsd": 0.58
-  },
-  {
-   "id": "tg:Kucoin_News/37642",
-   "venue": "KuCoin",
-   "title": "Soar to the top — Land on a win!",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
   },
   {
    "id": "tg:Kucoin_News/37640",
@@ -1184,7 +1185,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1403,
+   "perUserUsd": 1404,
    "netUsd": -4.3
   },
   {
@@ -1193,7 +1194,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 1241,
+   "perUserUsd": 1237.2,
    "netUsd": 0.08
   },
   {
@@ -1332,8 +1333,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 969.8155693499999,
-   "netUsd": -0.02
+   "perUserUsd": 982.1061507750001,
+   "netUsd": -0.01
   },
   {
    "id": "bitget:12560603903359",
@@ -1459,7 +1460,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 379.26,
+   "perUserUsd": 380.38,
    "netUsd": 1.64
   },
   {
@@ -1535,7 +1536,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 920.0898011130801,
+   "perUserUsd": 914.60551631538,
    "netUsd": -0.04
   },
   {
@@ -1646,7 +1647,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44805.9,
+   "perUserUsd": 44670,
    "netUsd": 1.25
   },
   {
@@ -1655,8 +1656,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1856.5000000000002,
-   "netUsd": -4.07
+   "perUserUsd": 1878.5,
+   "netUsd": -4.06
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1875,7 +1876,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 924.1323484606,
+   "perUserUsd": 923.2216938011,
    "netUsd": -0.04
   },
   {
@@ -2206,6 +2207,15 @@
    "url": "https://www.kucoin.com/campaigns/spotline_legoauto_holiday261217?appNeedLang=true&loading=2&transparentTitle=true&%3Futm_source=SpotTG",
    "why": "raffle",
    "netUsd": 16.67
+  },
+  {
+   "id": "tg:Kucoin_News/37642",
+   "venue": "KuCoin",
+   "title": "Soar to the top — Land on a win!",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 0.23
   },
   {
    "id": "tg:Kucoin_News/37639",
