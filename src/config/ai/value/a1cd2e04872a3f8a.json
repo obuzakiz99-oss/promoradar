@@ -1,1 +1,1 @@
-{"id":"tg:LBanknews/21193","h":"Rfnqoe62V_azW0wo","v":1,"at":1797599522601,"data":{"isPromo":true,"socialOnly":false,"mech":"pool_share","act":{"kind":"trade_spot"},"pool":{"amount":70000,"unit":"USDT"}}}
+{"id":"tg:LBanknews/21193","h":"oCK2AwIZrss2Fh7w","v":1,"at":1797606939458,"data":{"isPromo":true,"socialOnly":false,"mech":"tiers","act":{"kind":"deposit","usd":100},"typical":{"amount":5,"unit":"USDT"},"max":{"amount":600,"unit":"USDT"},"pool":{"amount":70000,"unit":"USDT"}}}
