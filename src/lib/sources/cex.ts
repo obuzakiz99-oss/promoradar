@@ -96,6 +96,7 @@ export const biconomy = zendesk("biconomy", "biconomy.zendesk.com");
 export const hibt = zendesk("hibt", "support.hibt.com", [8195235142415]);   // 14.11 "Activity" section
 export const bitvavo = zendesk("bitvavo", "support.bitvavo.com");
 export const zoomex = zendesk("zoomex", "zoomex.zendesk.com");
+export const alphax = zendesk("alphax", "announcement.alphax.com", [14502516054927]);   // 19.12 «Latest campaigns»
 export const websea = zendesk("websea", "webseahelp.zendesk.com", [8895097566095]);   // 14.11 "latest events"
 export const gemini = zendesk("gemini", "support.gemini.com");   // 14.11 help centre, filtered to promos
 
@@ -204,4 +205,4 @@ export async function kraken(): Promise<Raw[]> {
 }
 
 /** Direct exchange APIs/pages. Exchanges not listed here are covered via their official Telegram channel. */
-export const CEX_SOURCES: Partial<Record<keyof typeof CEX, () => Promise<Raw[]>>> = { binance, bybit, okx, bitget, kucoin, gate, xt, bitunix, weex, bitbase, biconomy, hibt, bitvavo, zoomex, websea, bitfinex, blofin, kraken, gemini, hotcoin, bydfi, poloniex, pionex, mexc, toobit };
+export const CEX_SOURCES: Partial<Record<keyof typeof CEX, () => Promise<Raw[]>>> = { binance, bybit, okx, bitget, kucoin, gate, xt, bitunix, weex, bitbase, biconomy, hibt, bitvavo, zoomex, websea, alphax, bitfinex, blofin, kraken, gemini, hotcoin, bydfi, poloniex, pionex, mexc, toobit };

@@ -42,6 +42,8 @@ export const CEX: Record<string, V> = {
   hibt:     cex("hibt",     "Hibt",     "#F5B300", "#141005", "Hb", "https://coin-images.coingecko.com/markets/images/11765/small/1000125652.jpg?1732085736", "https://hibt.com"),
   bitvavo:  cex("bitvavo",  "Bitvavo",  "#0051FF", "#FFFFFF", "Bv", "https://coin-images.coingecko.com/markets/images/714/small/bitvavo-mark-square-black.png?1706864670", "https://bitvavo.com/en"),
   zoomex:   cex("zoomex",   "Zoomex",   "#FF7A00", "#140A00", "Zx", "https://coin-images.coingecko.com/markets/images/11948/small/zoomex.png?1747987100", "https://www.zoomex.com/en-US/"),
+  // 19.12 (owner: "так"): AlphaX — on CoinGecko / CMC since 2025; campaigns from the help centre's «Latest campaigns» section
+  alphax:   cex("alphax",   "AlphaX",   "#E9EDF2", "#0B0D10", "AX", "https://coin-images.coingecko.com/markets/images/22274/small/AX_200_200_2.png?1780035572", "https://www.alphax.com/en"),
   websea:   cex("websea",   "Websea",   "#14C08B", "#04140F", "Ws", "https://coin-images.coingecko.com/markets/images/1365/small/websea-logo-png.png?1706865385", "https://www.websea.com/en"),
   toobit:   cex("toobit",   "Toobit",   "#F0B90B", "#141005", "Tb", "https://coin-images.coingecko.com/markets/images/1139/small/Toobit_logo400X400.png?1706865157", "https://www.toobit.com"),
   coinstore: cex("coinstore", "Coinstore", "#FF3DA1", "#FFFFFF", "Cs", "https://coin-images.coingecko.com/markets/images/747/small/CS_New_Logo_Pink.png?1751613895", "https://www.coinstore.com"),
