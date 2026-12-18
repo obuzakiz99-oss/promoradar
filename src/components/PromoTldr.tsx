@@ -24,7 +24,7 @@ type Tx = {
   act: Record<"trade" | "deposit" | "stake" | "hold" | "buy", (a: string) => string>; free: string; ref: string; earn: string; comp: string;
   siteOnly: string; siteLink: string; rulesBelow: string;
   hi: string; copy: string; dual: string; lock: string; transfer: (x?: string) => string; need: (x: string) => string; mid: string; rank: string;
-  low: string; lowStable: string; lowFree: string; lowSteps: string; price: string; unknown: string; luck: string;
+  low: string; lowStable: string; lowFree: string; lowSteps: string; price: string; priceDep: string; unknown: string; luck: string;
   tradeBonus: string; mixedBonus: string;
   noEnd: string; standing: string; starts: (d: string) => string;
 };
@@ -44,7 +44,7 @@ const TX: Record<Locale, Tx> = {
     transfer: (x) => (x ? `Потрібно від ${x}: перенести акції чи активи від іншого брокера` : "Потрібні акції чи активи в іншого брокера, щоб їх перенести"), need: (x) => `потрібно від ${x}`,
     mid: "Середній: треба торгувати — комісії з'їдають частину нагороди", rank: "Середній: платять лише найкращим у рейтингу, а комісії платять усі",
     low: "Низький: ф'ючерсів і плеча не потрібно", lowStable: "Низький: гроші лишаються у стейблкоїні (≈ $1)", lowFree: "Низький: без вкладень", lowSteps: "Низький: у кроках немає ф'ючерсів і плеча",
-    price: "Середній: ціна самої монети може впасти сильніше, ніж принесуть відсотки", unknown: "Невідомо: умови тільки на сайті біржі — перевірте, чи немає там ф'ючерсів", luck: "Без вкладень, але виграш — лише шанс",
+    price: "Середній: ціна самої монети може впасти сильніше, ніж принесуть відсотки", priceDep: "Середній: ціна монети, яку вносите, може впасти сильніше, ніж принесе нагорода", unknown: "Невідомо: умови тільки на сайті біржі — перевірте, чи немає там ф'ючерсів", luck: "Без вкладень, але виграш — лише шанс",
     tradeBonus: "бонус на торгівлю, не гроші — вивести не можна", mixedBonus: "частина — бонус на торгівлю, його вивести не можна",
     noEnd: "дата не вказана — перевірте на біржі", standing: "постійно, без дати завершення", starts: (d) => `старт ${d}`,
   },
@@ -63,7 +63,7 @@ const TX: Record<Locale, Tx> = {
     transfer: (x) => (x ? `You need ${x} or more: move stocks or assets in from another broker` : "You need stocks or assets at another broker to move in"), need: (x) => `you need ${x} or more`,
     mid: "Medium: you have to trade — fees eat part of the reward", rank: "Medium: only the top of the ranking is paid, everyone pays fees",
     low: "Low: no futures or leverage needed", lowStable: "Low: your money stays in a stablecoin (≈ $1)", lowFree: "Low: no deposit", lowSteps: "Low: the steps have no futures or leverage",
-    price: "Medium: the coin's own price can fall more than the interest brings", unknown: "Unknown: the terms are only on the exchange's site — check them for futures", luck: "No deposit, but winning is only a chance",
+    price: "Medium: the coin's own price can fall more than the interest brings", priceDep: "Medium: the price of the coin you put in can fall more than the reward brings", unknown: "Unknown: the terms are only on the exchange's site — check them for futures", luck: "No deposit, but winning is only a chance",
     tradeBonus: "a trading bonus, not money — it can't be withdrawn", mixedBonus: "part of it is a trading bonus that can't be withdrawn",
     noEnd: "no date given — check on the exchange", standing: "ongoing, no end date", starts: (d) => `starts ${d}`,
   },
@@ -82,7 +82,7 @@ const TX: Record<Locale, Tx> = {
     transfer: (x) => (x ? `Нужно от ${x}: перевести акции или активы от другого брокера` : "Нужны акции или активы у другого брокера, чтобы их перевести"), need: (x) => `нужно от ${x}`,
     mid: "Средний: нужно торговать — комиссии съедают часть награды", rank: "Средний: платят только лучшим в рейтинге, а комиссии платят все",
     low: "Низкий: фьючерсы и плечо не нужны", lowStable: "Низкий: деньги остаются в стейблкоине (≈ $1)", lowFree: "Низкий: без вложений", lowSteps: "Низкий: в шагах нет фьючерсов и плеча",
-    price: "Средний: цена самой монеты может упасть сильнее, чем принесут проценты", unknown: "Неизвестно: условия только на сайте биржи — проверьте, нет ли там фьючерсов", luck: "Без вложений, но выигрыш — только шанс",
+    price: "Средний: цена самой монеты может упасть сильнее, чем принесут проценты", priceDep: "Средний: цена монеты, которую вносите, может упасть сильнее, чем принесёт награда", unknown: "Неизвестно: условия только на сайте биржи — проверьте, нет ли там фьючерсов", luck: "Без вложений, но выигрыш — только шанс",
     tradeBonus: "бонус на торговлю, не деньги — вывести нельзя", mixedBonus: "часть — бонус на торговлю, его вывести нельзя",
     noEnd: "дата не указана — проверьте на бирже", standing: "постоянно, без даты окончания", starts: (d) => `старт ${d}`,
   },
@@ -106,8 +106,12 @@ export function headlineOf(p: Promo, m: M, lang: Locale, t: Traits = promoTraits
   const upTo = !!m.aprUpTo || /\bup to\s+[\d.,]+\s?%/i.test(p.titleOrig ?? p.title);
   if (ex && v?.apr !== undefined && v.base !== undefined) return T.aprOn(`${upTo ? T.upToPre : ""}${num(v.apr, lang)}`, v.base < 1000 ? T.first(ex.base) : ex.base, ex.gain, T.days(ex.days));
   if (v?.net !== undefined && v.net > 0 && v.conf !== "low" && v.basis !== "chance" && v.basis !== "max" && v.mech !== "apr" && !v.unsure) return T.approx(compactUsd(v.net, lang));
-  if (m.aprPct !== undefined && m.aprStable !== undefined && m.aprStable < m.aprPct) return T.aprMix(num(m.aprStable, lang), num(m.aprPct, lang));
-  if (m.aprPct !== undefined) return T.apr(num(m.aprPct, lang));
+  // audit 18.12 (accuracy): Biconomy Futures League (a 50K leaderboard, up to 1 910 USDT each) read «8% річних на вашу суму» from a
+  // side Futures Earn; LBank / XT "Up to 20%" read a flat «20% річних» — outside Earn the per-person amount or the pool leads,
+  // and an "up to" rate keeps its "до"
+  const aprLeads = p.category === "earn" || (!pu && !pool);
+  if (aprLeads && m.aprPct !== undefined && m.aprStable !== undefined && m.aprStable < m.aprPct) return T.aprMix(num(m.aprStable, lang), num(m.aprPct, lang));
+  if (aprLeads && m.aprPct !== undefined) return T.apr(`${upTo ? T.upToPre : ""}${num(m.aprPct, lang)}`);
   // audit 11.12 (accuracy): OKX STRN "share rewards based on effective volume, up to 13,000 STRN per user" (pool_share) and Ourbit
   // "grow your volume to win up to 500 USDT" (milestones) read «лише за найвищі місця в рейтингу» — the competition category
   // alone is not a ranking; a pro-rata pool comes first, and "top places" needs a ranked mechanic or rank words
@@ -187,7 +191,8 @@ export function PromoTldr({ p, m, lang, now, lock, steps, stepsEn, facts, rules,
     : m.minEntry ? lowR(T.low)
     // the steps put money in: a dollar coin keeps the risk low, any other coin (Bitget "deposit BTC") carries its price
     // audit 17.12: on a referral the deposit in the steps is the invited friend's, not yours — HTX "invite a friend… (реєстрація, внесок, торгівля)" read "Середній: ціна монети може впасти, ніж принесуть відсотки"
-    : known && putsMoney && p.category !== "referral" ? (stableIn ? lowR(T.lowStable) : midR(T.price))
+    // audit 18.12 (texts): Bybit Holiday Unwrap (a prize pool) read "…ніж принесуть відсотки" — interest only where there is a rate
+    : known && putsMoney && p.category !== "referral" ? (stableIn ? lowR(T.lowStable) : midR(p.category === "earn" || m.aprPct !== undefined ? T.price : T.priceDep))
     : known ? (t.chance ? greyR(T.luck) : lowR(T.lowSteps))
     : greyR(T.unknown);
   // a big entry is said once, at the end of the risk line (owner 07.12: "потрібно $X")

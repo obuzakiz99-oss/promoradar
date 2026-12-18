@@ -17,6 +17,8 @@ export const currentDeal = (now: number): Deal | undefined => {
   const d = DEALS[0];
   return d && (!d.ends || Date.parse(d.ends) > now) ? d : undefined;
 };
+// audit 18.12 (texts): /en/ read "Advertised maximum 2 130 USDT" — deal.json is written the uk way; en groups with a comma
+export const adMaxIn = (d: Deal, lang: Locale) => (lang === "en" ? d.adMax.replace(/(\d)[\s\u00a0](?=\d{3}\b)/g, "$1,") : d.adMax);
 export const dealEnded = (d: Deal, now: number) => !!d.ends && Date.parse(d.ends) <= now;
 
 export const DL: Record<Locale, {

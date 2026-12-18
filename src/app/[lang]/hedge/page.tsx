@@ -27,7 +27,7 @@ export default async function HedgePage({ params }: { params: Params }) {
   const t = getDict(lang), T = TOOLS[lang];
   const pools = await getPools();
   const live = pools.projects.filter((p) => p.status === "live");
-  const options = hedgeOptions(live, pools.hedge, pools.prices, pools.fetchedAt);
+  const options = hedgeOptions(live, pools.hedge, pools.prices, pools.fetchedAt, lang);
   return (
     <>
       <main className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6">

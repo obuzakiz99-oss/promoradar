@@ -38,6 +38,10 @@ export function applyVerified(promos: Promo[], details: Record<string, PromoDeta
     const use = (k: FieldKey) => m[k].from === "manual" && !m[k].flags.includes("changed") ? rec.fields[k] : undefined;
     const ends = use("ends");
     if (ends && typeof ends.value === "string" && ends.status === "fact") p.endsAt = Date.parse(ends.value);
+    // audit 18.12 (accuracy): Bybit "Turns 8" (rules not cached) showed a blank start and the feed's 31.12 end — the hand-checked
+    // start counts too, not only the end
+    const starts = use("starts");
+    if (starts && typeof starts.value === "string" && starts.status === "fact" && Number.isFinite(Date.parse(starts.value))) p.startsAt = Date.parse(starts.value);
     const ad = use("adMax");
     if (ad?.status === "fact" && typeof ad.value === "number" && STABLE.test(ad.unit ?? "")) meta.perUser = { amount: ad.value, unit: ad.unit!, usd: ad.value, text: ad.quote ?? "" };
     else if (ad?.status === "unknown") delete meta.perUser;

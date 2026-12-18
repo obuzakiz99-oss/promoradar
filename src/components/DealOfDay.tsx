@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { withBase } from "@/lib/base";
-import { DL, currentDeal, dayLabel } from "@/lib/deal";
+import { DL, adMaxIn, currentDeal, dayLabel } from "@/lib/deal";
 import { Icon } from "./Icon";
 
 /** Home block «Акція дня» (owner 17.12): compact — the promise, the realistic number, Ukraine status, link to the breakdown. */
@@ -24,7 +24,7 @@ export function DealOfDay({ lang, now }: { lang: Locale; now: number }) {
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl border border-line bg-surface p-4">
               <p className="text-sm text-ink-3">{L.ad}</p>
-              <p className="mt-1 font-mono text-xl font-bold text-ink-3 line-through decoration-ink-3/60 sm:text-2xl">{d.adMax}</p>
+              <p className="mt-1 font-mono text-xl font-bold text-ink-3 line-through decoration-ink-3/60 sm:text-2xl">{adMaxIn(d, lang)}</p>
             </div>
             <div className="rounded-2xl border border-lime/40 bg-surface p-4">
               <p className="text-sm text-ink-3">{L.real}</p>

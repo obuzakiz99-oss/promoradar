@@ -9,7 +9,7 @@ const TX: Record<Locale, {
   rBonus: string; rFee: string; rNet: string; good: string; thin: string; bad: string; empty: string; voucherNote: string; edge: (x: string) => string; note: string;
 }> = {
   uk: {
-    bonus: "Бонус, $", volume: "Скільки треба наторгувати, $", volumeHint: "Купівля й продаж зазвичай рахуються окремо: купили на $1000 і продали на $1000 — це $2000 обсягу.",
+    bonus: "Бонус, $", volume: "Скільки треба наторгувати, $", volumeHint: "Купівля й продаж зазвичай рахуються окремо: купили на $1 000 і продали на $1 000 — це $2 000 обсягу.",
     fee: "Комісія біржі, %", feeHint: "Подивіться свою комісію в налаштуваннях біржі. 0,1 тут лише приклад.",
     kind: "Що саме дають", cash: "Гроші", voucher: "Ваучер",
     rBonus: "Бонус", rFee: "Комісія за обсяг", rNet: "Лишиться вам",
@@ -19,7 +19,7 @@ const TX: Record<Locale, {
     note: "Це оцінка лише комісії. Ціна монети може впасти, спред і фандинг теж коштують грошей. Не фінансова порада.",
   },
   en: {
-    bonus: "Bonus, $", volume: "Volume you must trade, $", volumeHint: "Buying and selling usually count separately: buy $1000 and sell $1000 and you have $2000 of volume.",
+    bonus: "Bonus, $", volume: "Volume you must trade, $", volumeHint: "Buying and selling usually count separately: buy $1,000 and sell $1,000 and you have $2,000 of volume.",
     fee: "Exchange fee, %", feeHint: "Check your own fee in the exchange settings. 0.1 is only an example.",
     kind: "What you get", cash: "Cash", voucher: "Voucher",
     rBonus: "Bonus", rFee: "Fees for that volume", rNet: "Left for you",
@@ -29,7 +29,7 @@ const TX: Record<Locale, {
     note: "This covers fees only. The coin's price can fall, and spread and funding cost money too. Not financial advice.",
   },
   ru: {
-    bonus: "Бонус, $", volume: "Сколько нужно наторговать, $", volumeHint: "Покупка и продажа обычно считаются отдельно: купили на $1000 и продали на $1000 — это $2000 объёма.",
+    bonus: "Бонус, $", volume: "Сколько нужно наторговать, $", volumeHint: "Покупка и продажа обычно считаются отдельно: купили на $1 000 и продали на $1 000 — это $2 000 объёма.",
     fee: "Комиссия биржи, %", feeHint: "Посмотрите свою комиссию в настройках биржи. 0,1 здесь только пример.",
     kind: "Что именно дают", cash: "Деньги", voucher: "Ваучер",
     rBonus: "Бонус", rFee: "Комиссия за объём", rNet: "Останется вам",

@@ -185,8 +185,10 @@ async function getPromosLive(): Promise<Collected> {
         // audit 23.11 (round 5): the end time is optional ("2026/10/31 00:00 – 2026/12/01 (UTC+8)" → end of that day) and
         // KuCoin's US-style "10/28/2026 08:00 ~ 11/27/2026 15:59:59 (UTC)" is read too
         // audit 17.12 (accuracy): Toobit "2026-12-15 10:00 UTC – 2026-12-17 10:00 UTC" (a zone after each date) did not match
-        const R = /(\d{4})[./-](\d{1,2})[./-](\d{1,2})[^\d]{0,4}(?:\d{1,2}:\d{2}(?::\d{2})?)?(?:\s*[(（]?\s*(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\s*[)）]?)?\s*[-–~]\s*(\d{4})[./-](\d{1,2})[./-](\d{1,2})\s*(?:(\d{1,2}):(\d{2})(?::\d{2})?)?\s*[(（]?\s*(?:UTC|GMT)\s*([+-]\d{1,2})?/i;
-        const US = /(\d{1,2})\/(\d{1,2})\/(\d{4})[^\d]{0,4}(?:\d{1,2}:\d{2}(?::\d{2})?)?(?:\s*[(（]?\s*(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\s*[)）]?)?\s*[-–~]\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(?:(\d{1,2}):(\d{2})(?::\d{2})?)?\s*[(（]?\s*(?:UTC|GMT)\s*([+-]\d{1,2})?/i;
+        // audit 18.12 (sections): KuCoin "12/10/2026 02:00:00 ～ 01/08/2027 15:59:59 (UTC)" (full-width tilde) and Binance MON
+        // "2026-12-18 00:00:00 (UTC) to 2028-07-02 …" had no end — the separator takes "～", "—" and "to / until / through"
+        const R = /(\d{4})[./-](\d{1,2})[./-](\d{1,2})[^\d]{0,4}(?:\d{1,2}:\d{2}(?::\d{2})?)?(?:\s*[(（]?\s*(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\s*[)）]?)?\s*(?:[-–—~～]|to|until|through)\s*(\d{4})[./-](\d{1,2})[./-](\d{1,2})\s*(?:(\d{1,2}):(\d{2})(?::\d{2})?)?\s*[(（]?\s*(?:UTC|GMT)\s*([+-]\d{1,2})?/i;
+        const US = /(\d{1,2})\/(\d{1,2})\/(\d{4})[^\d]{0,4}(?:\d{1,2}:\d{2}(?::\d{2})?)?(?:\s*[(（]?\s*(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\s*[)）]?)?\s*(?:[-–—~～]|to|until|through)\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(?:(\d{1,2}):(\d{2})(?::\d{2})?)?\s*[(（]?\s*(?:UTC|GMT)\s*([+-]\d{1,2})?/i;
         // the range is often split over two lines ("⏰ 2026.10.20 00:00:00 -" / "2026.10.27 23:59:59（UTC+8）")
         const txt0 = d.blocks.slice(0, 40).map((b) => b.x).join(" ");
         const r = txt0.match(R), u = r ? null : txt0.match(US);
@@ -581,11 +583,12 @@ async function getPromosLive(): Promise<Collected> {
     // audit 11.12 (accuracy): Bybit "Ready to take part? Swipe through for your guide to our 8th anniversary campaign" was a third
     // live card for one campaign — a thin Telegram guide / reminder post goes when a card of the venue from the last 3 weeks
     // shares its distinctive word ("anniversary")
+    // audit 18.12 (accuracy): …and Bybit "Week 3. More 8th anniversary rewards" (a weekly update of «Bybit Turns 8») was a second card
     const COMMON = new Set(["campaign", "campaigns", "rewards", "reward", "trade", "trading", "users", "guide", "through", "swipe", "share", "event", "events", "limited", "exclusive", "official", "bonus", "today", "start", "ready", "about", "there", "their", "these", "those", "which", "while", "every", "first"]);
     const words = (s: string) => new Set((s.toLowerCase().match(/\p{L}{5,}/gu) ?? []).filter((w) => !COMMON.has(w)));
     for (const p of promos) {
       const head = p.meta?.rawTitle ?? p.titleOrig ?? p.title;
-      if (!p.id.startsWith("tg:") || !p.meta?.thin || dups.has(p.id) || !/\b(guide|swipe through|how to (join|take part|participate)|reminder|icymi|recap|don['’]t miss)\b/i.test(head)) continue;
+      if (!p.id.startsWith("tg:") || !p.meta?.thin || dups.has(p.id) || !/\b(guide|swipe through|how to (join|take part|participate)|reminder|icymi|recap|don['’]t miss|week \d+|more [\w ]{0,30}rewards)\b/i.test(head)) continue;
       const w = [...words(head)].filter((x) => !words(p.venue.name).has(x));
       const o = [...promos].sort((a, b) => Number(dups.has(a.id) || a.id.startsWith("tg:")) - Number(dups.has(b.id) || b.id.startsWith("tg:"))).find((q) => q.id !== p.id && q.venue.id === p.venue.id && !q.meta?.thin && Math.abs(q.publishedAt - p.publishedAt) < 21 * 86400_000 && w.some((x) => words(q.titleOrig ?? q.title).has(x)));
       if (o) dupOf(p.id, `${p.venue.id}|guide|${w.join(" ")}`, o.id);
@@ -715,7 +718,15 @@ async function getPromosLive(): Promise<Collected> {
       if (a.pool) {
         const en = a.pool.amount.toLocaleString("en-US"), head0 = p.meta?.rawTitle ?? p.titleOrig ?? p.title;
         const at = head0.indexOf(en);
-        if (at >= 0 && /^\s*(?:[A-Z][A-Z0-9]{1,9}\s+)?(?:(?:subscription|deposit|staking|total|user)\s+)?(?:limit|quota|cap)s?\b/i.test(head0.slice(at + en.length))) {
+        // audit 18.12 (accuracy): …and Toobit 60% APR "Total cap | … → 10,000" in a rules table became «фонд 10 тис. USDC, ділиться
+        // пропорційно» — an amount in a cap / quota / limit column of a table is the product's quota, not a pool
+        let col = -1;
+        const inCapCol = (details[p.id]?.blocks ?? []).some((b) => {
+          if (b.t !== "tr" || !b.cells) return false;
+          if (!b.cells.some((c) => /\d/.test(c))) { col = b.cells.findIndex((c) => /\b(?:cap|quota|limit)s?\b/i.test(c) && !/\bmin(?:imum|\.)?\b/i.test(c)); return false; }
+          return col >= 0 && Number((b.cells[col] ?? "").replace(/[^\d.]/g, "")) === a.pool!.amount;
+        });
+        if (inCapCol || (at >= 0 && /^\s*(?:[A-Z][A-Z0-9]{1,9}\s+)?(?:(?:subscription|deposit|staking|total|user)\s+)?(?:limit|quota|cap)s?\b/i.test(head0.slice(at + en.length)))) {
           a.pool = undefined;
           if (p.reward && p.reward.amount === Number(en.replace(/,/g, ""))) p.reward = undefined;
         }

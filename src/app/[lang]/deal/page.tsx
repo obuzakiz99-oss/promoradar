@@ -8,7 +8,7 @@ import { Footer } from "@/components/Sections";
 import { Icon } from "@/components/Icon";
 import { getPromos } from "@/lib/promos";
 import { slugOf } from "@/lib/slug";
-import { DEALS, DL, dayLabel, dealEnded } from "@/lib/deal";
+import { DEALS, DL, adMaxIn, dayLabel, dealEnded } from "@/lib/deal";
 
 /**
  * «Акція дня» — full breakdown (owner 17.12). Everything here comes from src/config/deal.json, written by hand from the
@@ -45,7 +45,7 @@ export default async function DealPage({ params }: { params: Params }) {
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="rounded-2xl border border-line bg-surface p-5">
               <p className="text-sm text-ink-3">{L.ad}</p>
-              <p className="mt-1 font-mono text-3xl font-bold text-ink-3 line-through decoration-ink-3/60">{d.adMax}</p>
+              <p className="mt-1 font-mono text-3xl font-bold text-ink-3 line-through decoration-ink-3/60">{adMaxIn(d, lang)}</p>
             </div>
             <div className="rounded-2xl border border-lime/40 bg-surface p-5">
               <p className="text-sm text-ink-3">{L.real}</p>

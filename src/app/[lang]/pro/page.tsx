@@ -8,7 +8,7 @@ import { Footer } from "@/components/Sections";
 import { SITE } from "@/config/site";
 import { ProModules } from "@/components/ProModules";
 import { ProWaitlist } from "@/components/ProWaitlist";
-import { currentDeal } from "@/lib/deal";
+import { adMaxIn, currentDeal } from "@/lib/deal";
 
 /**
  * PRO preview (16.12, second audit §4 + homepage brief §7). PRO does NOT exist yet: no accounts, no payments, no alerts.
@@ -115,7 +115,7 @@ export default async function ProPage({ params }: { params: Params }) {
                 <div className="mt-3 rounded-xl border border-line bg-black/20 p-4 text-sm leading-relaxed">
                   <div className="font-bold text-ink">🔔 {X.alertHead}</div>
                   <div className="mt-1 text-ink">{deal[lang].title}</div>
-                  <div className="mt-2 text-ink-2">{X.ad}: <b>{deal.adMax}</b> · {X.real}: <b className="text-lime">≈ ${deal.real}</b></div>
+                  <div className="mt-2 text-ink-2">{X.ad}: <b>{adMaxIn(deal, lang)}</b> · {X.real}: <b className="text-lime">≈ ${deal.real}</b></div>
                   <div className="text-ink-2">{deal.ends && <>{X.ends}: {new Date(deal.ends).toLocaleDateString(lang === "en" ? "en-GB" : lang === "uk" ? "uk-UA" : "ru-RU", { day: "numeric", month: "long", timeZone: "UTC" })}, {new Date(deal.ends).toISOString().slice(11, 16)} UTC · </>}{X.ua}: {X.uaVal[deal.ua]}</div>
                   <a href={withBase(`/${lang}/deal/`)} className="mt-2 inline-flex min-h-10 items-center font-bold text-lime underline">{X.open} →</a>
                 </div>

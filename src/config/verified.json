@@ -2435,6 +2435,26 @@
           "by": "claude",
           "auto": null,
           "fp": "57zlt1"
+        },
+        "starts": {
+          "value": "2026-12-03T10:00:00.000Z",
+          "status": "fact",
+          "source": "https://announcements.bybit.com/en-US/article/bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a/",
+          "quote": "Event period: Dec 3, 2026, 10AM UTC – Jan 6, 2027, 11:59PM UTC",
+          "checked": "2026-12-18",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": null
+        },
+        "ends": {
+          "value": "2027-01-06T23:59:00.000Z",
+          "status": "fact",
+          "source": "https://announcements.bybit.com/en-US/article/bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a/",
+          "quote": "Event period: Dec 3, 2026, 10AM UTC – Jan 6, 2027, 11:59PM UTC",
+          "checked": "2026-12-18",
+          "method": "official_rules_read",
+          "by": "claude",
+          "auto": "2026-12-31T00:00:00.000Z"
         }
       },
       "notes": "Pieces of 8: tasks → points; 8 points share weekly prize pools and lucky draws. Full rules not cached."

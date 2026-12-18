@@ -30,6 +30,12 @@ function polish(t: string, lang: string): string {
   return fixWording(localNums(t
     .replace(/\[([^\]\n]{1,60})\][<(]https?:\/\/[^\s>)]+[>)]/g, "$1")
     .replace(/\s*、\s*/g, ", ")
+    // audit 18.12 (texts): full-width punctuation from Asian sources reached uk meta descriptions — "1 млн CWC：на платформі";
+    // "$75 USDT" named the currency twice (BTSE, /uk/bonuses/); bare amounts in translated tables stayed ungrouped —
+    // "15660 RSGP" (Biconomy) → "15 660 RSGP" (4+ digits right before a ticker; "2026 UTC" is a year and stays)
+    .replace(/\s*：\s*/g, ": ").replace(/\s*，\s*/g, ", ").replace(/！/g, "!").replace(/？/g, "?").replace(/\s*（/g, " (").replace(/）/g, ")")
+    .replace(/\$(\d[\d,.]*)\s?(USDT|USDC|FDUSD)\b/g, "$1 $2")
+    .replace(/(?<![\w.,:/$-])([1-9]\d{3,})(?=\s?(?!UTC\b|GMT\b)[A-Z]{2,10}\b)/g, (n: string) => n.replace(/\B(?=(\d{3})+$)/g, "\u00a0"))
     .replace(/\b([A-Z]{2,10}),(?=[A-Z]{2,10}\b)/g, "$1, "), lang), lang);
 }
 
@@ -139,8 +145,12 @@ export async function translateAll(lists: Record<TLang, string[]>): Promise<Reco
 
   if (providers.length) {
     // interleave: Ukrainian first (main audience), then Russian; each text goes to the first provider with budget left
-    for (const lang of LANGS) {
-      let todo = want[lang].filter((s) => (!store[lang][key(s)] || badMt(s, store[lang][key(s)].t)) && !MANUAL[lang]?.[key(s)] && !isCyr(s));
+    // audit 18.12 (texts): Ukrainian ran fully first, full rules included, so Russian titles/facts got nothing once the
+    // budgets were spent — 13 /ru/ cards in English ("Week 3. More 8th anniversary rewards"). Short texts (titles, facts)
+    // for both languages now go before any long rules text.
+    const SHORT = 400;
+    for (const long of [false, true]) for (const lang of LANGS) {
+      let todo = want[lang].filter((s) => (s.length > SHORT) === long && (!store[lang][key(s)] || badMt(s, store[lang][key(s)].t)) && !MANUAL[lang]?.[key(s)] && !isCyr(s));
       for (const pr of providers) {
         let i = 0;
         const rest: string[] = [];

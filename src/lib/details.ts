@@ -414,7 +414,9 @@ export function termsOf(d: PromoDetails | undefined, title: string, publishedAt:
     if (/\b(baseline|reference (period|window)|prior period|previous period)\b/i.test(l)) continue;
     if (/distribut|credited|airdropp?ed|snapshot|listing|trading (opening|opens|starts)|deposit (opening|opens)|withdrawal/i.test(l) && !periodRe.test(l)) continue;
     // audit 25.11 (deep): "Verification period: … – 18.05" (Bitbase) and Binance's payout date (08.01) were read as the campaign end
-    if (/\b(verification|settlement|payout|pay-?out|reward (distribution|issuance)|distribution (period|date|time)|claim (period|window)|review period|redemption|rewards? will be (distributed|credited|sent))\b/i.test(l)) continue;
+    // audit 18.12 (accuracy): Binance Alpha BILL "Token rewards will be made available … before 2027-01-05 13:00:00 (UTC)" became
+    // the end (the promo ran to 22.12) — when rewards become claimable is a payout date too
+    if (/\b(verification|settlement|payout|pay-?out|reward (distribution|issuance)|distribution (period|date|time)|claim (period|window)|review period|redemption|rewards? will be (distributed|credited|sent)|claimabl\w*|made available|become available|available (?:to|for) claim)\b/i.test(l)) continue;
     const ds = datesIn(docTz && !/\b(?:UTC|GMT)\b/i.test(l) ? `${l} (${docTz})` : l, publishedAt || undefined).filter((x) => ok(x.ms));
     if (ds.length >= 2 && (periodRe.test(l) || /\b(from|between)\b|\bto\b|[–—-]/i.test(l))) {
       starts.push(ds[0].ms); if (ds[0].hasTime) timed.push(ds[0].ms);
@@ -892,7 +894,8 @@ function chromeLabel(b: Block): boolean {
  */
 // audit 12.12 (texts): Telegram anchors left "Join the Campaign" / "Learn More About Themelia" (KuCoin), "Start here: Details"
 // (Bitrue), "Check Out All Binance Earn Opportunities!" (Binance Yield Arena), "Explore More Stock Campaigns:" in the rules
-const LINK_LABEL = /^(?:click here to (?:get|copy|view) (?:the |your )?(?:referral|invite|invitation) link|app(?:lication)? (?:download )?link|download link|(?:learn|read|see) more|more details|subscribe now|link|(?:grab your seat (?:&|and) )?join (?:the |this )?campaign(?: now| here)?|learn more about [\p{L}\p{N} .()-]{1,40}?(?: here)?|start here[\s:]*(?:details|join[- ]now)?|(?:check out|explore) (?:all |more )?[\p{L}\p{N} ]{0,30}(?:opportunities|campaigns|offers|promotions)(?: now)?|explore more)[\s:.!]*$/iu;
+// audit 18.12 (texts): HTX Year-End Carnival kept "Join Now HERE" (→ ru «Присоединяйтесь прямо сейчас ЗДЕСЬ») — the anchor lost its URL
+const LINK_LABEL = /^(?:click here to (?:get|copy|view) (?:the |your )?(?:referral|invite|invitation) link|app(?:lication)? (?:download )?link|download link|(?:learn|read|see) more|more details|subscribe now|link|(?:grab your seat (?:&|and) )?join (?:the |this )?campaign(?: now| here)?|learn more about [\p{L}\p{N} .()-]{1,40}?(?: here)?|start here[\s:]*(?:details|join[- ]now)?|(?:join|participate|register|trade|subscribe) (?:us |the event )?(?:right )?(?:now )?(?:here|now)|(?:click|tap) here(?: to (?:join|participate|register|subscribe))?|(?:check out|explore) (?:all |more )?[\p{L}\p{N} ]{0,30}(?:opportunities|campaigns|offers|promotions)(?: now)?|explore more)[\s:.!]*$/iu;
 const BREADCRUMB = /^[\p{L}.]{0,20}(?:support center|help center|centre d'aide)(?:faq|announcements?)?\S/iu;
 function ctaLine(b: Block): boolean {
   if (b.t === "tr") return false;

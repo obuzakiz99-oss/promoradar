@@ -383,11 +383,11 @@ function tasksOf(blocks: Array<{ t: string; x: string }>): Array<{ title: string
 
 const FAQ_TX: Record<Locale, { how: string; steps: string; when: string; form: string; claim: string; watch: string; title: string; note: (venue: string) => string }> = {
   uk: { how: "Як це працює — простими словами", steps: "Що зробити", when: "Коли прийде нагорода", form: "У якій формі", claim: "Як отримати", watch: "На що звернути увагу", title: "Часті питання",
-    note: (v) => `Пояснення склав AI тільки за офіційними правилами ${v}. Він може помилитися — перед участю звірте важливе з умовами нижче.` },
+    note: (v) => `Пояснення склав ШІ тільки за офіційними правилами ${v}. Він може помилитися — перед участю звірте важливе з умовами нижче.` },
   en: { how: "How it works — in plain words", steps: "What to do", when: "When the reward arrives", form: "In what form", claim: "How to get it", watch: "Watch out for", title: "Common questions",
     note: (v) => `Explained by AI strictly from ${v}'s official rules. It can make mistakes — check anything important against the terms below.` },
   ru: { how: "Как это работает — простыми словами", steps: "Что сделать", when: "Когда придёт награда", form: "В какой форме", claim: "Как получить", watch: "На что обратить внимание", title: "Частые вопросы",
-    note: (v) => `Пояснение составил AI только по официальным правилам ${v}. Он может ошибаться — перед участием сверьте важное с условиями ниже.` },
+    note: (v) => `Пояснение составил ИИ только по официальным правилам ${v}. Он может ошибаться — перед участием сверьте важное с условиями ниже.` },
 };
 
 // referral promos: the steps and the reward say who gets what (owner 13.11)
@@ -497,7 +497,8 @@ export default async function PromoPage({ params }: { params: Params }) {
     <span>
       <span className="font-bold text-ink">{R.upTo} {pu.amount.toLocaleString(nfLocale(lang))} {pu.unit}</span>
       {puUsd !== undefined && pu.unit !== "USD" && !/^USD/.test(pu.unit) && <span className="text-ink-3"> (≈{compactUsd(puUsd, lang)})</span>}
-      {pu.text.trim() && <span className="mt-1 block text-sm font-normal text-ink-3">“{pu.text}”</span>}
+      {/* audit 18.12 (texts): "“🤝 Invite Friends: …”" — the quote keeps the words, not the emoji */}
+      {noEmoji(pu.text).trim() && <span className="mt-1 block text-sm font-normal text-ink-3">“{noEmoji(pu.text).trim()}”</span>}
     </span>
   ) : <span className="font-normal text-ink-2">{(p.category === "earn" || m.aprPct !== undefined || m.apr !== undefined || /\b(APR|APY)\b/.test(p.titleOrig ?? p.title)) && p.reward
     // audit 04.12 (accuracy): Binance "share rewards from a grand prize pool of 600,000 XRP", OKX "100,000 USDT reward pool" said
@@ -858,7 +859,7 @@ export default async function PromoPage({ params }: { params: Params }) {
                 <div className="mt-4 rounded-xl border border-line bg-white/[0.02] p-4">
                   <div className="text-sm font-bold text-ink-3">{PT.quote}</div>
                   <ul className="mt-2 space-y-1.5 text-sm text-ink-2">
-                    {po.quotes.map((q, i) => <li key={i} className="[overflow-wrap:anywhere]">“{q}”</li>)}
+                    {po.quotes.map((q, i) => <li key={i} className="[overflow-wrap:anywhere]">“{noEmoji(q).trim()}”</li>)}
                   </ul>
                 </div>
               )}

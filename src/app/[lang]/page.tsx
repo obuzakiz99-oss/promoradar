@@ -113,7 +113,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const pins = todayPins(promos, lang, fetchedAt);
   // 17.12: no advertised "up to $200,000 per person" pool shares in the top — a big figure must come with our realistic
   // estimate (same test as the card's «≈ $X» line), otherwise the promo stays in the catalog but not on the first screen
-  const honest = (p: Promo) => { const v = p.meta?.value; const real = !!v && v.net !== undefined && v.basis !== "chance" && v.basis !== "max" && !v.unsure; const big = Math.max(p.reward?.usd ?? 0, p.meta?.perUser?.usd ?? 0); return (real || big <= 2000) && p.meta?.community === undefined; };   // 19.12: no someone-else's-referral-code promos in the top
+  // audit 18.12 (sections): "Binance Earn: RLUSD → фонд 250 тис. RLUSD" had no $ value, counted as $0 and passed — an amount
+  // we can't price is not "small"
+  const usdOrBig = (x?: { usd?: number }) => (x ? x.usd ?? Infinity : 0);
+  const honest = (p: Promo) => { const v = p.meta?.value; const real = !!v && v.net !== undefined && v.basis !== "chance" && v.basis !== "max" && !v.unsure; const big = Math.max(usdOrBig(p.reward), usdOrBig(p.meta?.perUser)); return (real || big <= 2000) && p.meta?.community === undefined; };   // 19.12: no someone-else's-referral-code promos in the top
   const pinned = live.filter((p) => pins.some((x) => x.id === p.id) && honest(p));
   // one promo per exchange in the top (17.12: two KuCoin cards side by side looked like a list, not a choice)
   const featured = [...pinned, ...live.filter((p) => !pinned.includes(p) && !p.meta?.thin && !p.sponsored && honest(p)).sort((a, b) => friendlyRank(b) - friendlyRank(a))].filter((p, i, a) => a.findIndex((x) => x.venue.id === p.venue.id) === i).slice(0, 3);

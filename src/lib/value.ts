@@ -247,7 +247,10 @@ export function stakeCapOf(d?: PromoDetails): number | undefined {
     if (b.t !== "tr" || !b.cells) continue;
     // audit 12.12 (pm): XT Dual Investment "+5% APR Voucher | Max. Principal Eligible for APR Boost | 100 USDT" — the calculator
     // paid 5% on any amount; a "max principal" column is the same per-user cap
-    const i = b.cells.findIndex((c) => (/\b(?:per[- ]user|individual|max(?:imum|\.)?)\b[^|]{0,30}\b(?:subscription )?(?:limit|cap|quota)\b|\b(?:subscription )?limit per user\b/i.test(c) || /\bmax(?:imum|\.)?\s*(?:eligible\s+)?principal\b/i.test(c)) && !/\bmin(?:imum|\.)?\b/i.test(c));
+    // audit 18.12 (accuracy): Toobit 60% APR "Total cap | Min subscription | Max subscription" → "10,000 | 10 | 100" — a bare
+    // "Max subscription" column was not seen as a cap; the page promised "$1 000 → +$4,93" where 100 USDC (≈ $0,49) is the most
+    const i = b.cells.findIndex((c) => (/\b(?:per[- ]user|individual|max(?:imum|\.)?)\b[^|]{0,30}\b(?:subscription )?(?:limit|cap|quota)\b|\b(?:subscription )?limit per user\b/i.test(c) || /\bmax(?:imum|\.)?\s*(?:eligible\s+)?principal\b/i.test(c)
+      || /^\s*max(?:imum|\.)?\s*(?:subscription|subscribe|stake|staking|deposit|lock(?:ed)?)(?:\s*(?:amount|per user))?\s*(?:\([^)]*\))?\s*$/i.test(c)) && !/\bmin(?:imum|\.)?\b/i.test(c));
     if (i >= 0 && !b.cells.some((c) => /^[\d.,\s]+$/.test(c))) { col = i; width = b.cells.length; continue; }
     if (col >= 0 && b.cells.length === width && STABLE.test(b.cells.join(" "))) {
       const m = b.cells[col].match(/^\s*([\d][\d,]*(?:\.\d+)?)\s*(USDT|USDC|USD1|FDUSD|USD)?\s*$/i);

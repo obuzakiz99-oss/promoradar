@@ -24,7 +24,9 @@ export const isReferral = (t: string) => REFERRAL.test(t);
  */
 export function earnVerbCategory(title: string, body: string): Category | undefined {
   // audit 27.11 (night): KuCoin "Earn extra draw entries for a chance to get surprise prizes" (a margin campaign) was filed as Earn
-  const extra = /\bearn\s+(extra|more|bonus|additional)\s+(draw|lucky|raffle|spin|entr|ticket|chance|point)/i.test(title);
+  // audit 18.12 (accuracy): MEXC "Flip daily, earn points, and win your share" (a flip-card game, 20 000 USDT a day) was filed
+  // as Earn with "Покласти монети в Earn" steps — "earn points" is a game score, not the Earn product
+  const extra = /\bearn\s+(extra|more|bonus|additional)\s+(draw|lucky|raffle|spin|entr|ticket|chance|point)/i.test(title) || /\bearn\s+(?:\w+\s+)?points?\b/i.test(title);
   if ((!extra && !/\bearn\s+(up to\s+)?\$?\d/i.test(title)) || /\b(apr|apy|stak\w*|savings|yield|subscri\w*|lock\w*|interest|dual investment|hold\w*|deposit\w*)\b|%/i.test(title)) return undefined;
   const c = classify(title.replace(/\bearn\b/gi, "get"), body);
   return c !== "other" && c !== "earn" ? c : extra ? "other" : undefined;
@@ -43,7 +45,11 @@ export function classify(title: string, hint?: string): Category {
     if (has(hint, /\bwelcome (gifts?|bonus(es)?|rewards?|packs?)\b/i)) return "bonus";
     return "referral";
   }
-  return kindOf(`${title} ${hint ?? ""}`);
+  // audit 18.12 (accuracy): Bitrue "Christmas Trading Wonderland" ($120K Trading Prize Pool, $5 000 daily airdrops on the side)
+  // was filed as an airdrop by the side word in the post — a prize pool in the post wins when the headline names neither
+  const k = kindOf(`${title} ${hint ?? ""}`);
+  if (k === "airdrop" && hint && kindOf(title) === "other" && has(hint, /\b(trading )?prize pool\b/i) && !has(hint, /(launchpool|launchpad|megadrop|hodler|candybomb|poolx|gempool|token sale)/i)) return "competition";
+  return k;
 }
 
 function kindOf(t: string): Category {
@@ -82,7 +88,8 @@ function kindOf(t: string): Category {
   return "other";
 }
 
-const STABLES = new Set(["USDT", "USDC", "USD", "FDUSD", "USDE", "DAI", "PYUSD", "USD1"]);
+// audit 18.12 (sections): Binance Earn "250K RLUSD" had no $ value and passed the home "real amount" filter as $0 — RLUSD / USDG are dollars
+const STABLES = new Set(["USDT", "USDC", "USD", "FDUSD", "USDE", "DAI", "PYUSD", "USD1", "RLUSD", "USDG"]);
 const MULT: Record<string, number> = { k: 1e3, thousand: 1e3, m: 1e6, million: 1e6, mn: 1e6, b: 1e9, billion: 1e9 };
 
 export function compact(n: number): string {
