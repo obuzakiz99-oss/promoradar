@@ -1,5 +1,5 @@
 {
- "at": 1797629452251,
+ "at": 1797630972797,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39053",
@@ -393,7 +393,7 @@
    "id": "tg:Phemex_Announcements/8133",
    "venue": "Phemex",
    "title": "Phemex Card VIP — Unlock 2% Cashback!",
-   "url": "https://t.me/Phemex_Announcements/8133",
+   "url": "https://phemex.com/en/promo/activity/992",
    "why": "news"
   },
   {
@@ -1144,8 +1144,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 492.47999999999996,
-   "netUsd": 7.3
+   "perUserUsd": 486.44,
+   "netUsd": 7.21
   },
   {
    "id": "gate:103393",
@@ -1166,30 +1166,12 @@
    "netUsd": 20
   },
   {
-   "id": "gate:103391",
-   "venue": "Gate",
-   "title": "CFD Trading Restart: Return for 200 USDx and Get Up to 612 USDT in Airdrops",
-   "url": "https://www.gate.com/announcements/article/103391",
-   "why": "small",
-   "perUserUsd": 612,
-   "netUsd": 6.57
-  },
-  {
-   "id": "gate:103390",
-   "venue": "Gate",
-   "title": "Stock Futures Comeback Rewards: Return to Trading and Unlock NVDA Position Airdrops",
-   "url": "https://www.gate.com/announcements/article/103390",
-   "why": "small",
-   "perUserUsd": 640,
-   "netUsd": 0.75
-  },
-  {
    "id": "hotcoin:stardrop-gen",
    "venue": "Hotcoin",
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 25.5,
+   "perUserUsd": 25.55,
    "netUsd": 1.2
   },
   {
@@ -1210,15 +1192,6 @@
    "netUsd": 0.05
   },
   {
-   "id": "gate:103387",
-   "venue": "Gate",
-   "title": "Trenches 7-Day Check-in Sprint Phase 7: Robinhood Chain Check-ins Continue, Share 20,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103387",
-   "why": "small",
-   "perUserUsd": 10,
-   "netUsd": 5
-  },
-  {
    "id": "biconomy:65527742723737",
    "venue": "Biconomy.com",
    "title": "ADA Futures Carnival · Trade & Win Up to 2,130 USDT!",
@@ -1233,6 +1206,15 @@
    "title": "Knock knock — Someone’s at the door with a giveaway",
    "url": "https://t.me/btsenews/5779",
    "why": "raffle"
+  },
+  {
+   "id": "gate:103381",
+   "venue": "Gate",
+   "title": "ETH Futures × Options Rewards Program Round 2: Triple Christmas Rewards, Claim Options Trial Vouche..",
+   "url": "https://www.gate.com/announcements/article/103381",
+   "why": "small",
+   "perUserUsd": 30,
+   "netUsd": 0.15
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -1268,6 +1250,15 @@
    "why": "small",
    "perUserUsd": 600,
    "netUsd": 1.76
+  },
+  {
+   "id": "gate:103379",
+   "venue": "Gate",
+   "title": "Gate ETF Christmas Trading Challenge: Climb the Leaderboard, Draw Daily & Share Up to 80,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103379",
+   "why": "raffle",
+   "perUserUsd": 2400,
+   "netUsd": 0.33
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16030",
@@ -1319,8 +1310,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1423,
-   "netUsd": -4.29
+   "perUserUsd": 1437,
+   "netUsd": -4.28
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1328,7 +1319,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2562.8,
+   "perUserUsd": 2559.2,
    "netUsd": 0.1
   },
   {
@@ -1485,7 +1476,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 967.1547218249999,
+   "perUserUsd": 959.9324214000001,
    "netUsd": -0.02
   },
   {
@@ -1679,7 +1670,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 876.96600380906,
+   "perUserUsd": 879.91019880572,
    "netUsd": -0.06
   },
   {
@@ -1782,7 +1773,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45561.5,
+   "perUserUsd": 46143.7,
    "netUsd": 1.25
   },
   {
@@ -1791,7 +1782,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1832.5,
+   "perUserUsd": 1831.5000000000002,
    "netUsd": -4.08
   },
   {
@@ -1994,7 +1985,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 946.3523221524,
+   "perUserUsd": 942.5275725824999,
    "netUsd": -0.03
   },
   {
@@ -2078,7 +2069,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.43
+   "netUsd": 4.46
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2397,7 +2388,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 357,
+   "perUserUsd": 357.7,
    "netUsd": 1.53
   },
   {
@@ -2667,7 +2658,7 @@
    "id": "tg:Bybit_Announcements/10272",
    "venue": "Bybit",
    "title": "A new week — More 8th anniversary rewards",
-   "url": "https://t.me/Bybit_Announcements/10272",
+   "url": "https://announcements.bybit.com/en/article/bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a/",
    "why": "duplicate",
    "of": "tg:Bybit_Announcements/10283 (recap)"
   },
