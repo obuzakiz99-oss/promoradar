@@ -21,15 +21,15 @@ import { plural } from "@/lib/format";
 import { isNewUser } from "@/lib/newuser";
 
 type Sort = "best" | "score" | "newest" | "ending" | "biggest" | "perUser" | "minEntry";
-type Quick = "noDeposit" | "low" | "forNew" | "cash" | "uaYes";
+type Quick = "noDeposit" | "low" | "forNew" | "cash" | "uaYes" | "real10";
 
 const GX: Record<Locale, {
   country: string; any: string; showAll: string; ua: string; eu: string; hidden: (n: number, c: string) => string;
   quick: Record<Quick, string>; perUser: string; minEntry: string; best: string; score: string;
 }> = {
-  uk: { country: "Країна", any: "Будь-яка", showAll: "Показати всі", ua: "Україна", eu: "ЄС", hidden: (n, c) => `Сховано акцій: ${n} — за правилами біржі недоступні для країни «${c}»`, quick: { noDeposit: "Без вкладень", low: "Поріг до $100", forNew: "Для нових", cash: "Тільки живі гроші", uaYes: "✓ Підтверджено для України" }, perUser: "Більше на 1 людину", minEntry: "Найменший поріг", best: "Найвигідніші", score: "За оцінкою PromoRadar" },
-  en: { country: "Country", any: "Any", showAll: "Show all", ua: "Ukraine", eu: "EU", hidden: (n, c) => `${n} promos hidden: the exchange rules exclude ${c}`, quick: { noDeposit: "No deposit", low: "Entry under $100", forNew: "New users", cash: "Real money only", uaYes: "✓ Confirmed for Ukraine" }, perUser: "Most per person", minEntry: "Lowest entry", best: "Best value", score: "By PromoRadar score" },
-  ru: { country: "Страна", any: "Любая", showAll: "Показать все", ua: "Украина", eu: "ЕС", hidden: (n, c) => `Скрыто акций: ${n} — по правилам биржи недоступны для страны «${c}»`, quick: { noDeposit: "Без вложений", low: "Порог до $100", forNew: "Для новых", cash: "Только живые деньги", uaYes: "✓ Подтверждено для Украины" }, perUser: "Больше на 1 человека", minEntry: "Наименьший порог", best: "Самые выгодные", score: "По оценке PromoRadar" },
+  uk: { country: "Країна", any: "Будь-яка", showAll: "Показати всі", ua: "Україна", eu: "ЄС", hidden: (n, c) => `Сховано акцій: ${n} — за правилами біржі недоступні для країни «${c}»`, quick: { noDeposit: "Без вкладень", low: "Поріг до $100", forNew: "Для нових", cash: "Тільки живі гроші", uaYes: "✓ Підтверджено для України", real10: "Реально від $10" }, perUser: "Більше на 1 людину", minEntry: "Найменший поріг", best: "Найвигідніші", score: "За оцінкою PromoRadar" },
+  en: { country: "Country", any: "Any", showAll: "Show all", ua: "Ukraine", eu: "EU", hidden: (n, c) => `${n} promos hidden: the exchange rules exclude ${c}`, quick: { noDeposit: "No deposit", low: "Entry under $100", forNew: "New users", cash: "Real money only", uaYes: "✓ Confirmed for Ukraine", real10: "Realistic $10+" }, perUser: "Most per person", minEntry: "Lowest entry", best: "Best value", score: "By PromoRadar score" },
+  ru: { country: "Страна", any: "Любая", showAll: "Показать все", ua: "Украина", eu: "ЕС", hidden: (n, c) => `Скрыто акций: ${n} — по правилам биржи недоступны для страны «${c}»`, quick: { noDeposit: "Без вложений", low: "Порог до $100", forNew: "Для новых", cash: "Только живые деньги", uaYes: "✓ Подтверждено для Украины", real10: "Реально от $10" }, perUser: "Больше на 1 человека", minEntry: "Наименьший порог", best: "Самые выгодные", score: "По оценке PromoRadar" },
 };
 
 type Kind = VenueKind | "all" | "saved" | "hidden";
@@ -37,7 +37,9 @@ const STATUSES: Array<Status | "all"> = ["all", "live", "upcoming", "ending"];
 const CATS: Category[] = ["airdrop", "competition", "bonus", "earn", "farming", "listing", "referral", "other"];
 const KINDS: Kind[] = ["all", "cex", "dex", "defi", "airdrop"];
 const SORTS: Sort[] = ["best", "score", "newest", "ending", "biggest", "perUser", "minEntry"];
-const QUICKS: Quick[] = ["noDeposit", "low", "forNew", "cash", "uaYes"];
+const QUICKS: Quick[] = ["noDeposit", "low", "forNew", "cash", "uaYes", "real10"];
+/** 19.12 (ChatGPT): «Реально від $10» — our realistic amount for one person (same test as the home page's «з реальною сумою») */
+const real10 = (p: Promo) => { const v = p.meta?.value; return !!v && v.net !== undefined && v.net >= 10 && v.basis !== "chance" && v.basis !== "max" && !v.unsure; };
 const FILTER_KEYS = ["kind", "status", "cat", "sort", "venue", "quick", "q"];
 const FIRST = 9;   // cards shown before "show more" (user: keep the overview short)
 const PAGE = 24;  // cards added per "show more"
@@ -213,7 +215,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
     && (!quick.has("low") || (p.meta?.minEntry !== undefined && p.meta.minEntry.amount < 100) || !!p.meta?.noDeposit)
     && (!quick.has("forNew") || isNewUser(p))
     && (!quick.has("cash") || isCash(p))
-    && (!quick.has("uaYes") || availability(p.meta?.geo, "UA", p.venue.id) === "yes");
+    && (!quick.has("uaYes") || availability(p.meta?.geo, "UA", p.venue.id) === "yes") && (!quick.has("real10") || real10(p));
   // promos the reader hid with the eye button stay out of the feed (but not out of "Saved"), unless they ask to see them
   const hiddenIds = useHidden();
   // search: every word must match (in any order); each word also matches its Ukrainian / Russian / English spellings
@@ -250,7 +252,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
       && (!quick.has("low") || (p.meta?.minEntry !== undefined && p.meta.minEntry.amount < 100) || !!p.meta?.noDeposit)
       && (!quick.has("forNew") || isNewUser(p))
       && (!quick.has("cash") || isCash(p))
-      && (!quick.has("uaYes") || availability(p.meta?.geo, "UA", p.venue.id) === "yes")),
+      && (!quick.has("uaYes") || availability(p.meta?.geo, "UA", p.venue.id) === "yes") && (!quick.has("real10") || real10(p))),
     [geoOk, kind, saved, hiddenIds, status, now, quick],
   );
 
@@ -427,7 +429,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
         <Select label={G.country} title={G.country} value={country} onChange={setCountry}
           className={`h-11 rounded-xl border pl-3 pr-2.5 text-sm font-bold sm:h-9 ${country !== "any" ? "border-lime/60 bg-white/5 text-ink" : "border-line bg-surface text-ink-2"}`}
           options={countryOpts} />
-        {(["noDeposit", "low", "forNew", "cash", "uaYes"] as Quick[]).map((k) => (
+        {(["noDeposit", "low", "forNew", "cash", "uaYes", "real10"] as Quick[]).map((k) => (
           <button key={k} type="button" onClick={() => toggleQuick(k)} aria-pressed={quick.has(k)}
             className={`h-11 rounded-xl border px-3 text-sm font-bold transition-colors sm:h-9 ${quick.has(k) ? "border-lime/60 bg-white/5 text-ink" : "border-line bg-white/[0.02] text-ink-2 hover:text-ink"}`}>
             {G.quick[k]}

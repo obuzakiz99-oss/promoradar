@@ -17,6 +17,8 @@ const NOAUTO: Record<Locale, { browser: (v: string) => string; manual: (v: strin
 import { GUIDES } from "@/lib/guides";
 import { LEARN } from "@/lib/i18n-learn";
 import { VenueLogo } from "@/components/VenueLogo";
+import { VENUE_KYC } from "@/config/venue-facts";
+import { VENUE_RESTRICTED } from "@/lib/countries";
 import { PromoExplorer } from "@/components/PromoExplorer";
 import { VenueHowTo } from "@/components/VenueHowTo";
 import { promoLevel } from "@/lib/level";
@@ -118,6 +120,25 @@ export default async function VenuePage({ params }: { params: Params }) {
               <p className="mt-3 text-sm text-ink-2">{TT.warn} <Link href={`/${lang}/check/`} className="font-bold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{TT.check} →</Link></p>
             </section>
           ) : null;
+        })()}
+        {/* 19.12 (ChatGPT): the exchange "for Ukraine" — only facts read from its own terms (config/venue-facts.ts, lib/countries.ts) */}
+        {(VENUE_RESTRICTED[id] || VENUE_KYC[id]) && (() => {
+          const U = ({
+            uk: { title: "Для України", ua: "Україна", yes: "обслуговує: України немає в списку заборонених країн", no: "не обслуговує: Україна в списку заборонених країн", kyc: "KYC", kycYes: "обов'язковий для всіх акаунтів", kycNo: "ще не звірили", src: "Умови біржі", note: "Окрема акція може мати свої обмеження — дивіться позначку «Україна» на картці." },
+            en: { title: "For Ukraine", ua: "Ukraine", yes: "served: Ukraine is not on the list of banned countries", no: "not served: Ukraine is on the list of banned countries", kyc: "KYC", kycYes: "required for every account", kycNo: "not checked yet", src: "Exchange terms", note: "A single promo can have its own restrictions — see the Ukraine mark on its card." },
+            ru: { title: "Для Украины", ua: "Украина", yes: "обслуживает: Украины нет в списке запрещённых стран", no: "не обслуживает: Украина в списке запрещённых стран", kyc: "KYC", kycYes: "обязателен для всех аккаунтов", kycNo: "ещё не сверили", src: "Условия биржи", note: "Отдельная акция может иметь свои ограничения — смотрите отметку «Украина» на карточке." },
+          } as const)[lang];
+          const r = VENUE_RESTRICTED[id];
+          return (
+            <section className="mt-6 rounded-2xl border border-line bg-white/[0.02] p-5">
+              <h2 className="text-base font-bold text-ink">{U.title}</h2>
+              <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-[8rem_1fr]">
+                {r && <><dt className="font-bold text-ink-3">{U.ua}</dt><dd className={`font-bold ${r.codes.includes("UA") ? "text-rose" : "text-lime"}`}>{r.codes.includes("UA") ? U.no : U.yes} · <a href={r.src} target="_blank" rel="noopener noreferrer" className="font-normal text-ink-2 underline decoration-line-2 underline-offset-4 hover:text-ink">{U.src} ↗</a></dd></>}
+                <dt className="font-bold text-ink-3">{U.kyc}</dt><dd className="font-bold text-ink">{VENUE_KYC[id] ? U.kycYes : U.kycNo}</dd>
+              </dl>
+              <p className="mt-3 text-sm text-ink-2">{U.note}</p>
+            </section>
+          );
         })()}
 
         <section className="mt-10">

@@ -18,6 +18,11 @@ import { WhyTrust, AdsSection, Footer } from "@/components/Sections";
 import { REFRESH_MIN } from "@/config/refresh";
 import type { Promo } from "@/lib/types";
 
+const SEARCH: Record<"uk" | "en" | "ru", { label: string; ph: string; go: string }> = {
+  uk: { label: "Пошук акцій", ph: "Біржа, монета або тип: Bybit, USDT, airdrop…", go: "Знайти" },
+  en: { label: "Search promos", ph: "Exchange, coin or type: Bybit, USDT, airdrop…", go: "Search" },
+  ru: { label: "Поиск акций", ph: "Биржа, монета или тип: Bybit, USDT, airdrop…", go: "Найти" },
+};
 export const revalidate = 900; // used only by `next start`; the live site is a static export rebuilt every 30 min (pages.yml)
 
 /**
@@ -156,6 +161,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <a href={withBase(`/${lang}/promos/`)} className="btn btn-primary h-12 px-6 text-base">{L.explore} →</a>
                 <a href={withBase(`/${lang}/learn/start/`)} className="btn btn-ghost h-12 px-6 text-base"><Icon name="help" className="size-5" /> {L.newbie}</a>
               </div>
+              {/* 19.12 (ChatGPT): search on the home page — a plain GET form to the catalog, which reads ?q= */}
+              <form action={withBase(`/${lang}/promos/`)} method="get" role="search" className="mt-4 flex max-w-xl gap-2">
+                <label className="sr-only" htmlFor="home-q">{SEARCH[lang].label}</label>
+                <input id="home-q" name="q" type="search" maxLength={60} placeholder={SEARCH[lang].ph} className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-white/[0.03] px-4 text-base text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none" />
+                <button type="submit" className="btn btn-ghost h-12 px-5 text-base">{SEARCH[lang].go}</button>
+              </form>
               <dl className="mt-5 grid max-w-xl grid-cols-3 gap-3 sm:mt-7">
                 {stats.map(([n, label]) => (
                   <div key={label} className="rounded-xl border border-line bg-white/[0.02] px-3 py-2">
