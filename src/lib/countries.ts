@@ -55,6 +55,11 @@ export const VENUE_RESTRICTED: Record<string, { codes: CC[]; src: string }> = {
   kucoin: { src: "https://www.kucoin.com/legal/terms-of-use", codes: "US PR GU MP AS SG CN HK MY KZ UZ RU BY FR NL".split(" ") },
   bitget: { src: "https://www.bitget.com/support/articles/360014944032", codes: "AT BY CA CU FR DE HK IR JP KZ MY KP RU SG SD US PR GU VI AS MP UM IQ LY YE AF CF CD GW HT LB SO SS TH AE".split(" ") },
   okx: { src: "https://www.okx.com/help/risk-compliance-disclosure", codes: "AF CA CU HK IR IN JP MY NP KP SY UZ".split(" ") },
+  // 19.12: read on the exchanges' own pages (Bybit updated 16.10.2026; BingX Disclaimer, update 11.12.2023) — both exclude
+  // only Crimea and the occupied parts of Donetsk, Luhansk (Bybit also Kherson, Zaporizhzhia), not Ukraine; Bybit's
+  // "Dubai" applies only to its UAE operator and is left out
+  bybit: { src: "https://www.bybit.com/en/help-center/article/Service-Restricted-Countries", codes: "US CN HK SG CA KP CU IR UZ SD SY".split(" ") },
+  bingx: { src: "https://bingx.com/en/support/articles/360034028153", codes: "AF BI KH CA CF CN CU CD HK IR LA MO MM NL KP PA SG SO GB US".split(" ") },
   gate: { src: "https://www.gate.com/legal/user-agreement", codes: "US CN SG CA FR DE HK MY MT CU IR KP SD ES NL GB MM VE UZ AT IN ID JP AR KH AE TH KR PH PK VN RU BY".split(" ") },
 };
 
