@@ -1,5 +1,5 @@
 {
- "at": 1797554381291,
+ "at": 1797554843767,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39042",
@@ -1198,8 +1198,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1604.5,
-   "netUsd": -4.2
+   "perUserUsd": 1646.5,
+   "netUsd": -4.18
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1207,7 +1207,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 1224.8,
+   "perUserUsd": 1226.6000000000001,
    "netUsd": 0.07
   },
   {
@@ -1373,8 +1373,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 947.388425925,
-   "netUsd": -0.03
+   "perUserUsd": 950.55610155,
+   "netUsd": -0.02
   },
   {
    "id": "bitget:12560603903359",
@@ -1382,7 +1382,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.17
+   "netUsd": 1.16
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1508,8 +1508,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 391.86,
-   "netUsd": 1.7
+   "perUserUsd": 390.18,
+   "netUsd": 1.69
   },
   {
    "id": "tg:Toobit_announcements/6422",
@@ -1584,7 +1584,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 936.88903138814,
+   "perUserUsd": 934.1180243324601,
    "netUsd": -0.03
   },
   {
@@ -1695,7 +1695,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45236,
+   "perUserUsd": 45231.5,
    "netUsd": 1.25
   },
   {
@@ -1704,8 +1704,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1854,
-   "netUsd": -4.07
+   "perUserUsd": 1846.4999999999998,
+   "netUsd": -4.08
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1899,7 +1899,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 892.8058281738,
+   "perUserUsd": 902.2766366326,
    "netUsd": -0.05
   },
   {
@@ -1991,7 +1991,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.37
+   "netUsd": 4.39
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
