@@ -1,1 +1,1 @@
-{"id":"poloniex:65050328368206","h":"Vcnh8itAIWcnFway","v":1,"at":1797453323632,"data":{"isPromo":true,"socialOnly":false,"mech":"pool_share","act":{"kind":"trade_spot","usd":50},"max":{"amount":20000,"unit":"USDT"},"pool":{"amount":100000,"unit":"USDT"},"aprPct":8,"days":31}}
+{"id":"poloniex:65050328368206","h":"YeXw6iInO6ObYbeG","v":1,"at":1797622913648,"data":{"isPromo":true,"socialOnly":false,"mech":"top_n","act":{"kind":"trade_spot","usd":50},"max":{"amount":20000,"unit":"USDT"},"pool":{"amount":100000,"unit":"USDT"},"aprPct":8,"days":31}}
