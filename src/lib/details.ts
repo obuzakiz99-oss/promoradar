@@ -421,9 +421,11 @@ export function termsOf(d: PromoDetails | undefined, title: string, publishedAt:
       ends.push(e.hasTime ? e.ms : e.ms + 86400_000 - 60_000);             // a bare end date means the end of that day
       if (MAIN.test(l)) { mainS.push(ds[0].ms); mainE.push(ends[ends.length - 1]); }
     // audit 18.12 (accuracy): LBank VIP Fast Track "Upgrade before January 8" had no end — "before <date>" is a deadline too
-    // ("registered / signed up / held before <date>" is who may join, not when it ends)
+    // ("registered / signed up / held before <date>" is who may join, not when it ends; audit 18.12 later: Ourbit's staking
+    // page carries an old "update the address before 2026-10-14" note that hid a live Earn post — a "before" deadline must be
+    // after the post and not about editing details)
     } else if (ds.length === 1 && (/\b(ends?|until|deadline|closes?|expires?|no later than)\b/i.test(l)
-        || (/\bbefore\b/i.test(l) && !/\b(regist\w*|sign(?:ed|s)? ?up|creat\w*|join\w*|account|verif\w*|KYC|held|hold\w*|existing|previous\w*|prior)\b/i.test(l))) && !/\bstart/i.test(l)) {
+        || (/\bbefore\b/i.test(l) && (!publishedAt || ds[0].ms > publishedAt) && !/\b(regist\w*|sign(?:ed|s)? ?up|creat\w*|join\w*|account|verif\w*|KYC|held|hold\w*|existing|previous\w*|prior|update\w*|chang\w*|edit\w*|address\w*|modif\w*)\b/i.test(l))) && !/\bstart/i.test(l)) {
       ends.push(ds[0].hasTime ? ds[0].ms : ds[0].ms + 86400_000 - 60_000);
     // audit 18.12 (accuracy): Biconomy STRN "1️⃣ Event Starts 2026/12/19 00:00" showed «Триває» a day early — a lone start line
     } else if (ds.length === 1 && /\b(starts?|begins?|start time|kicks? off|opens?)\b/i.test(l) && !/\b(ends?|until|deadline|closes?)\b/i.test(l)) {
