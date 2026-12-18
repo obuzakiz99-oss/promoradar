@@ -66,8 +66,35 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 UNIT
-# the relay pulls the repo each restart; restart it daily so script updates arrive
-{ crontab -l 2>/dev/null | grep -v promoradar-relay || true; echo "17 4 * * * sudo systemctl restart promoradar-relay"; } | crontab -
+# 18.12 personal Telegram alerts (server/alerts_bot.py): only when the bot token file exists —
+#   mkdir -p ~/.config/promoradar && echo 'PR_ALERTS_TOKEN=<token from @BotFather>' > ~/.config/promoradar/alerts.env && chmod 600 ~/.config/promoradar/alerts.env
+ALERTS_ENV=/home/$U/.config/promoradar/alerts.env
+if [ -f "$ALERTS_ENV" ]; then
+sudo tee /etc/systemd/system/promoradar-alerts.service >/dev/null <<UNIT
+[Unit]
+Description=PromoRadar Telegram alerts bot
+After=network-online.target
+[Service]
+User=$U
+WorkingDirectory=$REPO
+EnvironmentFile=$ALERTS_ENV
+Environment=ALERTS_DIR=/home/$U/pralerts
+ExecStartPre=/usr/bin/git -C $REPO pull -q --ff-only
+ExecStart=/usr/bin/python3 $REPO/server/alerts_bot.py
+Restart=always
+RestartSec=30
+[Install]
+WantedBy=multi-user.target
+UNIT
+fi
+# the relay (and the alerts bot) pull the repo each restart; restart them daily so script updates arrive
+{ crontab -l 2>/dev/null | grep -v 'promoradar-relay\|promoradar-alerts' || true; echo "17 4 * * * sudo systemctl restart promoradar-relay"; if [ -f "$ALERTS_ENV" ]; then echo "19 4 * * * sudo systemctl restart promoradar-alerts"; fi; } | crontab -
 sudo systemctl daemon-reload
 sudo systemctl enable --now promoradar-relay.service promoradar-health.timer
+if [ -f "$ALERTS_ENV" ]; then
+  sudo systemctl enable --now promoradar-alerts.service && sudo systemctl restart promoradar-alerts.service
+  echo "Бот сповіщень: systemctl status promoradar-alerts   журнал: tail ~/pralerts/alerts.log"
+else
+  echo "Бот сповіщень не запущено: немає $ALERTS_ENV (див. коментар у setup.sh)"
+fi
 echo "Запущено. Перевірка: systemctl status promoradar-relay   журнал: tail ~/prrelay/relay.log"

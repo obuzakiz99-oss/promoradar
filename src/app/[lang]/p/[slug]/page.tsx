@@ -55,6 +55,7 @@ import { PromoCard, honestLabel, honestTitle } from "@/components/PromoCard";
 import { Footer } from "@/components/Sections";
 import type { Block, FactKey } from "@/lib/details";
 import { deadlineReminder, googleCalUrl, icsHref, type CalEvent } from "@/lib/ics";
+import { HAS_ALERTS, botLink, reminderPayload } from "@/lib/tgalerts";
 import { EarnCalc } from "@/components/EarnCalc";
 import { SiteTour, TourButton } from "@/components/SiteTour";
 import { PROMO_TOUR } from "@/lib/tours/promo";
@@ -596,6 +597,8 @@ export default async function PromoPage({ params }: { params: Params }) {
           calendar={cal ? <>
             <a href={googleCalUrl(cal)} target="_blank" rel="noopener" className="inline-flex min-h-8 items-center gap-1 text-sm font-bold text-ink-2 hover:text-ink hover:underline"><Icon name="calendar" /> Google</a>
             <a href={icsHref([cal])} download={`promo-${slug.split("-")[0]}.ics`} className="inline-flex min-h-8 items-center gap-1 text-sm font-bold text-ink-2 hover:text-ink hover:underline"><Icon name="calendar" /> {R.calIcs}</a>
+            {/* 18.12: a reminder from our Telegram bot a day before the end (server/alerts_bot.py) */}
+            {HAS_ALERTS && <a href={botLink(reminderPayload(p.id, lang))} target="_blank" rel="noopener" className="inline-flex min-h-8 items-center gap-1 text-sm font-bold text-ink-2 hover:text-ink hover:underline"><Icon name="calendar" /> Telegram</a>}
           </> : undefined} />}
         {/* 17.12 (phase 3, user journey): on a phone the join button is ~3 screens down, after the steps (kept there on
             purpose, audit 07.12) — a quiet way to save the promo or jump to it, without a second "join" button up here */}

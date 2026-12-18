@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { withBase } from "@/lib/base";
+import { HAS_ALERTS } from "@/lib/tgalerts";
 
 /**
  * PRO strategy brief (17.12): one product, three audiences, five modules. Each module says plainly what already works
@@ -7,6 +8,12 @@ import { withBase } from "@/lib/base";
  */
 type Aud = { h: string; who: string; gets: string; href: string };
 type Mod = { n: string; h: string; now: string; href?: string; plan: string };
+// 18.12: once the alerts bot runs (SITE.alertsBot set), module 02 says what it already does for free
+const ALERTS_NOW: Record<Locale, string> = {
+  uk: "Telegram-бот: нова акція за налаштуваннями «Мого радару» і нагадування за добу до дедлайну.",
+  en: "Telegram bot: a new promo matching your «My radar» settings and a reminder a day before a deadline.",
+  ru: "Telegram-бот: новая акция по настройкам «Моего радара» и напоминание за сутки до дедлайна.",
+};
 const T: Record<Locale, { audT: string; audSub: string; aud: Aud[]; modT: string; nowL: string; planL: string; open: string; mods: Mod[] }> = {
   uk: {
     audT: "Для кого PRO", audSub: "Один продукт — оберіть один або кілька сценаріїв у «Моєму радарі».",
@@ -59,7 +66,8 @@ const T: Record<Locale, { audT: string; audSub: string; aud: Aud[]; modT: string
 };
 
 export function ProModules({ lang }: { lang: Locale }) {
-  const L = T[lang];
+  const L0 = T[lang];
+  const L = HAS_ALERTS ? { ...L0, mods: L0.mods.map((m) => (m.n === "02" ? { ...m, now: ALERTS_NOW[lang], href: "/my/#radar" } : m)) } : L0;
   return (
     <>
       <section className="mt-10" aria-labelledby="aud-h">

@@ -6,11 +6,12 @@ import type { Promo, Venue } from "@/lib/types";
 import { geoAllowed, readCountry } from "@/lib/geo";
 import { duration } from "@/lib/format";
 import { VenueLogo } from "./VenueLogo";
+import { HAS_ALERTS, MAX_ALERT_VENUES, botLink, radarPayload } from "@/lib/tgalerts";
 
 /**
  * «Мій радар» (phase 3 brief, FREE retention, 17.12): the reader picks exchanges and promo types once; the page then
  * shows what is NEW for them since the last visit and what of theirs ends soon. Everything stays in this browser
- * (localStorage "pr:radar"), no account, nothing sent anywhere. Country comes from the site-wide choice (pr:cc).
+ * (localStorage "pr:radar"), no account, nothing sent anywhere unless the reader taps «Отримувати в Telegram» (18.12). Country comes from the site-wide choice (pr:cc).
  */
 export interface RadarPromo {
   id: string; title: string; venue: Venue; href: string; category: string; publishedAt: number; endsAt?: number;
@@ -75,6 +76,13 @@ const L: Record<Locale, {
     newT: (n) => `Новое для вас: ${n}`, none: "Новых акций по вашим настройкам с прошлого визита нет.", soonT: "Скоро заканчиваются",
     first: "Первый визит — показываем новое за 3 дня.", since: (s) => `с ${s}`, more: (n) => `и ещё ${n} в каталоге`, reset: "Сбросить", endsIn: "осталось",
   },
+};
+
+// 18.12 personal Telegram alerts: the same settings, sent to the bot inside the link (no account, nothing stored here)
+const TG: Record<Locale, { t: string; sub: string; btn: string; many: (n: number) => string }> = {
+  uk: { t: "Сповіщення в Telegram", sub: "Бот надішле нову акцію за цими налаштуваннями (і країною), щойно вона з'явиться на сайті. Змінили налаштування — натисніть кнопку ще раз.", btn: "Отримувати в Telegram", many: (n) => `У Telegram підуть перші ${n} обраних бірж.` },
+  en: { t: "Telegram alerts", sub: "The bot sends a new promo matching these settings (and country) as soon as it appears on the site. Changed the settings? Tap the button again.", btn: "Get them in Telegram", many: (n) => `Telegram gets the first ${n} exchanges you picked.` },
+  ru: { t: "Уведомления в Telegram", sub: "Бот пришлёт новую акцию по этим настройкам (и стране), как только она появится на сайте. Изменили настройки — нажмите кнопку ещё раз.", btn: "Получать в Telegram", many: (n) => `В Telegram уйдут первые ${n} выбранных бирж.` },
 };
 
 const KU: Record<Locale, string> = { uk: "невідомо", en: "unknown", ru: "неизвестно" };
@@ -183,6 +191,15 @@ export function MyRadar({ promos, lang, now }: { promos: RadarPromo[]; lang: Loc
         ))}
       </div>
       <p className="mt-2 text-sm text-ink-3">{T.kyc}</p>
+      {HAS_ALERTS && (
+        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-line bg-white/[0.02] p-3">
+          <div className="min-w-0 flex-1 basis-64">
+            <div className="text-sm font-bold text-ink">{TG[lang].t}</div>
+            <p className="text-sm text-ink-3">{TG[lang].sub}{prefs.venues.length > MAX_ALERT_VENUES && ` ${TG[lang].many(MAX_ALERT_VENUES)}`}</p>
+          </div>
+          <a href={botLink(radarPayload(prefs, cc, lang))} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center rounded-xl bg-lime px-4 text-sm font-bold text-on-accent hover:opacity-90">{TG[lang].btn}</a>
+        </div>
+      )}
       {saved > 0 && <a href="#saved" className="mt-3 inline-flex min-h-10 items-center text-sm font-bold text-ink-2 underline hover:text-ink">{T.saved(saved)} ↓</a>}
       {mine.length === 0 && <p role="status" className="mt-4 rounded-xl border border-amber/30 bg-amber/[0.06] px-3 py-2 text-sm text-amber">{T.emptyAll}</p>}
 
