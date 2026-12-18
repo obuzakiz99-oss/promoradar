@@ -1,5 +1,5 @@
 {
- "at": 1797591662948,
+ "at": 1797592346665,
  "items": [
   {
    "id": "toobit:1006612",
@@ -220,14 +220,6 @@
    "id": "tg:Bitget_Announcements/18712",
    "venue": "Bitget",
    "title": "Bitget PoolX Lists Ethereum (ETH) - Lock ETH to Share 50,000 USDT!",
-   "url": "https://www.bitget.com/support/articles/12560603902872",
-   "why": "ended",
-   "of": "2026-12-18T10:00"
-  },
-  {
-   "id": "bitget:12560603902872",
-   "venue": "Bitget",
-   "title": "Bitget PoolX is listing Ethereum (ETH): Lock ETH to get 50,000 USDT airdrop",
    "url": "https://www.bitget.com/support/articles/12560603902872",
    "why": "ended",
    "of": "2026-12-18T10:00"
@@ -1008,6 +1000,13 @@
    "why": "region"
   },
   {
+   "id": "tg:MEXCofficialNews/39052",
+   "venue": "MEXC",
+   "title": "$1,000 Giveaway — M-Score Year-end Sprint",
+   "url": "https://t.me/MEXCofficialNews/39052",
+   "why": "raffle"
+  },
+  {
    "id": "gate:103395",
    "venue": "Gate",
    "title": "Gate Live Mining Program Bonuses Distribution Announcement (December 7 - December 13)",
@@ -1028,7 +1027,9 @@
    "venue": "KuCoin",
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
-   "why": "raffle"
+   "why": "raffle",
+   "perUserUsd": 466.88,
+   "netUsd": 6.91
   },
   {
    "id": "gate:103393",
@@ -1036,7 +1037,8 @@
    "title": "Gate ETF Chip Boost Bonuses: For New ETF Traders, Futures Points Users, Stock Traders & VIP5+",
    "url": "https://www.gate.com/announcements/article/103393",
    "why": "small",
-   "perUserUsd": 10
+   "perUserUsd": 500,
+   "netUsd": -4.7
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1046,15 +1048,6 @@
    "why": "small",
    "perUserUsd": 20,
    "netUsd": 20
-  },
-  {
-   "id": "tg:Kucoin_News/37654",
-   "venue": "KuCoin",
-   "title": "KuKu is racing across the snow in search of rewards",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
   },
   {
    "id": "gate:103391",
@@ -1080,7 +1073,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 25.73,
+   "perUserUsd": 25.81,
    "netUsd": 1.2
   },
   {
@@ -1106,7 +1099,7 @@
    "title": "Trenches 7-Day Check-in Sprint Phase 7: Robinhood Chain Check-ins Continue, Share 20,000 USDT",
    "url": "https://www.gate.com/announcements/article/103387",
    "why": "small",
-   "perUserUsd": 76.75200000000001,
+   "perUserUsd": 76.875,
    "netUsd": -1.3
   },
   {
@@ -1219,7 +1212,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1421.9999999999998,
+   "perUserUsd": 1420,
    "netUsd": -4.29
   },
   {
@@ -1228,7 +1221,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 1233,
+   "perUserUsd": 1240.2,
    "netUsd": 0.08
   },
   {
@@ -1367,8 +1360,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 929.5227354,
-   "netUsd": -0.04
+   "perUserUsd": 930.2829775499999,
+   "netUsd": -0.03
   },
   {
    "id": "bitget:12560603903359",
@@ -1376,7 +1369,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.07
+   "netUsd": 1.08
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1495,7 +1488,7 @@
    "url": "https://www.toobit.com/announcement/xmas-trading-matchup-piece-together-your-share-of-1-million",
    "why": "raffle",
    "perUserUsd": 2000,
-   "netUsd": 5
+   "netUsd": 4.9
   },
   {
    "id": "tg:BingXAnnouncement/5476",
@@ -1664,7 +1657,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44647.1,
+   "perUserUsd": 44669,
    "netUsd": 1.25
   },
   {
@@ -1673,8 +1666,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1864,
-   "netUsd": -4.07
+   "perUserUsd": 1883.5,
+   "netUsd": -4.06
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1977,7 +1970,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.32
+   "netUsd": 4.29
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2202,6 +2195,14 @@
    "netUsd": 5.33
   },
   {
+   "id": "tg:Kucoin_News/37654",
+   "venue": "KuCoin",
+   "title": "KuKu is racing across the snow in search of rewards",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37658 (url)"
+  },
+  {
    "id": "tg:Kucoin_News/37651",
    "venue": "KuCoin",
    "title": "Holiday Edition Spot Lucky Draw is LIVE, with a massive 100,000 USDT prize pool!",
@@ -2214,18 +2215,16 @@
    "venue": "KuCoin",
    "title": "Soar to the top — Land on a win!",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37658 (url)"
   },
   {
    "id": "tg:Kucoin_News/37639",
    "venue": "KuCoin",
    "title": "The frozen waterfall won’t climb itself! Keep moving through Winter Bootcamp and complete your trading mission for a chance to win.",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37658 (url)"
   },
   {
    "id": "tg:Kucoin_News/37635",
@@ -2302,18 +2301,16 @@
    "venue": "KuCoin",
    "title": "Cozy up. The rewards are heating up!",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37658 (url)"
   },
   {
    "id": "tg:Kucoin_News/37604",
    "venue": "KuCoin",
    "title": "KuKu is waiting for the big catch. Cast your trading line and complete the entry mission to join the reward draw.",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37658 (url)"
   },
   {
    "id": "kucoin:367484",
@@ -2321,8 +2318,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 360.21999999999997,
-   "netUsd": 1.54
+   "perUserUsd": 361.34,
+   "netUsd": 1.55
   },
   {
    "id": "kucoin:367074",
@@ -2371,9 +2368,8 @@
    "venue": "KuCoin",
    "title": "Never fold the cold! — Stay focused, take your shot, and chase the rewards!",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37658 (url)"
   },
   {
    "id": "tg:Kucoin_News/37591",
@@ -2445,18 +2441,16 @@
    "venue": "KuCoin",
    "title": "Let the snowballs fly — Let the rewards roll!",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37658 (url)"
   },
   {
    "id": "tg:Kucoin_News/37570",
    "venue": "KuCoin",
    "title": "Dig through the ice — Discover your reward!",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37658 (url)"
   },
   {
    "id": "tg:Kucoin_News/37568",
@@ -2481,9 +2475,8 @@
    "venue": "KuCoin",
    "title": "Sign up for the campaign",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37658 (url)"
   },
   {
    "id": "tg:Kucoin_News/37563",
@@ -2567,9 +2560,8 @@
    "venue": "KuCoin",
    "title": "KuKu has your mission coordinates ready — Complete the requirements and secure your chance to win!",
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 0.23
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37658 (url)"
   },
   {
    "id": "tg:Kucoin_News/37531",
@@ -2735,6 +2727,14 @@
    "url": "https://www.bitget.com/support/articles/12560603903274",
    "why": "small",
    "netUsd": 0.42
+  },
+  {
+   "id": "bitget:12560603901858",
+   "venue": "Bitget",
+   "title": "Super Earn Festival bonus—make net deposits or hold BTC to unlock BGBTC subscription quota",
+   "url": "https://www.bitget.com/support/articles/12560603901858",
+   "why": "duplicate",
+   "of": "bitget:12560603902591 (event)"
   }
  ]
 }
