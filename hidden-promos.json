@@ -1,5 +1,5 @@
 {
- "at": 1797633098361,
+ "at": 1797635032079,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39053",
@@ -217,6 +217,14 @@
    "of": "2026-12-13T16:00"
   },
   {
+   "id": "tg:OKXAnnouncements/7464",
+   "venue": "OKX",
+   "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
+   "url": "https://okx.com/ul/p97rjH?channelid=ACE505900",
+   "why": "ended",
+   "of": "2026-12-15T15:59"
+  },
+  {
    "id": "tg:HotsCoinAnnouncements/2872",
    "venue": "Hibt",
    "title": "Hibt’s spot trading rewards campaign ends Dec 12 at 15:59 UTC",
@@ -310,6 +318,14 @@
    "url": "https://www.bitget.com/support/articles/12560603901858",
    "why": "ended",
    "of": "2026-12-15T23:59"
+  },
+  {
+   "id": "tg:OKXAnnouncements/7461",
+   "venue": "OKX",
+   "title": "STRN Spot Trading Competition: Share 1.8M STRN!",
+   "url": "https://okx.com/ul/s68Jyy?channelid=ACE505900",
+   "why": "ended",
+   "of": "2026-12-16T12:30"
   },
   {
    "id": "tg:LBanknews/21093",
@@ -664,6 +680,13 @@
    "why": "news"
   },
   {
+   "id": "tg:OKXAnnouncements/7454",
+   "venue": "OKX",
+   "title": "VIP reminder: hold to share a 438K USDC reward pool",
+   "url": "https://www.okx.com/flash-earn/hold-to-earn/5?channelid=ACE505900",
+   "why": "news"
+  },
+  {
    "id": "tg:ourbitofficial/4312",
    "venue": "Ourbit",
    "title": "Head to the event page, create one, and invite friends to join",
@@ -814,13 +837,6 @@
    "why": "news"
   },
   {
-   "id": "okx:hold-to-earn-usdc-to-share-438000-usdc",
-   "venue": "OKX",
-   "title": "OKX Flash Earn Hold to Earn: VIP exclusive — Hold USDC to share 438,000 USDC",
-   "url": "https://www.okx.com/help/hold-to-earn-usdc-to-share-438000-usdc",
-   "why": "news"
-  },
-  {
    "id": "hibt:18644353471119",
    "venue": "Hibt",
    "title": "Hibt Spot Trading Incentive Campaign",
@@ -933,13 +949,6 @@
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US",
    "why": "ended",
    "of": "2026-12-15T08:00"
-  },
-  {
-   "id": "okx:okx-nvda-trade-to-earn-trade-to-share-100-000-usdt",
-   "venue": "OKX",
-   "title": "OKX × NVDA Perpetual Trade-to-Earn: Trade to Share 100,000 USDT",
-   "url": "https://www.okx.com/help/okx-nvda-trade-to-earn-trade-to-share-100-000-usdt",
-   "why": "news"
   },
   {
    "id": "binance:04011e0d153f456897322f70dea20a92",
@@ -1135,8 +1144,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 480.24,
-   "netUsd": 7.11
+   "perUserUsd": 479.52,
+   "netUsd": 7.1
   },
   {
    "id": "gate:103393",
@@ -1180,7 +1189,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 25.63,
+   "perUserUsd": 25.65,
    "netUsd": 1.2
   },
   {
@@ -1310,7 +1319,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1439,
+   "perUserUsd": 1444.4999999999998,
    "netUsd": -4.28
   },
   {
@@ -1319,8 +1328,8 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2595.2,
-   "netUsd": 0.11
+   "perUserUsd": 2592.4,
+   "netUsd": 0.1
   },
   {
    "id": "tg:Bitget_Announcements/18783",
@@ -1476,7 +1485,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 959.5523003249999,
+   "perUserUsd": 951.8231718,
    "netUsd": -0.02
   },
   {
@@ -1670,7 +1679,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 880.60295056964,
+   "perUserUsd": 873.4445156758,
    "netUsd": -0.06
   },
   {
@@ -1703,14 +1712,6 @@
    "url": "https://t.me/MEXCofficialNews/39019",
    "why": "raffle",
    "netUsd": 0.08
-  },
-  {
-   "id": "okx:okx-hold-to-earn-hold-select-tokenised-stocks-to-share-500000-usdt",
-   "venue": "OKX",
-   "title": "OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT",
-   "url": "https://www.okx.com/help/okx-hold-to-earn-hold-select-tokenised-stocks-to-share-500000-usdt",
-   "why": "small",
-   "netUsd": 8.33
   },
   {
    "id": "tg:Bybit_Announcements/10283",
@@ -1781,7 +1782,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45669.3,
+   "perUserUsd": 45710.9,
    "netUsd": 1.25
   },
   {
@@ -1790,7 +1791,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1824.5,
+   "perUserUsd": 1818.5,
    "netUsd": -4.09
   },
   {
@@ -1993,7 +1994,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 943.16503084415,
+   "perUserUsd": 943.0739653782,
    "netUsd": -0.03
   },
   {
@@ -2077,7 +2078,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.46
+   "netUsd": 4.44
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2086,14 +2087,6 @@
    "url": "https://www.htx.com/en-us/mars/activity-center?callId=179674078971242",
    "why": "small",
    "netUsd": 4.95
-  },
-  {
-   "id": "okx:okx-zeta-trade-to-earn-trade-to-share-3-000-000-zeta",
-   "venue": "OKX",
-   "title": "OKX × ZETA Trade to Earn: Trade to Share 3,000,000 ZETA",
-   "url": "https://www.okx.com/help/okx-zeta-trade-to-earn-trade-to-share-3-000-000-zeta",
-   "why": "small",
-   "netUsd": 1.15
   },
   {
    "id": "tg:LBanknews/21094",
@@ -2404,7 +2397,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 358.82,
+   "perUserUsd": 359.09999999999997,
    "netUsd": 1.54
   },
   {
