@@ -196,7 +196,9 @@ const FOOT_GROUPS: Array<[Record<"uk" | "en" | "ru", string>, FootLink[]]> = [
     ["/privacy/", FL("Конфіденційність", "Privacy", "Конфиденциальность")], ["/terms/", FL("Умови використання", "Terms of use", "Условия использования")], ["/api/", FL("API", "API", "API")],
   ]],
 ];
-const FOOT_VENUES = ["binance", "bybit", "okx", "bitget", "kucoin", "gate", "mexc", "htx", "bingx", "bitrue", "lbank", "toobit", "whitebit", "kraken", "biconomy", "phemex", "xt", "coinstore", "btse", "hyperliquid", "lighter", "aster", "paradex"];
+// audit 19.12 (ChatGPT): the footer had a hand-picked 23 while the feed showed Ourbit, BYDFi, CoinW… — it now lists every
+// exchange the site tracks (each has its /v/ page), A→Z; the home row says it is the exchanges with the most promos
+const FOOT_VENUES = Object.values(VENUES).filter((v) => v.kind === "cex").map((v) => v.id).sort((a, b) => VENUES[a].name.localeCompare(VENUES[b].name));
 
 export function Footer({ t, fetchedAt, lang }: { t: Dict; fetchedAt: number; lang: string }) {
   const L = (["uk", "en", "ru"].includes(lang) ? lang : "en") as "uk" | "en" | "ru";
@@ -226,7 +228,7 @@ export function Footer({ t, fetchedAt, lang }: { t: Dict; fetchedAt: number; lan
           ))}
         </div>
         <nav aria-label={({ uk: "Біржі", en: "Exchanges", ru: "Биржи" } as const)[L]} className="mt-8 border-t border-line pt-6 text-sm">
-          <h2 className="font-bold text-ink">{({ uk: "Біржі", en: "Exchanges", ru: "Биржи" } as const)[L]}</h2>
+          <h2 className="font-bold text-ink">{({ uk: "Біржі, які ми відстежуємо", en: "Exchanges we track", ru: "Биржи, которые мы отслеживаем" } as const)[L]} · {FOOT_VENUES.length}</h2>
           <ul className="mt-2 flex flex-wrap gap-x-4">
             {FOOT_VENUES.filter((id) => VENUES[id]).map((id) => <li key={id}><a href={withBase(`/${lang}/v/${id}/`)} className={`${a} min-w-6 justify-center`}>{VENUES[id].name}</a></li>)}
           </ul>

@@ -2,7 +2,7 @@ import { ldJson } from "@/lib/ldjson";
 import { friendlyRank } from "@/lib/rank";
 import { notFound } from "next/navigation";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
-import { getPromos, topVenues } from "@/lib/promos";
+import { getPromos, isRunning, topVenues } from "@/lib/promos";
 import { HeroArt, ProArt } from "@/components/HeroArt";
 import { DealOfDay } from "@/components/DealOfDay";
 import { VenueLogo } from "@/components/VenueLogo";
@@ -18,7 +18,7 @@ import { WhyTrust, AdsSection, Footer } from "@/components/Sections";
 import { REFRESH_MIN } from "@/config/refresh";
 import type { Promo } from "@/lib/types";
 
-export const revalidate = 900; // 15 min, same as SITE.revalidateSeconds
+export const revalidate = 900; // used only by `next start`; the live site is a static export rebuilt every 30 min (pages.yml)
 
 /**
  * Home page, redesigned 16.12–17.12 (owner: "it looks heavy"). FIVE blocks: hero → top 3 opportunities → «find your
@@ -39,7 +39,7 @@ const TX: Record<Locale, {
     badge: "Криптобонуси, які варто брати", h1: "Найкращі бонуси криптобірж —", h1b: "і скільки вони реально варті", details: "Деталі", whySub: "Офіційні умови, доступність за країнами й реальна сума — на кожній акції.", catsSub: "Оберіть тип акції або біржу.", featuredMore: "Переглянути всі акції →",
     sub: "Акції бірж з офіційних джерел: порівнюйте реальну винагороду й бачте приховані умови до того, як почнете.",
     explore: "Переглянути акції", how: "Як це працює", quiz: "Підібрати акцію за 4 питання →", beginner: "Вперше в крипті? Почніть тут →",
-    featured: "Топові можливості", featuredSub: "Доступні зараз, з реальною сумою на одну людину.", byVenue: "Біржі:", allVenues: "Рейтинг бірж →",
+    featured: "Топові можливості", featuredSub: "Доступні зараз, з реальною сумою на одну людину.", byVenue: "Найбільше акцій:", allVenues: "Усі біржі →",
     catsTitle: "Знайдіть свою можливість",
     cats: [
       { icon: "gift", label: "Бонуси бірж", href: "/promos/?cat=bonus" },
@@ -59,7 +59,7 @@ const TX: Record<Locale, {
     badge: "Crypto bonuses worth taking", h1: "Find the best crypto bonuses.", h1b: "Know what they're really worth.", details: "Details", whySub: "Official terms, country availability and the real amount — on every promo.", catsSub: "Pick a promo type or an exchange.", featuredMore: "View all promotions →",
     sub: "Exchange promotions from official sources: compare real rewards and see hidden conditions before you start.",
     explore: "Explore promotions", how: "How it works", quiz: "Find a promo in 4 questions →", beginner: "New to crypto? Start here →",
-    featured: "Top opportunities", featuredSub: "Open now, with a realistic amount per person.", byVenue: "Exchanges:", allVenues: "Exchange ranking →",
+    featured: "Top opportunities", featuredSub: "Open now, with a realistic amount per person.", byVenue: "Most promos:", allVenues: "All exchanges →",
     catsTitle: "Find your opportunity",
     cats: [
       { icon: "gift", label: "Exchange bonuses", href: "/promos/?cat=bonus" },
@@ -79,7 +79,7 @@ const TX: Record<Locale, {
     badge: "Криптобонусы, которые стоит брать", h1: "Лучшие бонусы криптобирж —", h1b: "и сколько они реально стоят", details: "Подробнее", whySub: "Официальные условия, доступность по странам и реальная сумма — у каждой акции.", catsSub: "Выберите тип акции или биржу.", featuredMore: "Смотреть все акции →",
     sub: "Акции бирж из официальных источников: сравнивайте реальную награду и видьте скрытые условия до того, как начнёте.",
     explore: "Смотреть акции", how: "Как это работает", quiz: "Подобрать акцию за 4 вопроса →", beginner: "Впервые в крипте? Начните здесь →",
-    featured: "Топовые возможности", featuredSub: "Доступны сейчас, с реальной суммой на одного человека.", byVenue: "Биржи:", allVenues: "Рейтинг бирж →",
+    featured: "Топовые возможности", featuredSub: "Доступны сейчас, с реальной суммой на одного человека.", byVenue: "Больше всего акций:", allVenues: "Все биржи →",
     catsTitle: "Найдите свою возможность",
     cats: [
       { icon: "gift", label: "Бонусы бирж", href: "/promos/?cat=bonus" },
@@ -108,13 +108,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const pins = todayPins(promos, lang, fetchedAt);
   // 17.12: no advertised "up to $200,000 per person" pool shares in the top — a big figure must come with our realistic
   // estimate (same test as the card's «≈ $X» line), otherwise the promo stays in the catalog but not on the first screen
-  const honest = (p: Promo) => { const v = p.meta?.value; const real = !!v && v.net !== undefined && v.basis !== "chance" && v.basis !== "max" && !v.unsure; const big = Math.max(p.reward?.usd ?? 0, p.meta?.perUser?.usd ?? 0); return real || big <= 2000; };
+  const honest = (p: Promo) => { const v = p.meta?.value; const real = !!v && v.net !== undefined && v.basis !== "chance" && v.basis !== "max" && !v.unsure; const big = Math.max(p.reward?.usd ?? 0, p.meta?.perUser?.usd ?? 0); return (real || big <= 2000) && p.meta?.community === undefined; };   // 19.12: no someone-else's-referral-code promos in the top
   const pinned = live.filter((p) => pins.some((x) => x.id === p.id) && honest(p));
   // one promo per exchange in the top (17.12: two KuCoin cards side by side looked like a list, not a choice)
   const featured = [...pinned, ...live.filter((p) => !pinned.includes(p) && !p.meta?.thin && !p.sponsored && honest(p)).sort((a, b) => friendlyRank(b) - friendlyRank(a))].filter((p, i, a) => a.findIndex((x) => x.venue.id === p.venue.id) === i).slice(0, 3);
   const venues = topVenues(live, 6).filter((v) => VENUES[v.id]);
   // ChatGPT review 18.12 (owner: "давай"): live figures under the promise — counted from the same list the catalog shows
-  const running = promos.filter((p) => p.category !== "farming" && !(p.endsAt && p.endsAt < fetchedAt) && !(p.startsAt && p.startsAt > fetchedAt));
+  const running = promos.filter((p) => isRunning(p, fetchedAt));
   const realN = running.filter((p) => { const v = p.meta?.value; return !!v && v.net !== undefined && v.net > 0 && v.basis !== "chance" && v.basis !== "max" && !v.unsure; }).length;
   const venueN = new Set(running.map((p) => p.venue.id)).size;
   const stats: Array<[number, string]> = [[running.length, L.stActive], [venueN, L.stVenues], [realN, L.stReal]];

@@ -108,7 +108,8 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
   // cached JSON feed right after the page appears — the page is several times lighter on phones
   const [loaded, setPromos] = useState(initial);
   // audit 17.12 (sections): /uk/promos/ HTML said "Усі 26 · Відсотки (Earn) 9" (counts of the first cards only) and flashed to
-  // "Усі 105 · Earn 32" — the chip numbers stay hidden until the full list has loaded
+  // "Усі 105 · Earn 32" — the chip numbers stay hidden until the full list has loaded (19.12: and are not in the HTML at
+  // all — a reader of the page source saw "Усі 26" next to the home page's "71 promos now")
   const [full, setFull] = useState(!src);
   const [now, setNow] = useState(serverNow);
   // audit 05.12: a promo that ended after the build stayed in the feed as "Завершується · 0хв" (Hibt CLAUDIA, ended 04.12 16:00)
@@ -327,7 +328,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
           <div data-tour="quick" className="scroll-x -my-1 flex min-w-0 flex-1 gap-2 py-1 md:flex-wrap" role="group" aria-label={ROW_LABEL[lang]}>
             {ROW.filter((r) => r === "all" || rowCounts[r] || rowOn(r)).map((r) => (
               <button key={r} type="button" className="chip" data-on={rowOn(r)} onClick={() => pickRow(r)} aria-pressed={rowOn(r)}>
-                {rowLabel(r)} <span className="chip-count">{rowCounts[r] ?? 0}</span>
+                {rowLabel(r)} <span className="chip-count">{full ? rowCounts[r] ?? 0 : "\u2007\u2007"}</span>
               </button>
             ))}
             {dirty && (
@@ -367,13 +368,13 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
         </div>
         <div data-tour="cats" className="scroll-x -mx-1 flex w-full gap-2 px-1 md:flex-wrap" role="group" aria-label={({ uk: "Категорія", en: "Category", ru: "Категория" } as const)[lang]}>
           <button className="chip" data-on={cat === "all"} onClick={() => setCat("all")} aria-pressed={cat === "all"}>
-            {t.filters.all} <span className="chip-count">{counts.all ?? 0}</span>
+            {t.filters.all} <span className="chip-count">{full ? counts.all ?? 0 : "\u2007\u2007"}</span>
           </button>
           {/* owner 23.11: no "0% fees" chip here — the offers have their own page (/zero-fees/), linked in the menu and the tabs above */}
           {CATS.filter((c) => counts[c] || cat === c).map((c) => (
             <button key={c} className="chip" data-on={cat === c} onClick={() => setCat(c)} aria-pressed={cat === c}>
               {/* audit 07.12 (wave 3): category = grey text, no coloured dot; one lime cue per active filter */}
-              {t.cat[c]} <span className="chip-count">{counts[c] ?? 0}</span>
+              {t.cat[c]} <span className="chip-count">{full ? counts[c] ?? 0 : "\u2007\u2007"}</span>
             </button>
           ))}
         </div>

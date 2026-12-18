@@ -1,4 +1,8 @@
 import { promoScore } from "@/lib/promoscore";
+import { Updated } from "@/components/Updated";
+import { VENUE_KYC } from "@/config/venue-facts";
+/** 19.12: the promo rules do not say, the exchange requires KYC of every account */
+const KYC_VENUE: Record<Locale, string> = { uk: "так (вимога біржі для всіх)", en: "yes (the exchange requires it of everyone)", ru: "да (требование биржи для всех)" };
 import type { Promo } from "@/lib/types";
 import { VerifiedFacts } from "@/components/VerifiedFacts";
 import { WhyPromo } from "@/components/WhyPromo";
@@ -569,6 +573,7 @@ export default async function PromoPage({ params }: { params: Params }) {
             {own && realOf(p) !== undefined && m.perUser && (
               <p className="mt-2 text-sm leading-relaxed text-ink-2">{ADV[lang](money(m.perUser.amount, m.perUser.unit, lang))}</p>
             )}
+            <div className="mt-2"><Updated at={fetchedAt} lang={lang} /></div>
             {coins.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {coins.map((c) => (
@@ -718,7 +723,7 @@ export default async function PromoPage({ params }: { params: Params }) {
             [S.entry, m.minEntry ? `${money(Math.max(m.minEntry.amount, m.aprPct === undefined ? m.tiers?.[0]?.min ?? 0 : 0), m.minEntry.unit, lang)} · ${ENTRY_K[lang][m.minEntry.kind]}` : m.noDeposit ? FREE_E[lang] : S.notStated, !!(m.minEntry || m.noDeposit)],
             [S.winners, win ? num(win, lang) : all ? S.everyone : mech === "pool_share" ? S.share : S.notStated, !!win || all || mech === "pool_share"],
             [S.reward, form ? FORM_BADGE[lang][form] : S.notConfirmed, !!form],
-            [S.kyc, kycNeeded ? S.kycYes : S.notStated, kycNeeded],
+            [S.kyc, kycNeeded ? S.kycYes : VENUE_KYC[p.venue.id] ? KYC_VENUE[lang] : S.notStated, kycNeeded || !!VENUE_KYC[p.venue.id]],
             [S.end, m.standing ? S.standing : p.endsAt ? shortDate(p.endsAt, lang) + ` ${new Date(p.endsAt).getUTCFullYear()}` : S.notStated, !!(m.standing || p.endsAt)],
             [S.who, m.forNew ? S.newOnly : m.audience ? S.some : m.forAll ? S.all : S.notStated, !!(m.forNew || m.audience || m.forAll)],
             [S.checked, det?.at ? shortDate(det.at, lang) + ` ${new Date(det.at).getUTCFullYear()}` : S.notStated, !!det?.at],
@@ -773,7 +778,7 @@ export default async function PromoPage({ params }: { params: Params }) {
             <span className="text-sm font-bold text-ink-3">{R.geoTitle}:</span>
             {m.forNew && <span className="rounded-md bg-white/5 px-2 py-0.5 font-bold text-ink-2">{R.forNew}</span>}
             {/* (from the removed "Хто може" tile, audit 07.12) */}
-            {m.audience && <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber">{({ uk: "Лише окремі користувачі", en: "Only some users", ru: "Только отдельные пользователи" } as const)[lang]}</span>}
+            {m.audience && <span className="rounded-md bg-amber/10 px-2 py-0.5 font-bold text-amber">{m.community !== undefined ? ({ uk: `Лише для спільноти${m.community ? ` ${m.community}` : ""}: потрібен їхній реферальний код`, en: `Only for the ${m.community ? `${m.community} ` : ""}community: needs their referral code`, ru: `Только для сообщества${m.community ? ` ${m.community}` : ""}: нужен их реферальный код` } as const)[lang] : ({ uk: "Лише окремі користувачі", en: "Only some users", ru: "Только отдельные пользователи" } as const)[lang]}</span>}
             {kycNeeded && <span className="rounded-md bg-white/5 px-2 py-0.5 font-bold text-ink-2"><AutoTerms text="KYC" lang={lang} /></span>}
             {/* 16.12 (country eligibility): the reader's country → Available / Not available / Restricted / Unknown */}
             <CountryCheck geo={m.geo} lang={lang} venue={p.venue.id} />

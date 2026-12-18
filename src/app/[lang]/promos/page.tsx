@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { friendlyRank } from "@/lib/rank";
 import { PromoTabs } from "@/components/SectionTabs";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
-import { getPromos } from "@/lib/promos";
+import { getPromos, isRunning } from "@/lib/promos";
 import { todayPins } from "@/components/TodayTop";
 import { withBase } from "@/lib/base";
 import { PromoExplorer } from "@/components/PromoExplorer";
@@ -28,6 +28,11 @@ const T: Record<Locale, { title: string; sub: string }> = {
 };
 
 type Params = Promise<{ lang: string }>;
+const COUNT_LINE: Record<"uk" | "en" | "ru", (run: number, all: number) => string> = {
+  uk: (r, a) => `${r} акцій йде зараз · ${a} у каталозі разом із майбутніми акціями й DeFi-пулами`,
+  en: (r, a) => `${r} promos running now · ${a} in the catalog, including upcoming promos and DeFi pools`,
+  ru: (r, a) => `${r} акций идёт сейчас · ${a} в каталоге вместе с будущими акциями и DeFi-пулами`,
+};
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { lang } = await params;
@@ -50,6 +55,8 @@ export default async function PromosPage({ params }: { params: Params }) {
         <PageHeader lang={lang} title={T[lang].title} sub={T[lang].sub} updated={fetchedAt} />
         <section id="promos" className="scroll-mt-16 pt-6">
           <div data-tour="sections" className="mb-5"><PromoTabs lang={lang} active="all" /></div>
+          {/* 19.12 (ChatGPT): the home page says «71 акцій зараз» — the catalog says the same number and what else it holds */}
+          <p className="mb-4 text-sm text-ink-3">{COUNT_LINE[lang](promos.filter((p) => isRunning(p, fetchedAt)).length, promos.length)}</p>
           <PromoExplorer promos={firstCards} t={t} lang={lang} serverNow={fetchedAt} src={withBase("/api/promos.json")} pinned={pins} />
           <p className="mt-8 text-sm"><a href={tourHref(withBase(""), lang)} className="inline-flex min-h-11 items-center font-bold text-ink-2 underline decoration-line-2 underline-offset-4 hover:text-ink md:min-h-6">{TOUR_LABEL[lang]}</a></p>
         </section>

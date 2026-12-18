@@ -9,7 +9,7 @@ export const SITE = {
   telegram: "https://t.me/promoradarapp", // official channel (created 24.11)
   contact: "https://t.me/Arturkagtr",     // owner's personal Telegram: contact line, "report error", ads (27.11)
   contactEmail: "hello@promoradar.xyz",
-  revalidateSeconds: 900,                 // feeds are re-read every 15 min
+  revalidateSeconds: 900,                 // fetch cache for `next start` only; the live site rebuilds every 30 min (pages.yml)
   freshDays: 30,                          // dated promos older than this (and without an end date) are hidden
 };
 

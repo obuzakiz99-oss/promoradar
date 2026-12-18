@@ -13,6 +13,7 @@ import type { Promo } from "@/lib/types";
 import { endedPromos } from "@/lib/archive";
 import { realOf } from "@/lib/titletpl";
 import { VENUES } from "@/config/site";
+import { VENUE_KYC } from "@/config/venue-facts";
 import { PageHeader } from "@/components/PageHeader";
 import { Footer } from "@/components/Sections";
 import { SiteTour, TourButton } from "@/components/SiteTour";
@@ -55,7 +56,7 @@ export default async function My({ params }: { params: Params }) {
   // 17.12 «Мій радар»: what is new for the reader's exchanges / types since the last visit (exchange promos only)
   const radar: RadarPromo[] = promos.filter((p) => !p.sponsored && p.category !== "farming").map((p) => ({
     id: p.id, title: p.title, venue: p.venue, href: withBase(`/${lang}/p/${slugOf(p)}/`), category: p.category, publishedAt: p.publishedAt,
-    endsAt: p.endsAt, reward: p.reward?.label && fmtLabel(p.reward.label, lang), geo: p.meta?.geo, need: needOf(p), futures: !!p.meta?.futures || undefined, kyc: p.meta?.requires?.includes("kyc") ? true : undefined, real: realOf(p),
+    endsAt: p.endsAt, reward: p.reward?.label && fmtLabel(p.reward.label, lang), geo: p.meta?.geo, need: needOf(p), futures: !!p.meta?.futures || undefined, kyc: p.meta?.requires?.includes("kyc") || VENUE_KYC[p.venue.id] ? true : undefined, real: realOf(p),
   }));
   const ended = endedPromos(promos).sort((a, b) => b.lastSeen - a.lastSeen).slice(0, 60);
   const dmy = (ms: number) => new Date(ms).toLocaleDateString(lang === "en" ? "en-GB" : lang === "uk" ? "uk-UA" : "ru-RU", { day: "numeric", month: "short", timeZone: "UTC" });

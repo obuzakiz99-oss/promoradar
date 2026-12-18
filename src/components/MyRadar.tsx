@@ -47,7 +47,7 @@ const L: Record<Locale, {
 }> = {
   uk: {
     title: "Мій радар", sub: "Оберіть біржі й типи акцій — тут з'являтиметься нове саме для вас. Налаштування зберігаються лише в цьому браузері.",
-    ex: "Біржі", types: "Типи акцій", allEx: "усі біржі", allTypes: "усі типи", part: "Як готові брати участь", parts: { all: "Усі пропозиції", noDeposit: "Без депозиту", noTrade: "Без торгівлі", deposit: "З депозитом", trade: "З торговим обсягом" }, country: (c) => `Країна: ${c}`, anyCountry: "будь-яка",
+    ex: "Біржі з акціями зараз", types: "Типи акцій", allEx: "усі біржі", allTypes: "усі типи", part: "Як готові брати участь", parts: { all: "Усі пропозиції", noDeposit: "Без депозиту", noTrade: "Без торгівлі", deposit: "З депозитом", trade: "З торговим обсягом" }, country: (c) => `Країна: ${c}`, anyCountry: "будь-яка",
     aimT: "Мої інтереси", aimSub: "можна кілька",
     aims: { exchange: ["Користуюся біржами", "Earn, бонуси новачкам, лаунчпули, реферали"], hunter: ["Шукаю бонуси", "без депозиту, роздачі, реферали, ті, що скоро закінчуються"], trader: ["Торгую", "змагання, ф'ючерси, бонуси за обсяг"] },
     kyc: "Перевірка особи (KYC): у правилах акцій її майже ніколи не вказують — у списку стоїть «KYC: невідомо», доки ми не перевіримо загальні правила біржі.",
@@ -57,7 +57,7 @@ const L: Record<Locale, {
   },
   en: {
     title: "My radar", sub: "Pick exchanges and promo types — new promos for you will show up here. Settings stay in this browser only.",
-    ex: "Exchanges", types: "Promo types", allEx: "all exchanges", allTypes: "all types", part: "How you want to take part", parts: { all: "All offers", noDeposit: "No deposit", noTrade: "No trading", deposit: "Deposit required", trade: "Trading volume required" }, country: (c) => `Country: ${c}`, anyCountry: "any",
+    ex: "Exchanges with promos now", types: "Promo types", allEx: "all exchanges", allTypes: "all types", part: "How you want to take part", parts: { all: "All offers", noDeposit: "No deposit", noTrade: "No trading", deposit: "Deposit required", trade: "Trading volume required" }, country: (c) => `Country: ${c}`, anyCountry: "any",
     aimT: "My interests", aimSub: "pick any",
     aims: { exchange: ["I use exchanges", "Earn, welcome bonuses, launchpools, referrals"], hunter: ["I hunt bonuses", "no deposit, airdrops, referrals, ending soon"], trader: ["I trade", "contests, futures, volume rewards"] },
     kyc: "Identity check (KYC): promo rules almost never state it — the list says \"KYC: unknown\" until we check the exchange's general terms.",
@@ -67,7 +67,7 @@ const L: Record<Locale, {
   },
   ru: {
     title: "Мой радар", sub: "Выберите биржи и типы акций — здесь будет появляться новое именно для вас. Настройки хранятся только в этом браузере.",
-    ex: "Биржи", types: "Типы акций", allEx: "все биржи", allTypes: "все типы", part: "Как готовы участвовать", parts: { all: "Все предложения", noDeposit: "Без депозита", noTrade: "Без торговли", deposit: "С депозитом", trade: "С торговым объёмом" }, country: (c) => `Страна: ${c}`, anyCountry: "любая",
+    ex: "Биржи с акциями сейчас", types: "Типы акций", allEx: "все биржи", allTypes: "все типы", part: "Как готовы участвовать", parts: { all: "Все предложения", noDeposit: "Без депозита", noTrade: "Без торговли", deposit: "С депозитом", trade: "С торговым объёмом" }, country: (c) => `Страна: ${c}`, anyCountry: "любая",
     aimT: "Мои интересы", aimSub: "можно несколько",
     aims: { exchange: ["Пользуюсь биржами", "Earn, бонусы новичкам, лаунчпулы, рефералы"], hunter: ["Ищу бонусы", "без депозита, раздачи, рефералы, скоро заканчивающиеся"], trader: ["Торгую", "соревнования, фьючерсы, бонусы за объём"] },
     kyc: "Проверка личности (KYC): в правилах акций её почти никогда не указывают — в списке стоит «KYC: неизвестно», пока мы не проверим общие правила биржи.",

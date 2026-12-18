@@ -517,6 +517,17 @@ async function getPromosLive(): Promise<Collected> {
     if (!meta.forNew && (AUD.test(p.titleOrig ?? p.title) || d?.facts.some((f) => f.k === "who" && /\b(only|exclusive(ly)?|eligible|open to|limited to)\b/i.test(f.text) && AUD.test(f.text))
       // audit 25.11 (deep): KuCoin "only for users bound to the ChartControl broker code"
       || (d?.blocks ?? []).slice(0, 25).some((b) => /\b(broker code|broker(?:'s)? referral code|(?:registered|signed up) (?:via|through|with) [\w' ]{2,40}broker|bound to (the )?broker|via (the )?[A-Z]\w+ broker|API (users|partners) only|institutional (users|clients) only|exclusively for returning|returning (users|traders|clients) only|(only|exclusively) for (users|traders) who (have not|haven't) (traded|logged))\b/i.test(b.x)))) meta.audience = true;   // weekly audit 26.11: Gate CFD "Exclusively for returning CFD traders"; 27.11: KuCoin "registered via ChartControl AI's Broker referral code"
+    // audit 19.12 (ChatGPT): KuCoin × Themelia sat in «Топові можливості» as "≈ $40" — its rules say "only for Themelia's
+    // community" and "new users who register via the specified R-code (CXE87MZN)": a reader of a site that promises no
+    // referral links can only join through someone else's code. Such promos stay in the catalog, marked, but leave the top.
+    {
+      const txt = [p.titleOrig ?? p.title, ...(d?.blocks ?? []).slice(0, 60).map((b) => b.x)];
+      const COMM = /\b(?:only|exclusively|exclusive) (?:for|to) ([A-Z][\w.&' -]{1,30}?)(?:'s)? (?:community|communities|members|followers|holders|users)\b/;
+      const RCODE = /\bregister(?:ed|s)? (?:via|through|with|using) (?:the |a )?(?:specified|designated|exclusive|partner'?s?|dedicated) (?:R-?code|referral code|invit(?:ation|e) code)|\bR-code\b/i;
+      // "only for VIP users", "exclusive to KuCoin users" name a tier or the exchange itself, not a partner community
+      const c = txt.map((x) => COMM.exec(x)).find((m) => m && !/^(?:V?VIP|New|All|Any|Existing|Eligible|Selected|Invited|Verified|KYC|Futures|Spot|Earn|Web3|App|Global|Retail|Institutional|Pro)\b/i.test(m[1]) && !m[1].toLowerCase().includes(p.venue.name.toLowerCase()) && !p.venue.name.toLowerCase().includes(m[1].toLowerCase().trim()));
+      if (c || txt.some((x) => RCODE.test(x))) { meta.community = c?.[1]?.trim() ?? ""; meta.audience = true; }
+    }
     // audit 02.12 (sections): KuCoin "Boost your earnings … on top of your regular commissions" (kucoin.com/campaigns/
     // all_existing_affiliate_event) showed on /bonuses/ and in "Найпростіше для новачка" as "до $15 новачку" — an affiliate /
     // partner programme (named in the link or the text) is for existing partners, whatever the AI tag says
@@ -816,6 +827,10 @@ export function totalUsd(promos: Promo[]): number {
 }
 
 /** Most active venues with logos (for the hero radar): CEX first, then DEX/DeFi. */
+/** 19.12: one definition of "a promo running now" — the home page's «N акцій зараз» and the catalog's line both use it
+ *  (farming pools are ongoing yields, not promos; a promo that has not started yet is not running). */
+export const isRunning = (p: Promo, now: number) => p.category !== "farming" && !(p.endsAt && p.endsAt < now) && !(p.startsAt && p.startsAt > now);
+
 export function topVenues(promos: Promo[], n = 8): Venue[] {
   const m = new Map<string, { v: Venue; c: number }>();
   for (const p of promos) {

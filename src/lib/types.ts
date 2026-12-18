@@ -70,6 +70,7 @@ export interface Promo {
     aprPct?: number;           // advertised APR of an interest-type promo
     aprStable?: number;        // the APR the rules give a stablecoin (USDT/USDC…) when the headline rate belongs to another coin
     needVol?: { futures?: number; spot?: number };   // trading volume the smallest reward requires (fees are a real cost)
+    community?: string;        // 19.12: only for one partner community / someone else's referral code ("only for Themelia's community", "register via the specified R-code") — the name, or ""
     audience?: boolean;        // only part of the users can join (P2P merchants, VIPs, invited / selected users, IPO subscribers)
     aprUpTo?: boolean;         // the APR is a ceiling ("up to 20%": base 5% + boosts) — never a sure rate
     aprSubOnly?: boolean;      // the promo's end is only the SUBSCRIPTION deadline ("subscriptions close Dec 15") — interest keeps running

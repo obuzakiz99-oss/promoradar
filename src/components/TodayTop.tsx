@@ -20,7 +20,7 @@ const TX: Record<Locale, {
 export function todayPins(promos: Promo[], lang: Locale, now: number): Array<{ id: string; tag: string; cls: string }> {
   const T = TX[lang];
   // audit 07.12: a pin must be reachable — no $5,000 stock transfers as "Найбільше на 1 людину"
-  const ok = promos.filter((p) => p.category !== "farming" && !p.meta?.thin && !p.meta?.geo?.only && !p.meta?.geo?.noUA && !(p.startsAt && p.startsAt > now) && !(p.endsAt && p.endsAt < now) && !bigEntry(p));
+  const ok = promos.filter((p) => p.category !== "farming" && !p.meta?.thin && !p.meta?.geo?.only && !p.meta?.geo?.noUA && !(p.startsAt && p.startsAt > now) && !(p.endsAt && p.endsAt < now) && !bigEntry(p) && p.meta?.community === undefined);
   const val = (p: Promo) => p.meta?.perUser?.usd ?? 0;
   const used = new Set<string>();
   const pick = (xs: Promo[]) => { const p = xs.find((x) => !used.has(x.id)); if (p) used.add(p.id); return p; };
@@ -38,7 +38,7 @@ export function todayPins(promos: Promo[], lang: Locale, now: number): Array<{ i
 export function TodayTop({ promos, lang, now, siteUrl }: { promos: Promo[]; lang: Locale; now: number; siteUrl: string }) {
   const T = TX[lang];
   // audit 07.12: a pin must be reachable — no $5,000 stock transfers as "Найбільше на 1 людину"
-  const ok = promos.filter((p) => p.category !== "farming" && !p.meta?.thin && !p.meta?.geo?.only && !p.meta?.geo?.noUA && !(p.startsAt && p.startsAt > now) && !(p.endsAt && p.endsAt < now) && !bigEntry(p));
+  const ok = promos.filter((p) => p.category !== "farming" && !p.meta?.thin && !p.meta?.geo?.only && !p.meta?.geo?.noUA && !(p.startsAt && p.startsAt > now) && !(p.endsAt && p.endsAt < now) && !bigEntry(p) && p.meta?.community === undefined);
   const val = (p: Promo) => p.meta?.perUser?.usd ?? 0;
   const used = new Set<string>();
   const pick = (xs: Promo[]) => { const p = xs.find((x) => !used.has(x.id)); if (p) used.add(p.id); return p; };
