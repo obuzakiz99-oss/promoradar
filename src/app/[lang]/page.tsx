@@ -32,6 +32,7 @@ const TX: Record<Locale, {
   kicker: string; badge: string; h1: string; h1b: string; sub: string; details: string; whySub: string; catsSub: string; featuredMore: string; explore: string; how: string; quiz: string; beginner: string;
   featured: string; featuredSub: string; catsTitle: string; cats: Cat[]; byVenue: string; allVenues: string;
   proTitle: string; proSub: string; proSoon: string; proFeat: string[]; proCta: string;
+  newbie: string; stActive: string; stReal: string; stVenues: string;
 }> = {
   uk: {
     kicker: `Оновлюється кожні ${REFRESH_MIN} хвилин`,
@@ -51,6 +52,7 @@ const TX: Record<Locale, {
     proTitle: "Не пропускайте вигідні акції", proSub: "Персональний радар бонусів: сповіщення, розширені фільтри й історія умов.", proSoon: "У розробці",
     proFeat: ["Розумні сповіщення", "Обране на всіх пристроях", "Розширені фільтри", "Персональний радар", "Калькулятор зі сценаріями"],
     proCta: "Детальніше про PRO",
+    newbie: "Я новачок — з чого почати", stActive: "акцій зараз", stReal: "з реальною сумою на людину", stVenues: "бірж",
   },
   en: {
     kicker: `Updated every ${REFRESH_MIN} minutes`,
@@ -70,6 +72,7 @@ const TX: Record<Locale, {
     proTitle: "Never miss a good promo", proSub: "A personal bonus radar: alerts, advanced filters and terms history.", proSoon: "In development",
     proFeat: ["Smart alerts", "Watchlist on every device", "Advanced filters", "Personal bonus radar", "Calculator with scenarios"],
     proCta: "Explore PRO",
+    newbie: "I'm new — where to start", stActive: "promos now", stReal: "with a realistic amount per person", stVenues: "exchanges",
   },
   ru: {
     kicker: `Обновляется каждые ${REFRESH_MIN} минут`,
@@ -89,6 +92,7 @@ const TX: Record<Locale, {
     proTitle: "Не пропускайте выгодные акции", proSub: "Персональный радар бонусов: уведомления, расширенные фильтры и история условий.", proSoon: "В разработке",
     proFeat: ["Умные уведомления", "Избранное на всех устройствах", "Расширенные фильтры", "Персональный радар", "Калькулятор со сценариями"],
     proCta: "Подробнее о PRO",
+    newbie: "Я новичок — с чего начать", stActive: "акций сейчас", stReal: "с реальной суммой на человека", stVenues: "бирж",
   },
 };
 
@@ -109,6 +113,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   // one promo per exchange in the top (17.12: two KuCoin cards side by side looked like a list, not a choice)
   const featured = [...pinned, ...live.filter((p) => !pinned.includes(p) && !p.meta?.thin && !p.sponsored && honest(p)).sort((a, b) => friendlyRank(b) - friendlyRank(a))].filter((p, i, a) => a.findIndex((x) => x.venue.id === p.venue.id) === i).slice(0, 3);
   const venues = topVenues(live, 6).filter((v) => VENUES[v.id]);
+  // ChatGPT review 18.12 (owner: "давай"): live figures under the promise — counted from the same list the catalog shows
+  const running = promos.filter((p) => p.category !== "farming" && !(p.endsAt && p.endsAt < fetchedAt) && !(p.startsAt && p.startsAt > fetchedAt));
+  const realN = running.filter((p) => { const v = p.meta?.value; return !!v && v.net !== undefined && v.net > 0 && v.basis !== "chance" && v.basis !== "max" && !v.unsure; }).length;
+  const venueN = new Set(running.map((p) => p.venue.id)).size;
+  const stats: Array<[number, string]> = [[running.length, L.stActive], [venueN, L.stVenues], [realN, L.stReal]];
   // owner 17.12: country status on the featured cards. uk → checked for Ukraine; en/ru don't know the reader's country,
   // so they say whether the rules list country limits at all. Never "available" unless the rules confirm it.
   const countryLine = (p: Promo) => {
@@ -145,11 +154,20 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-2 sm:mt-5 sm:text-lg">{L.sub}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
                 <a href={withBase(`/${lang}/promos/`)} className="btn btn-primary h-12 px-6 text-base">{L.explore} →</a>
-                <a href={withBase(`/${lang}/learn/how/`)} className="btn btn-ghost hidden h-12 px-6 text-base sm:inline-flex"><Icon name="help" className="size-5" /> {L.how}</a>
+                <a href={withBase(`/${lang}/learn/start/`)} className="btn btn-ghost h-12 px-6 text-base"><Icon name="help" className="size-5" /> {L.newbie}</a>
               </div>
+              <dl className="mt-5 grid max-w-xl grid-cols-3 gap-3 sm:mt-7">
+                {stats.map(([n, label]) => (
+                  <div key={label} className="rounded-xl border border-line bg-white/[0.02] px-3 py-2">
+                    <dt className="sr-only">{label}</dt>
+                    <dd className="text-2xl font-bold tabular-nums text-ink sm:text-3xl">{n}</dd>
+                    <dd className="text-sm leading-snug text-ink-3">{label}</dd>
+                  </div>
+                ))}
+              </dl>
               <div className="mt-4 hidden flex-wrap gap-x-6 sm:flex">
                 <a href={withBase(`/${lang}/learn/quiz/`)} className={link}>{L.quiz}</a>
-                <a href={withBase(`/${lang}/learn/start/`)} className={link}>{L.beginner}</a>
+                <a href={withBase(`/${lang}/learn/how/`)} className={link}>{L.how} →</a>
               </div>
               <p className="mt-2 hidden text-sm text-ink-3 sm:block">{L.kicker}</p>
             </div>

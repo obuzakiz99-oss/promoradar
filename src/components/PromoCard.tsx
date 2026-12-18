@@ -14,6 +14,7 @@ import { titleOf } from "@/lib/titletpl";
 import { Badge, type Tone } from "./Badge";
 import type { Value } from "@/lib/value";
 import { regionName } from "@/lib/regions";
+import { promoScore } from "@/lib/promoscore";
 
 /** "What you'd really get" line (value.ts): expected net $ for one ordinary participant, with how sure it is. */
 // audit 25.11 (deep): three different names for one estimate confused beginners — one label + how sure it is
@@ -82,6 +83,8 @@ const NOT_IN: Record<Locale, (c: string) => string> = { uk: (c) => `Недост
 const PER_T: Record<Locale, string> = { uk: "Максимум на 1 людину", en: "Max per person", ru: "Максимум на 1 человека" };
 /** 0% trading-fee offers (the "0% fees" tab): the saving is the point, so the card says it where the amount would be. */
 const ZF: Record<Locale, { label: string; badge: string }> = { uk: { label: "Комісія за торгівлю", badge: "0% комісії" }, en: { label: "Trading fee", badge: "0% fees" }, ru: { label: "Комиссия за торговлю", badge: "0% комиссии" } };
+/** ChatGPT review 18.12: the 0–100 score on the card too (the method is on /trust/#score; no score = nothing shown). */
+const SCORE: Record<Locale, string> = { uk: "Оцінка PromoRadar", en: "PromoRadar score", ru: "Оценка PromoRadar" };
 const STANDING: Record<Locale, [string, string]> = { uk: ["Діє", "постійно"], en: ["Runs", "ongoing"], ru: ["Действует", "постоянно"] };
 
 const START: Record<Locale, (x: string) => string> = { uk: (x) => `Старт ${x}`, en: (x) => `Starts ${x}`, ru: (x) => `Старт ${x}` };
@@ -131,6 +134,8 @@ export function PromoCard({ p, t, lang, now, index, fresh, pin, cc }: { p: Promo
     : fresh ? [cap(FRESH[lang]), "neutral"]
     : undefined;
   const bigShown = !!badge && big && badge[0] === ENTRY[lang].big(needTxt);
+  const score = isFarm || isDrop ? undefined : promoScore(p);
+  const scoreTone = score ? (score.total >= 70 ? "text-lime" : score.total >= 45 ? "text-ink" : "text-amber") : "";
 
   // the grey line: when it ends (or starts) + what it takes to get in
   const when = m.standing ? `${STANDING[lang][0]} ${STANDING[lang][1]}`
@@ -192,9 +197,12 @@ export function PromoCard({ p, t, lang, now, index, fresh, pin, cc }: { p: Promo
       {badge && <div className="-mt-1 pl-[3.25rem]"><Badge tone={badge[1]}>{badge[0]}</Badge></div>}
 
       <div data-tour="card-money" className="mt-auto flex items-end justify-between gap-3 pt-1">
-        <p data-card="line" className="min-w-0 text-sm font-normal leading-snug text-ink-3">
-          {when}{extra ? <><span aria-hidden="true"> · </span><span className={!isFarm && need !== undefined && need > BIG_ENTRY_USD ? "text-amber" : ""}>{extra}</span></> : null}
-        </p>
+        <div className="min-w-0">
+          <p data-card="line" className="text-sm font-normal leading-snug text-ink-3">
+            {when}{extra ? <><span aria-hidden="true"> · </span><span className={!isFarm && need !== undefined && need > BIG_ENTRY_USD ? "text-amber" : ""}>{extra}</span></> : null}
+          </p>
+          {score && <p data-card="score" className="mt-1 text-sm text-ink-3">{SCORE[lang]}: <span className={`font-bold tabular-nums ${scoreTone}`}>{score.total}</span>/100</p>}
+        </div>
         {fig && (
           <div data-val={fig.val ? "" : undefined} title={fig.title} className="shrink-0 text-right">
             <div className="text-sm font-normal text-ink-3">{fig.label}</div>

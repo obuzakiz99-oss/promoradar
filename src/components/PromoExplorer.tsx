@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { promoScore } from "@/lib/promoscore";
 import type { Category, Promo, Venue, VenueKind } from "@/lib/types";
 import { geoAllowed, readCountry, saveCountry, type Country } from "@/lib/geo";
 import { CODES, POPULAR, countryName } from "@/lib/countries";
@@ -19,23 +20,23 @@ import { titleOf } from "@/lib/titletpl";
 import { plural } from "@/lib/format";
 import { isNewUser } from "@/lib/newuser";
 
-type Sort = "best" | "newest" | "ending" | "biggest" | "perUser" | "minEntry";
+type Sort = "best" | "score" | "newest" | "ending" | "biggest" | "perUser" | "minEntry";
 type Quick = "noDeposit" | "low" | "forNew" | "cash";
 
 const GX: Record<Locale, {
   country: string; any: string; showAll: string; ua: string; eu: string; hidden: (n: number, c: string) => string;
-  quick: Record<Quick, string>; perUser: string; minEntry: string; best: string;
+  quick: Record<Quick, string>; perUser: string; minEntry: string; best: string; score: string;
 }> = {
-  uk: { country: "Країна", any: "Будь-яка", showAll: "Показати всі", ua: "Україна", eu: "ЄС", hidden: (n, c) => `Сховано акцій: ${n} — за правилами біржі недоступні для країни «${c}»`, quick: { noDeposit: "Без вкладень", low: "Поріг до $100", forNew: "Для нових", cash: "Тільки живі гроші" }, perUser: "Більше на 1 людину", minEntry: "Найменший поріг", best: "Найвигідніші" },
-  en: { country: "Country", any: "Any", showAll: "Show all", ua: "Ukraine", eu: "EU", hidden: (n, c) => `${n} promos hidden: the exchange rules exclude ${c}`, quick: { noDeposit: "No deposit", low: "Entry under $100", forNew: "New users", cash: "Real money only" }, perUser: "Most per person", minEntry: "Lowest entry", best: "Best value" },
-  ru: { country: "Страна", any: "Любая", showAll: "Показать все", ua: "Украина", eu: "ЕС", hidden: (n, c) => `Скрыто акций: ${n} — по правилам биржи недоступны для страны «${c}»`, quick: { noDeposit: "Без вложений", low: "Порог до $100", forNew: "Для новых", cash: "Только живые деньги" }, perUser: "Больше на 1 человека", minEntry: "Наименьший порог", best: "Самые выгодные" },
+  uk: { country: "Країна", any: "Будь-яка", showAll: "Показати всі", ua: "Україна", eu: "ЄС", hidden: (n, c) => `Сховано акцій: ${n} — за правилами біржі недоступні для країни «${c}»`, quick: { noDeposit: "Без вкладень", low: "Поріг до $100", forNew: "Для нових", cash: "Тільки живі гроші" }, perUser: "Більше на 1 людину", minEntry: "Найменший поріг", best: "Найвигідніші", score: "За оцінкою PromoRadar" },
+  en: { country: "Country", any: "Any", showAll: "Show all", ua: "Ukraine", eu: "EU", hidden: (n, c) => `${n} promos hidden: the exchange rules exclude ${c}`, quick: { noDeposit: "No deposit", low: "Entry under $100", forNew: "New users", cash: "Real money only" }, perUser: "Most per person", minEntry: "Lowest entry", best: "Best value", score: "By PromoRadar score" },
+  ru: { country: "Страна", any: "Любая", showAll: "Показать все", ua: "Украина", eu: "ЕС", hidden: (n, c) => `Скрыто акций: ${n} — по правилам биржи недоступны для страны «${c}»`, quick: { noDeposit: "Без вложений", low: "Порог до $100", forNew: "Для новых", cash: "Только живые деньги" }, perUser: "Больше на 1 человека", minEntry: "Наименьший порог", best: "Самые выгодные", score: "По оценке PromoRadar" },
 };
 
 type Kind = VenueKind | "all" | "saved" | "hidden";
 const STATUSES: Array<Status | "all"> = ["all", "live", "upcoming", "ending"];
 const CATS: Category[] = ["airdrop", "competition", "bonus", "earn", "farming", "listing", "referral", "other"];
 const KINDS: Kind[] = ["all", "cex", "dex", "defi", "airdrop"];
-const SORTS: Sort[] = ["best", "newest", "ending", "biggest", "perUser", "minEntry"];
+const SORTS: Sort[] = ["best", "score", "newest", "ending", "biggest", "perUser", "minEntry"];
 const QUICKS: Quick[] = ["noDeposit", "low", "forNew", "cash"];
 const FILTER_KEYS = ["kind", "status", "cat", "sort", "venue", "quick", "q"];
 const FIRST = 9;   // cards shown before "show more" (user: keep the overview short)
@@ -289,6 +290,8 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
     const rest = l.filter((p) => !p.sponsored);
     // best first: expected net $ for one ordinary participant (value.ts), surer amounts ahead of estimates
     if (sort === "best") rest.sort((a, b) => friendlyRank(b) - friendlyRank(a) || b.publishedAt - a.publishedAt);
+    // ChatGPT review 18.12 (owner: "давай"): the 0–100 score as a sort; promos with no score go after the scored ones
+    if (sort === "score") rest.sort((a, b) => (promoScore(b)?.total ?? -1) - (promoScore(a)?.total ?? -1) || friendlyRank(b) - friendlyRank(a));
     if (sort === "newest") rest.sort((a, b) => b.publishedAt - a.publishedAt || value(b) - value(a));
     if (sort === "ending") rest.sort((a, b) => (a.endsAt ?? Infinity) - (b.endsAt ?? Infinity) || b.publishedAt - a.publishedAt);
     if (sort === "biggest") rest.sort((a, b) => value(b) - value(a));
@@ -357,7 +360,7 @@ export function PromoExplorer({ promos: initial, t, lang, serverNow, showKinds =
           <div data-tour="sort" className="min-w-0 flex-1 sm:w-56 sm:flex-none lg:ml-auto">
             <Select label={t.filters.sort} value={sort} onChange={setSort} align="right"
               className="h-11 rounded-xl border border-line bg-surface pl-3 pr-2.5 text-sm font-bold text-ink"
-              options={(["best", "newest", "ending", "biggest", "perUser", "minEntry"] as Sort[]).map((s) => ({ value: s, label: s === "best" ? G.best : s === "perUser" ? G.perUser : s === "minEntry" ? G.minEntry : t.filters[s] }))} />
+              options={(["best", "score", "newest", "ending", "biggest", "perUser", "minEntry"] as Sort[]).map((s) => ({ value: s, label: s === "best" ? G.best : s === "score" ? G.score : s === "perUser" ? G.perUser : s === "minEntry" ? G.minEntry : t.filters[s] }))} />
           </div>
         </div>
         <div data-tour="cats" className="scroll-x -mx-1 flex w-full gap-2 px-1 md:flex-wrap" role="group" aria-label={({ uk: "Категорія", en: "Category", ru: "Категория" } as const)[lang]}>
