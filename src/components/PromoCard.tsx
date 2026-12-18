@@ -34,7 +34,7 @@ export function aprExample(v: Value, lang: Locale): { gain: string; on: string; 
   if (v.apr === undefined || v.base === undefined || v.days === undefined || v.apr > 100) return undefined;
   const g = v.base * (v.apr / 100) * (v.days / 365);
   const gain = g >= 1000 ? compactUsd(g, lang) : `$${num(g, lang, g >= 10 ? 0 : 2)}`;
-  const base = v.base < 1000 ? `${num(v.base, lang)} USDT` : lang === "en" ? "$1,000" : "$1 000";
+  const base = v.base < 1000 ? `${num(v.base, lang)} USDT` : `$${num(v.base, lang)}`;
   const days = Math.max(1, Math.round(v.days));
   return { gain, on: APR_ON[lang](base, days), base, days };
 }
@@ -84,6 +84,12 @@ const PER_T: Record<Locale, string> = { uk: "Максимум на 1 людин�
 /** 0% trading-fee offers (the "0% fees" tab): the saving is the point, so the card says it where the amount would be. */
 const ZF: Record<Locale, { label: string; badge: string }> = { uk: { label: "Комісія за торгівлю", badge: "0% комісії" }, en: { label: "Trading fee", badge: "0% fees" }, ru: { label: "Комиссия за торговлю", badge: "0% комиссии" } };
 /** ChatGPT review 18.12: the 0–100 score on the card too (the method is on /trust/#score; no score = nothing shown). */
+/** ChatGPT review 18.12: Ukraine in 4 states on every card — "no" is the red badge; the other three are this line */
+const UA_LINE: Record<Locale, Record<"yes" | "check" | "unknown", string>> = {
+  uk: { yes: "Україна: ✓ так", check: "Україна: є умови", unknown: "Україна: не вказано" },
+  en: { yes: "Ukraine: ✓ yes", check: "Ukraine: conditions", unknown: "Ukraine: not stated" },
+  ru: { yes: "Украина: ✓ да", check: "Украина: есть условия", unknown: "Украина: не указано" },
+};
 const SCORE: Record<Locale, string> = { uk: "Оцінка PromoRadar", en: "PromoRadar score", ru: "Оценка PromoRadar" };
 const STANDING: Record<Locale, [string, string]> = { uk: ["Діє", "постійно"], en: ["Runs", "ongoing"], ru: ["Действует", "постоянно"] };
 
@@ -135,6 +141,8 @@ export function PromoCard({ p, t, lang, now, index, fresh, pin, cc }: { p: Promo
     : undefined;
   const bigShown = !!badge && big && badge[0] === ENTRY[lang].big(needTxt);
   const score = isFarm || isDrop ? undefined : promoScore(p);
+  // the Ukraine line: on uk always; on en/ru only when the reader picked Ukraine in the catalog
+  const uaA = isFarm || (cc && cc !== "UA" && cc !== "any") || (lang !== "uk" && cc !== "UA") ? undefined : availability(m.geo, "UA", p.venue.id);
   const scoreTone = score ? (score.total >= 70 ? "text-lime" : score.total >= 45 ? "text-ink" : "text-amber") : "";
 
   // the grey line: when it ends (or starts) + what it takes to get in
@@ -197,10 +205,11 @@ export function PromoCard({ p, t, lang, now, index, fresh, pin, cc }: { p: Promo
       {badge && <div className="-mt-1 pl-[3.25rem]"><Badge tone={badge[1]}>{badge[0]}</Badge></div>}
 
       <div data-tour="card-money" className="mt-auto flex items-end justify-between gap-3 pt-1">
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p data-card="line" className="text-sm font-normal leading-snug text-ink-3">
             {when}{extra ? <><span aria-hidden="true"> · </span><span className={!isFarm && need !== undefined && need > BIG_ENTRY_USD ? "text-amber" : ""}>{extra}</span></> : null}
           </p>
+          {uaA && uaA !== "no" && <p data-card="ua" className={`mt-1 text-sm ${uaA === "yes" ? "text-lime" : uaA === "check" ? "text-amber" : "text-ink-3"}`}>{UA_LINE[lang][uaA]}</p>}
           {score && <p data-card="score" className="mt-1 text-sm text-ink-3">{SCORE[lang]}: <span className={`font-bold tabular-nums ${scoreTone}`}>{score.total}</span>/100</p>}
         </div>
         {fig && (

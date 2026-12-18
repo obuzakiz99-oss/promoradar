@@ -377,6 +377,14 @@ async function getPromosLive(): Promise<Collected> {
       }
       p.meta = meta;
     }
+    // 18.12 (owner: more promos with a realistic amount): with no rules read (MEXC 403, a short Kraken blog post) the rate in the
+    // headline was never taken — "Earn Plus 13% APR", "up to 3.5% APY*" had no «+$X на $1 000»; the headline's rate counts then
+    if (!d && p.meta?.apr === undefined && p.meta?.aprPct === undefined && (p.category === "earn" || /\b(APR|APY)\b/.test(p.title))) {
+      const apr = aprOf(p.title, []);
+      if (apr !== undefined) {
+        p.meta = { ...(p.meta ?? {}), aprPct: apr, ...(/\bup to\s+[\d.]+\s?%/i.test(p.title) ? { aprUpTo: true } : {}) };
+      }
+    }
     // audit 04.12 (accuracy): the title alone also gives the end, with or without the rules — MEXC "Earn Plus 13% APR Promotion
     // Extended Until Dec 31, 2026" had no date because mexc.com answered 403 (no rules → the 02.12 "Until" rule never ran), and
     // MEXC "BTC Launchpad Round 2: 5 hours left!" (posted 03:00 UTC) stayed «Триває» all day — only "N days left" was read

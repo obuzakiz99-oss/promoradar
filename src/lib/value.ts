@@ -381,7 +381,8 @@ function valueOf0(p: Promo, a: Assess | undefined, px: Record<string, number>, d
       // extra over idle money on $1,000 (or the cap) for the period (30 days when not stated)
       // shown as "+$X on $1,000 a month over regular earn" (audit 14.11: Bitbase used its 250,000 USDT minimum,
       // KuCoin's 3-day 250 % coupon was counted for a whole month)
-      if (need > 1000) return capped(out(undefined, "low", "none"));             // $1,000 can't even enter
+      // 18.12: a $1 000 – $10 000 entry (KuCoin 7 % «від 10 000 USDT» net deposits) is counted on that entry instead of no estimate
+      if (need > 10_000) return capped(out(undefined, "low", "none"));
       // audit 12.12 (pm): Toobit "Tuesday exclusive: Earn up to 100% APR on USDT" (only the headline was read — a 2-day product,
       // max 200 USDT, ≈ 1 USDT) showed «$1 000 → ≈ +$82 за 30 днів»: with no rules read, the AI has nothing to cap the rate with either
       if ((!a || m.thin) && apr > 30) return capped(out(undefined, "low", "none"));          // "up to 150 %" boosts: unknown term and cap
@@ -393,7 +394,12 @@ function valueOf0(p: Promo, a: Assess | undefined, px: Record<string, number>, d
       if (/dual investment/i.test(rules)) return capped(out(undefined, "low", "none"));
       // audit 2 (25.11): Bitrue SOL "up to 50%" → +$37, a stock PoolX 62% → +$42 — "+$X on $1,000" is in stablecoins; a
       // volatile coin's rate (price risk, no stablecoin row in the rules) gives no estimate
-      const stableAsset = /\b(USDT|USDC|USD1|FDUSD|USDE|USDG|PYUSD|RLUSD|DAI|KCUSD|BXUSD|USDF|stablecoins?)\b|(?<![\w.])U(?![\w.])/i.test(rules);
+      // 18.12 (owner: "збільшити число акцій з реальною сумою"): the coin was looked for in the headline only — "Trade & Earn with
+      // Bitget Cash+ — Up to 9.5% APR!" (Cash+ is USDT/USDC 1:1) and "9% APR with USDGO" had no estimate; a rules line that names
+      // a rate (a % with APR/APY) AND a dollar stablecoin counts too — never a line about another coin
+      const STABLE_RE = /\b(USDT|USDC|USD1|FDUSD|USDE|USDG|USDGO|PYUSD|RLUSD|DAI|KCUSD|BXUSD|USDF|stablecoins?)\b|\bCash\s?(?:\+|Plus)(?!\w)|(?<![\w.])U(?![\w.])/i;
+      const rateLines = ruleLines.filter((x) => /\d\s?%/.test(x) && /\b(APR|APY)\b/i.test(x));
+      const stableAsset = STABLE_RE.test(rules) || rateLines.some((x) => STABLE_RE.test(x) && !/\b(?!USD|DAI|APR|APY|VIP|KYC|UID|UTC)[A-Z]{3,8}\b\s*(?:\||:|—|-)?\s*[\d.]+\s?%/.test(x.replace(STABLE_RE, "")));
       if (!stableAsset && m.aprStable === undefined) return capped(out(undefined, "low", "none"));
       // audit 25.11: the rules' "effective for 7 days" beats the AI's campaign length (Binance new-user 35 %: AI said 70 days)
       const textDays = daysM ? Number(daysM[1] ?? daysM[2]) : undefined;
@@ -405,13 +411,13 @@ function valueOf0(p: Promo, a: Assess | undefined, px: Record<string, number>, d
       // 180-day fixed: «+$0,85 за 4 дні») — a subscription deadline never caps the earning days
       const subEnd = !!m.aprSubOnly;
       const days = m.aprDays ?? (left !== undefined && !subEnd ? Math.min(days0 ?? 30, left) : days0);
-      const base = Math.min(1000, cap !== undefined && cap > 0 ? cap : 1000);
+      const base = need > 1000 ? (cap !== undefined && cap > 0 && cap < need ? cap : need) : Math.min(1000, cap !== undefined && cap > 0 ? cap : 1000);
       const g0 = base * Math.max(0, apr / 100 - IDLE_APR) * (Math.min(30, days ?? 30) / 365) * fk;
       // a capped bonus pool can't pay everyone the full rate: never more than ~10 average shares of the pool
       const poolCap = pool !== undefined && pool > 0 ? (pool / crowd(p.venue.id)) * 10 : Infinity;
       const g = round(Math.min(g0, poolCap));
       // "up to" rates and interest paid in a volatile token (GBCK, PEARL, stock tokens…) are not what one likely gets
-      const stable = /\b(USDT|USDC|USD1|FDUSD|USDE|USDG|PYUSD|RLUSD|DAI|KCUSD|BXUSD|USDF|stablecoins?)\b|(?<![\w.])U(?![\w.])/i.test(rules);
+      const stable = stableAsset;
       return { gross: g, cost: 0, net: g, conf: m.aprUpTo || !stable || fk < 1 ? "low" : "mid", mech, basis: "apr", ai, ...entry, apr, base, days: Math.min(30, days ?? 30), ...(cap !== undefined && cap > 0 ? { stakeCap: cap } : {}) };
     }
     default:

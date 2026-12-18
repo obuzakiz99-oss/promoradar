@@ -200,7 +200,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               {featured.map((p, i) => (
                 <div key={p.id} className="flex flex-col gap-2">
                   <div className="flex-1 [&>*]:h-full"><PromoCard p={p} t={t} lang={lang} now={fetchedAt} index={i} pin={pins.find((x) => x.id === p.id)} /></div>
-                  <p className="flex items-center gap-2 px-1 text-sm text-ink-3"><Icon name="globe" className="size-4 shrink-0" /> {countryLine(p)}</p>
+                  {lang !== "uk" && <p className="flex items-center gap-2 px-1 text-sm text-ink-3"><Icon name="globe" className="size-4 shrink-0" /> {countryLine(p)}</p>}
                   <a href={withBase(`/${lang}/p/${slugOf(p)}/`)} className="btn h-11 w-full border border-line bg-white/[0.04] text-sm font-bold text-ink hover:bg-white/[0.08]">{L.details} →</a>
                 </div>
               ))}
