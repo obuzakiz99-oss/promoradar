@@ -1,5 +1,5 @@
 {
- "at": 1797576369027,
+ "at": 1797577362632,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39042",
@@ -778,13 +778,6 @@
    "why": "news"
   },
   {
-   "id": "tg:coinstore_global/10438",
-   "venue": "Coinstore",
-   "title": "Here’s the detail worth stopping for: one is an annualized staking rate",
-   "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
-   "why": "news"
-  },
-  {
    "id": "biconomy:65024897979033",
    "venue": "Biconomy.com",
    "title": "TokenSpark — Biconomy × Starknet: Share 250,000 STRK!",
@@ -990,7 +983,8 @@
    "title": "Day 9: Make a 250 USDT net deposit into your Copy Trading account today for 1 Futures Lucky Draw entry",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
    "why": "raffle",
-   "perUserUsd": 10
+   "perUserUsd": 80,
+   "netUsd": 6.9
   },
   {
    "id": "tg:HotsCoinAnnouncements/2896",
@@ -998,8 +992,24 @@
    "title": "Hibt Double Challenge · Big Prizes Await!",
    "url": "https://t.me/HotsCoinAnnouncements/2896",
    "why": "small",
-   "perUserUsd": 10,
-   "netUsd": 0.2
+   "netUsd": 0.05
+  },
+  {
+   "id": "gate:103387",
+   "venue": "Gate",
+   "title": "Trenches 7-Day Check-in Sprint Phase 7: Robinhood Chain Check-ins Continue, Share 20,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103387",
+   "why": "small",
+   "perUserUsd": 10
+  },
+  {
+   "id": "biconomy:65527742723737",
+   "venue": "Biconomy.com",
+   "title": "ADA Futures Carnival · Trade & Win Up to 2,130 USDT!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65527742723737--ADA-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+   "why": "small",
+   "perUserUsd": 2130,
+   "netUsd": 1.9
   },
   {
    "id": "tg:btsenews/5779",
@@ -1097,6 +1107,15 @@
    "netUsd": 0.7
   },
   {
+   "id": "gate:103378",
+   "venue": "Gate",
+   "title": "Stock Triple Leaderboard Challenge: Compete Across Three Leaderboards for Up to 450 USDT",
+   "url": "https://www.gate.com/announcements/article/103378",
+   "why": "small",
+   "perUserUsd": 450,
+   "netUsd": 1
+  },
+  {
    "id": "poloniex:95051747757669",
    "venue": "Poloniex",
    "title": "Poloniex Year-End Celebration: Ring in 2027 with Christmas Rewards and New Year Gifts!",
@@ -1104,15 +1123,6 @@
    "why": "small",
    "perUserUsd": 2000,
    "netUsd": 3.5
-  },
-  {
-   "id": "gate:103377",
-   "venue": "Gate",
-   "title": "Gate Square Earn Rate-Up Week: Register for a 10 USDT Voucher and Post for a Share of 10,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103377",
-   "why": "social",
-   "perUserUsd": 70,
-   "netUsd": 0.3
   },
   {
    "id": "gate:103376",
@@ -1138,7 +1148,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1421.9999999999998,
+   "perUserUsd": 1420.5,
    "netUsd": -4.29
   },
   {
@@ -1147,8 +1157,17 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 1225.8,
-   "netUsd": 0.07
+   "perUserUsd": 1232.8,
+   "netUsd": 0.08
+  },
+  {
+   "id": "gate:103374",
+   "venue": "Gate",
+   "title": "Gate Collectibles Launch Rewards, Get Up to 1,000 USDT in Cash on Your First Pack",
+   "url": "https://www.gate.com/announcements/article/103374",
+   "why": "small",
+   "perUserUsd": 100,
+   "netUsd": 0
   },
   {
    "id": "tg:Bitget_Announcements/18783",
@@ -1158,15 +1177,6 @@
    "why": "raffle",
    "perUserUsd": 25,
    "netUsd": 1.25
-  },
-  {
-   "id": "gate:103370",
-   "venue": "Gate",
-   "title": "Gate Web3 First Trade Surprise: Make Your First On-Chain Trade and Share 5,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103370",
-   "why": "small",
-   "perUserUsd": 30,
-   "netUsd": 0.28
   },
   {
    "id": "tg:Phemex_Announcements/8176",
@@ -1295,7 +1305,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 960.059128425,
+   "perUserUsd": 967.0280147999999,
    "netUsd": -0.02
   },
   {
@@ -1304,7 +1314,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.09
+   "netUsd": 1.1
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1396,7 +1406,7 @@
    "id": "tg:Phemex_Announcements/8169",
    "venue": "Phemex",
    "title": "Phemex 7th Anniversary — More Tasks, More Lucky Draw Tickets!",
-   "url": "https://t.me/Phemex_Announcements/8169",
+   "url": "https://phemex.com/events/7th-anniversary",
    "why": "raffle"
   },
   {
@@ -1430,8 +1440,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 367.08,
-   "netUsd": 1.58
+   "perUserUsd": 369.18,
+   "netUsd": 1.59
   },
   {
    "id": "tg:Toobit_announcements/6422",
@@ -1506,7 +1516,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 913.9127645514601,
+   "perUserUsd": 914.4323283744,
    "netUsd": -0.04
   },
   {
@@ -1617,7 +1627,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44898.2,
+   "perUserUsd": 44883.6,
    "netUsd": 1.25
   },
   {
@@ -1626,7 +1636,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1824.9999999999998,
+   "perUserUsd": 1828.5,
    "netUsd": -4.09
   },
   {
@@ -1735,6 +1745,15 @@
    "netUsd": 166.17
   },
   {
+   "id": "biconomy:65321051458329",
+   "venue": "Biconomy.com",
+   "title": "MET Futures Carnival · Trade & Win Up to 2,130 USDT!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65321051458329--MET-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+   "why": "small",
+   "perUserUsd": 2130,
+   "netUsd": 1.9
+  },
+  {
    "id": "tg:Toobit_announcements/6393",
    "venue": "Toobit",
    "title": "Explore three exciting challenges in Toobit Prediction Market and compete for a share of 75,000 USDT in…",
@@ -1837,7 +1856,7 @@
    "title": "TokenSpark — Biconomy × ETHGas: Share 800,000 GWEI!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65277469100569--TokenSpark-Biconomy-ETHGas-Share-800-000-GWEI",
    "why": "small",
-   "perUserUsd": 924.3144793925,
+   "perUserUsd": 926.0447232455499,
    "netUsd": -0.04
   },
   {
@@ -1929,7 +1948,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.35
+   "netUsd": 4.36
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2160,6 +2179,14 @@
    "url": "https://announcements.bybit.com/en-US/article/fiat-to-crypto-frenzy-complete-simple-tasks-for-a-chance-to-win-a-share-of-80-000-usdt--art9bfd4ee5f492/",
    "why": "raffle",
    "netUsd": 5.33
+  },
+  {
+   "id": "tg:Kucoin_News/37651",
+   "venue": "KuCoin",
+   "title": "Holiday Edition Spot Lucky Draw is LIVE, with a massive 100,000 USDT prize pool!",
+   "url": "https://www.kucoin.com/campaigns/spotline_legoauto_holiday261217?appNeedLang=true&loading=2&transparentTitle=true&%3Futm_source=SpotTG",
+   "why": "raffle",
+   "netUsd": 3.33
   },
   {
    "id": "tg:Kucoin_News/37639",
