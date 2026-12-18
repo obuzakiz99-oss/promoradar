@@ -98,7 +98,15 @@ function isoDates(s: string, lang: string): string {
   const G = MON_GEN[lang];
   if (!G) return s;
   return s
-    .replace(/\b(20\d\d)-(0[1-9]|1[0-2])-([0-2]\d|3[01])(?:[ T](\d\d:\d\d)(?::\d\d)?)?\b/g, (_, y: string, m: string, d: string, t?: string) => `${d}.${m}.${y}${t ? ` ${t}` : ""}`)
+    // audit 18.12 (texts): Biconomy STRN "З 2026/12/19 00:00 UTC до 2026/12/25 23:59 UTC" — the slash ISO order too
+    .replace(/\b(20\d\d)([-/])(0[1-9]|1[0-2])\2([0-2]\d|3[01])(?:[ T](\d\d:\d\d)(?::\d\d)?)?\b/g, (_, y: string, _s: string, m: string, d: string, t?: string) => `${d}.${m}.${y}${t ? ` ${t}` : ""}`)
+    // audit 18.12 (texts): /ru/p/…bitget…cash-plu/ "16 декабря 2026, 12:00 AM – 29 декабря 2026, 11:59 PM (UTC+8)" —
+    // 12-hour times become 24-hour ones (00:00 … 23:59) like the uk twin
+    .replace(/\b(1[0-2]|0?[1-9]):([0-5]\d)\s?(AM|PM|a\.m\.|p\.m\.)(?![A-Za-z])/gi, (_, h: string, mi: string, ap: string) => {
+      const pm = /^p/i.test(ap);
+      const H = (+h % 12) + (pm ? 12 : 0);
+      return `${String(H).padStart(2, "0")}:${mi}`;
+    })
     // audit 11.12 (pm): Biconomy table cells kept "12/12/2026 00:00" on uk/ru pages — a slash date whose order is certain
     // (day > 12, or day = month) becomes 12.12.2026; an ambiguous 05/06/2026 keeps the source text
     .replace(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/g, (m: string, a: string, b: string, y: string) => {
@@ -215,6 +223,9 @@ const WORDING: Record<string, Array<[RegExp, string]>> = {
     [/(^|[•.!?:]\s*)Airdrop(?= [а-яіїєґ])/gm, "$1Аірдроп"],
     // audit 10.12 (texts): "Ваша щоденна торгівля у Futures може…" — names ("Futures Arena") stay
     [/(торгівл[яіюе]|торгівлею) (у|в|на) Futures\b(?! ?[A-Z+])/g, "$1 ф'ючерсами"], [/ (у|в) Futures\b(?! ?[A-Z+])/g, " на ф'ючерсах"],
+    // audit 18.12 (texts): Bitget Cash Plus "цілей за обсягом торгівлі futures" (5× on the page), Biconomy "протягом
+    // 7 business days" — a lowercase English word inside a Ukrainian sentence (product names are capitalised and stay)
+    [/(обсяг[уомиі]*|торгівл[яіюеі]|торгівлею) (торгівлі )?futures\b/g, "$1 $2ф'ючерсами"], [/ business days?\b/g, " робочих днів"],
   ],
   ru: [
     [/(^|[^а-яё])Подпишите(?=[^а-яё])/g, "$1Внесите"], [/(^|[^а-яё])подпишите(?=[^а-яё])/g, "$1внесите"],
@@ -228,6 +239,9 @@ const WORDING: Record<string, Array<[RegExp, string]>> = {
     [/(^|[•.!?:]\s*)Airdrop(?= [а-яё])/gm, "$1Аирдроп"],
     // audit 10.12 (texts): "first come, first served" came out as slang "кто первый — того и тапки"
     [/того и тапки/g, "тот и получит"],
+    // audit 18.12 (texts): "в течение 7 business days"; MEXC "Daily Renewal Initiative" came out as "Ежегодная инициатива"
+    [/ business days?\b/g, " рабочих дней"], [/(^|[^а-яё])Ежегодная инициатива MEXC/g, "$1Ежедневная инициатива MEXC"],
+    [/(объ[её]м[аоу]?м?|торговл[яиеюй]|торговлей) (торговли )?futures\b/g, "$1 $2фьючерсами"],
   ],
 };
 export function fixWording(s: string, lang: string): string {

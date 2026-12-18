@@ -398,6 +398,11 @@ export function termsOf(d: PromoDetails | undefined, title: string, publishedAt:
   const zones = new Set(lines.map((l) => l.match(/\b(?:UTC|GMT)\s*[+-]\s*\d{1,2}(?::?\d{2})?/i)?.[0].replace(/\s+/g, "").toUpperCase().replace("GMT", "UTC")).filter(Boolean));
   const docTz = zones.size === 1 ? [...zones][0] : undefined;
   const starts: number[] = [], ends: number[] = [], timed: number[] = [];
+  // audit 18.12 (accuracy): Bitget Super Earn Festival "Promotion period: December 9 … – December 31" started on the site on
+  // 8 Nov ("Net deposit calculation period" from 9 Nov), Poloniex merged a contest and a fee window — when the rules name the
+  // campaign's own period ("Promotion / Event / Campaign / Activity period"), that line alone gives the dates
+  const MAIN = /^\W{0,4}(?:promotion|event|campaign|activity|competition|contest) (?:period|time|duration)\s*[:：]/i;
+  const mainS: number[] = [], mainE: number[] = [];
   for (const l0 of lines) {
     // audit 03.12 (accuracy): KuCoin "We recommend completing registration … by 13 Dec 16:00 (UTC). Your 15-day period must end
     // no later than 30 Dec 10:00 (UTC)" was read as a 13–30 Dec period — a live offer showed "старт через 10д"; a recommended
@@ -414,10 +419,18 @@ export function termsOf(d: PromoDetails | undefined, title: string, publishedAt:
       starts.push(ds[0].ms); if (ds[0].hasTime) timed.push(ds[0].ms);
       const e = ds[ds.length - 1];
       ends.push(e.hasTime ? e.ms : e.ms + 86400_000 - 60_000);             // a bare end date means the end of that day
-    } else if (ds.length === 1 && /\b(ends?|until|deadline|closes?|expires?|no later than)\b/i.test(l) && !/\bstart/i.test(l)) {
+      if (MAIN.test(l)) { mainS.push(ds[0].ms); mainE.push(ends[ends.length - 1]); }
+    // audit 18.12 (accuracy): LBank VIP Fast Track "Upgrade before January 8" had no end — "before <date>" is a deadline too
+    // ("registered / signed up / held before <date>" is who may join, not when it ends)
+    } else if (ds.length === 1 && (/\b(ends?|until|deadline|closes?|expires?|no later than)\b/i.test(l)
+        || (/\bbefore\b/i.test(l) && !/\b(regist\w*|sign(?:ed|s)? ?up|creat\w*|join\w*|account|verif\w*|KYC|held|hold\w*|existing|previous\w*|prior)\b/i.test(l))) && !/\bstart/i.test(l)) {
       ends.push(ds[0].hasTime ? ds[0].ms : ds[0].ms + 86400_000 - 60_000);
+    // audit 18.12 (accuracy): Biconomy STRN "1️⃣ Event Starts 2026/12/19 00:00" showed «Триває» a day early — a lone start line
+    } else if (ds.length === 1 && /\b(starts?|begins?|start time|kicks? off|opens?)\b/i.test(l) && !/\b(ends?|until|deadline|closes?)\b/i.test(l)) {
+      starts.push(ds[0].ms); if (ds[0].hasTime) timed.push(ds[0].ms);
     }
   }
+  if (mainS.length) { starts.length = 0; starts.push(...mainS); ends.length = 0; ends.push(...mainE); }
   // audit 26.11: BTSE — the post says "Runs Nov 24 – Dec 15", the rules "24 Nov 08:00 (UTC+0)": a bare date gives way to
   // a start time on that same day
   const day = (ms: number) => Math.floor(ms / 86400_000);

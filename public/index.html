@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- audit 18.12: the language chooser was the one page with no Content-Security-Policy — same policy as src/lib/csp.ts -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://promoradar.goatcounter.com https://cloudflareinsights.com https://yields.llama.fi; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests">
   <!-- audit 25.11: the root is a real, indexable language chooser (was noindex + meta refresh) — Google takes the site
        name and favicon from the domain's home page. People are still sent to their language by the script below. -->
   <title>PromoRadar — промоакції криптобірж і DeFi в одному місці</title>

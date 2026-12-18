@@ -94,16 +94,20 @@ function localize(c: Collected, lang: "uk" | "ru"): Collected {
   });
   const details: Record<string, PromoDetails> = {};
   for (const [id, d] of Object.entries(c.details ?? {})) {
-    let done = 0;
+    let done = 0, worded = 0;
     const blocks = d.blocks.map((b) => {
       const x0 = dict[b.x.trim()];
       const x = x0 ? fix(x0) : undefined;
+      // audit 18.12 (texts): Biconomy STRN uk/ru rules were mostly English under "Машинний переклад офіційних умов" — its
+      // number-only tier rows ("1 000 | 50") counted as translated and pushed the share over half; only blocks with words count
+      const hasWords = b.t === "tr" ? (b.cells ?? []).some((c) => /[A-Za-z]{3}/.test(c)) : /[A-Za-z]{3}/.test(b.x);
+      if (hasWords) worded++;
       // audit 04.12 (texts): table rows counted as translated even in English — an untranslated Bitget promo (rules with a table)
       // got the "машинний переклад" label; a row counts only if every cell with words is in the dictionary
-      if (x !== undefined || (b.t === "tr" && (b.cells ?? []).every((c) => !/[A-Za-z]{3}/.test(c) || dict[c.trim()]))) done++;
+      if (hasWords && (x !== undefined || (b.t === "tr" && (b.cells ?? []).every((c) => !/[A-Za-z]{3}/.test(c) || dict[c.trim()])))) done++;
       return b.t === "tr" ? { ...b, cells: b.cells?.map(tr) } : x !== undefined ? { ...b, x } : b;
     }).filter((b) => b.t === "tr" || b.x.trim());   // a line that was only a stripped call-to-action ("👉 Join here") goes
-    details[id] = { ...d, blocks, facts: d.facts.map((f) => ({ ...f, text: tr(f.text) })), translated: blocks.length ? Math.min(1, done / blocks.length) : 0 };
+    details[id] = { ...d, blocks, facts: d.facts.map((f) => ({ ...f, text: tr(f.text) })), translated: worded ? Math.min(1, done / worded) : blocks.length ? 1 : 0 };
   }
   return { ...c, promos, details };
 }
@@ -200,7 +204,11 @@ async function getPromosLive(): Promise<Collected> {
         // audit 02.12 (accuracy): MEXC "Earn Plus 13% APR Promotion Extended Until Dec 31, 2026" had no end — "Until" is capitalised in titles ("Canton Carnival: final week — Ends Nov 30, 18:00 (UTC+8)")
         const txt = [p.titleOrig ?? p.title, ...d.blocks.slice(0, 40).map((b) => b.x)].join(" ");
         const y0 = new Date(p.publishedAt || now).getUTCFullYear();
-        const range = txt.match(new RegExp(String.raw`\b(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?(?:,? \d{1,2}(?::\d{2}\s?(?:[AaPp][Mm])?|\s?[AaPp][Mm]))?(?:\s*\(?(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\)?)?\s*(?:[-–—~～]|to|until|through)\s*(?:(${M})[a-z]*\.?\s?)?(\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`))
+        // audit 18.12 (accuracy): the FIRST range was taken — Bybit "Turns 8" read the "Pre-registration period: Dec 1 – Dec 3"
+        // (event period to Jan 6), OKX Flash Earn the headline "| Dec 18-23, 2026" without the "Campaign Period: …, 07:00 UTC"
+        // time; a range right after "Event / Campaign / Promotion / Activity period" wins over the others
+        const ranges = [...txt.matchAll(new RegExp(String.raw`\b(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?(?:,? \d{1,2}(?::\d{2}\s?(?:[AaPp][Mm])?|\s?[AaPp][Mm]))?(?:\s*\(?(?:UTC|GMT)\s*(?:[+-]\d{1,2})?\)?)?\s*(?:[-–—~～]|to|until|through)\s*(?:(${M})[a-z]*\.?\s?)?(\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`, "g"))];
+        const range = ranges.find((m) => /(?<![\w-])(?:event|campaign|promotion|activity|competition) (?:period|time|duration)\s*[:：]?\s*$/i.test(txt.slice(Math.max(0, (m.index ?? 0) - 40), m.index))) ?? ranges[0]
           ?? txt.match(new RegExp(String.raw`\b(?:[Uu]ntil|[Tt]ill|[Tt]hrough|[Ee]nds?(?: on)?|[Ee]nding(?: on)?)\s+()()()(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`));
         // weekly audit 26.11: the end time and the offset count ("Dec 8, 14:00 (UTC+8)" showed 08:00 UTC instead of 06:00),
         // and a verification / payout period is not the campaign end (Bitbase "May 5 to May 18" verification)
@@ -401,7 +409,24 @@ async function getPromosLive(): Promise<Collected> {
         ?? (p.id.startsWith("tg:") ? (d?.blocks ?? []).slice(0, 3).map((b) => b.x.match(HRS)).find(Boolean) ?? null : null)
         ?? (inN ? [inN[0], String(+inN[1] * (/^d/i.test(inN[2]) ? 24 : 1))] as unknown as RegExpMatchArray : null);
       const until = t0.match(new RegExp(String.raw`\b(?:[Uu]ntil|[Tt]ill|[Tt]hrough|[Ee]nds?(?: on)?)\s+(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?`));
-      if (hrs) p.endsAt = p.publishedAt + +(hrs[1] ?? hrs[2]) * 3600_000;
+      // audit 18.12 (sections): CoinW "Dec 15: 50–1,000 USDT Futures Super Bonus / Dec 16: 5–100 USDT Spot Fee Coupons" — a
+      // day-by-day schedule with no end stayed on /uk/bonuses/ on Dec 18; a title that starts with "Mon D:" ends on the last
+      // scheduled day (title and the post's first lines) at 23:59 UTC
+      const dayLine = new RegExp(String.raw`(?:^|\n|[/•|]\s*)(${M})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?:`, "g");
+      const sched = !hrs && !until && new RegExp(String.raw`^\W{0,3}(?:${M})[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?:`).test(t0)
+        ? [t0, ...(d?.blocks ?? []).slice(0, 6).map((b) => b.x)].join("\n").replace(/\s+\/\s+/g, "\n") : "";
+      if (sched) {
+        const pub = new Date(p.publishedAt);
+        const ends = [...sched.matchAll(dayLine)].map((m) => {
+          const mo = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(m[1].slice(0, 3).toLowerCase());
+          let e = Date.UTC(pub.getUTCFullYear(), mo, +m[2], 23, 59);
+          if (e < p.publishedAt - 30 * 86400_000) e = Date.UTC(pub.getUTCFullYear() + 1, mo, +m[2], 23, 59);   // "Jan 2:" posted in December
+          return mo >= 0 && +m[2] >= 1 && +m[2] <= 31 ? e : NaN;
+        }).filter(Number.isFinite);
+        if (ends.length) p.endsAt = Math.max(...ends);
+      }
+      if (sched) { /* the schedule above decided */ }
+      else if (hrs) p.endsAt = p.publishedAt + +(hrs[1] ?? hrs[2]) * 3600_000;
       else if (until) {
         const mo = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(until[1].slice(0, 3).toLowerCase());
         let end = Date.UTC(+(until[3] || new Date(p.publishedAt).getUTCFullYear()), mo, +until[2], 23, 59);

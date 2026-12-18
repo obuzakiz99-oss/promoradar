@@ -114,7 +114,11 @@ async function mexc(): Promise<EarnOffer[]> {
       newUsers: p.memberType && p.memberType !== "NORMAL",
     });
   }
-  return out.filter((o) => o.apr > 0);
+  // audit 18.12 (sections): /uk/earn/ showed "MEXC · Для нових користувачів · 600% · Фіксований · 2 дн." twice — the API lists
+  // the same product with min 1 and min 100 USDT; keep one per coin/term/rate/cap, the lower minimum
+  const seen = new Set<string>();
+  return out.filter((o) => o.apr > 0).sort((a, b) => (a.minAmount ?? 0) - (b.minAmount ?? 0))
+    .filter((o) => { const k = `${o.coin}|${o.type}|${o.days}|${o.apr}|${o.aprMax}|${o.maxAmount}|${o.newUsers}`; return !seen.has(k) && !!seen.add(k); });
 }
 
 /* Bitget Savings (public web API used by the Earn page; one call returns every coin). Owner 13.11: more exchanges. */
