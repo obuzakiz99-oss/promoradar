@@ -1,5 +1,5 @@
 {
- "at": 1797670462184,
+ "at": 1797672250921,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39053",
@@ -92,6 +92,14 @@
    "of": "2026-12-17T23:59"
   },
   {
+   "id": "tg:coinstore_global/10478",
+   "venue": "Coinstore",
+   "title": "While the market moves, let your $ATH holdings earn potential rewards!",
+   "url": "https://www.coinstore.com/earn/order?investmentCurrency=ATHUTXO&fid=3862&ts=1797237985409",
+   "why": "ended",
+   "of": "2026-12-19T09:00"
+  },
+  {
    "id": "bybit:mena-exclusive-new-vips-unlock-a-50-apr-boost-and-earn-up-to-1-000-usdt-extra--artd90d9d2c89c9",
    "venue": "Bybit",
    "title": "[MENA exclusive] New VIPs: Unlock a 50% APR Boost and Earn Up to 1,000 USDT Extra",
@@ -121,6 +129,14 @@
    "url": "https://www.binance.com/en/support/announcement/detail/4c92625b5d8a4d7d894d264a8422435a",
    "why": "ended",
    "of": "2026-12-16T23:59"
+  },
+  {
+   "id": "tg:coinstore_global/10474",
+   "venue": "Coinstore",
+   "title": "Put your $ATH holdings to work with Coinstore Earn and enjoy attractive staking rewards!",
+   "url": "https://www.coinstore.com/earn/order?investmentCurrency=ATHUTXO&fid=3862&ts=1797237985409",
+   "why": "ended",
+   "of": "2026-12-19T09:00"
   },
   {
    "id": "tg:Bitget_Announcements/18744",
@@ -1086,8 +1102,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1592.1,
-   "netUsd": 0.3
+   "perUserUsd": 1561.05,
+   "netUsd": 0.28
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1172,8 +1188,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 460.72,
-   "netUsd": 6.81
+   "perUserUsd": 449.79999999999995,
+   "netUsd": 6.65
   },
   {
    "id": "gate:103393",
@@ -1194,12 +1210,30 @@
    "netUsd": 20
   },
   {
+   "id": "gate:103391",
+   "venue": "Gate",
+   "title": "CFD Trading Restart: Return for 200 USDx and Get Up to 612 USDT in Airdrops",
+   "url": "https://www.gate.com/announcements/article/103391",
+   "why": "small",
+   "perUserUsd": 612,
+   "netUsd": 6.57
+  },
+  {
+   "id": "gate:103390",
+   "venue": "Gate",
+   "title": "Stock Futures Comeback Rewards: Return to Trading and Unlock NVDA Position Airdrops",
+   "url": "https://www.gate.com/announcements/article/103390",
+   "why": "small",
+   "perUserUsd": 640,
+   "netUsd": 0.75
+  },
+  {
    "id": "hotcoin:stardrop-gen",
    "venue": "Hotcoin",
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 24.93,
+   "perUserUsd": 24.97,
    "netUsd": 1.2
   },
   {
@@ -1220,6 +1254,15 @@
    "netUsd": 0.05
   },
   {
+   "id": "gate:103387",
+   "venue": "Gate",
+   "title": "Trenches 7-Day Check-in Sprint Phase 7: Robinhood Chain Check-ins Continue, Share 20,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103387",
+   "why": "small",
+   "perUserUsd": 10,
+   "netUsd": 5
+  },
+  {
    "id": "biconomy:65527742723737",
    "venue": "Biconomy.com",
    "title": "ADA Futures Carnival · Trade & Win Up to 2,130 USDT!",
@@ -1234,15 +1277,6 @@
    "title": "Knock knock — Someone’s at the door with a giveaway",
    "url": "https://t.me/btsenews/5779",
    "why": "raffle"
-  },
-  {
-   "id": "gate:103381",
-   "venue": "Gate",
-   "title": "ETH Futures × Options Rewards Program Round 2: Triple Christmas Rewards, Claim Options Trial Vouche..",
-   "url": "https://www.gate.com/announcements/article/103381",
-   "why": "small",
-   "perUserUsd": 30,
-   "netUsd": 0.15
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -1329,8 +1363,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1435.5,
-   "netUsd": -4.28
+   "perUserUsd": 1429,
+   "netUsd": -4.29
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1338,8 +1372,8 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2645.2,
-   "netUsd": 0.12
+   "perUserUsd": 2629.6000000000004,
+   "netUsd": 0.11
   },
   {
    "id": "tg:Bitget_Announcements/18783",
@@ -1495,7 +1529,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 985.907361525,
+   "perUserUsd": 972.223002825,
    "netUsd": -0.01
   },
   {
@@ -1681,8 +1715,8 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 874.2527260670399,
-   "netUsd": -0.06
+   "perUserUsd": 865.99743421366,
+   "netUsd": -0.07
   },
   {
    "id": "tg:btsenews/5769",
@@ -1784,7 +1818,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 46905,
+   "perUserUsd": 46995.1,
    "netUsd": 1.25
   },
   {
@@ -1793,8 +1827,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1896.5,
-   "netUsd": -4.05
+   "perUserUsd": 1878.5,
+   "netUsd": -4.06
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -2071,7 +2105,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.48
+   "netUsd": 4.52
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2372,7 +2406,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 349.02000000000004,
+   "perUserUsd": 349.58,
    "netUsd": 1.49
   },
   {
@@ -2449,14 +2483,6 @@
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65384758572313-Biconomy-com-Earn-BLESS-TAO-PLUME-EDEN-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
    "of": "biconomy:65538513761945 (series)"
-  },
-  {
-   "id": "tg:coinstore_global/10474",
-   "venue": "Coinstore",
-   "title": "Put your $ATH holdings to work with Coinstore Earn and enjoy attractive staking rewards!",
-   "url": "https://www.coinstore.com/earn/order?investmentCurrency=ATHUTXO&fid=3862&ts=1797237985409",
-   "why": "duplicate",
-   "of": "tg:coinstore_global/10478 (url)"
   },
   {
    "id": "bitget:12560603903061",
