@@ -1,5 +1,5 @@
 {
- "at": 1797663039768,
+ "at": 1797664959411,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39053",
@@ -373,6 +373,13 @@
    "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
    "why": "ended",
    "of": "2026-12-13T23:59"
+  },
+  {
+   "id": "tg:BingXAnnouncement/5456",
+   "venue": "BingX",
+   "title": "10 winners each grab a 50 USDT position voucher",
+   "url": "https://t.me/BingXAnnouncement/5456",
+   "why": "news"
   },
   {
    "id": "mexc:17827791540208",
@@ -851,14 +858,6 @@
    "of": "2026-12-16T23:59"
   },
   {
-   "id": "tg:coinstore_global/10441",
-   "venue": "Coinstore",
-   "title": "MNR Earn: 30-Day Fixed Staking at 10% APR",
-   "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
-   "why": "ended",
-   "of": "2026-12-09T04:00"
-  },
-  {
    "id": "biconomy:65041005359385",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – SI, FHE、QNTB & AGT Locked Products: Enjoy Up to 18.25% APR in Rewards!",
@@ -1095,8 +1094,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1565.46,
-   "netUsd": 0.28
+   "perUserUsd": 1584.18,
+   "netUsd": 0.29
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1182,8 +1181,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 474.4,
-   "netUsd": 7.02
+   "perUserUsd": 472.6,
+   "netUsd": 7
   },
   {
    "id": "gate:103393",
@@ -1227,7 +1226,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 24.9,
+   "perUserUsd": 25.05,
    "netUsd": 1.2
   },
   {
@@ -1357,8 +1356,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1401.5,
-   "netUsd": -4.3
+   "perUserUsd": 1420,
+   "netUsd": -4.29
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1366,7 +1365,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2626,
+   "perUserUsd": 2622.3999999999996,
    "netUsd": 0.11
   },
   {
@@ -1523,8 +1522,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 964.4938743,
-   "netUsd": -0.02
+   "perUserUsd": 981.97944375,
+   "netUsd": -0.01
   },
   {
    "id": "bitget:12560603903359",
@@ -1709,7 +1708,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 872.75176391188,
+   "perUserUsd": 872.69403459822,
    "netUsd": -0.06
   },
   {
@@ -1812,7 +1811,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 47046.9,
+   "perUserUsd": 47169.1,
    "netUsd": 1.25
   },
   {
@@ -1821,7 +1820,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1854.5,
+   "perUserUsd": 1855,
    "netUsd": -4.07
   },
   {
@@ -2099,7 +2098,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.53
+   "netUsd": 4.52
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2171,15 +2170,6 @@
    "url": "https://www.binance.com/en/support/announcement/detail/71bf973bdbe342b287a2c2e9a3299deb",
    "why": "small",
    "netUsd": 0.73
-  },
-  {
-   "id": "tg:BingXAnnouncement/5456",
-   "venue": "BingX",
-   "title": "10 winners each grab a 50 USDT position voucher",
-   "url": "https://t.me/BingXAnnouncement/5456",
-   "why": "social",
-   "perUserUsd": 50,
-   "netUsd": 0.25
   },
   {
    "id": "bitget:12560603902761",
@@ -2409,8 +2399,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 348.59999999999997,
-   "netUsd": 1.48
+   "perUserUsd": 350.7,
+   "netUsd": 1.5
   },
   {
    "id": "kucoin:367074",
