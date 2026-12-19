@@ -1,5 +1,5 @@
 {
- "at": 1797647415287,
+ "at": 1797647796283,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39053",
@@ -1167,8 +1167,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 484.44,
-   "netUsd": 7.18
+   "perUserUsd": 485.28,
+   "netUsd": 7.19
   },
   {
    "id": "gate:103393",
@@ -1212,7 +1212,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 23.85,
+   "perUserUsd": 24.240000000000002,
    "netUsd": 1.2
   },
   {
@@ -1342,7 +1342,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1403.5,
+   "perUserUsd": 1399.9999999999998,
    "netUsd": -4.3
   },
   {
@@ -1517,7 +1517,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 0.99
+   "netUsd": 1.01
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1702,7 +1702,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 888.1654906591,
+   "perUserUsd": 885.91404742636,
    "netUsd": -0.06
   },
   {
@@ -1805,7 +1805,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 46944.1,
+   "perUserUsd": 46918.1,
    "netUsd": 1.25
   },
   {
@@ -2402,8 +2402,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 333.9,
-   "netUsd": 1.41
+   "perUserUsd": 339.36,
+   "netUsd": 1.44
   },
   {
    "id": "kucoin:367074",
