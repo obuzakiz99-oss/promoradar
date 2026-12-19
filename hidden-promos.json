@@ -1,5 +1,5 @@
 {
- "at": 1797681767591,
+ "at": 1797683226087,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39053",
@@ -366,6 +366,20 @@
    "url": "https://www.lbank.com/24hstock?qcode=9ismi&scode=smarket-tg",
    "why": "ended",
    "of": "2026-12-16T23:59"
+  },
+  {
+   "id": "tg:LBanknews/21092",
+   "venue": "LBank",
+   "title": "Reach VIP1+ by Jan 8 at 09:00 UTC for a chance to win that dinner, 1 ETH or 0.1 BTC",
+   "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg",
+   "why": "news"
+  },
+  {
+   "id": "tg:Kucoin_News/37508",
+   "venue": "KuCoin",
+   "title": "Winter mode: activated — Engines are warming up. KuKu is getting geared up for a whole new challenge",
+   "url": "https://t.me/Kucoin_News/37508",
+   "why": "news"
   },
   {
    "id": "tg:coinwofficialchannel/8186",
@@ -1114,8 +1128,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1588.14,
-   "netUsd": 0.29
+   "perUserUsd": 1614.33,
+   "netUsd": 0.31
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1200,8 +1214,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 450.08,
-   "netUsd": 6.65
+   "perUserUsd": 440.32,
+   "netUsd": 6.5
   },
   {
    "id": "gate:103393",
@@ -1227,7 +1241,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 26.23,
+   "perUserUsd": 26.19,
    "netUsd": 1.2
   },
   {
@@ -1357,8 +1371,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1461,
-   "netUsd": -4.27
+   "perUserUsd": 1443.5000000000002,
+   "netUsd": -4.28
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1366,7 +1380,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2648,
+   "perUserUsd": 2645.6000000000004,
    "netUsd": 0.12
   },
   {
@@ -1523,7 +1537,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 985.52724045,
+   "perUserUsd": 975.770799525,
    "netUsd": -0.01
   },
   {
@@ -1709,7 +1723,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 861.8986529438,
+   "perUserUsd": 869.80756891522,
    "netUsd": -0.07
   },
   {
@@ -1812,7 +1826,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 47180.7,
+   "perUserUsd": 47152.6,
    "netUsd": 1.25
   },
   {
@@ -1821,8 +1835,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1889.4999999999998,
-   "netUsd": -4.06
+   "perUserUsd": 1891,
+   "netUsd": -4.05
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -2092,7 +2106,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.58
+   "netUsd": 4.56
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2109,13 +2123,6 @@
    "url": "https://www.lbank.com/event-new/10004111-stocks-luckydraw?qcode=9ira8&scode=smarket-tg",
    "why": "raffle",
    "netUsd": 25
-  },
-  {
-   "id": "tg:Kucoin_News/37508",
-   "venue": "KuCoin",
-   "title": "Winter mode: activated — Engines are warming up. KuKu is getting geared up for a whole new challenge",
-   "url": "https://t.me/Kucoin_News/37508",
-   "why": "news"
   },
   {
    "id": "tg:Bitget_Announcements/18680",
@@ -2375,8 +2382,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 367.21999999999997,
-   "netUsd": 1.58
+   "perUserUsd": 366.66,
+   "netUsd": 1.57
   },
   {
    "id": "kucoin:367074",
@@ -2665,14 +2672,6 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.23
-  },
-  {
-   "id": "tg:LBanknews/21092",
-   "venue": "LBank",
-   "title": "Reach VIP1+ by Jan 8 at 09:00 UTC for a chance to win that dinner, 1 ETH or 0.1 BTC",
-   "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg",
-   "why": "duplicate",
-   "of": "tg:LBanknews/21195 (url)"
   },
   {
    "id": "kucoin:364927",
