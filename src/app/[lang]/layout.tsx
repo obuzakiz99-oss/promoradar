@@ -17,6 +17,9 @@ import { Track } from "@/components/Track";
 import { PopoverClose } from "@/components/PopoverClose";
 import { MobileTabBar } from "@/components/MobileTabBar";
 
+/** Automated browsers are not visitors: GoatCounter skips its page view, Track skips events (window.__prBot). */
+const BOT_GUARD = "try{if(navigator.webdriver||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)){window.__prBot=1;window.goatcounter={no_onload:true,no_events:true}}}catch(e){}";
+
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
@@ -67,6 +70,8 @@ export default async function LangLayout({ children, params }: { children: React
         {/* beginner mode was removed 06.11 — this clears it for visitors who had switched it on */}
         <script dangerouslySetInnerHTML={{ __html: NOVICE_BOOT }} />
         {/* visit counter (owner 25.11): GoatCounter — no cookies, no personal data; stats visible only to the owner */}
+        {/* owner 19.12: automated browsers (our own checks, Playwright/headless, crawlers) are not visitors — they don't count */}
+        {process.env.SITE_HOST ? <script dangerouslySetInnerHTML={{ __html: BOT_GUARD }} /> : null}
         {process.env.SITE_HOST ? <script data-goatcounter="https://promoradar.goatcounter.com/count" async src="https://gc.zgo.at/count.js" /> : null}
       </head>
       <body className="min-h-dvh pb-16 md:pb-0">

@@ -18,6 +18,11 @@ import { WhyTrust, AdsSection, Footer } from "@/components/Sections";
 import { REFRESH_MIN } from "@/config/refresh";
 import type { Promo } from "@/lib/types";
 
+const CHECK: Record<"uk" | "en" | "ru", [string, string]> = {
+  uk: ["Перевірте біржу перед депозитом", "Вставте посилання з чату чи реклами: скажемо, чи це офіційний сайт, чи підробка"],
+  en: ["Check the exchange before you deposit", "Paste a link from a chat or an ad: we'll tell you if it's the official site or a fake"],
+  ru: ["Проверьте биржу перед депозитом", "Вставьте ссылку из чата или рекламы: скажем, официальный ли это сайт или подделка"],
+};
 const SEARCH: Record<"uk" | "en" | "ru", { label: string; ph: string; go: string }> = {
   uk: { label: "Пошук акцій", ph: "Біржа, монета або тип: Bybit, USDT, airdrop…", go: "Знайти" },
   en: { label: "Search promos", ph: "Exchange, coin or type: Bybit, USDT, airdrop…", go: "Search" },
@@ -164,6 +169,16 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <a href={withBase(`/${lang}/promos/`)} className="btn btn-primary h-12 px-6 text-base">{L.explore} →</a>
                 <a href={withBase(`/${lang}/learn/start/`)} className="btn btn-ghost h-12 px-6 text-base"><Icon name="help" className="size-5" /> {L.newbie}</a>
               </div>
+              {/* owner 19.12: GoatCounter — after the home page, the exchange check is what visitors open most; it sits on the
+                  first screen instead of being two clicks away */}
+              <a href={withBase(`/${lang}/check/`)} className="group mt-4 flex max-w-xl items-center gap-3 rounded-2xl border border-lime/30 bg-lime/[0.05] px-4 py-3 transition-colors hover:border-lime/60">
+                <Icon name="shield" className="size-6 shrink-0 text-lime" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-bold text-ink">{CHECK[lang][0]}</span>
+                  <span className="block text-sm leading-snug text-ink-3">{CHECK[lang][1]}</span>
+                </span>
+                <span className="text-sm font-bold text-ink-2 group-hover:text-lime">→</span>
+              </a>
               {/* 19.12 (ChatGPT): search on the home page — a plain GET form to the catalog, which reads ?q= */}
               <form action={withBase(`/${lang}/promos/`)} method="get" role="search" className="mt-4 flex max-w-xl gap-2">
                 <label className="sr-only" htmlFor="home-q">{SEARCH[lang].label}</label>

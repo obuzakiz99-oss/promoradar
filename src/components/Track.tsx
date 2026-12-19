@@ -23,6 +23,7 @@ export function Track() {
     const section = () => location.pathname.split("/").filter(Boolean)[1] ?? "home";
     const recent = new Map<string, number>();
     const send = (path: string, title?: string) => {
+      if ((window as unknown as { __prBot?: number }).__prBot) return;   // automated browser (layout BOT_GUARD) — not a visitor
       const now = Date.now();
       if ((recent.get(path) ?? 0) > now - 2000) return;   // double clicks / re-renders count once
       recent.set(path, now);

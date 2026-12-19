@@ -70,13 +70,10 @@ export function SiteTour({ lang, id, name, steps: all, noAsk }: { lang: L; id: s
       q.delete("tour");
       history.replaceState(null, "", location.pathname + (q.size ? `?${q}` : "") + location.hash);
       t = setTimeout(start, 400);
-    } else {
-      const g = get(KEY);
-      const mode = g === null ? "new" : g === "done" && get(`${KEY}:${id}`) === null ? "page" : "";
-      // audit 23.11: on a promo page opened from a friend's link the prompt covered the key facts — it is never asked there
-      // (home: shown only while `past`, so it can be set at once — the scroll decides when it appears)
-      if (mode && !noAsk) t = setTimeout(() => setAsk(mode), id === "home" ? 0 : 1500);
     }
+    // owner 19.12: the uninvited "First time on PromoRadar?" prompt is gone — GoatCounter showed it dismissed about twice as
+    // often as accepted, on pages people were leaving anyway. Tours start only from the page's TourButton or `?tour=1`.
+    void noAsk; void setAsk;
     const onStart = () => start();
     addEventListener(TOUR_EVENT, onStart);
     return () => { clearTimeout(t); removeEventListener(TOUR_EVENT, onStart); };
