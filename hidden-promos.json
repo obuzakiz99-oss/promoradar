@@ -1,5 +1,5 @@
 {
- "at": 1797723471669,
+ "at": 1797725313917,
  "items": [
   {
    "id": "tg:Kucoin_News/37662",
@@ -123,6 +123,14 @@
    "of": "2026-12-15T23:59"
   },
   {
+   "id": "tg:btsenews/5769",
+   "venue": "BTSE",
+   "title": "Great things are better shared! — …for a share of the 50 USDT prize pool!",
+   "url": "https://t.me/btsenews/5769",
+   "why": "ended",
+   "of": "2026-12-19T23:59"
+  },
+  {
    "id": "tg:Kucoin_News/37588",
    "venue": "KuCoin",
    "title": "Over 200,000 USDT in Trader Pro rewards (A 15,000 USDT #1 P&L unlock when there are 10,000+ eligible…",
@@ -176,6 +184,14 @@
    "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "ended",
    "of": "2026-12-13T23:59"
+  },
+  {
+   "id": "biconomy:65321051458329",
+   "venue": "Biconomy.com",
+   "title": "MET Futures Carnival · Trade & Win Up to 2,130 USDT!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65321051458329--MET-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+   "why": "ended",
+   "of": "2026-12-19T23:59"
   },
   {
    "id": "tg:MEXCofficialNews/39000",
@@ -1158,7 +1174,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1609.4699999999998,
+   "perUserUsd": 1595.52,
    "netUsd": 0.3
   },
   {
@@ -1244,8 +1260,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 464.96,
-   "netUsd": 6.88
+   "perUserUsd": 468.52,
+   "netUsd": 6.93
   },
   {
    "id": "gate:103393",
@@ -1289,7 +1305,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 24.14,
+   "perUserUsd": 24.01,
    "netUsd": 1.2
   },
   {
@@ -1419,8 +1435,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1428,
-   "netUsd": -4.29
+   "perUserUsd": 1434,
+   "netUsd": -4.28
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1428,8 +1444,8 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2638.4,
-   "netUsd": 0.12
+   "perUserUsd": 2633.6,
+   "netUsd": 0.11
   },
   {
    "id": "tg:Bitget_Announcements/18783",
@@ -1585,7 +1601,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 949.162324275,
+   "perUserUsd": 942.44685195,
    "netUsd": -0.03
   },
   {
@@ -1594,7 +1610,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.01
+   "netUsd": 1
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1771,17 +1787,8 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 885.91404742636,
+   "perUserUsd": 884.9326490941401,
    "netUsd": -0.06
-  },
-  {
-   "id": "tg:btsenews/5769",
-   "venue": "BTSE",
-   "title": "Great things are better shared! — …for a share of the 50 USDT prize pool!",
-   "url": "https://t.me/btsenews/5769",
-   "why": "small",
-   "perUserUsd": 20,
-   "netUsd": 0.01
   },
   {
    "id": "tg:WhiteBIT/13643",
@@ -1874,7 +1881,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 47110,
+   "perUserUsd": 46953.6,
    "netUsd": 1.25
   },
   {
@@ -1883,8 +1890,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1977.5,
-   "netUsd": -4.01
+   "perUserUsd": 1969,
+   "netUsd": -4.02
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1992,15 +1999,6 @@
    "netUsd": 166.17
   },
   {
-   "id": "biconomy:65321051458329",
-   "venue": "Biconomy.com",
-   "title": "MET Futures Carnival · Trade & Win Up to 2,130 USDT!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65321051458329--MET-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
-   "why": "small",
-   "perUserUsd": 2130,
-   "netUsd": 1.9
-  },
-  {
    "id": "tg:Kucoin_News/37556",
    "venue": "KuCoin",
    "title": "Community Weekly Activity: Referral Rush",
@@ -2089,7 +2087,7 @@
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65260098804505-Biconomy-EarnAirdrop-Launches-WASTED-Lock-XAUT-to-Share-Up-to-Approximately-171-702-WASTED-in-Airdrop-Rewards",
    "why": "small",
    "perUserUsd": 15,
-   "netUsd": 0.09
+   "netUsd": 0.08
   },
   {
    "id": "tg:Phemex_Announcements/8143",
@@ -2154,7 +2152,7 @@
    "title": "CT Launchpool: Share 720,000 CT",
    "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
    "why": "small",
-   "netUsd": 4.58
+   "netUsd": 4.59
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
@@ -2422,8 +2420,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 337.96000000000004,
-   "netUsd": 1.43
+   "perUserUsd": 336.14,
+   "netUsd": 1.42
   },
   {
    "id": "kucoin:367074",
