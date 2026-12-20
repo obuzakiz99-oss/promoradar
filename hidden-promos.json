@@ -1,5 +1,5 @@
 {
- "at": 1797753165391,
+ "at": 1797755601708,
  "items": [
   {
    "id": "tg:Kucoin_News/37662",
@@ -318,6 +318,20 @@
    "url": "https://www.bitget.com/support/articles/12560603902872",
    "why": "ended",
    "of": "2026-12-18T10:00"
+  },
+  {
+   "id": "tg:LBanknews/21103",
+   "venue": "LBank",
+   "title": "Join the giveaway before your next checkout",
+   "url": "https://www.lbank.com/event-new/10004124-LBank-Cash-Voucher-Giveaway?qcode=9iszu&scode=smarket-tg",
+   "why": "news"
+  },
+  {
+   "id": "tg:Bybit_Announcements/10272",
+   "venue": "Bybit",
+   "title": "A new week — More 8th anniversary rewards",
+   "url": "https://announcements.bybit.com/en/article/bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a/",
+   "why": "news"
   },
   {
    "id": "tg:LBanknews/21102",
@@ -973,6 +987,13 @@
    "of": "2026-12-05T16:00"
   },
   {
+   "id": "mexc:17827791540089",
+   "venue": "MEXC",
+   "title": "PYBOBO Carnival: Complete Daily Trades & Climb the Leaderboard to Share 100,000,000 PYBOBO",
+   "url": "https://www.mexc.com/announcements/article/pybobo-carnival-17827791540089",
+   "why": "news"
+  },
+  {
    "id": "kraken:https://blog.kraken.com/product/promotions/apac-trading-challenge-vip-concert-tickets-10000-usdg",
    "venue": "Kraken",
    "title": "The APAC Trading Challenge: VIP concert suite tickets in Singapore, Kraken VIP invites, and $10,000 USDG to…",
@@ -1178,8 +1199,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1627.56,
-   "netUsd": 0.31
+   "perUserUsd": 1607.8500000000001,
+   "netUsd": 0.3
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1264,8 +1285,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 462.76,
-   "netUsd": 6.85
+   "perUserUsd": 462,
+   "netUsd": 6.83
   },
   {
    "id": "gate:103393",
@@ -1309,7 +1330,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 23.900000000000002,
+   "perUserUsd": 23.79,
    "netUsd": 1.2
   },
   {
@@ -1439,8 +1460,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1471.5,
-   "netUsd": -4.26
+   "perUserUsd": 1437,
+   "netUsd": -4.28
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1448,8 +1469,8 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2539.2,
-   "netUsd": 0.09
+   "perUserUsd": 2571.2000000000003,
+   "netUsd": 0.1
   },
   {
    "id": "tg:Bitget_Announcements/18783",
@@ -1605,7 +1626,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 923.060677125,
+   "perUserUsd": 923.69421225,
    "netUsd": -0.04
   },
   {
@@ -1614,7 +1635,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1
+   "netUsd": 0.99
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1791,7 +1812,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 875.58050028122,
+   "perUserUsd": 875.7536882221999,
    "netUsd": -0.06
   },
   {
@@ -1885,7 +1906,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 46571.2,
+   "perUserUsd": 46525.2,
    "netUsd": 1.25
   },
   {
@@ -1894,7 +1915,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1909.5,
+   "perUserUsd": 1909,
    "netUsd": -4.05
   },
   {
@@ -2135,14 +2156,6 @@
    "netUsd": 0.33
   },
   {
-   "id": "tg:LBanknews/21103",
-   "venue": "LBank",
-   "title": "Join the giveaway before your next checkout",
-   "url": "https://www.lbank.com/event-new/10004124-LBank-Cash-Voucher-Giveaway?qcode=9iszu&scode=smarket-tg",
-   "why": "raffle",
-   "perUserUsd": 100
-  },
-  {
    "id": "tg:HTXGlobalAnnouncementChannel/15995",
    "venue": "HTX",
    "title": "Winter Rewards Are Here! — Enjoy a 5,000 USDT prize pool every day for 14 consecutive days!",
@@ -2188,14 +2201,6 @@
    "why": "social",
    "perUserUsd": 500,
    "netUsd": 2
-  },
-  {
-   "id": "mexc:17827791540170",
-   "venue": "MEXC",
-   "title": "Airdrop+: Saturn (STRN) Listing with $42,200 in STRN & 27,800 USDT in Rewards",
-   "url": "https://www.mexc.com/announcements/article/airdrop-17827791540170",
-   "why": "small",
-   "netUsd": 1.17
   },
   {
    "id": "bitget:12560603902992",
@@ -2408,8 +2413,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 334.6,
-   "netUsd": 1.42
+   "perUserUsd": 333.06,
+   "netUsd": 1.41
   },
   {
    "id": "kucoin:367074",
@@ -2664,14 +2669,6 @@
    "url": "https://www.mexc.com/announcements/article/1m-concrete-0-fee-gala-17827791540252",
    "why": "duplicate",
    "of": "tg:MEXCofficialNews/39005 (bigpool)"
-  },
-  {
-   "id": "tg:Bybit_Announcements/10272",
-   "venue": "Bybit",
-   "title": "A new week — More 8th anniversary rewards",
-   "url": "https://announcements.bybit.com/en/article/bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a/",
-   "why": "duplicate",
-   "of": "tg:Bybit_Announcements/10283 (recap)"
   },
   {
    "id": "tg:Kucoin_News/37521",
