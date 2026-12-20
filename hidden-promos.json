@@ -1,5 +1,5 @@
 {
- "at": 1797749495480,
+ "at": 1797751326952,
  "items": [
   {
    "id": "tg:Kucoin_News/37662",
@@ -935,14 +935,6 @@
    "why": "news"
   },
   {
-   "id": "tg:coinstore_global/10444",
-   "venue": "Coinstore",
-   "title": "The deadline: Subscribe by Dec 9 at 12:00 (UTC+8). The campaign’s total staking capacity is 100,000 MNR",
-   "url": "https://www.coinstore.com/earn/order?investmentCurrency=MANORA&fid=3788&ts=1796124327243",
-   "why": "ended",
-   "of": "2026-12-09T04:00"
-  },
-  {
    "id": "biconomy:65041005359385",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – SI, FHE、QNTB & AGT Locked Products: Enjoy Up to 18.25% APR in Rewards!",
@@ -1179,8 +1171,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1606.05,
-   "netUsd": 0.3
+   "perUserUsd": 1612.44,
+   "netUsd": 0.31
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1265,8 +1257,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 455.64,
-   "netUsd": 6.74
+   "perUserUsd": 460.08,
+   "netUsd": 6.8
   },
   {
    "id": "gate:103393",
@@ -1310,7 +1302,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 23.89,
+   "perUserUsd": 23.830000000000002,
    "netUsd": 1.2
   },
   {
@@ -1440,8 +1432,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1476,
-   "netUsd": -4.26
+   "perUserUsd": 1497,
+   "netUsd": -4.25
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1449,7 +1441,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2537.2,
+   "perUserUsd": 2533.2,
    "netUsd": 0.09
   },
   {
@@ -1606,7 +1598,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 924.9612824999999,
+   "perUserUsd": 924.4544544,
    "netUsd": -0.04
   },
   {
@@ -1615,7 +1607,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1
+   "netUsd": 0.99
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1792,7 +1784,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 880.14111606036,
+   "perUserUsd": 875.5227709675601,
    "netUsd": -0.06
   },
   {
@@ -1886,7 +1878,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 46563.4,
+   "perUserUsd": 46451,
    "netUsd": 1.25
   },
   {
@@ -1895,7 +1887,7 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1896.5,
+   "perUserUsd": 1899,
    "netUsd": -4.05
   },
   {
@@ -2417,7 +2409,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 334.46000000000004,
+   "perUserUsd": 333.62,
    "netUsd": 1.41
   },
   {
