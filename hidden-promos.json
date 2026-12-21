@@ -1,5 +1,5 @@
 {
- "at": 1797819043103,
+ "at": 1797820859184,
  "items": [
   {
    "id": "tg:Kucoin_News/37662",
@@ -985,22 +985,6 @@
    "why": "news"
   },
   {
-   "id": "tg:HotsCoinAnnouncements/2853",
-   "venue": "Hibt",
-   "title": "Your Event Contracts Rewards Are Still Up for Grabs!",
-   "url": "https://support.hibt.com/hc/en-us/articles/18610694666767",
-   "why": "ended",
-   "of": "2026-12-08T08:00"
-  },
-  {
-   "id": "tg:HotsCoinAnnouncements/2852",
-   "venue": "Hibt",
-   "title": "The Hibt Spot Trading Incentive Campaign is LIVE!",
-   "url": "https://support.hibt.com/hc/en-us/articles/18644353471119",
-   "why": "ended",
-   "of": "2026-12-12T15:59"
-  },
-  {
    "id": "biconomy:65041005359385",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – SI, FHE、QNTB & AGT Locked Products: Enjoy Up to 18.25% APR in Rewards!",
@@ -1257,7 +1241,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1500.84,
+   "perUserUsd": 1499.0400000000002,
    "netUsd": 0.25
   },
   {
@@ -1334,8 +1318,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 550.2,
-   "netUsd": 8.19
+   "perUserUsd": 551.84,
+   "netUsd": 8.21
   },
   {
    "id": "gate:103393",
@@ -1379,7 +1363,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 27.3,
+   "perUserUsd": 30.110000000000003,
    "netUsd": 1.2
   },
   {
@@ -1491,7 +1475,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1338.5,
+   "perUserUsd": 1346,
    "netUsd": -4.33
   },
   {
@@ -1500,8 +1484,8 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2452.4,
-   "netUsd": 0.07
+   "perUserUsd": 2467.2,
+   "netUsd": 0.08
   },
   {
    "id": "tg:Bitget_Announcements/18783",
@@ -1536,14 +1520,6 @@
    "why": "small",
    "perUserUsd": 100,
    "netUsd": 4.9
-  },
-  {
-   "id": "hotcoin:predict1217",
-   "venue": "Hotcoin",
-   "title": "Hotcoin Prediction Challenge: Everyone Wins! — Join & Share 100,000 USDT!",
-   "url": "https://www.hotcoin.com/en_US/announcement/predict1217/",
-   "why": "small",
-   "netUsd": 12.5
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16025",
@@ -1657,7 +1633,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 946.374769725,
+   "perUserUsd": 948.908910225,
    "netUsd": -0.03
   },
   {
@@ -1666,7 +1642,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.14
+   "netUsd": 1.25
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1843,7 +1819,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 920.782552877,
+   "perUserUsd": 914.5477870017199,
    "netUsd": -0.04
   },
   {
@@ -1906,7 +1882,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 46049.8,
+   "perUserUsd": 45890,
    "netUsd": 1.25
   },
   {
@@ -1915,8 +1891,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1867,
-   "netUsd": -4.07
+   "perUserUsd": 1842,
+   "netUsd": -4.08
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -2405,8 +2381,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 382.20000000000005,
-   "netUsd": 1.65
+   "perUserUsd": 421.54,
+   "netUsd": 1.85
   },
   {
    "id": "kucoin:367074",
