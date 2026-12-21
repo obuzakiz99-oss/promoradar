@@ -1,5 +1,5 @@
 {
- "at": 1797817198473,
+ "at": 1797818164136,
  "items": [
   {
    "id": "tg:Kucoin_News/37662",
@@ -52,6 +52,13 @@
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "ended",
    "of": "2026-12-17T16:00"
+  },
+  {
+   "id": "mexc:17827791540414",
+   "venue": "MEXC",
+   "title": "MEXC Christmas Countdown Party: Daily Festive Mystery Boxes of Up to 1 BTC",
+   "url": "https://www.mexc.com/announcements/article/mexc-christmas-countdown-party-17827791540414",
+   "why": "teaser"
   },
   {
    "id": "binance:40fbc25784bc4752a55f8fb5e9e06d4f",
@@ -462,6 +469,13 @@
    "why": "news"
   },
   {
+   "id": "mexc:17827791540240",
+   "venue": "MEXC",
+   "title": "CT Launchpool: Share 720,000 CT",
+   "url": "https://www.mexc.com/announcements/article/ct-launchpool-17827791540240",
+   "why": "news"
+  },
+  {
    "id": "tg:HTXGlobalAnnouncementChannel/15997",
    "venue": "HTX",
    "title": "Limited-time APY Boost on Flexible Products",
@@ -557,13 +571,6 @@
    "why": "news"
   },
   {
-   "id": "tg:MEXCofficialNews/38979",
-   "venue": "MEXC",
-   "title": "To build a better MEXC with every user, we've launched the Daily Renewal Initiative: check your fee savings from the past 24h and share up to $10M in rewards.",
-   "url": "https://www.mexc.com/announcements/article/mexc-daily-renewal-initiative-17827791540208",
-   "why": "news"
-  },
-  {
    "id": "tg:Bybit_Announcements/10267",
    "venue": "Bybit",
    "title": "Spend worldwide, enjoy up to 10% cashback and choose rewards in USDT, USDC or BTC",
@@ -605,6 +612,13 @@
    "venue": "BingX",
    "title": "10 winners each grab a 50 USDT position voucher",
    "url": "https://t.me/BingXAnnouncement/5456",
+   "why": "news"
+  },
+  {
+   "id": "mexc:17827791540208",
+   "venue": "MEXC",
+   "title": "MEXC Daily Renewal Initiative: Enjoy the Lowest BTC Fees & Share Up to $10M in Rewards",
+   "url": "https://www.mexc.com/announcements/article/mexc-daily-renewal-initiative-17827791540208",
    "why": "news"
   },
   {
@@ -1131,12 +1145,26 @@
    "of": "2026-12-08T23:59"
   },
   {
+   "id": "mexc:17827791539942",
+   "venue": "MEXC",
+   "title": "MEXC Earn Thanksgiving Season: iPhone Duo Giveaway & 60,000 USDT Prize Pool",
+   "url": "https://www.mexc.com/announcements/article/mexc-earn-thanksgiving-season-17827791539942",
+   "why": "news"
+  },
+  {
    "id": "hibt:18519418280591",
    "venue": "Hibt",
    "title": "Hibt Launches \"Trade PEARL – Share a 300 PEARL Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18519418280591-Hibt-Launches-Trade-PEARL-Share-a-300-PEARL-Reward-Pool-Campaign",
    "why": "ended",
    "of": "2026-11-27T16:00"
+  },
+  {
+   "id": "mexc:17827791539918",
+   "venue": "MEXC",
+   "title": "Golden Gratitude Gala: Win 40 oz Gold Bar & BTC from a 10,000,000 USDT Prize Pool",
+   "url": "https://www.mexc.com/announcements/article/golden-gratitude-gala-17827791539918",
+   "why": "news"
   },
   {
    "id": "binance:ee97d525160e4eb8b8b3ac40bda48323",
@@ -1146,10 +1174,10 @@
    "why": "region"
   },
   {
-   "id": "mexc:17827791539912",
+   "id": "mexc:17827791539909",
    "venue": "MEXC",
-   "title": "$1M TradFi Flip Fest: Enjoy Exclusive User Benefits & Fee Perks",
-   "url": "https://www.mexc.com/announcements/article/1m-tradfi-flip-fest-17827791539912",
+   "title": "Prediction Markets Giveback Season: Share 1 BTC and a 1,000,000 USDT Prize Pool",
+   "url": "https://www.mexc.com/announcements/article/prediction-markets-giveback-season-17827791539909",
    "why": "news"
   },
   {
@@ -1237,7 +1265,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1502.19,
+   "perUserUsd": 1500.0300000000002,
    "netUsd": 0.25
   },
   {
@@ -1314,8 +1342,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 548.92,
-   "netUsd": 8.17
+   "perUserUsd": 549.84,
+   "netUsd": 8.18
   },
   {
    "id": "gate:103393",
@@ -1359,7 +1387,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 26.700000000000003,
+   "perUserUsd": 27.240000000000002,
    "netUsd": 1.2
   },
   {
@@ -1480,7 +1508,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1335.5,
+   "perUserUsd": 1332.5000000000002,
    "netUsd": -4.33
   },
   {
@@ -1489,7 +1517,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2434.4,
+   "perUserUsd": 2452,
    "netUsd": 0.07
   },
   {
@@ -1655,7 +1683,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.11
+   "netUsd": 1.14
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1832,7 +1860,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 918.4156510169399,
+   "perUserUsd": 916.5105836661601,
    "netUsd": -0.04
   },
   {
@@ -1895,7 +1923,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45930.3,
+   "perUserUsd": 46059,
    "netUsd": 1.25
   },
   {
@@ -1904,8 +1932,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1845.5,
-   "netUsd": -4.08
+   "perUserUsd": 1854.5,
+   "netUsd": -4.07
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1988,6 +2016,14 @@
    "netUsd": 33.33
   },
   {
+   "id": "tg:MEXCofficialNews/39005",
+   "venue": "MEXC",
+   "title": "Join TradFi Flip Fest, part of the MEXC Daily Renewal Initiative, for a chance to share 1,000,000 USDT in…",
+   "url": "https://www.mexc.com/events/star/tradfi-flip-card",
+   "why": "raffle",
+   "netUsd": 166.17
+  },
+  {
    "id": "tg:MEXCofficialNews/39003",
    "venue": "MEXC",
    "title": "It’s Gold O’Clock on MEXC! — The Golden Gratitude Gala is part of the MEXC Daily Renewal Initiative, with up to 10,000,000 USDT in rewards. Prizes include BTC and a…",
@@ -2029,19 +2065,20 @@
    "netUsd": 1
   },
   {
-   "id": "tg:MEXCofficialNews/38996",
-   "venue": "MEXC",
-   "title": "720,000 CT Launchpool",
-   "url": "https://mexc.com/events/star/Concrete",
-   "why": "small",
-   "netUsd": 4.57
-  },
-  {
    "id": "tg:Bitget_Announcements/18722",
    "venue": "Bitget",
    "title": "Two layers of yield: U.S. Treasury layer about 4%–5% APR + quant enhancement layer about 4%–10% APR…",
    "url": "https://www.bitget.com/academy/bitget-wealth-management-introduction",
    "why": "news"
+  },
+  {
+   "id": "mexc:17827791540276",
+   "venue": "MEXC",
+   "title": "Daily Combo Prediction Challenge: Share 100,000 USDT in Rewards",
+   "url": "https://www.mexc.com/announcements/article/daily-combo-prediction-challenge-17827791540276",
+   "why": "small",
+   "perUserUsd": 40,
+   "netUsd": 4
   },
   {
    "id": "tg:Bitget_Announcements/18721",
@@ -2394,8 +2431,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 373.8,
-   "netUsd": 1.61
+   "perUserUsd": 381.36,
+   "netUsd": 1.65
   },
   {
    "id": "kucoin:367074",
@@ -2550,14 +2587,6 @@
    "netUsd": 0.23
   },
   {
-   "id": "tg:MEXCofficialNews/39005",
-   "venue": "MEXC",
-   "title": "Join TradFi Flip Fest, part of the MEXC Daily Renewal Initiative, for a chance to share 1,000,000 USDT in…",
-   "url": "https://www.mexc.com/events/star/tradfi-flip-card",
-   "why": "duplicate",
-   "of": "tg:MEXCofficialNews/39040 (url)"
-  },
-  {
    "id": "tg:Kucoin_News/37563",
    "venue": "KuCoin",
    "title": "While the music keeps playing, your chance to join the reward lineup is still here",
@@ -2618,6 +2647,14 @@
    "netUsd": 0.23
   },
   {
+   "id": "mexc:17827791540252",
+   "venue": "MEXC",
+   "title": "$1M Concrete 0-Fee Gala: Enjoy Exclusive User Benefits & Fee Perks",
+   "url": "https://www.mexc.com/announcements/article/1m-concrete-0-fee-gala-17827791540252",
+   "why": "duplicate",
+   "of": "tg:MEXCofficialNews/39005 (bigpool)"
+  },
+  {
    "id": "tg:Kucoin_News/37521",
    "venue": "KuCoin",
    "title": "BoostEarn Phase 11 is live — Put idle USDT or U to work with a 30,000 U reward pool!",
@@ -2639,6 +2676,14 @@
    "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37567 (url)"
+  },
+  {
+   "id": "mexc:17827791540193",
+   "venue": "MEXC",
+   "title": "Build a Better MEXC: Share Your Ideas & Win Up to 2,100 USDT",
+   "url": "https://www.mexc.com/announcements/article/build-a-better-mexc-17827791540193",
+   "why": "duplicate",
+   "of": "tg:MEXCofficialNews/39030 (url)"
   },
   {
    "id": "tg:Phemex_Announcements/8126",
