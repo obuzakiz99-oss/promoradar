@@ -1,5 +1,5 @@
 {
- "at": 1797809876449,
+ "at": 1797811729429,
  "items": [
   {
    "id": "tg:Kucoin_News/37662",
@@ -147,12 +147,44 @@
    "of": "2026-12-16T23:59"
   },
   {
+   "id": "tg:MEXCofficialNews/39019",
+   "venue": "MEXC",
+   "title": "Share your voice to win a share of 500 USDT. ⬇",
+   "url": "https://t.me/MEXCofficialNews/39019",
+   "why": "ended",
+   "of": "2026-12-20T23:59"
+  },
+  {
+   "id": "tg:Bybit_Announcements/10283",
+   "venue": "Bybit",
+   "title": "Up to 150,000 USDT in this week’s Pieces of 8 pool, plus iPhone Duo prizes in the Lucky Draw",
+   "url": "https://t.me/Bybit_Announcements/10283",
+   "why": "ended",
+   "of": "2026-12-20T23:59"
+  },
+  {
    "id": "tg:coinstore_global/10474",
    "venue": "Coinstore",
    "title": "Put your $ATH holdings to work with Coinstore Earn and enjoy attractive staking rewards!",
    "url": "https://www.coinstore.com/earn/order?investmentCurrency=ATHUTXO&fid=3862&ts=1797237985409",
    "why": "ended",
    "of": "2026-12-19T09:00"
+  },
+  {
+   "id": "tg:coinwofficialchannel/8202",
+   "venue": "CoinW",
+   "title": "Top 100 traders share a 10,000 USDT prize pool!",
+   "url": "https://t.me/coinwofficialchannel/8202",
+   "why": "ended",
+   "of": "2026-12-20T23:59"
+  },
+  {
+   "id": "tg:MEXCofficialNews/39017",
+   "venue": "MEXC",
+   "title": "7 days left for a chance to win gold, BTC and more",
+   "url": "https://mexc.com/futures-activity/golden-age/2130",
+   "why": "ended",
+   "of": "2026-12-20T23:59"
   },
   {
    "id": "tg:Bitget_Announcements/18744",
@@ -176,6 +208,14 @@
    "title": "Christmas quiz challenge is coming!",
    "url": "https://t.me/coinstore_global/10471",
    "why": "teaser"
+  },
+  {
+   "id": "binance:0e5e97c083c346a6a9fa2dc049477811",
+   "venue": "Binance",
+   "title": "Word of the Day: Test Your Knowledge on “Quantum Security” to Unlock BNB Rewards!",
+   "url": "https://www.binance.com/en/support/announcement/detail/0e5e97c083c346a6a9fa2dc049477811",
+   "why": "ended",
+   "of": "2026-12-20T23:59"
   },
   {
    "id": "tg:Kucoin_News/37579",
@@ -1078,7 +1118,8 @@
    "venue": "Binance",
    "title": "APAC-Exclusive: Buy Crypto with KHQR/Bank Transfers to Receive Binance Pay Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/aa7c0612eea342c8ba65af4b56d31d6f",
-   "why": "region"
+   "why": "ended",
+   "of": "2026-12-20T23:59"
   },
   {
    "id": "kucoin:359317",
@@ -1224,8 +1265,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1519.74,
-   "netUsd": 0.26
+   "perUserUsd": 1532.34,
+   "netUsd": 0.27
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1301,8 +1342,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 547,
-   "netUsd": 8.14
+   "perUserUsd": 546,
+   "netUsd": 8.12
   },
   {
    "id": "gate:103393",
@@ -1346,7 +1387,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 25.55,
+   "perUserUsd": 25.45,
    "netUsd": 1.2
   },
   {
@@ -1467,8 +1508,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1388.4999999999998,
-   "netUsd": -4.31
+   "perUserUsd": 1404.5,
+   "netUsd": -4.3
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1476,7 +1517,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2520,
+   "perUserUsd": 2518.0000000000005,
    "netUsd": 0.09
   },
   {
@@ -1633,8 +1674,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 948.02196105,
-   "netUsd": -0.03
+   "perUserUsd": 951.56975775,
+   "netUsd": -0.02
   },
   {
    "id": "bitget:12560603903359",
@@ -1837,22 +1878,6 @@
    "why": "news"
   },
   {
-   "id": "tg:MEXCofficialNews/39019",
-   "venue": "MEXC",
-   "title": "Share your voice to win a share of 500 USDT. ⬇",
-   "url": "https://t.me/MEXCofficialNews/39019",
-   "why": "raffle",
-   "netUsd": 0.08
-  },
-  {
-   "id": "tg:Bybit_Announcements/10283",
-   "venue": "Bybit",
-   "title": "Up to 150,000 USDT in this week’s Pieces of 8 pool, plus iPhone Duo prizes in the Lucky Draw",
-   "url": "https://t.me/Bybit_Announcements/10283",
-   "why": "raffle",
-   "netUsd": 10
-  },
-  {
    "id": "tg:Bitget_Announcements/18748",
    "venue": "Bitget",
    "title": "Limited-Time Stock Rewards — AI ↗",
@@ -1884,14 +1909,6 @@
    "why": "news"
   },
   {
-   "id": "tg:coinwofficialchannel/8202",
-   "venue": "CoinW",
-   "title": "Top 100 traders share a 10,000 USDT prize pool!",
-   "url": "https://t.me/coinwofficialchannel/8202",
-   "why": "small",
-   "netUsd": 1
-  },
-  {
    "id": "binance:c68c22c0559c47c1aa0d38556178c7b7",
    "venue": "Binance",
    "title": "Binance P2P New User Super Deal: Complete Missions and Share 300,000 USDT in Rewards",
@@ -1901,19 +1918,12 @@
    "netUsd": 0.7
   },
   {
-   "id": "tg:MEXCofficialNews/39017",
-   "venue": "MEXC",
-   "title": "7 days left for a chance to win gold, BTC and more",
-   "url": "https://mexc.com/futures-activity/golden-age/2130",
-   "why": "raffle"
-  },
-  {
    "id": "tg:coinwofficialchannel/8200",
    "venue": "CoinW",
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 46309.2,
+   "perUserUsd": 46421.9,
    "netUsd": 1.25
   },
   {
@@ -1922,8 +1932,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1847.4999999999998,
-   "netUsd": -4.08
+   "perUserUsd": 1866,
+   "netUsd": -4.07
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -1956,14 +1966,6 @@
    "url": "https://t.me/coinstore_global/10467",
    "why": "small",
    "netUsd": 0.04
-  },
-  {
-   "id": "binance:0e5e97c083c346a6a9fa2dc049477811",
-   "venue": "Binance",
-   "title": "Word of the Day: Test Your Knowledge on “Quantum Security” to Unlock BNB Rewards!",
-   "url": "https://www.binance.com/en/support/announcement/detail/0e5e97c083c346a6a9fa2dc049477811",
-   "why": "small",
-   "netUsd": 0.02
   },
   {
    "id": "tg:coinwofficialchannel/8190",
@@ -2020,6 +2022,14 @@
    "url": "https://www.mexc.com/events/star/tradfi-flip-card",
    "why": "raffle",
    "netUsd": 166.17
+  },
+  {
+   "id": "tg:MEXCofficialNews/39003",
+   "venue": "MEXC",
+   "title": "It’s Gold O’Clock on MEXC! — The Golden Gratitude Gala is part of the MEXC Daily Renewal Initiative, with up to 10,000,000 USDT in rewards. Prizes include BTC and a…",
+   "url": "https://www.mexc.com/futures-activity/golden-age/2130",
+   "why": "raffle",
+   "netUsd": 1666.67
   },
   {
    "id": "tg:Kucoin_News/37556",
@@ -2110,7 +2120,7 @@
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65260098804505-Biconomy-EarnAirdrop-Launches-WASTED-Lock-XAUT-to-Share-Up-to-Approximately-171-702-WASTED-in-Airdrop-Rewards",
    "why": "small",
    "perUserUsd": 15,
-   "netUsd": 0.08
+   "netUsd": 0.07
   },
   {
    "id": "kucoin:364419",
@@ -2286,6 +2296,14 @@
    "netUsd": 5.33
   },
   {
+   "id": "tg:Bybit_Announcements/10293",
+   "venue": "Bybit",
+   "title": "Week 3. More 8th anniversary rewards",
+   "url": "https://www.bybit.com/en/bybit-anniversary-pieces-of-8",
+   "why": "duplicate",
+   "of": "bybit:bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a (guide)"
+  },
+  {
    "id": "tg:LBanknews/21193",
    "venue": "LBank",
    "title": "$M carnival is here! — LBank × @MemeCore_M are bringing $70,000 in rewards to the meme community",
@@ -2413,8 +2431,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 357.7,
-   "netUsd": 1.53
+   "perUserUsd": 356.3,
+   "netUsd": 1.52
   },
   {
    "id": "kucoin:367074",
@@ -2576,14 +2594,6 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 3.23
-  },
-  {
-   "id": "tg:MEXCofficialNews/39003",
-   "venue": "MEXC",
-   "title": "It’s Gold O’Clock on MEXC! — The Golden Gratitude Gala is part of the MEXC Daily Renewal Initiative, with up to 10,000,000 USDT in rewards. Prizes include BTC and a…",
-   "url": "https://www.mexc.com/futures-activity/golden-age/2130",
-   "why": "raffle",
-   "netUsd": 1666.67
   },
   {
    "id": "tg:Toobit_announcements/6393",
