@@ -1,5 +1,5 @@
 {
- "at": 1797845084949,
+ "at": 1797846876114,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39054",
@@ -23,6 +23,13 @@
    "title": "Share a screenshot of your favorite prize from our countdown page — We're adding $500 to 20 lucky winners'…",
    "url": "https://mexc.com/campaigns/christmas-countdown-party",
    "why": "teaser"
+  },
+  {
+   "id": "tg:Toobit_announcements/6456",
+   "venue": "Toobit",
+   "title": "New TradFi Listings: Win from 150,000 USDT!",
+   "url": "https://www.toobit.com/activities/c/tradfi-listing14",
+   "why": "region"
   },
   {
    "id": "tg:MEXCofficialNews/39042",
@@ -1104,6 +1111,14 @@
    "why": "region"
   },
   {
+   "id": "toobit:1006645",
+   "venue": "Toobit",
+   "title": "Read the market for a share of 125,000 USDT with Event Contracts",
+   "url": "https://www.toobit.com/en-US/announcement/read-the-market-for-a-share-of-125-000-usdt-with-event-contracts",
+   "why": "small",
+   "perUserUsd": 2
+  },
+  {
    "id": "tg:ourbitofficial/4371",
    "venue": "Ourbit",
    "title": "Predict NBA Christmas Games: Trade to Earn 200 Gems!",
@@ -1120,6 +1135,15 @@
    "why": "small",
    "perUserUsd": 500,
    "netUsd": 4.9
+  },
+  {
+   "id": "gate:103410",
+   "venue": "Gate",
+   "title": "Year-End Stock Rewards: Invite Friends to Trade Stocks and Share an $80,000 Prize Pool",
+   "url": "https://www.gate.com/announcements/article/103410",
+   "why": "small",
+   "perUserUsd": 500,
+   "netUsd": 4.5
   },
   {
    "id": "gate:103407",
@@ -1153,8 +1177,8 @@
    "title": "CandyDrop 197th: CandyDrop x Genlayer (GEN), Trade and Invite Friends to Share 2,520,000 GEN",
    "url": "https://www.gate.com/announcements/article/103405",
    "why": "small",
-   "perUserUsd": 132.296,
-   "netUsd": 0.74
+   "perUserUsd": 123.832,
+   "netUsd": 0.65
   },
   {
    "id": "tg:MEXCofficialNews/39055",
@@ -1245,8 +1269,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1513.8899999999999,
-   "netUsd": 0.26
+   "perUserUsd": 1509.3899999999999,
+   "netUsd": 0.25
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1301,29 +1325,13 @@
    "netUsd": 0.01
   },
   {
-   "id": "gate:103395",
-   "venue": "Gate",
-   "title": "Gate Live Mining Program Bonuses Distribution Announcement (December 7 - December 13)",
-   "url": "https://www.gate.com/announcements/article/103395",
-   "why": "social"
-  },
-  {
-   "id": "gate:103394",
-   "venue": "Gate",
-   "title": "Returning User Rewards 16, Restart Trading With Top Grid Bots",
-   "url": "https://www.gate.com/announcements/article/103394",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 2
-  },
-  {
    "id": "kucoin:368849",
    "venue": "KuCoin",
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 559.52,
-   "netUsd": 8.33
+   "perUserUsd": 528.92,
+   "netUsd": 7.86
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1340,7 +1348,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 28.76,
+   "perUserUsd": 26.919999999999998,
    "netUsd": 1.2
   },
   {
@@ -1443,8 +1451,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1438,
-   "netUsd": -4.28
+   "perUserUsd": 1408.5,
+   "netUsd": -4.3
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1452,7 +1460,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2400,
+   "perUserUsd": 2414.8,
    "netUsd": 0.06
   },
   {
@@ -1601,7 +1609,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 936.6183288,
+   "perUserUsd": 942.44685195,
    "netUsd": -0.03
   },
   {
@@ -1610,7 +1618,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.2
+   "netUsd": 1.12
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1787,7 +1795,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 907.27389348056,
+   "perUserUsd": 900.80821035064,
    "netUsd": -0.05
   },
   {
@@ -1850,7 +1858,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45383.6,
+   "perUserUsd": 45370.9,
    "netUsd": 1.25
   },
   {
@@ -1859,8 +1867,8 @@
    "title": "AIA Trading Competition — Share 250,000 AIA!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65381276011417--AIA-Trading-Competition-Share-250-000-AIA",
    "why": "small",
-   "perUserUsd": 1747.5,
-   "netUsd": -4.13
+   "perUserUsd": 1750.5,
+   "netUsd": -4.12
   },
   {
    "id": "tg:Bitget_Announcements/18743",
@@ -2361,8 +2369,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 402.64,
-   "netUsd": 1.75
+   "perUserUsd": 376.88,
+   "netUsd": 1.63
   },
   {
    "id": "kucoin:367074",
