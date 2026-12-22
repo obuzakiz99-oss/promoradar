@@ -1,1 +1,1 @@
-{"id":"biconomy:65260098804505","h":"2gVvdpQsrNnNIIpS","v":1,"at":1797460604583,"data":{"isPromo":true,"socialOnly":false,"mech":"pool_share","act":{"kind":"stake","usd":100,"lockDays":15},"pool":{"amount":171702,"unit":"WASTED"},"aprPct":6.08,"days":14}}
+{"id":"biconomy:65260098804505","h":"ERXNennXZqhtcdDm","v":1,"at":1797981437951,"data":{"isPromo":true,"socialOnly":false,"mech":"fixed","act":{"kind":"stake","usd":100,"lockDays":15},"typical":{"amount":5,"unit":"USDT"},"max":{"amount":15,"unit":"USDT"},"pool":{"amount":171702,"unit":"WASTED"},"aprPct":6.08,"days":14}}
