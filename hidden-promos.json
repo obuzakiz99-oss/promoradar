@@ -1,5 +1,5 @@
 {
- "at": 1797924790740,
+ "at": 1797925933043,
  "items": [
   {
    "id": "gate:103429",
@@ -40,14 +40,6 @@
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
    "why": "ended",
    "of": "2026-12-17T16:00"
-  },
-  {
-   "id": "tg:KCEX_announcements/5946",
-   "venue": "KCEX",
-   "title": "Trade $MUB Spot & share 2,000 USDT in Futures Bonuses!",
-   "url": "https://kcex.com/hot-coin-special",
-   "why": "ended",
-   "of": "2026-12-21T23:59"
   },
   {
    "id": "tg:MEXCofficialNews/39053",
@@ -933,14 +925,6 @@
    "of": "2026-12-15T23:59"
   },
   {
-   "id": "tg:KCEX_announcements/5870",
-   "venue": "KCEX",
-   "title": "Enjoy 0 spot trading fees and trade $NVDAON spot to share 2,000 USDT in futures bonuses!",
-   "url": "https://kcex.com/hot-coin-special",
-   "why": "ended",
-   "of": "2026-12-15T00:00"
-  },
-  {
    "id": "binance:d579912042e845428ffe86c46a55df0d",
    "venue": "Binance",
    "title": "Binance Updates the RWUSD Zero Trading Fee Promotion for All Users",
@@ -1167,6 +1151,14 @@
    "netUsd": 2
   },
   {
+   "id": "tg:KCEX_announcements/5967",
+   "venue": "KCEX",
+   "title": "Trade $VVV Spot & share 2,000 USDT in Futures Bonuses!",
+   "url": "https://www.kcex.com/hot-coin-special",
+   "why": "small",
+   "netUsd": -0.17
+  },
+  {
    "id": "binance:0592fa193d8741afba2c38d85c754955",
    "venue": "Binance",
    "title": "Binance Lifestyle Christmas & New Year Campaign: Collect Gift Boxes and Share 20,000 USDT Worth of Rewards!",
@@ -1279,15 +1271,6 @@
    "netUsd": 0.62
   },
   {
-   "id": "gate:103415",
-   "venue": "Gate",
-   "title": "Gate Convert Lucky Draw: Trade For Streak Draws, Max 888 USDT Each",
-   "url": "https://www.gate.com/announcements/article/103415",
-   "why": "raffle",
-   "perUserUsd": 888,
-   "netUsd": 4.44
-  },
-  {
    "id": "binance:1e96f4bf4800475ba895f6d497be9f2e",
    "venue": "Binance",
    "title": "Sub-Affiliate Campaign: More Invites, More Mystery Boxes — Stack Up to 1,000 USDC worth of Trading Rewards!",
@@ -1329,6 +1312,15 @@
    "why": "small",
    "perUserUsd": 0.1686,
    "netUsd": 0.04
+  },
+  {
+   "id": "gate:103411",
+   "venue": "Gate",
+   "title": "Copy Trading Advanced Plan Phase 7: 200,000 USDT to Support Steady Trading",
+   "url": "https://www.gate.com/announcements/article/103411",
+   "why": "small",
+   "perUserUsd": 500,
+   "netUsd": 4.9
   },
   {
    "id": "tg:MEXCofficialNews/39056",
@@ -1419,8 +1411,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1512.6299999999999,
-   "netUsd": 0.26
+   "perUserUsd": 1508.49,
+   "netUsd": 0.25
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1489,8 +1481,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 601.5200000000001,
-   "netUsd": 8.97
+   "perUserUsd": 592.64,
+   "netUsd": 8.84
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1566,7 +1558,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1335.5,
+   "perUserUsd": 1334.5,
    "netUsd": -4.33
   },
   {
@@ -1575,7 +1567,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2268,
+   "perUserUsd": 2269.6,
    "netUsd": 0.03
   },
   {
@@ -1706,7 +1698,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 870.7306758000001,
+   "perUserUsd": 874.5318865500001,
    "netUsd": -0.06
   },
   {
@@ -1715,7 +1707,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.22
+   "netUsd": 1.23
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1848,7 +1840,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 912.35407308264,
+   "perUserUsd": 910.50673504552,
    "netUsd": -0.04
   },
   {
@@ -1896,7 +1888,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44922.6,
+   "perUserUsd": 44932.6,
    "netUsd": 1.25
   },
   {
@@ -2386,8 +2378,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 408.94,
-   "netUsd": 1.78
+   "perUserUsd": 412.44,
+   "netUsd": 1.8
   },
   {
    "id": "kucoin:367074",
