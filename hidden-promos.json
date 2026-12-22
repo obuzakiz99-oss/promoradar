@@ -1,5 +1,5 @@
 {
- "at": 1797951640428,
+ "at": 1797952595499,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -1097,8 +1097,7 @@
    "venue": "WhiteBIT",
    "title": "Together with QRL (Quantum Resistant Ledger), we’ve prepared a series of festive activities with a total prize pool of 1,300 USDT.",
    "url": "https://t.me/WhiteBIT/13693",
-   "why": "small",
-   "netUsd": 0.13
+   "why": "news"
   },
   {
    "id": "binance:d35396f2e2cf421fa2ed9df443c695c3",
@@ -1106,7 +1105,17 @@
    "title": "Share Your Year in Review Story and Win From a 1,000 USDC Prize Pool!",
    "url": "https://www.binance.com/en/support/announcement/detail/d35396f2e2cf421fa2ed9df443c695c3",
    "why": "small",
+   "perUserUsd": 20,
    "netUsd": 0.01
+  },
+  {
+   "id": "biconomy:65678944408985",
+   "venue": "Biconomy.com",
+   "title": "HOME Futures Carnival · Trade & Win Up to 2,130 USDT!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65678944408985--HOME-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+   "why": "small",
+   "perUserUsd": 2130,
+   "netUsd": 1.9
   },
   {
    "id": "tg:MEXCofficialNews/39071",
@@ -1114,7 +1123,8 @@
    "title": "500 USDT Giveaway — The Ripple Effect Challenge",
    "url": "https://t.me/MEXCofficialNews/39071",
    "why": "raffle",
-   "netUsd": 0.02
+   "perUserUsd": 15,
+   "netUsd": 0.08
   },
   {
    "id": "biconomy:65677667830297",
@@ -1122,7 +1132,8 @@
    "title": "Biconomy EarnAirdrop Launches PEPE: Lock QRL to Share Up to Approximately 10,092,620 PEPE in Airdrop Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677667830297-Biconomy-EarnAirdrop-Launches-PEPE-Lock-QRL-to-Share-Up-to-Approximately-10-092-620-PEPE-in-Airdrop-Rewards",
    "why": "small",
-   "perUserUsd": 15
+   "perUserUsd": 15,
+   "netUsd": 0.13
   },
   {
    "id": "biconomy:65677022507033",
@@ -1130,7 +1141,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 2.17
+   "perUserUsd": 896.5876778088001,
+   "netUsd": -0.05
   },
   {
    "id": "bitget:12560603904027",
@@ -1138,7 +1150,7 @@
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 1.02
+   "netUsd": 1.05
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1148,15 +1160,6 @@
    "why": "raffle",
    "perUserUsd": 84,
    "netUsd": 0.54
-  },
-  {
-   "id": "gate:103435",
-   "venue": "Gate",
-   "title": "New User Rewards: 2 USDT for Your First Futures Trade, Up to 312 USDT in Total",
-   "url": "https://www.gate.com/announcements/article/103435",
-   "why": "small",
-   "perUserUsd": 300,
-   "netUsd": 1.5
   },
   {
    "id": "gate:103434",
@@ -1467,7 +1470,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1401.21,
+   "perUserUsd": 1398.78,
    "netUsd": 0.2
   },
   {
@@ -1537,8 +1540,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 599,
-   "netUsd": 8.93
+   "perUserUsd": 599.24,
+   "netUsd": 8.94
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1614,8 +1617,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1317.5,
-   "netUsd": -4.34
+   "perUserUsd": 1309,
+   "netUsd": -4.35
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1623,7 +1626,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2311.2,
+   "perUserUsd": 2307.6,
    "netUsd": 0.04
   },
   {
@@ -1754,7 +1757,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 854.385469575,
+   "perUserUsd": 859.32704355,
    "netUsd": -0.07
   },
   {
@@ -1763,7 +1766,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.27
+   "netUsd": 1.31
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1896,7 +1899,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 925.34316865614,
+   "perUserUsd": 922.3412443458201,
    "netUsd": -0.04
   },
   {
@@ -1944,7 +1947,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45489.3,
+   "perUserUsd": 45523.1,
    "netUsd": 1.25
   },
   {
@@ -2452,8 +2455,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 428.26,
-   "netUsd": 1.88
+   "perUserUsd": 441.42,
+   "netUsd": 1.95
   },
   {
    "id": "tg:Kucoin_News/37600",
