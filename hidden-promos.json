@@ -1,5 +1,5 @@
 {
- "at": 1797898115274,
+ "at": 1797899939703,
  "items": [
   {
    "id": "tg:MEXCofficialNews/39054",
@@ -1232,15 +1232,6 @@
    "netUsd": 0.62
   },
   {
-   "id": "gate:103415",
-   "venue": "Gate",
-   "title": "Gate Convert Lucky Draw: Trade For Streak Draws, Max 888 USDT Each",
-   "url": "https://www.gate.com/announcements/article/103415",
-   "why": "raffle",
-   "perUserUsd": 888,
-   "netUsd": 4.44
-  },
-  {
    "id": "binance:1e96f4bf4800475ba895f6d497be9f2e",
    "venue": "Binance",
    "title": "Sub-Affiliate Campaign: More Invites, More Mystery Boxes — Stack Up to 1,000 USDC worth of Trading Rewards!",
@@ -1293,15 +1284,6 @@
    "netUsd": 4.9
   },
   {
-   "id": "gate:103410",
-   "venue": "Gate",
-   "title": "Year-End Stock Rewards: Invite Friends to Trade Stocks and Share an $80,000 Prize Pool",
-   "url": "https://www.gate.com/announcements/article/103410",
-   "why": "small",
-   "perUserUsd": 500,
-   "netUsd": 4.5
-  },
-  {
    "id": "gate:103407",
    "venue": "Gate",
    "title": "Trenches Solana Lucky Mystery Box Phase 3: Guaranteed Win, Win Up to 100 USDT",
@@ -1333,8 +1315,8 @@
    "title": "CandyDrop 197th: CandyDrop x Genlayer (GEN), Trade and Invite Friends to Share 2,520,000 GEN",
    "url": "https://www.gate.com/announcements/article/103405",
    "why": "small",
-   "perUserUsd": 146.924,
-   "netUsd": 0.9
+   "perUserUsd": 145.866,
+   "netUsd": 0.89
   },
   {
    "id": "tg:MEXCofficialNews/39055",
@@ -1374,7 +1356,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.415,
+   "perUserUsd": 4.409,
    "netUsd": 0.02
   },
   {
@@ -1408,7 +1390,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1524.96,
+   "perUserUsd": 1524.33,
    "netUsd": 0.26
   },
   {
@@ -1478,8 +1460,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 513,
-   "netUsd": 7.62
+   "perUserUsd": 509.96,
+   "netUsd": 7.57
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1496,7 +1478,7 @@
    "title": "Stardrop x $GEN — Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
    "url": "https://www.hotcoin.com/en_US/announcement/stardrop-gen/",
    "why": "small",
-   "perUserUsd": 31.940000000000005,
+   "perUserUsd": 31.71,
    "netUsd": 1.2
   },
   {
@@ -1582,7 +1564,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1381,
+   "perUserUsd": 1386.5,
    "netUsd": -4.31
   },
   {
@@ -1591,7 +1573,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2347.2000000000003,
+   "perUserUsd": 2349.6,
    "netUsd": 0.05
   },
   {
@@ -1731,7 +1713,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 900.38011965,
+   "perUserUsd": 902.40743205,
    "netUsd": -0.05
   },
   {
@@ -1740,7 +1722,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.33
+   "netUsd": 1.32
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1881,7 +1863,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 919.6279666038,
+   "perUserUsd": 916.85695954812,
    "netUsd": -0.04
   },
   {
@@ -1929,7 +1911,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 44994.7,
+   "perUserUsd": 44996.7,
    "netUsd": 1.25
   },
   {
@@ -2400,8 +2382,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 447.16,
-   "netUsd": 1.98
+   "perUserUsd": 443.94000000000005,
+   "netUsd": 1.96
   },
   {
    "id": "kucoin:367074",
