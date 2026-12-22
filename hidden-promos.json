@@ -1,5 +1,5 @@
 {
- "at": 1797940634846,
+ "at": 1797942482937,
  "items": [
   {
    "id": "gate:103429",
@@ -131,6 +131,22 @@
    "url": "https://www.toobit.com/en-US/activities/christmas-2026",
    "why": "ended",
    "of": "2026-12-17T23:59"
+  },
+  {
+   "id": "tg:Kucoin_News/37603",
+   "venue": "KuCoin",
+   "title": "Stake KCS, USDG, or GEN to farm a share of 4,400,000 GEN rewards",
+   "url": "https://www.kucoin.com/announcement/en-introducing-genlayer-gen-on-kucoin-gempool",
+   "why": "ended",
+   "of": "2026-12-22T12:00"
+  },
+  {
+   "id": "kucoin:367074",
+   "venue": "KuCoin",
+   "title": "Introducing GenLayer (GEN) on KuCoin GemPool!",
+   "url": "https://www.kucoin.com/announcement/en-introducing-genlayer-gen-on-kucoin-gempool?lang=en_US",
+   "why": "ended",
+   "of": "2026-12-22T12:00"
   },
   {
    "id": "tg:BingXAnnouncement/5476",
@@ -647,6 +663,14 @@
    "why": "news"
   },
   {
+   "id": "tg:Bitget_Announcements/18698",
+   "venue": "Bitget",
+   "title": "Bitget CFD Demo Trading Competition Is Coming!",
+   "url": "https://www.bitget.com/activity/competitionNew/b7024fd66b0852a0aed1400ddb3c6353",
+   "why": "ended",
+   "of": "2026-12-22T11:00"
+  },
+  {
    "id": "mexc:17827791540240",
    "venue": "MEXC",
    "title": "CT Launchpool: Share 720,000 CT",
@@ -850,14 +874,6 @@
    "title": "Phemex Card VIP — Unlock 2% Cashback!",
    "url": "https://phemex.com/en/promo/activity/992",
    "why": "news"
-  },
-  {
-   "id": "bitget:12560603902243",
-   "venue": "Bitget",
-   "title": "Bitget CFD demo trading competition: Trade risk-free, prove your skills, and win the exclusive $1000…",
-   "url": "https://www.bitget.com/support/articles/12560603902243",
-   "why": "ended",
-   "of": "2026-12-22T11:00"
   },
   {
    "id": "biconomy:65168757902489",
@@ -1085,6 +1101,14 @@
    "why": "region"
   },
   {
+   "id": "tg:MEXCofficialNews/39071",
+   "venue": "MEXC",
+   "title": "500 USDT Giveaway — The Ripple Effect Challenge",
+   "url": "https://t.me/MEXCofficialNews/39071",
+   "why": "raffle",
+   "netUsd": 0.02
+  },
+  {
    "id": "bitget:12560603904027",
    "venue": "Bitget",
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
@@ -1100,15 +1124,6 @@
    "why": "raffle",
    "perUserUsd": 84,
    "netUsd": 0.54
-  },
-  {
-   "id": "gate:103435",
-   "venue": "Gate",
-   "title": "New User Rewards: 2 USDT for Your First Futures Trade, Up to 312 USDT in Total",
-   "url": "https://www.gate.com/announcements/article/103435",
-   "why": "small",
-   "perUserUsd": 300,
-   "netUsd": 1.5
   },
   {
    "id": "gate:103434",
@@ -1403,7 +1418,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.43,
+   "perUserUsd": 4.439,
    "netUsd": 0.02
   },
   {
@@ -1437,7 +1452,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1550.61,
+   "perUserUsd": 1558.8,
    "netUsd": 0.28
   },
   {
@@ -1507,7 +1522,7 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 597.16,
+   "perUserUsd": 597.6,
    "netUsd": 8.91
   },
   {
@@ -1584,7 +1599,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1325.5,
+   "perUserUsd": 1315,
    "netUsd": -4.34
   },
   {
@@ -1593,7 +1608,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2283.6,
+   "perUserUsd": 2290,
    "netUsd": 0.03
   },
   {
@@ -1724,7 +1739,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 864.0152034749999,
+   "perUserUsd": 857.8065592500001,
    "netUsd": -0.07
   },
   {
@@ -1733,7 +1748,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.29
+   "netUsd": 1.28
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1866,8 +1881,8 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 930.76972414018,
-   "netUsd": -0.03
+   "perUserUsd": 925.9781911063999,
+   "netUsd": -0.04
   },
   {
    "id": "tg:WhiteBIT/13643",
@@ -1914,7 +1929,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45328.7,
+   "perUserUsd": 45492.3,
    "netUsd": 1.25
   },
   {
@@ -2414,16 +2429,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 433.58000000000004,
-   "netUsd": 1.91
-  },
-  {
-   "id": "kucoin:367074",
-   "venue": "KuCoin",
-   "title": "Introducing GenLayer (GEN) on KuCoin GemPool!",
-   "url": "https://www.kucoin.com/announcement/en-introducing-genlayer-gen-on-kucoin-gempool?lang=en_US",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37603 (url)"
+   "perUserUsd": 430.78,
+   "netUsd": 1.89
   },
   {
    "id": "tg:Kucoin_News/37600",
