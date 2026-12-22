@@ -1,5 +1,5 @@
 {
- "at": 1797944311277,
+ "at": 1797946152304,
  "items": [
   {
    "id": "gate:103429",
@@ -91,6 +91,13 @@
    "title": "MEXC Christmas Countdown Party: Daily Festive Mystery Boxes of Up to 1 BTC",
    "url": "https://www.mexc.com/announcements/article/mexc-christmas-countdown-party-17827791540414",
    "why": "teaser"
+  },
+  {
+   "id": "binance:40fbc25784bc4752a55f8fb5e9e06d4f",
+   "venue": "Binance",
+   "title": "Region-Exclusive: Referral Quest: Invite Friends, Level Up and Unlock Rewards Worth Up to 1,000 USDC!",
+   "url": "https://www.binance.com/en/support/announcement/detail/40fbc25784bc4752a55f8fb5e9e06d4f",
+   "why": "region"
   },
   {
    "id": "tg:HotsCoinAnnouncements/2888",
@@ -305,6 +312,13 @@
    "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "ended",
    "of": "2026-12-13T23:59"
+  },
+  {
+   "id": "tg:MEXCofficialNews/39005",
+   "venue": "MEXC",
+   "title": "Join TradFi Flip Fest, part of the MEXC Daily Renewal Initiative, for a chance to share 1,000,000 USDT in…",
+   "url": "https://www.mexc.com/events/star/tradfi-flip-card",
+   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37563",
@@ -869,11 +883,12 @@
    "of": "2026-12-17T23:59"
   },
   {
-   "id": "tg:Phemex_Announcements/8133",
-   "venue": "Phemex",
-   "title": "Phemex Card VIP — Unlock 2% Cashback!",
-   "url": "https://phemex.com/en/promo/activity/992",
-   "why": "news"
+   "id": "binance:f15413555fda493e897364e5082fabb7",
+   "venue": "Binance",
+   "title": "Binance Alpha Trading Competition: Trade Billions Network (BILL) and Share $200K Worth of Rewards (2026-12-08)",
+   "url": "https://www.binance.com/en/support/announcement/detail/f15413555fda493e897364e5082fabb7",
+   "why": "ended",
+   "of": "2026-12-22T13:00"
   },
   {
    "id": "biconomy:65168757902489",
@@ -1094,6 +1109,22 @@
    "why": "region"
   },
   {
+   "id": "tg:WhiteBIT/13693",
+   "venue": "WhiteBIT",
+   "title": "Together with QRL (Quantum Resistant Ledger), we’ve prepared a series of festive activities with a total prize pool of 1,300 USDT.",
+   "url": "https://t.me/WhiteBIT/13693",
+   "why": "small",
+   "netUsd": 0.13
+  },
+  {
+   "id": "binance:d35396f2e2cf421fa2ed9df443c695c3",
+   "venue": "Binance",
+   "title": "Share Your Year in Review Story and Win From a 1,000 USDC Prize Pool!",
+   "url": "https://www.binance.com/en/support/announcement/detail/d35396f2e2cf421fa2ed9df443c695c3",
+   "why": "small",
+   "netUsd": 0.01
+  },
+  {
    "id": "tg:MEXCofficialNews/39071",
    "venue": "MEXC",
    "title": "500 USDT Giveaway — The Ripple Effect Challenge",
@@ -1107,7 +1138,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 2.26
+   "perUserUsd": 2.2
   },
   {
    "id": "bitget:12560603904027",
@@ -1115,7 +1146,7 @@
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 1.06
+   "netUsd": 1.03
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1331,15 +1362,6 @@
    "netUsd": 0.62
   },
   {
-   "id": "binance:1e96f4bf4800475ba895f6d497be9f2e",
-   "venue": "Binance",
-   "title": "Sub-Affiliate Campaign: More Invites, More Mystery Boxes — Stack Up to 1,000 USDC worth of Trading Rewards!",
-   "url": "https://www.binance.com/en/support/announcement/detail/1e96f4bf4800475ba895f6d497be9f2e",
-   "why": "raffle",
-   "perUserUsd": 1000,
-   "netUsd": 50
-  },
-  {
    "id": "tg:Toobit_announcements/6472",
    "venue": "Toobit",
    "title": "Your Rewards Explained, Know Before You Redeem!",
@@ -1419,7 +1441,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.427,
+   "perUserUsd": 4.428,
    "netUsd": 0.02
   },
   {
@@ -1453,8 +1475,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1566,
-   "netUsd": 0.28
+   "perUserUsd": 1435.3200000000002,
+   "netUsd": 0.22
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1523,8 +1545,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 594,
-   "netUsd": 8.86
+   "perUserUsd": 593.28,
+   "netUsd": 8.85
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1600,8 +1622,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1309,
-   "netUsd": -4.35
+   "perUserUsd": 1312.5,
+   "netUsd": -4.34
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1609,7 +1631,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2296.4,
+   "perUserUsd": 2312.4,
    "netUsd": 0.04
   },
   {
@@ -1740,7 +1762,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 857.0463171,
+   "perUserUsd": 851.72462205,
    "netUsd": -0.07
   },
   {
@@ -1749,7 +1771,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.32
+   "netUsd": 1.29
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1882,7 +1904,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 926.9018601249601,
+   "perUserUsd": 914.83643357002,
    "netUsd": -0.04
   },
   {
@@ -1930,7 +1952,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45248.7,
+   "perUserUsd": 45273.8,
    "netUsd": 1.25
   },
   {
@@ -2430,8 +2452,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 444.35999999999996,
-   "netUsd": 1.96
+   "perUserUsd": 433.86,
+   "netUsd": 1.91
   },
   {
    "id": "tg:Kucoin_News/37600",
@@ -2571,14 +2593,6 @@
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37691 (url)"
-  },
-  {
-   "id": "tg:MEXCofficialNews/39005",
-   "venue": "MEXC",
-   "title": "Join TradFi Flip Fest, part of the MEXC Daily Renewal Initiative, for a chance to share 1,000,000 USDT in…",
-   "url": "https://www.mexc.com/events/star/tradfi-flip-card",
-   "why": "duplicate",
-   "of": "tg:MEXCofficialNews/39057 (url)"
   },
   {
    "id": "tg:Kucoin_News/37536",
