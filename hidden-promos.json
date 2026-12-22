@@ -1,5 +1,5 @@
 {
- "at": 1797954064665,
+ "at": 1797955304312,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -883,6 +883,14 @@
    "why": "region"
   },
   {
+   "id": "bitget:12560603902761",
+   "venue": "Bitget",
+   "title": "Bitget Live Streamer Rewards: Up to 20% Commission, Biweekly Leaderboard Prizes and a Guaranteed Reward Pool",
+   "url": "https://www.bitget.com/support/articles/12560603902761",
+   "why": "ended",
+   "of": "2026-12-22T15:59"
+  },
+  {
    "id": "binance:f15413555fda493e897364e5082fabb7",
    "venue": "Binance",
    "title": "Binance Alpha Trading Competition: Trade Billions Network (BILL) and Share $200K Worth of Rewards (2026-12-08)",
@@ -1050,19 +1058,19 @@
    "why": "news"
   },
   {
+   "id": "mexc:17827791539942",
+   "venue": "MEXC",
+   "title": "MEXC Earn Thanksgiving Season: iPhone Duo Giveaway & 60,000 USDT Prize Pool",
+   "url": "https://www.mexc.com/announcements/article/mexc-earn-thanksgiving-season-17827791539942",
+   "why": "news"
+  },
+  {
    "id": "hibt:18519418280591",
    "venue": "Hibt",
    "title": "Hibt Launches \"Trade PEARL – Share a 300 PEARL Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18519418280591-Hibt-Launches-Trade-PEARL-Share-a-300-PEARL-Reward-Pool-Campaign",
    "why": "ended",
    "of": "2026-11-27T16:00"
-  },
-  {
-   "id": "mexc:17827791539909",
-   "venue": "MEXC",
-   "title": "Prediction Markets Giveback Season: Share 1 BTC and a 1,000,000 USDT Prize Pool",
-   "url": "https://www.mexc.com/announcements/article/prediction-markets-giveback-season-17827791539909",
-   "why": "news"
   },
   {
    "id": "zoomex:64612993255577",
@@ -1141,7 +1149,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 935.2606635944001,
+   "perUserUsd": 942.3696683344001,
    "netUsd": -0.03
   },
   {
@@ -1387,7 +1395,7 @@
    "title": "Predict NBA Christmas Games: Trade to Earn 200 Gems!",
    "url": "https://www.ourbit.com/activity/kol?id=fa91e03cba1d4d0ea8cbbd57aad12821",
    "why": "small",
-   "perUserUsd": 0.1702,
+   "perUserUsd": 0.17062,
    "netUsd": 0.04
   },
   {
@@ -1445,7 +1453,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.445,
+   "perUserUsd": 4.446000000000001,
    "netUsd": 0.02
   },
   {
@@ -1479,7 +1487,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1474.02,
+   "perUserUsd": 1473.0300000000002,
    "netUsd": 0.24
   },
   {
@@ -1549,8 +1557,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 607.84,
-   "netUsd": 9.07
+   "perUserUsd": 590.08,
+   "netUsd": 8.8
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1626,8 +1634,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1302.5,
-   "netUsd": -4.35
+   "perUserUsd": 1315,
+   "netUsd": -4.34
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1635,7 +1643,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2298,
+   "perUserUsd": 2316.4,
    "netUsd": 0.04
   },
   {
@@ -1766,7 +1774,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 854.385469575,
+   "perUserUsd": 858.31338735,
    "netUsd": -0.07
   },
   {
@@ -1775,7 +1783,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.37
+   "netUsd": 1.38
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1908,7 +1916,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 913.22001278754,
+   "perUserUsd": 915.5869146476,
    "netUsd": -0.04
   },
   {
@@ -1956,7 +1964,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 45612.4,
+   "perUserUsd": 45546.1,
    "netUsd": 1.25
   },
   {
@@ -2137,15 +2145,6 @@
    "url": "https://www.binance.com/en/support/announcement/detail/71bf973bdbe342b287a2c2e9a3299deb",
    "why": "small",
    "netUsd": 0.73
-  },
-  {
-   "id": "bitget:12560603902761",
-   "venue": "Bitget",
-   "title": "Bitget Live Streamer Rewards: Up to 20% Commission, Biweekly Leaderboard Prizes and a Guaranteed Reward Pool",
-   "url": "https://www.bitget.com/support/articles/12560603902761",
-   "why": "social",
-   "perUserUsd": 500,
-   "netUsd": 2
   },
   {
    "id": "bydfi:17827791534801",
@@ -2464,8 +2463,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 460.46000000000004,
-   "netUsd": 2.04
+   "perUserUsd": 463.96000000000004,
+   "netUsd": 2.06
   },
   {
    "id": "tg:Kucoin_News/37600",
@@ -2636,14 +2635,6 @@
    "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37567 (url)"
-  },
-  {
-   "id": "mexc:17827791540193",
-   "venue": "MEXC",
-   "title": "Build a Better MEXC: Share Your Ideas & Win Up to 2,100 USDT",
-   "url": "https://www.mexc.com/announcements/article/build-a-better-mexc-17827791540193",
-   "why": "duplicate",
-   "of": "tg:MEXCofficialNews/39061 (url)"
   },
   {
    "id": "bitget:12560603901858",
