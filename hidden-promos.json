@@ -1,5 +1,5 @@
 {
- "at": 1797981505702,
+ "at": 1797982776769,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -1143,8 +1143,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 992.1327015144,
-   "netUsd": 0
+   "perUserUsd": 960.0000000896,
+   "netUsd": -0.02
   },
   {
    "id": "bitget:12560603904027",
@@ -1152,7 +1152,7 @@
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 1.16
+   "netUsd": 1.13
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1381,8 +1381,8 @@
    "title": "Predict NBA Christmas Games: Trade to Earn 200 Gems!",
    "url": "https://www.ourbit.com/activity/kol?id=fa91e03cba1d4d0ea8cbbd57aad12821",
    "why": "small",
-   "perUserUsd": 0.181,
-   "netUsd": 0.05
+   "perUserUsd": 0.1798,
+   "netUsd": 0.04
   },
   {
    "id": "tg:MEXCofficialNews/39056",
@@ -1439,7 +1439,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.629,
+   "perUserUsd": 4.612,
    "netUsd": 0.02
   },
   {
@@ -1473,7 +1473,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1489.32,
+   "perUserUsd": 1485.6299999999999,
    "netUsd": 0.24
   },
   {
@@ -1543,8 +1543,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 599.96,
-   "netUsd": 8.95
+   "perUserUsd": 601.72,
+   "netUsd": 8.98
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1620,7 +1620,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1346,
+   "perUserUsd": 1335.5,
    "netUsd": -4.33
   },
   {
@@ -1629,7 +1629,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2390.7999999999997,
+   "perUserUsd": 2390,
    "netUsd": 0.06
   },
   {
@@ -1760,7 +1760,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 900.253412625,
+   "perUserUsd": 896.452201875,
    "netUsd": -0.05
   },
   {
@@ -1769,7 +1769,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.45
+   "netUsd": 1.41
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1902,7 +1902,7 @@
    "title": "TokenSpark — Biconomy × Citrea: Share 520,000 CTR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65409984343065--TokenSpark-Biconomy-Citrea-Share-520-000-CTR",
    "why": "small",
-   "perUserUsd": 937.8127004067,
+   "perUserUsd": 939.66003844382,
    "netUsd": -0.03
   },
   {
@@ -1950,7 +1950,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 48406.2,
+   "perUserUsd": 48082.4,
    "netUsd": 1.25
   },
   {
@@ -2457,8 +2457,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 488.46,
-   "netUsd": 2.18
+   "perUserUsd": 472.64,
+   "netUsd": 2.1
   },
   {
    "id": "tg:Kucoin_News/37600",
