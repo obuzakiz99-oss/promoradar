@@ -1,5 +1,5 @@
 {
- "at": 1798001355005,
+ "at": 1798003174415,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -1188,8 +1188,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 936.6824645424,
-   "netUsd": -0.03
+   "perUserUsd": 918.4834124080002,
+   "netUsd": -0.04
   },
   {
    "id": "bitget:12560603904027",
@@ -1197,7 +1197,7 @@
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 1.1
+   "netUsd": 1.08
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1466,7 +1466,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.525,
+   "perUserUsd": 4.494,
    "netUsd": 0.02
   },
   {
@@ -1491,8 +1491,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1537.65,
-   "netUsd": 0.27
+   "perUserUsd": 1551.15,
+   "netUsd": 0.28
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1561,8 +1561,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 619.8000000000001,
-   "netUsd": 9.25
+   "perUserUsd": 617.8000000000001,
+   "netUsd": 9.22
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1647,7 +1647,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2341.2,
+   "perUserUsd": 2337.6,
    "netUsd": 0.05
   },
   {
@@ -1780,7 +1780,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.37
+   "netUsd": 1.35
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1952,7 +1952,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 47358.6,
+   "perUserUsd": 47113.3,
    "netUsd": 1.25
   },
   {
@@ -2215,6 +2215,14 @@
    "netUsd": -7.38
   },
   {
+   "id": "tg:Kucoin_News/37677",
+   "venue": "KuCoin",
+   "title": "Plot twist: your USDT is getting a year-end bonus too",
+   "url": "https://www.kucoin.com/campaigns/KuCoin_Earn_Boost_Net_Deposits",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37698 (url)"
+  },
+  {
    "id": "tg:Bitget_Announcements/18815",
    "venue": "Bitget",
    "title": "Graphic showing how Cash+ APR varies based on users' perp trading volume",
@@ -2444,8 +2452,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 461.15999999999997,
-   "netUsd": 2.04
+   "perUserUsd": 452.20000000000005,
+   "netUsd": 2
   },
   {
    "id": "tg:Kucoin_News/37600",
@@ -2610,12 +2618,12 @@
    "why": "raffle"
   },
   {
-   "id": "tg:Kucoin_News/37496",
-   "venue": "KuCoin",
-   "title": "Join now to earn up to 7% APR (Limited spots, don't miss out!)",
-   "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
+   "id": "bitget:12560603903274",
+   "venue": "Bitget",
+   "title": "SpaceX launches on Bitget PoolX: Stake stocks to earn a share of a 20,000 USDT airdrop",
+   "url": "https://www.bitget.com/support/articles/12560603903274",
    "why": "duplicate",
-   "of": "tg:Kucoin_News/37567 (url)"
+   "of": "tg:Bitget_Announcements/18757 (url)"
   },
   {
    "id": "bitget:12560603901858",
