@@ -1,1 +1,1 @@
-{"id":"tg:Toobit_announcements/6473","h":"1jYke18bdhC1hj8C","v":1,"at":1798018061122,"data":{"isPromo":true,"socialOnly":false,"mech":"unknown","act":{"kind":"other"},"pool":{"amount":125000,"unit":"USDT"},"days":21}}
+{"id":"tg:Toobit_announcements/6473","h":"mgf4uANOp80cD9dO","v":1,"at":1798025576420,"data":{"isPromo":true,"socialOnly":false,"mech":"tiers","act":{"kind":"trade_futures","usd":5},"typical":{"amount":2,"unit":"USDT"},"max":{"amount":100,"unit":"USDT"},"pool":{"amount":125000,"unit":"USDT"},"days":21}}

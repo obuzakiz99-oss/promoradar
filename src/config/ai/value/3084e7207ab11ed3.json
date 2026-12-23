@@ -1,1 +1,1 @@
-{"id":"toobit:1006706","h":"bTHYJTg3-km9BNe2","v":1,"at":1798018061120,"data":{"isPromo":true,"socialOnly":false,"mech":"unknown","act":{"kind":"other"},"pool":{"amount":150000,"unit":"USDT"}}}
+{"id":"toobit:1006706","h":"jkWc43nlKe5929Gy","v":1,"at":1798025576419,"data":{"isPromo":true,"socialOnly":false,"mech":"tiers","act":{"kind":"trade_futures","usd":50},"typical":{"amount":25,"unit":"USDT"},"max":{"amount":25000,"unit":"USDT"},"pool":{"amount":150000,"unit":"USDT"},"days":21}}
