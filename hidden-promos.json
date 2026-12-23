@@ -1,5 +1,5 @@
 {
- "at": 1798034348962,
+ "at": 1798036209575,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -1022,7 +1022,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.27
+   "netUsd": 1.29
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1047,7 +1047,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1716.7500000000002,
+   "perUserUsd": 1710.8,
    "netUsd": 0.36
   },
   {
@@ -1234,7 +1234,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1509.01,
+   "perUserUsd": 1502.31,
    "netUsd": 1.46
   },
   {
@@ -1332,8 +1332,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 806.7298578952,
-   "netUsd": -0.1
+   "perUserUsd": 789.9526067088,
+   "netUsd": -0.11
   },
   {
    "id": "tg:Bitget_Announcements/18837",
@@ -1341,7 +1341,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.95
+   "netUsd": 0.93
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1566,7 +1566,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.493,
+   "perUserUsd": 4.487,
    "netUsd": 0.02
   },
   {
@@ -1582,8 +1582,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1558.53,
-   "netUsd": 0.28
+   "perUserUsd": 1547.1,
+   "netUsd": 0.27
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1713,8 +1713,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1353,
-   "netUsd": -4.32
+   "perUserUsd": 1332.5000000000002,
+   "netUsd": -4.33
   },
   {
    "id": "tg:Bitget_Announcements/18783",
@@ -1837,8 +1837,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 872.6312811749999,
-   "netUsd": -0.06
+   "perUserUsd": 868.7033634,
+   "netUsd": -0.07
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -2002,7 +2002,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 46891.9,
+   "perUserUsd": 46744.1,
    "netUsd": 1.25
   },
   {
@@ -2182,6 +2182,14 @@
    "netUsd": 5.33
   },
   {
+   "id": "tg:MEXCofficialNews/39081",
+   "venue": "MEXC",
+   "title": "MEXC $1,000,000 Christmas Carnival Is LIVE!",
+   "url": "https://www.mexc.com/campaigns/ChristmasCarnival",
+   "why": "duplicate",
+   "of": "mexc:17827791540252 (recap)"
+  },
+  {
    "id": "tg:Phemex_Announcements/8211",
    "venue": "Phemex",
    "title": "Phemex 7 Lucky Draw — Final Week",
@@ -2189,6 +2197,14 @@
    "why": "small",
    "perUserUsd": 20,
    "netUsd": 0.5
+  },
+  {
+   "id": "biconomy:65671996857753",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – MOOG, GWEI、TRUST & GRIFFAIN Locked Products: Enjoy Up to 24.33% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65671996857753-Biconomy-com-Earn-MOOG-GWEI-TRUST-GRIFFAIN-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
+   "why": "duplicate",
+   "of": "biconomy:65717048319513 (series)"
   },
   {
    "id": "tg:Toobit_announcements/6487",
@@ -2330,8 +2346,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 604.1600000000001,
-   "netUsd": 9.01
+   "perUserUsd": 579.08,
+   "netUsd": 8.63
   },
   {
    "id": "biconomy:65538513761945",
@@ -2339,7 +2355,7 @@
    "title": "Biconomy.com Earn – RSGP, SHAZB、BOTB & MOODENG Locked Products: Enjoy Up to 12.17% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65538513761945-Biconomy-com-Earn-RSGP-SHAZB-BOTB-MOODENG-Locked-Products-Enjoy-Up-to-12-17-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65671996857753 (series)"
+   "of": "biconomy:65717048319513 (series)"
   },
   {
    "id": "tg:Kucoin_News/37654",
@@ -2396,7 +2412,7 @@
    "title": "Biconomy.com Earn – SOMI, REZ、SPK & FARTCOIN Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65507462009369-Biconomy-com-Earn-SOMI-REZ-SPK-FARTCOIN-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65671996857753 (series)"
+   "of": "biconomy:65717048319513 (series)"
   },
   {
    "id": "tg:Kucoin_News/37635",
@@ -2454,7 +2470,7 @@
    "title": "Biconomy.com Earn – LIT, AVNT、MEGA & BERA Locked Products: Enjoy Up to 30.42% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65457898759321-Biconomy-com-Earn-LIT-AVNT-MEGA-BERA-Locked-Products-Enjoy-Up-to-30-42-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65671996857753 (series)"
+   "of": "biconomy:65717048319513 (series)"
   },
   {
    "id": "tg:Kucoin_News/37616",
@@ -2487,8 +2503,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 397.18,
-   "netUsd": 1.73
+   "perUserUsd": 388.92,
+   "netUsd": 1.69
   },
   {
    "id": "tg:Kucoin_News/37602",
@@ -2521,7 +2537,7 @@
    "title": "Biconomy.com Earn – GRAM, O、SKYAI & CFG Locked Products: Enjoy Up to 22.81% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65418988546329-Biconomy-com-Earn-GRAM-O-SKYAI-CFG-Locked-Products-Enjoy-Up-to-22-81-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65671996857753 (series)"
+   "of": "biconomy:65717048319513 (series)"
   },
   {
    "id": "tg:Kucoin_News/37595",
@@ -2554,7 +2570,7 @@
    "title": "Biconomy.com Earn – BLESS, TAO、PLUME & EDEN Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65384758572313-Biconomy-com-Earn-BLESS-TAO-PLUME-EDEN-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65671996857753 (series)"
+   "of": "biconomy:65717048319513 (series)"
   },
   {
    "id": "tg:Bitget_Announcements/18748",
