@@ -1,5 +1,5 @@
 {
- "at": 1798003174415,
+ "at": 1798003482166,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -336,6 +336,13 @@
    "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "ended",
    "of": "2026-12-13T23:59"
+  },
+  {
+   "id": "tg:Kucoin_News/37574",
+   "venue": "KuCoin",
+   "title": "Community Weekly Activity: KuStar Spotlight",
+   "url": "https://t.me/Kucoin_News/37574",
+   "why": "news"
   },
   {
    "id": "tg:MEXCofficialNews/39009",
@@ -1099,22 +1106,25 @@
    "title": "Day 14: Trade 300 USDT on KCS Futures today to unlock 1 Lucky Draw Chance",
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
    "why": "raffle",
-   "perUserUsd": 10
+   "perUserUsd": 80,
+   "netUsd": 6.9
   },
   {
    "id": "gate:103445",
    "venue": "Gate",
    "title": "Crazy Wednesday Reindeer Gift Giveaway: Unlock WLFI, Festive Surprises and High-Yield Plans",
    "url": "https://www.gate.com/announcements/article/103445",
-   "why": "raffle"
+   "why": "raffle",
+   "netUsd": 1.62
   },
   {
    "id": "gate:103444",
    "venue": "Gate",
    "title": "Trenches Surprise Scratch Card Phase 4: Trade BSC Tokens, Scratch to Win Big",
    "url": "https://www.gate.com/announcements/article/103444",
-   "why": "small",
-   "netUsd": 0.67
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 2.83
   },
   {
    "id": "binance:3f1999d750e342db9e2d6481a7fdceca",
@@ -1188,8 +1198,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 918.4834124080002,
-   "netUsd": -0.04
+   "perUserUsd": 909.9526067200001,
+   "netUsd": -0.05
   },
   {
    "id": "bitget:12560603904027",
@@ -1197,7 +1207,7 @@
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 1.08
+   "netUsd": 1.07
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1491,7 +1501,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1551.15,
+   "perUserUsd": 1552.05,
    "netUsd": 0.28
   },
   {
@@ -1561,8 +1571,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 617.8000000000001,
-   "netUsd": 9.22
+   "perUserUsd": 617.2800000000001,
+   "netUsd": 9.21
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1780,7 +1790,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.35
+   "netUsd": 1.33
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1952,7 +1962,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 47113.3,
+   "perUserUsd": 47089.6,
    "netUsd": 1.25
   },
   {
@@ -2011,13 +2021,6 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 1.57
-  },
-  {
-   "id": "tg:Kucoin_News/37574",
-   "venue": "KuCoin",
-   "title": "Community Weekly Activity: KuStar Spotlight",
-   "url": "https://t.me/Kucoin_News/37574",
-   "why": "social"
   },
   {
    "id": "poloniex:105051297999971",
@@ -2452,8 +2455,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 452.20000000000005,
-   "netUsd": 2
+   "perUserUsd": 448,
+   "netUsd": 1.98
   },
   {
    "id": "tg:Kucoin_News/37600",
