@@ -1,5 +1,5 @@
 {
- "at": 1798008669650,
+ "at": 1798010501462,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -92,6 +92,14 @@
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "ended",
    "of": "2026-12-17T16:00"
+  },
+  {
+   "id": "tg:OKXAnnouncements/7472",
+   "venue": "OKX",
+   "title": "We are launching Flash Earn Lite with STRN (Saturn) to share 4,000,000 STRN in rewards",
+   "url": "https://www.okx.com/help/okx-flash-earn-lite-strn-is-now-live-subscribe-btc-okb-rlusd-or-strn-to-share-4000000-strn?channelid=ACE505900",
+   "why": "ended",
+   "of": "2026-12-23T07:00"
   },
   {
    "id": "mexc:17827791540414",
@@ -336,6 +344,13 @@
    "url": "https://www.kucoin.com/campaigns/StablecoinYieldBoost_2?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "ended",
    "of": "2026-12-13T23:59"
+  },
+  {
+   "id": "tg:Kucoin_News/37576",
+   "venue": "KuCoin",
+   "title": "Whether you’re starting your trading journey or rallying your referral team, make every second count",
+   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
+   "why": "news"
   },
   {
    "id": "tg:MEXCofficialNews/39011",
@@ -884,13 +899,6 @@
    "of": "2026-12-13T23:59"
   },
   {
-   "id": "tg:BingXAnnouncement/5456",
-   "venue": "BingX",
-   "title": "10 winners each grab a 50 USDT position voucher",
-   "url": "https://t.me/BingXAnnouncement/5456",
-   "why": "news"
-  },
-  {
    "id": "mexc:17827791540208",
    "venue": "MEXC",
    "title": "MEXC Daily Renewal Initiative: Enjoy the Lowest BTC Fees & Share Up to $10M in Rewards",
@@ -1101,6 +1109,39 @@
    "why": "region"
   },
   {
+   "id": "tg:BingXAnnouncement/5489",
+   "venue": "BingX",
+   "title": "Trade 100 USDT in Storage & AI stocks to win NVDA & ANT",
+   "url": "https://bingx.com/activity/general/4433527644?ch=Telegram",
+   "why": "small",
+   "netUsd": 0.01
+  },
+  {
+   "id": "tg:Phemex_Announcements/8213",
+   "venue": "Phemex",
+   "title": "AI Agent First Trade Challenge",
+   "url": "https://t.me/Phemex_Announcements/8213",
+   "why": "small",
+   "perUserUsd": 50,
+   "netUsd": 1.75
+  },
+  {
+   "id": "tg:Bitget_Announcements/18854",
+   "venue": "Bitget",
+   "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
+   "url": "https://www.bitget.com/launchhub/trading-club/234117",
+   "why": "small",
+   "perUserUsd": 1525.33,
+   "netUsd": 1.17
+  },
+  {
+   "id": "kucoin:369884",
+   "venue": "KuCoin",
+   "title": "NewEra (NEA) Listing Campaign — 27,000,000 NEA Giveaway",
+   "url": "https://www.kucoin.com/announcement/en-newera-nea-listing-campaign-27000000-nea-giveaway?lang=en_US",
+   "why": "raffle"
+  },
+  {
    "id": "tg:MEXCofficialNews/39076",
    "venue": "MEXC",
    "title": "Complete today’s mission to earn a prize-draw chance",
@@ -1231,8 +1272,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 955.7345972456001,
-   "netUsd": -0.02
+   "perUserUsd": 890.0473934480001,
+   "netUsd": -0.05
   },
   {
    "id": "bitget:12560603904027",
@@ -1240,7 +1281,7 @@
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 1.12
+   "netUsd": 1.04
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1250,15 +1291,6 @@
    "why": "raffle",
    "perUserUsd": 84,
    "netUsd": 0.54
-  },
-  {
-   "id": "gate:103434",
-   "venue": "Gate",
-   "title": "Copy Trading Launch Gift: Complete Your First Trade and Share in a 100,000 USDT Prize Pool",
-   "url": "https://www.gate.com/announcements/article/103434",
-   "why": "small",
-   "perUserUsd": 500,
-   "netUsd": 0.5
   },
   {
    "id": "tg:Kucoin_News/37691",
@@ -1500,7 +1532,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.501,
+   "perUserUsd": 4.517,
    "netUsd": 0.02
   },
   {
@@ -1525,8 +1557,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1535.49,
-   "netUsd": 0.27
+   "perUserUsd": 1557.72,
+   "netUsd": 0.28
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1588,15 +1620,6 @@
    "why": "raffle",
    "perUserUsd": 100,
    "netUsd": 0.01
-  },
-  {
-   "id": "kucoin:368849",
-   "venue": "KuCoin",
-   "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
-   "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
-   "why": "raffle",
-   "perUserUsd": 617.24,
-   "netUsd": 9.21
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1672,7 +1695,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1339,
+   "perUserUsd": 1347,
    "netUsd": -4.33
   },
   {
@@ -1681,7 +1704,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2371.2,
+   "perUserUsd": 2354.4,
    "netUsd": 0.05
   },
   {
@@ -1775,15 +1798,6 @@
    "netUsd": 1.67
   },
   {
-   "id": "tg:Bitget_Announcements/18776",
-   "venue": "Bitget",
-   "title": "Top 8 Crypto Futures Carnival – Share 70,000 USDT!",
-   "url": "https://www.bitget.com/launchhub/trading-club/234117",
-   "why": "raffle",
-   "perUserUsd": 3500,
-   "netUsd": 5.83
-  },
-  {
    "id": "alphax:18796087694607",
    "venue": "AlphaX",
    "title": "Invite Friends, Earn Together: You and Your Friend Each Get $600 Position Voucher!",
@@ -1805,7 +1819,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 881.8808939999999,
+   "perUserUsd": 870.98408985,
    "netUsd": -0.06
   },
   {
@@ -1814,7 +1828,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.4
+   "netUsd": 1.3
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1986,7 +2000,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 47211,
+   "perUserUsd": 47422.8,
    "netUsd": 1.25
   },
   {
@@ -2036,15 +2050,6 @@
    "why": "raffle",
    "perUserUsd": 20,
    "netUsd": 0.08
-  },
-  {
-   "id": "tg:Kucoin_News/37576",
-   "venue": "KuCoin",
-   "title": "Whether you’re starting your trading journey or rallying your referral team, make every second count",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 1.57
   },
   {
    "id": "poloniex:105051297999971",
@@ -2325,6 +2330,15 @@
    "of": "tg:Kucoin_News/37691 (url)"
   },
   {
+   "id": "kucoin:368849",
+   "venue": "KuCoin",
+   "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
+   "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
+   "why": "raffle",
+   "perUserUsd": 575.64,
+   "netUsd": 8.58
+  },
+  {
    "id": "biconomy:65538513761945",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – RSGP, SHAZB、BOTB & MOODENG Locked Products: Enjoy Up to 12.17% APR in Rewards!",
@@ -2449,6 +2463,15 @@
    "netUsd": 0.83
   },
   {
+   "id": "tg:Bitget_Announcements/18776",
+   "venue": "Bitget",
+   "title": "Top 8 Crypto Futures Carnival – Share 70,000 USDT!",
+   "url": "https://www.bitget.com/launchhub/trading-club/234117",
+   "why": "raffle",
+   "perUserUsd": 3500,
+   "netUsd": 5.83
+  },
+  {
    "id": "biconomy:65457898759321",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – LIT, AVNT、MEGA & BERA Locked Products: Enjoy Up to 30.42% APR in Rewards!",
@@ -2487,8 +2510,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 470.54,
-   "netUsd": 2.09
+   "perUserUsd": 438.20000000000005,
+   "netUsd": 1.93
   },
   {
    "id": "tg:Kucoin_News/37602",
