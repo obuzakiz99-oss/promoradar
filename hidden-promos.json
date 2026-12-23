@@ -1,5 +1,5 @@
 {
- "at": 1798003482166,
+ "at": 1798005008666,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -891,13 +891,6 @@
    "why": "news"
   },
   {
-   "id": "tg:BingXAnnouncement/5454",
-   "venue": "BingX",
-   "title": "The future of trading comes with golden rewards",
-   "url": "https://bingx.com/activity/general/5581729929?themeType=2&ch=Telegram",
-   "why": "news"
-  },
-  {
    "id": "biconomy:65199079201817",
    "venue": "Biconomy.com",
    "title": "TokenSpark — Biconomy × Numeraire: Share 1,200 NMR!",
@@ -1101,6 +1094,24 @@
    "why": "region"
   },
   {
+   "id": "tg:HotsCoinAnnouncements/2908",
+   "venue": "Hibt",
+   "title": "Complete Event Contracts and Perpetual Futures trading tasks or invite friends to earn Gacha chances",
+   "url": "https://t.me/HotsCoinAnnouncements/2908",
+   "why": "small",
+   "perUserUsd": 56,
+   "netUsd": 11.2
+  },
+  {
+   "id": "gate:103448",
+   "venue": "Gate",
+   "title": "New Year Lead Trading Challenge",
+   "url": "https://www.gate.com/announcements/article/103448",
+   "why": "small",
+   "perUserUsd": 1140,
+   "netUsd": 0.11
+  },
+  {
    "id": "tg:Kucoin_News/37696",
    "venue": "KuCoin",
    "title": "Day 14: Trade 300 USDT on KCS Futures today to unlock 1 Lucky Draw Chance",
@@ -1198,8 +1209,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 909.9526067200001,
-   "netUsd": -0.05
+   "perUserUsd": 877.5355451056,
+   "netUsd": -0.06
   },
   {
    "id": "bitget:12560603904027",
@@ -1207,7 +1218,7 @@
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 1.07
+   "netUsd": 1.03
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1476,7 +1487,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.494,
+   "perUserUsd": 4.495,
    "netUsd": 0.02
   },
   {
@@ -1501,8 +1512,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1552.05,
-   "netUsd": 0.28
+   "perUserUsd": 1520.1,
+   "netUsd": 0.26
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1571,8 +1582,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 617.2800000000001,
-   "netUsd": 9.21
+   "perUserUsd": 615.76,
+   "netUsd": 9.19
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1648,8 +1659,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1332.0000000000002,
-   "netUsd": -4.33
+   "perUserUsd": 1327.5,
+   "netUsd": -4.34
   },
   {
    "id": "binance:28f61f58121945e883e7a4fa20288b58",
@@ -1657,7 +1668,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
    "why": "small",
-   "perUserUsd": 2337.6,
+   "perUserUsd": 2346.4,
    "netUsd": 0.05
   },
   {
@@ -1781,7 +1792,7 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 896.32549485,
+   "perUserUsd": 894.171475425,
    "netUsd": -0.05
   },
   {
@@ -1790,7 +1801,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.33
+   "netUsd": 1.29
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -1962,7 +1973,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 47089.6,
+   "perUserUsd": 47148.7,
    "netUsd": 1.25
   },
   {
@@ -2455,8 +2466,16 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 448,
-   "netUsd": 1.98
+   "perUserUsd": 432.03999999999996,
+   "netUsd": 1.9
+  },
+  {
+   "id": "tg:Kucoin_News/37602",
+   "venue": "KuCoin",
+   "title": "From crypto and stock token rewards to exclusive Earn opportunities and trading benefits, there's more…",
+   "url": "https://www.kucoin.com/announcement/KuCoin_VIP_Return_Program",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37700 (url)"
   },
   {
    "id": "tg:Kucoin_News/37600",
