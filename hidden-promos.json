@@ -1,5 +1,5 @@
 {
- "at": 1798036209575,
+ "at": 1798038039074,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -337,6 +337,13 @@
    "title": "Christmas quiz challenge is coming!",
    "url": "https://t.me/coinstore_global/10471",
    "why": "teaser"
+  },
+  {
+   "id": "tg:coinwofficialchannel/8190",
+   "venue": "CoinW",
+   "title": "70%+ win rates on DOGE & FARTCOIN",
+   "url": "https://t.me/coinwofficialchannel/8190",
+   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37579",
@@ -783,14 +790,6 @@
    "of": "2026-12-23T10:00"
   },
   {
-   "id": "tg:Bitget_Announcements/18694",
-   "venue": "Bitget",
-   "title": "Bitget Earning Carnival - BTC Dual Rewards with 5.7% - 8.7% Estimated Annualized Yield!",
-   "url": "https://www.bitget.com/support/articles/12560603901858",
-   "why": "ended",
-   "of": "2026-12-15T23:59"
-  },
-  {
    "id": "bybit:2026-recap-is-ready-your-year-piece-by-piece--arta38f52430e5d",
    "venue": "Bybit",
    "title": "2026 Recap Is Ready: Your Year, Piece by Piece",
@@ -1001,6 +1000,15 @@
    "why": "region"
   },
   {
+   "id": "tg:CEXIO_Announcements/3574",
+   "venue": "CEX.IO",
+   "title": "Up to 50 USDC each — the referral promo ends Dec",
+   "url": "https://go.cex.io/ykos?c=7&a=17&o=2&s=sc",
+   "why": "small",
+   "perUserUsd": 25,
+   "netUsd": 12.5
+  },
+  {
    "id": "tg:WhiteBIT/13708",
    "venue": "WhiteBIT",
    "title": "Ready to test your knowledge? — …for a share of the 300 USDT prize pool",
@@ -1047,8 +1055,8 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1710.8,
-   "netUsd": 0.36
+   "perUserUsd": 1699.95,
+   "netUsd": 0.35
   },
   {
    "id": "tg:Phemex_Announcements/8219",
@@ -1209,7 +1217,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.46
+   "netUsd": 4.44
   },
   {
    "id": "tg:BingXAnnouncement/5489",
@@ -1234,7 +1242,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1502.31,
+   "perUserUsd": 1497.47,
    "netUsd": 1.46
   },
   {
@@ -1332,7 +1340,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 789.9526067088,
+   "perUserUsd": 785.4028436752,
    "netUsd": -0.11
   },
   {
@@ -1341,7 +1349,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.93
+   "netUsd": 0.92
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1517,7 +1525,7 @@
    "title": "Predict NBA Christmas Games: Trade to Earn 200 Gems!",
    "url": "https://www.ourbit.com/activity/kol?id=fa91e03cba1d4d0ea8cbbd57aad12821",
    "why": "small",
-   "perUserUsd": 0.1754,
+   "perUserUsd": 0.17342,
    "netUsd": 0.04
   },
   {
@@ -1566,7 +1574,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.487,
+   "perUserUsd": 4.479,
    "netUsd": 0.02
   },
   {
@@ -1582,8 +1590,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1547.1,
-   "netUsd": 0.27
+   "perUserUsd": 1524.24,
+   "netUsd": 0.26
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1713,7 +1721,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1332.5000000000002,
+   "perUserUsd": 1336,
    "netUsd": -4.33
   },
   {
@@ -1837,8 +1845,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 868.7033634,
-   "netUsd": -0.07
+   "perUserUsd": 874.7853006,
+   "netUsd": -0.06
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -2002,7 +2010,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 46744.1,
+   "perUserUsd": 46647,
    "netUsd": 1.25
   },
   {
@@ -2036,13 +2044,6 @@
    "url": "https://t.me/coinstore_global/10467",
    "why": "small",
    "netUsd": 0.04
-  },
-  {
-   "id": "tg:coinwofficialchannel/8190",
-   "venue": "CoinW",
-   "title": "70%+ win rates on DOGE & FARTCOIN",
-   "url": "https://t.me/coinwofficialchannel/8190",
-   "why": "news"
   },
   {
    "id": "tg:MEXCofficialNews/39013",
@@ -2346,8 +2347,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 579.08,
-   "netUsd": 8.63
+   "perUserUsd": 593.92,
+   "netUsd": 8.86
   },
   {
    "id": "biconomy:65538513761945",
@@ -2503,8 +2504,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 388.92,
-   "netUsd": 1.69
+   "perUserUsd": 386.68,
+   "netUsd": 1.67
   },
   {
    "id": "tg:Kucoin_News/37602",
