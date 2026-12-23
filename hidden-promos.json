@@ -1,5 +1,5 @@
 {
- "at": 1798015986027,
+ "at": 1798017837842,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -1072,6 +1072,22 @@
    "why": "region"
   },
   {
+   "id": "tg:LBanknews/21247",
+   "venue": "LBank",
+   "title": "LBank VIPs, your weekly Mystery Box is ready to unwrap, with rewards worth up to 800 USDT!",
+   "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg",
+   "why": "raffle"
+  },
+  {
+   "id": "binance:3a7fea8d64e1470c933d322c0658a781",
+   "venue": "Binance",
+   "title": "Spot Trading Tournament Season 19: Trade to Share Up to 200,000 USDC Token Vouchers",
+   "url": "https://www.binance.com/en/support/announcement/detail/3a7fea8d64e1470c933d322c0658a781",
+   "why": "small",
+   "perUserUsd": 60,
+   "netUsd": 0.43
+  },
+  {
    "id": "tg:Toobit_announcements/6501",
    "venue": "Toobit",
    "title": "How accurate are your market predictions? — Turn your winning calls into daily rewards and stack up USDT…",
@@ -1087,6 +1103,15 @@
    "url": "https://www.gate.com/announcements/article/103457",
    "why": "small",
    "netUsd": -9.98
+  },
+  {
+   "id": "toobit:1006706",
+   "venue": "Toobit",
+   "title": "Find your match in our 150,000 USDT Copy Trading challenge",
+   "url": "https://www.toobit.com/en-US/announcement/find-your-match-in-our-150-000-usdt-copy-trading-challenge",
+   "why": "small",
+   "perUserUsd": 200,
+   "netUsd": 0.5
   },
   {
    "id": "gate:103455",
@@ -1144,7 +1169,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1520.85,
+   "perUserUsd": 1522.18,
    "netUsd": 1.17
   },
   {
@@ -1285,8 +1310,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 872.7014218824,
-   "netUsd": -0.06
+   "perUserUsd": 848.5308057664,
+   "netUsd": -0.08
   },
   {
    "id": "bitget:12560603904027",
@@ -1294,7 +1319,7 @@
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 1.02
+   "netUsd": 0.99
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1535,7 +1560,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.51,
+   "perUserUsd": 4.523000000000001,
    "netUsd": 0.02
   },
   {
@@ -1560,8 +1585,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1566.18,
-   "netUsd": 0.28
+   "perUserUsd": 1570.14,
+   "netUsd": 0.29
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1580,13 +1605,6 @@
    "why": "social",
    "perUserUsd": 300,
    "netUsd": 0.83
-  },
-  {
-   "id": "tg:LBanknews/21195",
-   "venue": "LBank",
-   "title": "Upgrade to VIP the easy way and unlock up to 900 USDT in rewards + 25% APR",
-   "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg",
-   "why": "raffle"
   },
   {
    "id": "tg:LBanknews/21194",
@@ -1698,17 +1716,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1348,
-   "netUsd": -4.33
-  },
-  {
-   "id": "binance:28f61f58121945e883e7a4fa20288b58",
-   "venue": "Binance",
-   "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
-   "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58",
-   "why": "small",
-   "perUserUsd": 2383.2,
-   "netUsd": 0.06
+   "perUserUsd": 1357,
+   "netUsd": -4.32
   },
   {
    "id": "tg:Bitget_Announcements/18783",
@@ -1822,8 +1831,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 865.0288596749999,
-   "netUsd": -0.07
+   "perUserUsd": 875.925663825,
+   "netUsd": -0.06
   },
   {
    "id": "bitget:12560603903359",
@@ -1831,7 +1840,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "url": "https://www.bitget.com/support/articles/12560603903359",
    "why": "small",
-   "netUsd": 1.28
+   "netUsd": 1.24
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -2003,7 +2012,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 47278.5,
+   "perUserUsd": 47324.7,
    "netUsd": 1.25
   },
   {
@@ -2325,6 +2334,13 @@
    "of": "bybit:bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a (guide)"
   },
   {
+   "id": "tg:LBanknews/21195",
+   "venue": "LBank",
+   "title": "Upgrade to VIP the easy way and unlock up to 900 USDT in rewards + 25% APR",
+   "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg",
+   "why": "raffle"
+  },
+  {
    "id": "tg:LBanknews/21193",
    "venue": "LBank",
    "title": "$M carnival is here! — LBank × @MemeCore_M are bringing $70,000 in rewards to the meme community",
@@ -2347,8 +2363,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 638.7199999999999,
-   "netUsd": 9.54
+   "perUserUsd": 623.24,
+   "netUsd": 9.31
   },
   {
    "id": "biconomy:65538513761945",
@@ -2463,7 +2479,7 @@
    "title": "LBank VIPs, have you claimed your Weekly Mystery Box yet?",
    "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg",
    "why": "duplicate",
-   "of": "tg:LBanknews/21195 (url)"
+   "of": "tg:LBanknews/21247 (url)"
   },
   {
    "id": "tg:Bitget_Announcements/18775",
@@ -2522,8 +2538,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 429.65999999999997,
-   "netUsd": 1.89
+   "perUserUsd": 417.76,
+   "netUsd": 1.83
   },
   {
    "id": "tg:Kucoin_News/37602",
@@ -2612,7 +2628,7 @@
    "title": "1 ETH, 0.1 BTC or dinner with our CEO — Which prize has your name on it?",
    "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg",
    "why": "duplicate",
-   "of": "tg:LBanknews/21195 (url)"
+   "of": "tg:LBanknews/21247 (url)"
   },
   {
    "id": "kucoin:367097",
