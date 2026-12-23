@@ -1,5 +1,5 @@
 {
- "at": 1798019665420,
+ "at": 1798021506595,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -123,6 +123,14 @@
    "url": "https://support.hibt.com/hc/en-us/articles/18777500948111",
    "why": "ended",
    "of": "2026-12-21T10:00"
+  },
+  {
+   "id": "bitget:12560603903359",
+   "venue": "Bitget",
+   "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
+   "url": "https://www.bitget.com/support/articles/12560603903359",
+   "why": "ended",
+   "of": "2026-12-23T10:00"
   },
   {
    "id": "tg:Kucoin_News/37621",
@@ -767,6 +775,14 @@
    "of": "2026-12-17T16:00"
   },
   {
+   "id": "tg:HTXGlobalAnnouncementChannel/15995",
+   "venue": "HTX",
+   "title": "Winter Rewards Are Here! — Enjoy a 5,000 USDT prize pool every day for 14 consecutive days!",
+   "url": "https://www.htx.com/en-us/mars/activity-center?callId=179674078971242",
+   "why": "ended",
+   "of": "2026-12-23T10:00"
+  },
+  {
    "id": "tg:Bitget_Announcements/18694",
    "venue": "Bitget",
    "title": "Bitget Earning Carnival - BTC Dual Rewards with 5.7% - 8.7% Estimated Annualized Yield!",
@@ -844,13 +860,6 @@
    "venue": "Bitget",
    "title": "Super Earn Festival: Up to 6.8% APR",
    "url": "https://www.bitget.com/campaigns/802f8e2deaac4cc8b966f957f7943010",
-   "why": "news"
-  },
-  {
-   "id": "tg:Bybit_Announcements/10267",
-   "venue": "Bybit",
-   "title": "Spend worldwide, enjoy up to 10% cashback and choose rewards in USDT, USDC or BTC",
-   "url": "https://www.bybit.com/en/cards/",
    "why": "news"
   },
   {
@@ -1072,6 +1081,15 @@
    "why": "region"
   },
   {
+   "id": "poloniex:85052333541943",
+   "venue": "Poloniex",
+   "title": "BTC — ETH Weekly Spot Trading Rewards #2: Trade 10 USDT Daily for New Year Red Packets - Share 200,000 USDT!",
+   "url": "https://www.poloniex.com/announcement/85052333541943",
+   "why": "raffle",
+   "perUserUsd": 5,
+   "netUsd": 1.99
+  },
+  {
    "id": "tg:Bitget_Announcements/18855",
    "venue": "Bitget",
    "title": "CandyBomb x XAUT - Share 20,000 USDT!",
@@ -1146,30 +1164,12 @@
    "netUsd": 12.5
   },
   {
-   "id": "gate:103454",
-   "venue": "Gate",
-   "title": "Dual Investment Phase 13: Earn $100 Daily",
-   "url": "https://www.gate.com/announcements/article/103454",
-   "why": "small",
-   "perUserUsd": 1300,
-   "netUsd": 10
-  },
-  {
    "id": "tg:Phemex_Announcements/8215",
    "venue": "Phemex",
    "title": "The 7th Anniversary Lucky Draw closes on December 28 at 10:00 UTC!",
    "url": "https://phemex.com/announcements/phemex-7th-anniversary-lucky-draw-trade-and-spin-for-a-share-of-500,000-usdt",
    "why": "raffle",
    "netUsd": 250
-  },
-  {
-   "id": "gate:103452",
-   "venue": "Gate",
-   "title": "Futures Check-In Rewards Hub: Year-End Trading Season, Unlock Extra AAPLG Rewards in the New Year",
-   "url": "https://www.gate.com/announcements/article/103452",
-   "why": "small",
-   "perUserUsd": 10,
-   "netUsd": -1.5
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16062",
@@ -1184,7 +1184,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.47
+   "netUsd": 4.48
   },
   {
    "id": "tg:BingXAnnouncement/5489",
@@ -1209,7 +1209,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1520.56,
+   "perUserUsd": 1519.5,
    "netUsd": 1.46
   },
   {
@@ -1333,8 +1333,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 816.3981043416001,
-   "netUsd": -0.09
+   "perUserUsd": 804.739336568,
+   "netUsd": -0.1
   },
   {
    "id": "bitget:12560603904027",
@@ -1342,7 +1342,7 @@
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.96
+   "netUsd": 0.94
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1608,7 +1608,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1567.08,
+   "perUserUsd": 1566,
    "netUsd": 0.28
   },
   {
@@ -1739,7 +1739,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1363,
+   "perUserUsd": 1361,
    "netUsd": -4.32
   },
   {
@@ -1854,16 +1854,8 @@
    "title": "TokenSpark — Biconomy × Predict.fun: Share 12,000 PREDICT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65459371286937--TokenSpark-Biconomy-Predict-fun-Share-12-000-PREDICT",
    "why": "small",
-   "perUserUsd": 877.57285515,
+   "perUserUsd": 874.2784724999999,
    "netUsd": -0.06
-  },
-  {
-   "id": "bitget:12560603903359",
-   "venue": "Bitget",
-   "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
-   "url": "https://www.bitget.com/support/articles/12560603903359",
-   "why": "small",
-   "netUsd": 1.2
   },
   {
    "id": "tg:BingXAnnouncement/5478",
@@ -2035,7 +2027,7 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 47164.2,
+   "perUserUsd": 47279.9,
    "netUsd": 1.25
   },
   {
@@ -2148,14 +2140,6 @@
    "netUsd": 0.33
   },
   {
-   "id": "tg:HTXGlobalAnnouncementChannel/15995",
-   "venue": "HTX",
-   "title": "Winter Rewards Are Here! — Enjoy a 5,000 USDT prize pool every day for 14 consecutive days!",
-   "url": "https://www.htx.com/en-us/mars/activity-center?callId=179674078971242",
-   "why": "small",
-   "netUsd": 4.95
-  },
-  {
    "id": "tg:Bitget_Announcements/18680",
    "venue": "Bitget",
    "title": "New Stock rToken Campaign — \"Stock Investor\" Launches Today!",
@@ -2168,14 +2152,6 @@
    "title": "How does the year-end giveaway work?",
    "url": "https://support.bitvavo.com/hc/en-us/articles/53888340667793-How-does-the-year-end-giveaway-work",
    "why": "raffle"
-  },
-  {
-   "id": "poloniex:75051043868931",
-   "venue": "Poloniex",
-   "title": "BTC — ETH Weekly Spot Trading Rewards #1: Trade Spot Daily to Share 100,000 USDT in Winter Rewards",
-   "url": "https://www.poloniex.com/announcement/75051043868931",
-   "why": "small",
-   "netUsd": 1.95
   },
   {
    "id": "bydfi:17827791534801",
@@ -2403,8 +2379,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 638.64,
-   "netUsd": 9.54
+   "perUserUsd": 626.6,
+   "netUsd": 9.36
   },
   {
    "id": "biconomy:65538513761945",
@@ -2578,8 +2554,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 401.94,
-   "netUsd": 1.75
+   "perUserUsd": 396.2,
+   "netUsd": 1.72
   },
   {
    "id": "tg:Kucoin_News/37602",
