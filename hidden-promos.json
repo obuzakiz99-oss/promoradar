@@ -1,5 +1,5 @@
 {
- "at": 1798107945261,
+ "at": 1798109775876,
  "items": [
   {
    "id": "tg:HotsCoinAnnouncements/2913",
@@ -916,21 +916,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Phemex_Announcements/8142",
-   "venue": "Phemex",
-   "title": "Fewer Tabs — More Lucky Draw Tickets!",
-   "url": "https://t.me/Phemex_Announcements/8142",
-   "why": "news"
-  },
-  {
-   "id": "tg:Kucoin_News/37533",
-   "venue": "KuCoin",
-   "title": "Register a new account and complete your first futures trade with at least $300 in total volume on any futures pair to unlock an instant 100 USDT reward. 🎁",
-   "url": "https://www.kucoin.com/campaigns/Be_Kind_1",
-   "why": "ended",
-   "of": "2026-12-12T23:59"
-  },
-  {
    "id": "binance:2c2312d75ef946fd896d391214480012",
    "venue": "Binance",
    "title": "Binance Treats: Hit Targets on Binance Futures and Share 100,000 USDC Rewards!",
@@ -1222,13 +1207,6 @@
    "netUsd": 20
   },
   {
-   "id": "gate:103473",
-   "venue": "Gate",
-   "title": "Flash Futures Rewards Bonanza: Trade Three Memory Stocks and Get Guaranteed Token & Voucher Rewards",
-   "url": "https://www.gate.com/announcements/article/103473",
-   "why": "raffle"
-  },
-  {
    "id": "gate:103470",
    "venue": "Gate",
    "title": "Gate Web3 Meme New Year's Eve Party: Trade Hot Memes and Share 5,000 USDT",
@@ -1302,7 +1280,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 2.36
+   "netUsd": 2.27
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1327,7 +1305,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1765.0500000000002,
+   "perUserUsd": 1756.3000000000002,
    "netUsd": 0.38
   },
   {
@@ -1445,7 +1423,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.54
+   "netUsd": 4.52
   },
   {
    "id": "tg:BingXAnnouncement/5489",
@@ -1470,7 +1448,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1568.33,
+   "perUserUsd": 1569,
    "netUsd": 1.46
   },
   {
@@ -1559,7 +1537,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 803.3175356200001,
+   "perUserUsd": 796.4928910696001,
    "netUsd": -0.1
   },
   {
@@ -1568,7 +1546,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.94
+   "netUsd": 0.93
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1784,7 +1762,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.62,
+   "perUserUsd": 4.614,
    "netUsd": 0.02
   },
   {
@@ -1800,8 +1778,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1613.25,
-   "netUsd": 0.31
+   "perUserUsd": 1606.59,
+   "netUsd": 0.3
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1931,8 +1909,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1415.5,
-   "netUsd": -4.29
+   "perUserUsd": 1405.5,
+   "netUsd": -4.3
   },
   {
    "id": "tg:Bitget_Announcements/18783",
@@ -2470,8 +2448,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 557.48,
-   "netUsd": 8.3
+   "perUserUsd": 572.76,
+   "netUsd": 8.53
   },
   {
    "id": "biconomy:65538513761945",
@@ -2595,8 +2573,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 395.5,
-   "netUsd": 1.72
+   "perUserUsd": 392.14,
+   "netUsd": 1.7
   },
   {
    "id": "tg:Kucoin_News/37602",
@@ -2681,6 +2659,15 @@
    "why": "small",
    "perUserUsd": 100,
    "netUsd": 6.9
+  },
+  {
+   "id": "tg:Kucoin_News/37534",
+   "venue": "KuCoin",
+   "title": "Day 1: Claim a 5 USDT Futures Airdrop Position (0.5 USDT withdrawable) by depositing 100 USDT into Futures…",
+   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
+   "why": "small",
+   "perUserUsd": 5,
+   "netUsd": 3.49
   },
   {
    "id": "kucoin:364927",
