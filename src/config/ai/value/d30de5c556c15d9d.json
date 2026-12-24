@@ -1,0 +1,1 @@
+{"id":"hotcoin:tradfi-christmas-delivery","h":"z_yIIOWX9b0I9VkR","v":1,"at":1798121139564,"data":{"isPromo":true,"socialOnly":false,"mech":"tiers","act":{"kind":"trade_spot","usd":10000},"typical":{"amount":2,"unit":"USDT"},"max":{"amount":200,"unit":"USDT"},"pool":{"amount":500000,"unit":"USDT"},"days":12}}
