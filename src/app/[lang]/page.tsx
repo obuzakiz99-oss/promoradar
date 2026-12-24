@@ -162,8 +162,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_80%_40%,rgb(200_255_61/0.10),transparent_70%)]" />
           <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 pb-6 pt-5 sm:px-6 sm:pb-10 sm:pt-16 lg:grid-cols-[1.15fr_1fr]">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-lime/40 bg-lime/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-lime"><Icon name="shield" className="size-4" /> {L.badge}</p>
-              <h1 className="mt-3 text-3xl font-bold leading-[1.08] tracking-tight sm:mt-5 sm:text-6xl">{L.h1} <span className="text-ink-3">{L.h1b}</span></h1>
+              <p className="hidden items-center gap-2 rounded-full border border-lime/40 sm:inline-flex bg-lime/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-lime"><Icon name="shield" className="size-4" /> {L.badge}</p>
+              <h1 className="text-3xl font-bold leading-[1.08] tracking-tight sm:mt-5 sm:text-6xl">{L.h1} <span className="text-ink-3">{L.h1b}</span></h1>
               <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-2 sm:mt-5 sm:text-lg">{L.sub}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
                 <a href={withBase(`/${lang}/promos/`)} className="btn btn-primary h-12 px-6 text-base">{L.explore} →</a>
@@ -171,7 +171,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               </div>
               {/* owner 19.12: GoatCounter — after the home page, the exchange check is what visitors open most; it sits on the
                   first screen instead of being two clicks away */}
-              <a href={withBase(`/${lang}/check/`)} className="group mt-4 flex max-w-xl items-center gap-3 rounded-2xl border border-lime/30 bg-lime/[0.05] px-4 py-3 transition-colors hover:border-lime/60">
+              <a href={withBase(`/${lang}/check/`)} className="group mt-4 hidden max-w-xl sm:flex items-center gap-3 rounded-2xl border border-lime/30 bg-lime/[0.05] px-4 py-3 transition-colors hover:border-lime/60">
                 <Icon name="shield" className="size-6 shrink-0 text-lime" />
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold text-ink">{CHECK[lang][0]}</span>
@@ -185,7 +185,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <input id="home-q" name="q" type="search" maxLength={60} placeholder={SEARCH[lang].ph} className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-white/[0.03] px-4 text-base text-ink placeholder:text-ink-3 focus:border-lime/50 focus:outline-none" />
                 <button type="submit" className="btn btn-ghost h-12 px-5 text-base">{SEARCH[lang].go}</button>
               </form>
-              <dl className="mt-5 grid max-w-xl grid-cols-3 gap-3 sm:mt-7">
+              {/* 24.12 (audit brief 1.7): on a phone the exchange check is one line, so the first promo is closer to the first screen */}
+              <a href={withBase(`/${lang}/check/`)} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-ink-2 sm:hidden"><Icon name="shield" className="size-5 text-lime" />{CHECK[lang][0]} →</a>
+              <dl className="mt-5 hidden max-w-xl grid-cols-3 gap-3 sm:mt-7 sm:grid">
                 {stats.map(([n, label]) => (
                   <div key={label} className="rounded-xl border border-line bg-white/[0.02] px-3 py-2">
                     <dt className="sr-only">{label}</dt>

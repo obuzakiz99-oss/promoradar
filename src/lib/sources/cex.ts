@@ -99,6 +99,8 @@ export const hibt = zendesk("hibt", "support.hibt.com", [8195235142415]);   // 1
 export const bitvavo = zendesk("bitvavo", "support.bitvavo.com");
 export const zoomex = zendesk("zoomex", "zoomex.zendesk.com");
 export const alphax = zendesk("alphax", "announcement.alphax.com", [14502516054927]);   // 19.12 «Latest campaigns»
+// 24.12: webseahelp.zendesk.com now answers 404 on every path (the whole help centre is gone) and websea.com links no
+// other public announcements page — the source is off (not in CEX_SOURCES) until Websea publishes one; nothing is invented
 export const websea = zendesk("websea", "webseahelp.zendesk.com", [8895097566095]);   // 14.11 "latest events"
 export const gemini = zendesk("gemini", "support.gemini.com");   // 14.11 help centre, filtered to promos
 
@@ -207,4 +209,4 @@ export async function kraken(): Promise<Raw[]> {
 }
 
 /** Direct exchange APIs/pages. Exchanges not listed here are covered via their official Telegram channel. */
-export const CEX_SOURCES: Partial<Record<keyof typeof CEX, () => Promise<Raw[]>>> = { binance, bybit, okx, bitget, kucoin, gate, xt, bitunix, weex, bitbase, biconomy, hibt, bitvavo, zoomex, websea, alphax, bitfinex, blofin, kraken, gemini, hotcoin, bydfi, poloniex, pionex, mexc, toobit };
+export const CEX_SOURCES: Partial<Record<keyof typeof CEX, () => Promise<Raw[]>>> = { binance, bybit, okx, bitget, kucoin, gate, xt, bitunix, weex, bitbase, biconomy, hibt, bitvavo, zoomex, alphax, bitfinex, blofin, kraken, gemini, hotcoin, bydfi, poloniex, pionex, mexc, toobit };

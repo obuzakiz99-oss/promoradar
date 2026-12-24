@@ -11,6 +11,7 @@ const I = {
   cal: <><rect x="3" y="4.5" width="18" height="16" rx="2.5" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></>,
   learn: <path d="M22 10 12 5 2 10l10 5 10-5ZM6 12v5c3 2 9 2 12 0v-5" />,
   unlock: <><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 7.5-2" /></>,
+  radar: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4.5" /><path d="M12 12l6-6" /></>,
   more: <><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></>,
 };
 
@@ -20,6 +21,9 @@ const I = {
  * (/more/: saved promos with the same counter + the pages for experienced users).
  * Also scrolls every horizontal tab strip so its active tab is in view.
  */
+const RADAR: Record<L, string> = { uk: "Радар", en: "Radar", ru: "Радар" };
+const RADAR_ARIA: Record<L, string> = { uk: "Радар: мій радар і збережені", en: "Radar: my radar and saved", ru: "Радар: мой радар и сохранённые" };
+
 export function MobileTabBar({ lang, base }: { lang: L; base: string }) {
   const seg = (usePathname() ?? "").split("/").filter(Boolean)[1] ?? "";
   const saved = useSaved().length;
@@ -38,11 +42,11 @@ export function MobileTabBar({ lang, base }: { lang: L; base: string }) {
   const items: Array<{ href: string; label: string; aria?: string; icon: React.ReactNode; on: boolean; badge?: number }> = [
     { href: `${base}/${lang}/promos/`, label: N.promos, icon: I.promos, on: ["", "promos", "p", "v", "drops", "zero-fees", "t", "bonuses", "calc"].includes(seg) },
     { href: `${base}/${lang}/earn/`, label: N.earnSection, icon: I.yield, on: ["launchpools", "earn", "dex", "lp", "fixed", "history", "insights", "hedge"].includes(seg) },
-    // owner 17.11: token unlocks on the bar; the promo calendar and token sales are tabs on that page.
-    // "Розлоки" is the only short word that fits a 78px tab — the spoken name says what it is (WCAG 2.5.3: starts with the visible text)
-    { href: `${base}/${lang}/unlocks/`, label: N.unlocksBar, aria: N.unlocksAria, icon: I.unlock, on: ["calendar", "unlocks", "sales"].includes(seg) },
+    // 24.12 (owner's audit brief, stage 1: "Етап 1 далі"): «Мій радар» — the return path (radar, saved promos, Telegram
+    // alerts) — takes the unlocks place; unlocks, the promo calendar and token sales stay one tap away under «Ще»
+    { href: `${base}/${lang}/my/`, label: RADAR[lang], aria: saved ? `${RADAR_ARIA[lang]} (${N.saved}: ${saved})` : RADAR_ARIA[lang], icon: I.radar, on: seg === "my", badge: saved },
     { href: `${base}/${lang}/learn/`, label: N.learn, icon: I.learn, on: ["learn", "best", "check", "blog"].includes(seg) },
-    { href: `${base}/${lang}/more/`, label: N.more, aria: saved ? `${N.more} (${N.saved}: ${saved})` : undefined, icon: I.more, on: seg === "more" || seg === "my", badge: saved },
+    { href: `${base}/${lang}/more/`, label: N.more, icon: I.more, on: ["more", "calendar", "unlocks", "sales"].includes(seg) },
   ];
   return (
     <nav data-tour="nav" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden" aria-label={({ uk: "Розділи", en: "Sections", ru: "Разделы" } as const)[lang]}>

@@ -1,4 +1,5 @@
 import { promoScore } from "@/lib/promoscore";
+import { LocalTime } from "@/components/LocalTime";
 import { Updated } from "@/components/Updated";
 import { VENUE_KYC } from "@/config/venue-facts";
 /** 19.12: the promo rules do not say, the exchange requires KYC of every account */
@@ -517,7 +518,7 @@ export default async function PromoPage({ params }: { params: Params }) {
       : <>{(() => { const h = headlineOf(p, m, lang, trait); return h.charAt(0).toUpperCase() + h.slice(1); })()}{p.reward && !m.perUser ? null : p.reward ? <span className="block text-sm font-normal text-ink-3">{({ uk: "фонд на всіх", en: "pool for everyone", ru: "фонд на всех" } as const)[lang]}: {fmtLabel(p.reward.label, lang)}{rewardUsd ? ` ≈ ${compactUsd(rewardUsd, lang)}` : ""}</span> : null}</>],
       ...(!isPool(p) ? [[R.perUser, perUserCell] as [string, React.ReactNode]] : []),
     [t.detail.start, p.startsAt ? dateFull(p.startsAt, lang) : t.detail.noData],
-    [t.detail.end, p.endsAt ? <>{dateFull(p.endsAt, lang)} <span className="text-ink-3">· {duration(p.endsAt - now, t.time)}</span></> : p.evergreen ? t.card.ongoing : t.detail.noData],
+    [t.detail.end, p.endsAt ? <>{dateFull(p.endsAt, lang)}<LocalTime at={p.endsAt} lang={lang} /> <span className="text-ink-3">· {duration(p.endsAt - now, t.time)}</span></> : p.evergreen ? t.card.ongoing : t.detail.noData],
     [t.detail.published, p.publishedAt ? dateFull(p.publishedAt, lang) : t.detail.noData],
   ];
   if (m.chain) facts.push([t.detail.chain, m.chain]);
