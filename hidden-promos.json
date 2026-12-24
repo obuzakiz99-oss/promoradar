@@ -1,5 +1,5 @@
 {
- "at": 1798102451615,
+ "at": 1798104274170,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -394,6 +394,13 @@
    "url": "https://www.coinstore.com/trading_contest/detail?id=301&ts=1797237965048",
    "why": "ended",
    "of": "2026-12-21T15:59"
+  },
+  {
+   "id": "poloniex:95051561115476",
+   "venue": "Poloniex",
+   "title": "Poloniex Launches 17 USDT-Margined Perpetual Futures, Including HYPE, NEAR, TSLA, AAPL, and AMZN",
+   "url": "https://www.poloniex.com/announcement/95051561115476",
+   "why": "news"
   },
   {
    "id": "tg:coinstore_global/10474",
@@ -1128,6 +1135,14 @@
    "why": "region"
   },
   {
+   "id": "gate:103479",
+   "venue": "Gate",
+   "title": "Gate ETF Apple Bonuses: For New ETF Traders, Futures Points Users, Stock Traders & VIP5+",
+   "url": "https://www.gate.com/announcements/article/103479",
+   "why": "small",
+   "perUserUsd": 10
+  },
+  {
    "id": "gate:103475",
    "venue": "Gate",
    "title": "Gate Holiday Season Carnival: Help Santa Unlock Up to 100,000 USDT in Cash",
@@ -1144,13 +1159,6 @@
    "why": "social",
    "perUserUsd": 1000,
    "netUsd": 20
-  },
-  {
-   "id": "gate:103473",
-   "venue": "Gate",
-   "title": "Flash Futures Rewards Bonanza: Trade Three Memory Stocks and Get Guaranteed Token & Voucher Rewards",
-   "url": "https://www.gate.com/announcements/article/103473",
-   "why": "raffle"
   },
   {
    "id": "gate:103470",
@@ -1226,7 +1234,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.69
+   "netUsd": 1.91
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1251,7 +1259,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1765.0500000000002,
+   "perUserUsd": 1764.7,
    "netUsd": 0.38
   },
   {
@@ -1369,7 +1377,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.53
+   "netUsd": 4.56
   },
   {
    "id": "tg:BingXAnnouncement/5489",
@@ -1394,7 +1402,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1567.18,
+   "perUserUsd": 1567.92,
    "netUsd": 1.46
   },
   {
@@ -1483,7 +1491,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 797.9146920176,
+   "perUserUsd": 795.6398105008001,
    "netUsd": -0.1
   },
   {
@@ -1492,7 +1500,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.94
+   "netUsd": 0.93
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1663,15 +1671,6 @@
    "why": "news"
   },
   {
-   "id": "tg:ourbitofficial/4371",
-   "venue": "Ourbit",
-   "title": "Predict NBA Christmas Games: Trade to Earn 200 Gems!",
-   "url": "https://www.ourbit.com/activity/kol?id=fa91e03cba1d4d0ea8cbbd57aad12821",
-   "why": "small",
-   "perUserUsd": 0.18,
-   "netUsd": 0.05
-  },
-  {
    "id": "tg:MEXCofficialNews/39056",
    "venue": "MEXC",
    "title": "Explore CT rewards and trading benefits",
@@ -1717,7 +1716,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.631,
+   "perUserUsd": 4.627,
    "netUsd": 0.02
   },
   {
@@ -1733,7 +1732,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1603.17,
+   "perUserUsd": 1609.74,
    "netUsd": 0.3
   },
   {
@@ -1864,7 +1863,7 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1416,
+   "perUserUsd": 1421.0000000000002,
    "netUsd": -4.29
   },
   {
@@ -2109,13 +2108,6 @@
    "netUsd": 0.02
   },
   {
-   "id": "poloniex:95051561115476",
-   "venue": "Poloniex",
-   "title": "Poloniex Launches 17 USDT-Margined Perpetual Futures, Including HYPE, NEAR, TSLA, AAPL, and AMZN",
-   "url": "https://www.poloniex.com/announcement/95051561115476",
-   "why": "news"
-  },
-  {
    "id": "binance:c68c22c0559c47c1aa0d38556178c7b7",
    "venue": "Binance",
    "title": "Binance P2P New User Super Deal: Complete Missions and Share 300,000 USDT in Rewards",
@@ -2322,6 +2314,14 @@
    "netUsd": -7.38
   },
   {
+   "id": "tg:ourbitofficial/4371",
+   "venue": "Ourbit",
+   "title": "Predict NBA Christmas Games: Trade to Earn 200 Gems!",
+   "url": "https://www.ourbit.com/activity/kol?id=fa91e03cba1d4d0ea8cbbd57aad12821",
+   "why": "duplicate",
+   "of": "tg:ourbitofficial/4380 (url)"
+  },
+  {
    "id": "tg:Kucoin_News/37677",
    "venue": "KuCoin",
    "title": "Plot twist: your USDT is getting a year-end bonus too",
@@ -2401,8 +2401,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 585.76,
-   "netUsd": 8.73
+   "perUserUsd": 575,
+   "netUsd": 8.57
   },
   {
    "id": "biconomy:65538513761945",
@@ -2458,9 +2458,8 @@
    "venue": "Ourbit",
    "title": "New User First Trade: Unwrap gift boxes for up to 15 USDT (100% win rate)",
    "url": "https://www.ourbit.com/activity/kol?id=8080c90996c547f29c524b7cc386b41b",
-   "why": "raffle",
-   "perUserUsd": 15,
-   "netUsd": 15
+   "why": "duplicate",
+   "of": "tg:ourbitofficial/4380 (url)"
   },
   {
    "id": "tg:Bitget_Announcements/18786",
@@ -2526,7 +2525,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 392.84000000000003,
+   "perUserUsd": 391.72,
    "netUsd": 1.7
   },
   {
