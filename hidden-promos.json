@@ -1,5 +1,5 @@
 {
- "at": 1798099116534,
+ "at": 1798100622927,
  "items": [
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -436,12 +436,33 @@
    "of": "2026-12-21T23:59"
   },
   {
+   "id": "tg:LBanknews/21128",
+   "venue": "LBank",
+   "title": "1 ETH, 0.1 BTC or dinner with our CEO — Which prize has your name on it?",
+   "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg",
+   "why": "news"
+  },
+  {
+   "id": "tg:Bitget_Announcements/18743",
+   "venue": "Bitget",
+   "title": "Trade now for a chance to share in the $20,000 NVIDIA airdrop!",
+   "url": "https://www.bitget.com/campaigns/6b8964940cb642abbc80fbbe0748e8b2",
+   "why": "news"
+  },
+  {
    "id": "tg:MEXCofficialNews/39016",
    "venue": "MEXC",
    "title": "$PREDICT Price Guess Challenge",
    "url": "https://www.mexc.com/learn/article/what-is-predict-fun-predict-yield-bearing-prediction-market",
    "why": "ended",
    "of": "2026-12-17T23:59"
+  },
+  {
+   "id": "tg:Bybit_Announcements/10282",
+   "venue": "Bybit",
+   "title": "Your feedback could win you the iPhone Duo",
+   "url": "https://t.me/Bybit_Announcements/10282",
+   "why": "news"
   },
   {
    "id": "tg:MEXCofficialNews/39015",
@@ -852,6 +873,14 @@
    "why": "news"
   },
   {
+   "id": "tg:Kucoin_News/37533",
+   "venue": "KuCoin",
+   "title": "Register a new account and complete your first futures trade with at least $300 in total volume on any futures pair to unlock an instant 100 USDT reward. 🎁",
+   "url": "https://www.kucoin.com/campaigns/Be_Kind_1",
+   "why": "ended",
+   "of": "2026-12-12T23:59"
+  },
+  {
    "id": "binance:2c2312d75ef946fd896d391214480012",
    "venue": "Binance",
    "title": "Binance Treats: Hit Targets on Binance Futures and Share 100,000 USDC Rewards!",
@@ -864,27 +893,6 @@
    "venue": "KuCoin",
    "title": "CyberRock is here to shake things up, and your next trading move could put you in line for some serious rewards.",
    "url": "https://www.kucoin.com/campaigns/CyberRock",
-   "why": "news"
-  },
-  {
-   "id": "tg:LBanknews/21103",
-   "venue": "LBank",
-   "title": "Join the giveaway before your next checkout",
-   "url": "https://www.lbank.com/event-new/10004124-LBank-Cash-Voucher-Giveaway?qcode=9iszu&scode=smarket-tg",
-   "why": "news"
-  },
-  {
-   "id": "tg:Kucoin_News/37528",
-   "venue": "KuCoin",
-   "title": "Come along and claim your 100 USDT reward",
-   "url": "https://www.kucoin.com/campaigns/KuKu_Winter",
-   "why": "news"
-  },
-  {
-   "id": "tg:Bybit_Announcements/10272",
-   "venue": "Bybit",
-   "title": "A new week — More 8th anniversary rewards",
-   "url": "https://announcements.bybit.com/en/article/bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a/",
    "why": "news"
   },
   {
@@ -1113,13 +1121,29 @@
    "why": "region"
   },
   {
-   "id": "gate:103472",
+   "id": "gate:103475",
    "venue": "Gate",
-   "title": "A-Share & HK Stocks Futures Challenge: Get Rewards on Your First Trade, Trade to Share 50,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103472",
+   "title": "Gate Holiday Season Carnival: Help Santa Unlock Up to 100,000 USDT in Cash",
+   "url": "https://www.gate.com/announcements/article/103475",
    "why": "small",
-   "perUserUsd": 160,
-   "netUsd": -0.5
+   "perUserUsd": 100000,
+   "netUsd": 1.17
+  },
+  {
+   "id": "tg:coinwofficialchannel/8263",
+   "venue": "CoinW",
+   "title": "Futures Insurance Phase 20 — Register for a 20 USDT Bonus!",
+   "url": "https://www.coinw.com/event/futures-protection-program",
+   "why": "social",
+   "perUserUsd": 1000,
+   "netUsd": 20
+  },
+  {
+   "id": "gate:103473",
+   "venue": "Gate",
+   "title": "Flash Futures Rewards Bonanza: Trade Three Memory Stocks and Get Guaranteed Token & Voucher Rewards",
+   "url": "https://www.gate.com/announcements/article/103473",
+   "why": "raffle"
   },
   {
    "id": "gate:103470",
@@ -1220,7 +1244,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1755.25,
+   "perUserUsd": 1766.8,
    "netUsd": 0.38
   },
   {
@@ -1301,15 +1325,6 @@
    "netUsd": 0.25
   },
   {
-   "id": "gate:103457",
-   "venue": "Gate",
-   "title": "Gate ETF AI Stock Trading Challenge: Unlock 3x Points & Win Up to 500 USDT",
-   "url": "https://www.gate.com/announcements/article/103457",
-   "why": "small",
-   "perUserUsd": 500,
-   "netUsd": -7.92
-  },
-  {
    "id": "toobit:1006706",
    "venue": "Toobit",
    "title": "Find your match in our 150,000 USDT Copy Trading challenge",
@@ -1317,14 +1332,6 @@
    "why": "small",
    "perUserUsd": 25000,
    "netUsd": 2
-  },
-  {
-   "id": "gate:103456",
-   "venue": "Gate",
-   "title": "VIP Exclusive CFD Winter Rewards: Daily Macallan Whisky Gift Box Draws & Million USDT Loss Protectio..",
-   "url": "https://www.gate.com/announcements/article/103456",
-   "why": "raffle",
-   "perUserUsd": 200000
   },
   {
    "id": "binance:c79d1adac88846b9b9c01f90d6288127",
@@ -1380,7 +1387,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1554.15,
+   "perUserUsd": 1563.91,
    "netUsd": 1.46
   },
   {
@@ -1469,8 +1476,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 799.052132776,
-   "netUsd": -0.1
+   "perUserUsd": 787.1090048128,
+   "netUsd": -0.11
   },
   {
    "id": "tg:Bitget_Announcements/18837",
@@ -1478,7 +1485,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.94
+   "netUsd": 0.92
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1654,8 +1661,8 @@
    "title": "Predict NBA Christmas Games: Trade to Earn 200 Gems!",
    "url": "https://www.ourbit.com/activity/kol?id=fa91e03cba1d4d0ea8cbbd57aad12821",
    "why": "small",
-   "perUserUsd": 0.1796,
-   "netUsd": 0.04
+   "perUserUsd": 0.18,
+   "netUsd": 0.05
   },
   {
    "id": "tg:MEXCofficialNews/39056",
@@ -1703,7 +1710,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.599,
+   "perUserUsd": 4.62,
    "netUsd": 0.02
   },
   {
@@ -1719,7 +1726,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1574.64,
+   "perUserUsd": 1574.01,
    "netUsd": 0.29
   },
   {
@@ -1850,8 +1857,8 @@
    "title": "NOT Trading Competition — Share 25,000,000 NOT!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65501338353177--NOT-Trading-Competition-Share-25-000-000-NOT",
    "why": "small",
-   "perUserUsd": 1431,
-   "netUsd": -4.28
+   "perUserUsd": 1451.5,
+   "netUsd": -4.27
   },
   {
    "id": "tg:Bitget_Announcements/18783",
@@ -2116,23 +2123,8 @@
    "title": "BTC Miner Tycoon Public Beta — Up to 1 BTC in Seasonal Rewards",
    "url": "https://t.me/coinwofficialchannel/8200",
    "why": "small",
-   "perUserUsd": 47822,
+   "perUserUsd": 48058.2,
    "netUsd": 1.25
-  },
-  {
-   "id": "tg:Bitget_Announcements/18743",
-   "venue": "Bitget",
-   "title": "Trade now for a chance to share in the $20,000 NVIDIA airdrop!",
-   "url": "https://www.bitget.com/campaigns/6b8964940cb642abbc80fbbe0748e8b2",
-   "why": "raffle",
-   "netUsd": 1.67
-  },
-  {
-   "id": "tg:Bybit_Announcements/10282",
-   "venue": "Bybit",
-   "title": "Your feedback could win you the iPhone Duo",
-   "url": "https://t.me/Bybit_Announcements/10282",
-   "why": "raffle"
   },
   {
    "id": "tg:coinstore_global/10469",
@@ -2411,7 +2403,7 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 588.8,
+   "perUserUsd": 589.12,
    "netUsd": 8.78
   },
   {
@@ -2536,8 +2528,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 393.4,
-   "netUsd": 1.71
+   "perUserUsd": 387.52,
+   "netUsd": 1.68
   },
   {
    "id": "tg:Kucoin_News/37602",
@@ -2603,14 +2595,6 @@
    "title": "Limited-Time Stock Rewards — AI ↗",
    "url": "https://www.bitget.com/launchhub/trading-club/234107",
    "why": "raffle"
-  },
-  {
-   "id": "tg:LBanknews/21128",
-   "venue": "LBank",
-   "title": "1 ETH, 0.1 BTC or dinner with our CEO — Which prize has your name on it?",
-   "url": "https://www.lbank.com/event-new/10004130-transfer-new-VIP?qcode=9ira8&scode=smarket-tg",
-   "why": "duplicate",
-   "of": "tg:LBanknews/21247 (url)"
   },
   {
    "id": "kucoin:367097",
