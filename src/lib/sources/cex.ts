@@ -51,7 +51,9 @@ export async function bitget(): Promise<Raw[]> {
     getText("https://www.bitget.com/support/sections/4413154768537", 15_000).catch(() => ""),
   ]);
   const out = new Map<string, Raw>();
-  for (const a of j?.data ?? []) out.set(String(a.annId), { venue: "bitget", id: String(a.annId), title: a.annTitle, url: a.annUrl, publishedAt: Number(a.cTime), hint: a.annSubType });
+  // 24.12: the API moved the list into data.list and cTime → createdTime ("object is not iterable" broke the whole source)
+  const anns = Array.isArray(j?.data) ? j.data : Array.isArray(j?.data?.list) ? j.data.list : [];
+  for (const a of anns) out.set(String(a.annId), { venue: "bitget", id: String(a.annId), title: a.annTitle, url: a.annUrl, publishedAt: Number(a.cTime ?? a.createdTime), hint: a.annSubType });
   for (const m of html.matchAll(/"contentId":"(\d+)"[^{}]*?"showTime":"(\d+)"[^{}]*?"title":"((?:[^"\\]|\\.)+)"/g)) {
     if (!out.has(m[1])) out.set(m[1], { venue: "bitget", id: m[1], title: JSON.parse(`"${m[3]}"`), url: `https://www.bitget.com/support/articles/${m[1]}`, publishedAt: Number(m[2]) });
   }
