@@ -1,5 +1,6 @@
 import { promoScore } from "@/lib/promoscore";
 import { LocalTime } from "@/components/LocalTime";
+import { MyStatus } from "@/components/MyStatus";
 import { Updated } from "@/components/Updated";
 import { VENUE_KYC } from "@/config/venue-facts";
 /** 19.12: the promo rules do not say, the exchange requires KYC of every account */
@@ -527,6 +528,7 @@ export default async function PromoPage({ params }: { params: Params }) {
 
   // join / ref / rules / save / hide — after the steps (audit 07.12: on a phone the button came before the steps and catches)
   const actions = (
+        <>
         <div id="join" data-tour="promo-actions" className="mt-6 flex scroll-mt-20 flex-wrap items-center gap-3">
           <a href={joinUrl} target="_blank" rel="noopener" className="btn btn-primary h-12 px-6 text-base">{isPool(p) ? t.card.open : t.card.join} ↗</a>
           {refUrl && <a href={refUrl} target="_blank" rel="sponsored noopener" className="btn btn-ghost h-12 px-6 text-base">{R.signup(p.venue.name)} ↗<span className="ml-1.5 rounded bg-white/10 px-1 py-0.5 text-sm font-bold text-ink-2" title={({ uk: "Реферальне посилання: ми можемо отримати комісію від біржі. Для вас умови ті самі.", en: "Referral link: we may earn a commission from the exchange. Your terms are the same.", ru: "Реферальная ссылка: мы можем получить комиссию от биржи. Для вас условия те же." } as const)[lang]}>{({ uk: "реф.", en: "ref", ru: "реф." } as const)[lang]}</span></a>}
@@ -534,6 +536,9 @@ export default async function PromoPage({ params }: { params: Params }) {
           <SaveButton id={p.id} labelAdd={t.saved.add} labelRemove={t.saved.remove} size="lg" />
           <HideButton id={p.id} lang={lang} size="lg" />
         </div>
+        {/* 24.12 (audit brief 2.2): the participation tracker where the reader decides to join */}
+        <div className="mt-3"><MyStatus id={p.id} title={p.title} venue={p.venue.name} lang={lang} /></div>
+        </>
   );
 
   return (
