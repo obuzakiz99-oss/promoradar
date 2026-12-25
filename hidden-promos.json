@@ -1,5 +1,5 @@
 {
- "at": 1798172016120,
+ "at": 1798172333004,
  "items": [
   {
    "id": "tg:HotsCoinAnnouncements/2913",
@@ -1168,6 +1168,13 @@
    "why": "region"
   },
   {
+   "id": "gate:103486",
+   "venue": "Gate",
+   "title": "Gate Research: BTC Rebounds Above 49,000 USDT, Russia’s Largest Bank Launches Crypto Trading",
+   "url": "https://www.gate.com/announcements/article/103486",
+   "why": "news"
+  },
+  {
    "id": "tg:HotsCoinAnnouncements/2915",
    "venue": "Hibt",
    "title": "Hibt Event Contracts Year-End Showdown starts Dec 26! Two leaderboards, with a 2,300 USDT bonus prize pool…",
@@ -1182,7 +1189,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 3.5
+   "netUsd": 3.48
   },
   {
    "id": "tg:MEXCofficialNews/39090",
@@ -1242,7 +1249,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24660.1,
+   "perUserUsd": 24666.8,
    "netUsd": 12.45
   },
   {
@@ -1374,7 +1381,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 2.38
+   "netUsd": 2.37
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1399,7 +1406,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1752.45,
+   "perUserUsd": 1754.55,
    "netUsd": 0.38
   },
   {
@@ -1510,7 +1517,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.47
+   "netUsd": 4.45
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1542,7 +1549,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1565.59,
+   "perUserUsd": 1566.8,
    "netUsd": 1.46
   },
   {
@@ -1858,7 +1865,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1579.59,
+   "perUserUsd": 1582.1100000000001,
    "netUsd": 0.29
   },
   {
@@ -1921,8 +1928,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 554.28,
-   "netUsd": 8.25
+   "perUserUsd": 552.72,
+   "netUsd": 8.23
   },
   {
    "id": "tg:LBanknews/21187",
