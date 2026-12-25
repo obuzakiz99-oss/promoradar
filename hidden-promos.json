@@ -1,5 +1,5 @@
 {
- "at": 1798178843461,
+ "at": 1798179424763,
  "items": [
   {
    "id": "tg:HotsCoinAnnouncements/2913",
@@ -1145,11 +1145,19 @@
    "why": "region"
   },
   {
+   "id": "gate:103491",
+   "venue": "Gate",
+   "title": "Gate Square Content Mining Upgrade: Earn Multiple Rewards Every Week by Creating Quality Content Con..",
+   "url": "https://www.gate.com/announcements/article/103491",
+   "why": "social"
+  },
+  {
    "id": "gate:103489",
    "venue": "Gate",
    "title": "Gate Live Mining Upgrade: Earn Rewards and Trading Commissions",
    "url": "https://www.gate.com/announcements/article/103489",
-   "why": "social"
+   "why": "social",
+   "netUsd": 0.21
   },
   {
    "id": "gate:103488",
@@ -1157,7 +1165,17 @@
    "title": "Trenches 7-Day Check-in Sprint Phase 8: Trade on Robinhood Chain, Claim Up to 101 USDT",
    "url": "https://www.gate.com/announcements/article/103488",
    "why": "small",
-   "perUserUsd": 10
+   "perUserUsd": 101,
+   "netUsd": -0.6
+  },
+  {
+   "id": "tg:Bitget_Announcements/18868",
+   "venue": "Bitget",
+   "title": "Trading futures over the holidays? — Join us for the New Year Futures Carnival",
+   "url": "https://www.bitget.com/events/super-pairs/task/234139",
+   "why": "raffle",
+   "perUserUsd": 2027,
+   "netUsd": 0.87
   },
   {
    "id": "gate:103486",
@@ -1181,7 +1199,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 3.49
+   "netUsd": 3.46
   },
   {
    "id": "tg:MEXCofficialNews/39090",
@@ -1241,7 +1259,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24890.5,
+   "perUserUsd": 24880.2,
    "netUsd": 12.45
   },
   {
@@ -1364,7 +1382,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 2.38
+   "netUsd": 2.36
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1389,7 +1407,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1769.25,
+   "perUserUsd": 1766.8,
    "netUsd": 0.38
   },
   {
@@ -1532,7 +1550,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1577.77,
+   "perUserUsd": 1573.71,
    "netUsd": 1.46
   },
   {
@@ -1614,7 +1632,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 737.6303318224001,
+   "perUserUsd": 739.9052133392,
    "netUsd": -0.13
   },
   {
@@ -1623,7 +1641,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.86
+   "netUsd": 0.87
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1832,7 +1850,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.68,
+   "perUserUsd": 4.677,
    "netUsd": 0.02
   },
   {
@@ -1848,7 +1866,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1578.42,
+   "perUserUsd": 1575.63,
    "netUsd": 0.29
   },
   {
@@ -1911,8 +1929,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 547.72,
-   "netUsd": 8.15
+   "perUserUsd": 544.32,
+   "netUsd": 8.1
   },
   {
    "id": "tg:LBanknews/21187",
@@ -2594,7 +2612,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 363.16,
+   "perUserUsd": 364.28000000000003,
    "netUsd": 1.56
   },
   {
