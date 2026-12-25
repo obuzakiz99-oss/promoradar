@@ -1,5 +1,5 @@
 {
- "at": 1798199029939,
+ "at": 1798200853290,
  "items": [
   {
    "id": "biconomy:65774863887513",
@@ -865,14 +865,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bitget_Announcements/18734",
-   "venue": "Bitget",
-   "title": "Last 24 Hours: Share Your Bitget AI Experience & Win!",
-   "url": "https://www.bitget.com/campaigns/0a2717c1f8294aa09eecb05731e14e7a",
-   "why": "ended",
-   "of": "2026-12-12T23:59"
-  },
-  {
    "id": "poloniex:105051297999971",
    "venue": "Poloniex",
    "title": "Invite 1 Friend, Unlock 3 Rewards Worth Up to 65 USDT!",
@@ -1109,13 +1101,6 @@
    "of": "2026-12-10T08:00"
   },
   {
-   "id": "bitbase:5832222775326",
-   "venue": "Bitbase",
-   "title": "Bitbase Points Thanksgiving Rewards Coming Soon: Share 16,683 HYPE!",
-   "url": "https://bitbase-support.zendesk.com/hc/en-us/articles/5832222775326-BITBASE-Points-Thanksgiving-Rewards-Coming-Soon-Share-16-683-HYPE",
-   "why": "news"
-  },
-  {
    "id": "bybit:mena-exclucsive-vip-welcome-rewards-deposit-trade-for-up-to-1-750-usdt--art10376399e577",
    "venue": "Bybit",
    "title": "[MENA Exclucsive] VIP Welcome Rewards: Deposit & Trade to Earn Up to 1,750 USDT",
@@ -1233,7 +1218,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 3
+   "netUsd": 3.01
   },
   {
    "id": "tg:MEXCofficialNews/39090",
@@ -1284,7 +1269,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 25167.7,
+   "perUserUsd": 25172.2,
    "netUsd": 12.45
   },
   {
@@ -1409,7 +1394,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1779.4,
+   "perUserUsd": 1788.8500000000001,
    "netUsd": 0.39
   },
   {
@@ -1511,7 +1496,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.41
+   "netUsd": 4.44
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1535,7 +1520,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1608.63,
+   "perUserUsd": 1612.83,
    "netUsd": 1.46
   },
   {
@@ -1617,7 +1602,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 733.3649289784,
+   "perUserUsd": 739.33649296,
    "netUsd": -0.13
   },
   {
@@ -1626,7 +1611,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.86
+   "netUsd": 0.87
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1828,7 +1813,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.718,
+   "perUserUsd": 4.716,
    "netUsd": 0.02
   },
   {
@@ -1844,7 +1829,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1619.55,
+   "perUserUsd": 1615.05,
    "netUsd": 0.31
   },
   {
@@ -1907,8 +1892,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 531.08,
-   "netUsd": 7.89
+   "perUserUsd": 530.52,
+   "netUsd": 7.88
   },
   {
    "id": "tg:LBanknews/21187",
@@ -2221,15 +2206,6 @@
    "why": "small",
    "perUserUsd": 40,
    "netUsd": 4
-  },
-  {
-   "id": "biconomy:65260098804505",
-   "venue": "Biconomy.com",
-   "title": "Biconomy EarnAirdrop Launches WASTED: Lock XAUT to Share Up to Approximately 171,702 WASTED in Airdrop…",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65260098804505-Biconomy-EarnAirdrop-Launches-WASTED-Lock-XAUT-to-Share-Up-to-Approximately-171-702-WASTED-in-Airdrop-Rewards",
-   "why": "small",
-   "perUserUsd": 15,
-   "netUsd": 1.79
   },
   {
    "id": "kucoin:364419",
@@ -2607,8 +2583,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 361.06,
-   "netUsd": 1.55
+   "perUserUsd": 364,
+   "netUsd": 1.56
   },
   {
    "id": "tg:Toobit_announcements/6423",
