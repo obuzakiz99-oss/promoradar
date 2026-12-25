@@ -1,5 +1,5 @@
 {
- "at": 1798180763346,
+ "at": 1798182537023,
  "items": [
   {
    "id": "tg:HotsCoinAnnouncements/2913",
@@ -881,14 +881,6 @@
    "why": "news"
   },
   {
-   "id": "tg:HotsCoinAnnouncements/2874",
-   "venue": "Hibt",
-   "title": "Final Call! — The Hibt Spot Trading Incentive Campaign Is Almost Over!",
-   "url": "https://support.hibt.com/hc/en-us/articles/18644353471119",
-   "why": "ended",
-   "of": "2026-12-12T15:59"
-  },
-  {
    "id": "hibt:18734352782607",
    "venue": "Hibt",
    "title": "Hibt Launches \"Trade PREDICT – Share a 800 PREDICT Reward Pool\" Campaign",
@@ -1137,6 +1129,14 @@
    "why": "region"
   },
   {
+   "id": "tg:BingXAnnouncement/5498",
+   "venue": "BingX",
+   "title": "Trade storage and AI stocks on BingX for a chance to win $NVDA, $SOXL and a share of 200,000 USDT",
+   "url": "https://bingx.com/activity/general/4433527644?themeType=2&ch=Telegram",
+   "why": "raffle",
+   "netUsd": 10
+  },
+  {
    "id": "gate:103491",
    "venue": "Gate",
    "title": "Gate Square Content Mining Upgrade: Earn Multiple Rewards Every Week by Creating Quality Content Con..",
@@ -1191,7 +1191,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 3.39
+   "netUsd": 3.4
   },
   {
    "id": "tg:MEXCofficialNews/39090",
@@ -1251,7 +1251,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24865.35,
+   "perUserUsd": 24901.5,
    "netUsd": 12.45
   },
   {
@@ -1266,6 +1266,13 @@
    "venue": "HTX",
    "title": "The holidays are around the corner, and it's time to try your luck in HTX's Year-End Luxury Watch Lucky Draw!",
    "url": "https://t.me/HTXGlobalAnnouncementChannel/16066",
+   "why": "raffle"
+  },
+  {
+   "id": "gate:103481",
+   "venue": "Gate",
+   "title": "Year End Sprint U.S. Stock Trading Challenge",
+   "url": "https://www.gate.com/announcements/article/103481",
    "why": "raffle"
   },
   {
@@ -1305,13 +1312,11 @@
    "netUsd": 20
   },
   {
-   "id": "gate:103470",
+   "id": "gate:103473",
    "venue": "Gate",
-   "title": "Gate Web3 Meme New Year's Eve Party: Trade Hot Memes and Share 5,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103470",
-   "why": "small",
-   "perUserUsd": 100,
-   "netUsd": 3
+   "title": "Flash Futures Rewards Bonanza: Trade Three Memory Stocks and Get Guaranteed Token & Voucher Rewards",
+   "url": "https://www.gate.com/announcements/article/103473",
+   "why": "raffle"
   },
   {
    "id": "tg:KCEX_announcements/5981",
@@ -1369,7 +1374,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 2.31
+   "netUsd": 2.32
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1394,7 +1399,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1767.5,
+   "perUserUsd": 1766.8,
    "netUsd": 0.38
   },
   {
@@ -1496,7 +1501,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.41
+   "netUsd": 4.44
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1504,14 +1509,6 @@
    "title": "NEA Listing Campaign — 27,000,000 NEA Giveaway",
    "url": "https://www.kucoin.com/announcement/en-newera-nea-listing-campaign-27000000-nea-giveaway",
    "why": "raffle"
-  },
-  {
-   "id": "tg:BingXAnnouncement/5489",
-   "venue": "BingX",
-   "title": "Trade 100 USDT in Storage & AI stocks to win NVDA & ANT",
-   "url": "https://bingx.com/activity/general/4433527644?ch=Telegram",
-   "why": "small",
-   "netUsd": 12.5
   },
   {
    "id": "tg:Phemex_Announcements/8213",
@@ -1528,7 +1525,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1573.8,
+   "perUserUsd": 1575.69,
    "netUsd": 1.46
   },
   {
@@ -1610,7 +1607,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 718.2938389296,
+   "perUserUsd": 728.2464455656001,
    "netUsd": -0.14
   },
   {
@@ -1619,7 +1616,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.84
+   "netUsd": 0.85
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1828,7 +1825,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.682,
+   "perUserUsd": 4.684,
    "netUsd": 0.02
   },
   {
@@ -1844,7 +1841,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1574.91,
+   "perUserUsd": 1576.8,
    "netUsd": 0.29
   },
   {
@@ -1907,8 +1904,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 545.32,
-   "netUsd": 8.11
+   "perUserUsd": 548.32,
+   "netUsd": 8.16
   },
   {
    "id": "tg:LBanknews/21187",
@@ -2364,6 +2361,14 @@
    "of": "tg:Toobit_announcements/6520 (link)"
   },
   {
+   "id": "tg:BingXAnnouncement/5489",
+   "venue": "BingX",
+   "title": "Trade 100 USDT in Storage & AI stocks to win NVDA & ANT",
+   "url": "https://bingx.com/activity/general/4433527644?ch=Telegram",
+   "why": "small",
+   "netUsd": 12.5
+  },
+  {
    "id": "kucoin:369884",
    "venue": "KuCoin",
    "title": "NewEra (NEA) Listing Campaign — 21,500,000 NEA Giveaway",
@@ -2597,8 +2602,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 353.64000000000004,
-   "netUsd": 1.51
+   "perUserUsd": 358.54,
+   "netUsd": 1.53
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -2632,6 +2637,14 @@
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65418988546329-Biconomy-com-Earn-GRAM-O-SKYAI-CFG-Locked-Products-Enjoy-Up-to-22-81-APR-in-Rewards",
    "why": "duplicate",
    "of": "biconomy:65752033848089 (series)"
+  },
+  {
+   "id": "tg:HTXGlobalAnnouncementChannel/16018",
+   "venue": "HTX",
+   "title": "Why wait for a year-end bonus when you can claim it on HTX this December?",
+   "url": "https://www.htx.com/en-us/topic/activities/h5/inviteEarnCoin",
+   "why": "duplicate",
+   "of": "tg:HTXGlobalAnnouncementChannel/16074 (url)"
   },
   {
    "id": "tg:Kucoin_News/37591",
