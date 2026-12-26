@@ -1,5 +1,5 @@
 {
- "at": 1798242946439,
+ "at": 1798244793350,
  "items": [
   {
    "id": "biconomy:65774863887513",
@@ -176,6 +176,30 @@
    "of": "2026-12-24T16:00"
   },
   {
+   "id": "tg:MEXCofficialNews/39050",
+   "venue": "MEXC",
+   "title": "Opportunity Compass Season 4 Weekly Quiz #3 is live!",
+   "url": "https://www.mexc.com/campaigns/opportunitycompass",
+   "why": "ended",
+   "of": "2026-12-25T23:59"
+  },
+  {
+   "id": "biconomy:65527742723737",
+   "venue": "Biconomy.com",
+   "title": "ADA Futures Carnival · Trade & Win Up to 2,130 USDT!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65527742723737--ADA-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+   "why": "ended",
+   "of": "2026-12-25T23:59"
+  },
+  {
+   "id": "biconomy:65524200782617",
+   "venue": "Biconomy.com",
+   "title": "TokenSpark — Biconomy ×STRN : Share 150,000 STRN!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65524200782617--TokenSpark-Biconomy-STRN-Share-150-000-STRN",
+   "why": "ended",
+   "of": "2026-12-25T23:59"
+  },
+  {
    "id": "tg:MEXCofficialNews/39042",
    "venue": "MEXC",
    "title": "Time to unwrap! — Join the MEXC Christmas Countdown Party for daily missions and chances to win 1 BTC, 10…",
@@ -243,6 +267,14 @@
    "title": "MEXC Christmas Countdown Party: Daily Festive Mystery Boxes of Up to 1 BTC",
    "url": "https://www.mexc.com/announcements/article/mexc-christmas-countdown-party-17827791540414",
    "why": "teaser"
+  },
+  {
+   "id": "tg:Bitget_Announcements/18780",
+   "venue": "Bitget",
+   "title": "Bitget Christmas Trading Lucky Draw — Share 500 USDT!",
+   "url": "https://t.me/Bitget_Announcements/18780",
+   "why": "ended",
+   "of": "2026-12-25T23:59"
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16025",
@@ -1146,6 +1178,15 @@
    "netUsd": 100
   },
   {
+   "id": "gate:103492",
+   "venue": "Gate",
+   "title": "Convert New Year Rewards: 2 USDT for Your First Trade, Up to 100 USDT for Check-Ins",
+   "url": "https://www.gate.com/announcements/article/103492",
+   "why": "small",
+   "perUserUsd": 100,
+   "netUsd": 0.5
+  },
+  {
    "id": "tg:LBanknews/21274",
    "venue": "LBank",
    "title": "We’ve teamed up with @CobakOfficial for $CBK Holiday, with 70,000 USDT in rewards!",
@@ -1226,7 +1267,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.7
+   "netUsd": 2.68
   },
   {
    "id": "tg:MEXCofficialNews/39090",
@@ -1277,7 +1318,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24947.85,
+   "perUserUsd": 24867,
    "netUsd": 12.45
   },
   {
@@ -1302,15 +1343,6 @@
    "why": "small",
    "perUserUsd": 200,
    "netUsd": 4.97
-  },
-  {
-   "id": "gate:103479",
-   "venue": "Gate",
-   "title": "Gate ETF Apple Bonuses: For New ETF Traders, Futures Points Users, Stock Traders & VIP5+",
-   "url": "https://www.gate.com/announcements/article/103479",
-   "why": "small",
-   "perUserUsd": 500,
-   "netUsd": -4.7
   },
   {
    "id": "tg:coinwofficialchannel/8263",
@@ -1377,7 +1409,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.84
+   "netUsd": 1.83
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1402,7 +1434,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1762.6000000000001,
+   "perUserUsd": 1751.4,
    "netUsd": 0.38
   },
   {
@@ -1504,7 +1536,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.51
+   "netUsd": 4.48
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1528,7 +1560,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1589.58,
+   "perUserUsd": 1582.21,
    "netUsd": 1.46
   },
   {
@@ -1602,7 +1634,7 @@
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677667830297-Biconomy-EarnAirdrop-Launches-PEPE-Lock-QRL-to-Share-Up-to-Approximately-10-092-620-PEPE-in-Airdrop-Rewards",
    "why": "small",
    "perUserUsd": 15,
-   "netUsd": 0.11
+   "netUsd": 0.09
   },
   {
    "id": "biconomy:65677022507033",
@@ -1610,7 +1642,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 746.7298578896,
+   "perUserUsd": 747.0142180792001,
    "netUsd": -0.13
   },
   {
@@ -1821,7 +1853,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.68,
+   "perUserUsd": 4.662,
    "netUsd": 0.02
   },
   {
@@ -1837,8 +1869,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1589.31,
-   "netUsd": 0.29
+   "perUserUsd": 1593.3600000000001,
+   "netUsd": 0.3
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1900,8 +1932,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 541.32,
-   "netUsd": 8.05
+   "perUserUsd": 539.92,
+   "netUsd": 8.03
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1913,29 +1945,12 @@
    "netUsd": 20
   },
   {
-   "id": "tg:MEXCofficialNews/39050",
-   "venue": "MEXC",
-   "title": "Opportunity Compass Season 4 Weekly Quiz #3 is live!",
-   "url": "https://www.mexc.com/campaigns/opportunitycompass",
-   "why": "raffle",
-   "netUsd": 0.03
-  },
-  {
    "id": "tg:HotsCoinAnnouncements/2896",
    "venue": "Hibt",
    "title": "Hibt Double Challenge · Big Prizes Await!",
    "url": "https://t.me/HotsCoinAnnouncements/2896",
    "why": "small",
    "netUsd": 0.05
-  },
-  {
-   "id": "biconomy:65527742723737",
-   "venue": "Biconomy.com",
-   "title": "ADA Futures Carnival · Trade & Win Up to 2,130 USDT!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65527742723737--ADA-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
-   "why": "small",
-   "perUserUsd": 2130,
-   "netUsd": 1.9
   },
   {
    "id": "tg:btsenews/5779",
@@ -1985,15 +2000,6 @@
    "title": "Phemex 7th Anniversary — Lucky Draw Ticket Reminders",
    "url": "https://phemex.com/announcements/phemex-7th-anniversary-lucky-draw-is-live-trade-spin-for-a-share-20261126115809",
    "why": "raffle"
-  },
-  {
-   "id": "tg:Bitget_Announcements/18780",
-   "venue": "Bitget",
-   "title": "Bitget Christmas Trading Lucky Draw — Share 500 USDT!",
-   "url": "https://t.me/Bitget_Announcements/18780",
-   "why": "raffle",
-   "perUserUsd": 10,
-   "netUsd": 0.04
   },
   {
    "id": "tg:WhiteBIT/13668",
@@ -2575,7 +2581,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 367.64,
+   "perUserUsd": 367.78000000000003,
    "netUsd": 1.58
   },
   {
