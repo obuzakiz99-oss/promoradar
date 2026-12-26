@@ -1,5 +1,5 @@
 {
- "at": 1798288038154,
+ "at": 1798288747151,
  "items": [
   {
    "id": "biconomy:65802496920345",
@@ -1182,11 +1182,21 @@
    "why": "region"
   },
   {
-   "id": "tg:Toobit_announcements/6526",
+   "id": "tg:Toobit_announcements/6530",
    "venue": "Toobit",
-   "title": "What if your next lucky draw landed you an iPhone 18 Pro?",
-   "url": "https://t.me/Toobit_announcements/6526",
-   "why": "raffle"
+   "title": "Turn Consistency Into Bigger Rewards",
+   "url": "https://t.me/Toobit_announcements/6530",
+   "why": "small",
+   "perUserUsd": 200,
+   "netUsd": 5
+  },
+  {
+   "id": "tg:MEXCofficialNews/39096",
+   "venue": "MEXC",
+   "title": "Opportunity Compass Special Season Weekly Quiz #1 is live!",
+   "url": "https://www.mexc.com/campaigns/opportunitycompass",
+   "why": "raffle",
+   "netUsd": 0.03
   },
   {
    "id": "tg:Toobit_announcements/6525",
@@ -1320,7 +1330,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.58
+   "netUsd": 2.57
   },
   {
    "id": "tg:MEXCofficialNews/39090",
@@ -1357,12 +1367,21 @@
    "netUsd": 250
   },
   {
+   "id": "tg:Toobit_announcements/6517",
+   "venue": "Toobit",
+   "title": "Your activity on Toobit can pop open a glowing, ribbon-wrapped crate loaded with $ vouchers, USDT, and…",
+   "url": "https://www.toobit.com/en-US/activities/christmas-2026",
+   "why": "raffle",
+   "perUserUsd": 500,
+   "netUsd": 24.98
+  },
+  {
    "id": "tg:LBanknews/21265",
    "venue": "LBank",
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24641.6,
+   "perUserUsd": 24614.2,
    "netUsd": 12.45
   },
   {
@@ -1444,7 +1463,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.76
+   "netUsd": 1.75
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1460,7 +1479,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1722.7,
+   "perUserUsd": 1718.8500000000001,
    "netUsd": 0.36
   },
   {
@@ -1562,7 +1581,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.59
+   "netUsd": 4.58
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1577,7 +1596,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1574.52,
+   "perUserUsd": 1571.5,
    "netUsd": 1.46
   },
   {
@@ -1659,7 +1678,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 710.6161138104,
+   "perUserUsd": 710.3317536208,
    "netUsd": -0.14
   },
   {
@@ -1870,7 +1889,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.663,
+   "perUserUsd": 4.658,
    "netUsd": 0.02
   },
   {
@@ -1886,7 +1905,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1549.35,
+   "perUserUsd": 1548.9,
    "netUsd": 0.27
   },
   {
@@ -1949,8 +1968,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 560.76,
-   "netUsd": 8.35
+   "perUserUsd": 562.32,
+   "netUsd": 8.37
   },
   {
    "id": "tg:LBanknews/21187",
@@ -2248,6 +2267,14 @@
    "netUsd": 5.33
   },
   {
+   "id": "tg:Toobit_announcements/6526",
+   "venue": "Toobit",
+   "title": "What if your next lucky draw landed you an iPhone 18 Pro?",
+   "url": "https://t.me/Toobit_announcements/6526",
+   "why": "raffle",
+   "netUsd": 250
+  },
+  {
    "id": "tg:Bybit_Announcements/10314",
    "venue": "Bybit",
    "title": "Extra Bybit Card cashback",
@@ -2262,15 +2289,6 @@
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65752033848089-Biconomy-com-Earn-HBAR-QNT-PI-VET-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
    "of": "biconomy:65775440920985 (series)"
-  },
-  {
-   "id": "tg:Toobit_announcements/6517",
-   "venue": "Toobit",
-   "title": "Your activity on Toobit can pop open a glowing, ribbon-wrapped crate loaded with $ vouchers, USDT, and…",
-   "url": "https://www.toobit.com/en-US/activities/christmas-2026",
-   "why": "raffle",
-   "perUserUsd": 500,
-   "netUsd": 24.98
   },
   {
    "id": "tg:ourbitofficial/4380",
@@ -2542,7 +2560,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 349.85999999999996,
+   "perUserUsd": 349.71999999999997,
    "netUsd": 1.49
   },
   {
