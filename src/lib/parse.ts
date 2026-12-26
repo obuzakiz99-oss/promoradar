@@ -180,6 +180,9 @@ export function tidyHeadline(s: string): string {
     .replace(/\s*(👉|➡️|→)\s*(more )?(details|learn more|join now|read more|here)\b.*$/i, "")
     .replace(/[\s\u{1F300}-\u{1FAFF}☀-➿️]+$/u, "")
     .replace(/^[\s\u{1F300}-\u{1FAFF}☀-➿️#]+/u, "")   // leading "🏆 " / "#" too (audit 2)
+    // 24.12: a numbered list item from a Telegram post ("1、Hibt Christmas Gacha is live!", "2) Trade…", "①") loses its number;
+    // a rate or amount at the start ("1.5% APR", "100 USDT…") stays
+    .replace(/^(?:\d{1,2}\s*[、)）]|\d{1,2}\.(?=\s+\p{L})|[①-⑳])\s*/u, "")
     // audit 26.11: "0.01% fees 🎁 Enjoy up to 80% commission 🎁 Invite…" — an emoji between words is a separator;
     // "#XRP and #Bitcoin", "on #Bitrue" — hashtags read as plain words (a "#4" campaign number stays)
     .replace(/\s+[\u{1F300}-\u{1FAFF}☀-➿️]+\s+/gu, " — ")
