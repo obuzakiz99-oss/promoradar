@@ -1,5 +1,5 @@
 {
- "at": 1798299022272,
+ "at": 1798300863395,
  "items": [
   {
    "id": "biconomy:65802496920345",
@@ -16,13 +16,6 @@
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65774863887513--AAVE-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
    "why": "ended",
    "of": "2026-01-01T23:59"
-  },
-  {
-   "id": "tg:HotsCoinAnnouncements/2913",
-   "venue": "Hibt",
-   "title": "Year-End Showdown! — Hibt Event Contracts Two-Track Competition Is Coming!",
-   "url": "https://support.hibt.com/hc/en-us/articles/18880529481999",
-   "why": "teaser"
   },
   {
    "id": "tg:Kucoin_News/37708",
@@ -317,6 +310,13 @@
    "of": "2026-12-23T23:59"
   },
   {
+   "id": "tg:WhiteBIT/13668",
+   "venue": "WhiteBIT",
+   "title": "A new giveaway for WhiteBIT's social media followers is kicking off as a part of the Battle of the Bullion…",
+   "url": "https://blog.whitebit.com/en/bullion-fight-follow-and-win/",
+   "why": "news"
+  },
+  {
    "id": "tg:LBanknews/21161",
    "venue": "LBank",
    "title": "Up to 20% APR on LBank flexible earn",
@@ -471,6 +471,22 @@
    "url": "https://t.me/coinstore_global/10485",
    "why": "ended",
    "of": "2026-12-25T16:00"
+  },
+  {
+   "id": "tg:coinstore_global/10483",
+   "venue": "Coinstore",
+   "title": "Christmas invite challenge is here!",
+   "url": "https://t.me/coinstore_global/10483",
+   "why": "ended",
+   "of": "2026-12-26T15:59"
+  },
+  {
+   "id": "tg:coinstore_global/10481",
+   "venue": "Coinstore",
+   "title": "Christmas spot trading challenge is live soon!",
+   "url": "https://t.me/coinstore_global/10481",
+   "why": "ended",
+   "of": "2026-12-26T15:59"
   },
   {
    "id": "tg:Phemex_Announcements/8169",
@@ -835,6 +851,22 @@
    "why": "news"
   },
   {
+   "id": "tg:coinstore_global/10469",
+   "venue": "Coinstore",
+   "title": "Christmas chat challenge is here!",
+   "url": "https://t.me/coinstore_global/10469",
+   "why": "ended",
+   "of": "2026-12-26T15:59"
+  },
+  {
+   "id": "tg:coinstore_global/10467",
+   "venue": "Coinstore",
+   "title": "Coinstore Christmas community festival",
+   "url": "https://t.me/coinstore_global/10467",
+   "why": "ended",
+   "of": "2026-12-26T15:59"
+  },
+  {
    "id": "tg:coinwofficialchannel/8190",
    "venue": "CoinW",
    "title": "70%+ win rates on DOGE & FARTCOIN",
@@ -915,14 +947,6 @@
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
    "why": "ended",
    "of": "2026-12-23T23:59"
-  },
-  {
-   "id": "tg:Kucoin_News/37568",
-   "venue": "KuCoin",
-   "title": "Day 3: Trade 400 USDT in TradFi Futures contracts ltoday for a 20 USDT Airdrop Position",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "ended",
-   "of": "2026-12-24T16:00"
   },
   {
    "id": "biconomy:65321051458329",
@@ -1309,13 +1333,6 @@
    "netUsd": 0.87
   },
   {
-   "id": "gate:103486",
-   "venue": "Gate",
-   "title": "Gate Research: BTC Rebounds Above 49,000 USDT, Russia’s Largest Bank Launches Crypto Trading",
-   "url": "https://www.gate.com/announcements/article/103486",
-   "why": "news"
-  },
-  {
    "id": "tg:HotsCoinAnnouncements/2915",
    "venue": "Hibt",
    "title": "Hibt Event Contracts Year-End Showdown starts Dec 26! Two leaderboards, with a 2,300 USDT bonus prize pool…",
@@ -1330,7 +1347,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.49
+   "netUsd": 2.48
   },
   {
    "id": "tg:MEXCofficialNews/39090",
@@ -1381,7 +1398,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24712.7,
+   "perUserUsd": 24688.55,
    "netUsd": 12.45
   },
   {
@@ -1479,8 +1496,8 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1731.1,
-   "netUsd": 0.37
+   "perUserUsd": 1726.2,
+   "netUsd": 0.36
   },
   {
    "id": "tg:Phemex_Announcements/8219",
@@ -1581,7 +1598,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.74
+   "netUsd": 4.68
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1596,7 +1613,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1578.13,
+   "perUserUsd": 1575.7,
    "netUsd": 1.46
   },
   {
@@ -1678,7 +1695,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 700.0947867952,
+   "perUserUsd": 694.4075830032001,
    "netUsd": -0.15
   },
   {
@@ -1687,7 +1704,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.82
+   "netUsd": 0.81
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1889,7 +1906,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.67,
+   "perUserUsd": 4.664,
    "netUsd": 0.02
   },
   {
@@ -1905,8 +1922,8 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1548.27,
-   "netUsd": 0.27
+   "perUserUsd": 1551.24,
+   "netUsd": 0.28
   },
   {
    "id": "tg:CEXIO_Announcements/3568",
@@ -1968,8 +1985,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 554.4,
-   "netUsd": 8.25
+   "perUserUsd": 552.52,
+   "netUsd": 8.22
   },
   {
    "id": "tg:LBanknews/21187",
@@ -2045,15 +2062,6 @@
    "why": "raffle"
   },
   {
-   "id": "tg:WhiteBIT/13668",
-   "venue": "WhiteBIT",
-   "title": "A new giveaway for WhiteBIT's social media followers is kicking off as a part of the Battle of the Bullion…",
-   "url": "https://blog.whitebit.com/en/bullion-fight-follow-and-win/",
-   "why": "social",
-   "perUserUsd": 10,
-   "netUsd": 0.5
-  },
-  {
    "id": "tg:WhiteBIT/13667",
    "venue": "WhiteBIT",
    "title": "Joining the giveaway is easy: every purchase of WBT on WhiteBIT with a total value of at least 10 USDT (or…",
@@ -2086,24 +2094,6 @@
    "why": "small",
    "perUserUsd": 5,
    "netUsd": 1.05
-  },
-  {
-   "id": "tg:coinstore_global/10483",
-   "venue": "Coinstore",
-   "title": "Christmas invite challenge is here!",
-   "url": "https://t.me/coinstore_global/10483",
-   "why": "small",
-   "perUserUsd": 20,
-   "netUsd": -0.99
-  },
-  {
-   "id": "tg:coinstore_global/10481",
-   "venue": "Coinstore",
-   "title": "Christmas spot trading challenge is live soon!",
-   "url": "https://t.me/coinstore_global/10481",
-   "why": "small",
-   "perUserUsd": 30,
-   "netUsd": -1.99
   },
   {
    "id": "tg:CEXIO_Announcements/3559",
@@ -2155,23 +2145,6 @@
    "why": "small",
    "perUserUsd": 99,
    "netUsd": 0.7
-  },
-  {
-   "id": "tg:coinstore_global/10469",
-   "venue": "Coinstore",
-   "title": "Christmas chat challenge is here!",
-   "url": "https://t.me/coinstore_global/10469",
-   "why": "small",
-   "perUserUsd": 20,
-   "netUsd": 0.01
-  },
-  {
-   "id": "tg:coinstore_global/10467",
-   "venue": "Coinstore",
-   "title": "Coinstore Christmas community festival",
-   "url": "https://t.me/coinstore_global/10467",
-   "why": "small",
-   "netUsd": 0.04
   },
   {
    "id": "mexc:17827791540276",
@@ -2560,8 +2533,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 344.68,
-   "netUsd": 1.47
+   "perUserUsd": 341.88,
+   "netUsd": 1.45
   },
   {
    "id": "tg:Toobit_announcements/6423",
