@@ -1,6 +1,7 @@
 import { promoScore } from "@/lib/promoscore";
 import { LocalTime } from "@/components/LocalTime";
 import { MyStatus } from "@/components/MyStatus";
+import { CondChanged } from "@/components/CondChanged";
 import { Updated } from "@/components/Updated";
 import { VENUE_KYC } from "@/config/venue-facts";
 /** 19.12: the promo rules do not say, the exchange requires KYC of every account */
@@ -10,7 +11,7 @@ import { VerifiedFacts } from "@/components/VerifiedFacts";
 import { WhyPromo } from "@/components/WhyPromo";
 import { catLabel } from "@/lib/catlabel";
 import { ldJson } from "@/lib/ldjson";
-import { endedBySlug, endedPromos } from "@/lib/archive";
+import { condChange, endedBySlug, endedPromos } from "@/lib/archive";
 import { EndedPromo } from "./ended";
 import { geoAllowed } from "@/lib/geo";
 import { alt, withOg } from "@/lib/seo";
@@ -441,6 +442,7 @@ export default async function PromoPage({ params }: { params: Params }) {
   const refUrl = !isPool(p) && venueCfg?.refUrl ? venueCfg.refUrl : undefined;
   const R = RULES_TX[lang];
   const det = details?.[p.id];
+  const chg = condChange(p);
   // audit 07.12 (wave 0, truth): what the steps really ask for — a broker stock transfer is not titled "airdrop", a lucky draw
   // not "up to X per person" (the same rules as on the cards)
   const ex0 = faqs?.[p.id];
@@ -522,6 +524,7 @@ export default async function PromoPage({ params }: { params: Params }) {
     [t.detail.end, p.endsAt ? <>{dateFull(p.endsAt, lang)}<LocalTime at={p.endsAt} lang={lang} /> <span className="text-ink-3">· {duration(p.endsAt - now, t.time)}</span></> : p.evergreen ? t.card.ongoing : t.detail.noData],
     [t.detail.published, p.publishedAt ? dateFull(p.publishedAt, lang) : t.detail.noData],
   ];
+  if (chg) facts.push([({ uk: "Зміни умов", en: "Rule changes", ru: "Изменения условий" } as const)[lang], <a href="#changed" className="font-bold text-amber underline">{dateFull(chg.at, lang)} ↓</a>]);
   if (m.chain) facts.push([t.detail.chain, m.chain]);
   if (m.tvlUsd) facts.push([t.card.tvl, compactUsd(m.tvlUsd, lang)]);
   facts.push([t.detail.source, m.source ? dmyText(m.source, lang) : `${p.venue.name} · ${new URL(p.url).hostname}`]);   // audit 11.12: en date format
@@ -798,6 +801,9 @@ export default async function PromoPage({ params }: { params: Params }) {
 
 
         {!isPool(p) && actions}
+
+        {/* 24.12 (audit brief 2.4): the rules' key points changed since an earlier read — up front, not in the folded detail */}
+        {chg && <CondChanged c={chg} lang={lang} labels={R.fact} nowFacts={det?.facts ?? []} day={new Date(chg.at).toLocaleDateString(lang === "en" ? "en-GB" : lang === "uk" ? "uk-UA" : "ru-RU", { day: "numeric", month: "long", timeZone: "UTC" })} />}
 
 
         {/* "how much would I get" — only when the amount you put in changes the result (audit 14.11: a calculator on fixed

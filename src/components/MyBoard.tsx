@@ -11,7 +11,10 @@ import { Select } from "./Select";
 import { deadlineReminder, icsFile } from "@/lib/ics";
 import { loadTrack, patchTrack, saveTrack, STATUSES, trackStats, TRACK_EVT, type Status, type Track } from "@/lib/track";
 
-export interface MyPromo { id: string; title: string; venue: Venue; url: string; href: string; endsAt?: number; category: string; reward?: string }
+export interface MyPromo { id: string; title: string; venue: Venue; url: string; href: string; endsAt?: number; category: string; reward?: string; changedAt?: number }
+// 24.12 (audit brief 2.4): the rules changed after the reader set their status — worth a second look
+const CHG: Record<Locale, (d: string) => string> = { uk: (d) => `⚠ умови змінилися ${d}`, en: (d) => `⚠ rules changed ${d}`, ru: (d) => `⚠ условия изменились ${d}` };
+const CHG_DAYS = 30 * 86400_000;
 const CAL_T: Record<Locale, string> = { uk: "Дедлайн акції", en: "Promo deadline", ru: "Дедлайн акции" };
 const CAL_ALL: Record<Locale, string> = { uk: "Дедлайни в календар (.ics) — нагадування за день", en: "Deadlines to calendar (.ics) — a day-before reminder", ru: "Дедлайны в календарь (.ics) — напоминание за день" };
 type Sort = "deadline" | "recent" | "earned" | "venue";
@@ -150,6 +153,9 @@ export function MyBoard({ promos, lang }: { promos: MyPromo[]; lang: Locale }) {
                     {p ? p.venue.name : `${tr.venue ?? ""} · ${T.gone}`}
                     {left !== undefined && left > 0 && <span className={soon ? " text-rose" : ""}> · {t.card.endsIn} {duration(left, t.time)}{soon ? ` · ${T.deadlineSoon}` : ""}</span>}
                   </div>
+                  {p?.changedAt && p.changedAt > (tr.at ?? 0) && now - p.changedAt < CHG_DAYS && tr.status !== "skipped" && tr.status !== "done" && (
+                    <a href={`${p.href}#changed`} data-track="my-changed" className="mt-1 inline-block text-sm font-bold text-amber underline">{CHG[lang](new Date(p.changedAt).toLocaleDateString(lang === "en" ? "en-GB" : lang === "uk" ? "uk-UA" : "ru-RU", { day: "numeric", month: "short" }))}</a>
+                  )}
                 </div>
               </div>
               <Select label={T.status[tr.status]} value={tr.status} onChange={(v) => update(id, { status: v }, p)}

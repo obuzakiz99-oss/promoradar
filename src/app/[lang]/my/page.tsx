@@ -11,7 +11,7 @@ import { MyBoard, type MyPromo } from "@/components/MyBoard";
 import { MyRadar, type RadarPromo } from "@/components/MyRadar";
 import { needOf } from "@/lib/radar";
 import type { Promo } from "@/lib/types";
-import { endedPromos } from "@/lib/archive";
+import { condChange, endedPromos } from "@/lib/archive";
 import { realOf } from "@/lib/titletpl";
 import { VENUES } from "@/config/site";
 import { VENUE_KYC } from "@/config/venue-facts";
@@ -43,7 +43,7 @@ export default async function My({ params }: { params: Params }) {
   const t = getDict(lang), T = TOOLS[lang];
   const { promos, fetchedAt } = await getPromos(lang);
   const light: MyPromo[] = promos.map((p) => ({
-    id: p.id, title: p.title, venue: p.venue, url: p.url, href: withBase(`/${lang}/p/${slugOf(p)}/`), endsAt: p.endsAt, category: p.category, reward: p.reward?.label && fmtLabel(p.reward.label, lang),
+    id: p.id, title: p.title, venue: p.venue, url: p.url, href: withBase(`/${lang}/p/${slugOf(p)}/`), endsAt: p.endsAt, category: p.category, reward: p.reward?.label && fmtLabel(p.reward.label, lang), changedAt: condChange(p)?.at,
   }));
   // 17.12 «Мій радар»: what is new for the reader's exchanges / types since the last visit (exchange promos only)
   const radar: RadarPromo[] = promos.filter((p) => !p.sponsored && p.category !== "farming").map((p) => ({
