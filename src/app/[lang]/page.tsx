@@ -1,3 +1,4 @@
+import { RadarNewBanner } from "@/components/RadarNewBanner";
 import { ldJson } from "@/lib/ldjson";
 import { friendlyRank } from "@/lib/rank";
 import { notFound } from "next/navigation";
@@ -205,6 +206,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <HeroArt className="mx-auto hidden aspect-[6/5] w-full max-w-lg sm:block" />
           </div>
         </section>
+
+        <RadarNewBanner lang={lang} />
 
         {/* 17.12 (conversion brief §1): on a phone the first promos come right after the short hero, «Акція дня» after them;
             from sm up the order stays as designed (deal, then top promos) */}

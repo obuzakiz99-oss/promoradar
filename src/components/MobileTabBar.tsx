@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { useSaved } from "./SaveButton";
 import { NAMES } from "@/lib/i18n";
+import { useRadarNew } from "@/lib/radar-new";
 
 type L = "uk" | "en" | "ru";
 const I = {
@@ -22,11 +23,13 @@ const I = {
  * Also scrolls every horizontal tab strip so its active tab is in view.
  */
 const RADAR: Record<L, string> = { uk: "Радар", en: "Radar", ru: "Радар" };
+const NEW_ARIA: Record<L, (n: number) => string> = { uk: (n) => `нових для вас: ${n}`, en: (n) => `new for you: ${n}`, ru: (n) => `новых для вас: ${n}` };
 const RADAR_ARIA: Record<L, string> = { uk: "Радар: мій радар і збережені", en: "Radar: my radar and saved", ru: "Радар: мой радар и сохранённые" };
 
 export function MobileTabBar({ lang, base }: { lang: L; base: string }) {
   const seg = (usePathname() ?? "").split("/").filter(Boolean)[1] ?? "";
   const saved = useSaved().length;
+  const fresh = useRadarNew();
   useEffect(() => {
     // audit 23.11: scrollIntoView also scrolled the PAGE down ~100 px on the home page (its tab strip sits below the first
     // screen) and hid the hero under the header — only the strip itself is scrolled sideways now
@@ -39,12 +42,14 @@ export function MobileTabBar({ lang, base }: { lang: L; base: string }) {
     });
   }, [seg]);
   const N = NAMES[lang];
-  const items: Array<{ href: string; label: string; aria?: string; icon: React.ReactNode; on: boolean; badge?: number }> = [
+  const newN = seg === "my" ? 0 : fresh ?? 0;
+  const items: Array<{ href: string; label: string; aria?: string; icon: React.ReactNode; on: boolean; badge?: number; hot?: boolean }> = [
     { href: `${base}/${lang}/promos/`, label: N.promos, icon: I.promos, on: ["", "promos", "p", "v", "drops", "zero-fees", "t", "bonuses", "calc"].includes(seg) },
     { href: `${base}/${lang}/earn/`, label: N.earnSection, icon: I.yield, on: ["launchpools", "earn", "dex", "lp", "fixed", "history", "insights", "hedge"].includes(seg) },
     // 24.12 (owner's audit brief, stage 1: "Етап 1 далі"): «Мій радар» — the return path (radar, saved promos, Telegram
     // alerts) — takes the unlocks place; unlocks, the promo calendar and token sales stay one tap away under «Ще»
-    { href: `${base}/${lang}/my/`, label: RADAR[lang], aria: saved ? `${RADAR_ARIA[lang]} (${N.saved}: ${saved})` : RADAR_ARIA[lang], icon: I.radar, on: seg === "my", badge: saved },
+    // 24.12 (audit brief 2.3): new promos for the reader's radar since they last opened it — a lime badge; else the saved count
+    { href: `${base}/${lang}/my/`, label: RADAR[lang], aria: [RADAR_ARIA[lang], newN ? NEW_ARIA[lang](newN) : "", saved ? `${N.saved}: ${saved}` : ""].filter(Boolean).join(", "), icon: I.radar, on: seg === "my", badge: newN || saved, hot: !!newN },
     { href: `${base}/${lang}/learn/`, label: N.learn, icon: I.learn, on: ["learn", "best", "check", "blog"].includes(seg) },
     { href: `${base}/${lang}/more/`, label: N.more, icon: I.more, on: ["more", "calendar", "unlocks", "sales"].includes(seg) },
   ];
@@ -56,7 +61,7 @@ export function MobileTabBar({ lang, base }: { lang: L; base: string }) {
           <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{x.icon}</svg>
           {x.label}
           {/* audit 07.12 (wave 3): the saved counter is not a warning — neutral, not amber; labels stay 12px (tab-bar captions, like iOS/Android; 14px wraps "Новачкам" in a 78px tab) */}
-          {x.badge ? <span aria-hidden="true" className="absolute right-[22%] top-1.5 grid min-w-4 place-items-center rounded-full bg-ink px-1 text-xs font-bold leading-4 text-bg">{x.badge}</span> : null}
+          {x.badge ? <span aria-hidden="true" className={`absolute right-[22%] top-1.5 grid min-w-4 place-items-center rounded-full px-1 text-xs font-bold leading-4 ${x.hot ? "bg-lime text-on-accent" : "bg-ink text-bg"}`}>{x.badge}</span> : null}
         </a>
       ))}
     </nav>

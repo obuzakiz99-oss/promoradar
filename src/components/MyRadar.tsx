@@ -6,6 +6,7 @@ import type { Promo, Venue } from "@/lib/types";
 import { geoAllowed, readCountry } from "@/lib/geo";
 import { duration } from "@/lib/format";
 import { VenueLogo } from "./VenueLogo";
+import { AIMS, EMPTY_PREFS as EMPTY, matches, parsePrefs, PARTS, RADAR_KEY as KEY, RADAR_SEEN as SEEN, tuned as isTuned, type Aim, type Need, type Part, type Prefs } from "@/lib/radar";
 import { HAS_ALERTS, MAX_ALERT_VENUES, botLink, radarPayload } from "@/lib/tgalerts";
 
 /**
@@ -13,6 +14,7 @@ import { HAS_ALERTS, MAX_ALERT_VENUES, botLink, radarPayload } from "@/lib/tgale
  * shows what is NEW for them since the last visit and what of theirs ends soon. Everything stays in this browser
  * (localStorage "pr:radar"), no account, nothing sent anywhere unless the reader taps «Отримувати в Telegram» (18.12). Country comes from the site-wide choice (pr:cc).
  */
+export type { Need } from "@/lib/radar";
 export interface RadarPromo {
   id: string; title: string; venue: Venue; href: string; category: string; publishedAt: number; endsAt?: number;
   reward?: string; geo?: NonNullable<Promo["meta"]>["geo"];
@@ -25,22 +27,6 @@ export interface RadarPromo {
   /** our realistic estimate in $ (the card's «≈ $X»), only when reliable */
   real?: number;
 }
-export type Need = "none" | "deposit" | "trade" | "unknown";
-type Part = "all" | "noDeposit" | "noTrade" | "deposit" | "trade";
-type Aim = "exchange" | "hunter" | "trader";
-interface Prefs { venues: string[]; cats: string[]; part: Part; aims: Aim[] }
-const AIMS: Aim[] = ["exchange", "hunter", "trader"];
-// PRO strategy brief (17.12): three ways people use the site — a promo fits if it fits ANY chosen interest
-const WEEK = 7 * 86400_000;
-const aimFits = (p: RadarPromo, a: Aim, now: number) =>
-  a === "exchange" ? ["earn", "bonus", "referral", "airdrop"].includes(p.category)
-  : a === "hunter" ? p.need === "none" || ["bonus", "airdrop", "referral"].includes(p.category) || (!!p.endsAt && p.endsAt - now < WEEK)
-  : p.category === "competition" || !!p.futures || p.need === "trade";
-const KEY = "pr:radar", SEEN = "pr:radar:seen";
-const PARTS: Part[] = ["all", "noDeposit", "noTrade", "deposit", "trade"];
-// a strict choice never shows promos whose rules don't say what they need ("unknown")
-const EMPTY: Prefs = { venues: [], cats: [], part: "all", aims: [] };
-const fits = (n: Need, part: Part) => part === "all" || (part === "noDeposit" ? n === "none" : part === "noTrade" ? n === "none" || n === "deposit" : part === "deposit" ? n === "deposit" : n === "trade");
 const CATS = ["bonus", "competition", "airdrop", "earn", "referral", "listing", "other"];
 const L: Record<Locale, {
   title: string; sub: string; ex: string; types: string; allEx: string; allTypes: string; country: (c: string) => string; anyCountry: string;
@@ -96,7 +82,7 @@ export function MyRadar({ promos, lang, now }: { promos: RadarPromo[]; lang: Loc
   const [cc, setCc] = useState("any");
   const [saved, setSaved] = useState(0);
   useEffect(() => {
-    try { const p = JSON.parse(localStorage.getItem(KEY) || "null"); if (p) setPrefs({ venues: p.venues ?? [], cats: p.cats ?? [], part: PARTS.includes(p.part) ? p.part : "all", aims: (p.aims ?? []).filter((a: Aim) => AIMS.includes(a)) }); } catch { /* blocked */ }
+    try { const p = localStorage.getItem(KEY); if (p) setPrefs(parsePrefs(p)); } catch { /* blocked */ }
     // "since last visit": frozen for this tab session, so reloading the page doesn't empty the list
     try {
       let s = sessionStorage.getItem(SEEN);
@@ -119,16 +105,10 @@ export function MyRadar({ promos, lang, now }: { promos: RadarPromo[]; lang: Loc
     for (const p of promos) if (p.venue.kind === "cex") n.set(p.venue.id, { v: p.venue, n: (n.get(p.venue.id)?.n ?? 0) + 1 });
     return [...n.values()].sort((a, b) => b.n - a.n).slice(0, 16).map((x) => x.v);
   }, [promos]);
-  const mine = useMemo(() => promos.filter((p) =>
-    (!prefs.venues.length || prefs.venues.includes(p.venue.id))
-    && (!prefs.cats.length || prefs.cats.includes(p.category))
-    && fits(p.need, prefs.part)
-    && (!prefs.aims.length || prefs.aims.some((a) => aimFits(p, a, now)))
-    && geoAllowed({ venue: p.venue, meta: { geo: p.geo } } as unknown as Promo, cc)
-    && (!p.endsAt || p.endsAt > now)), [promos, prefs, cc, now]);
+  const mine = useMemo(() => matches(promos, prefs, cc, now), [promos, prefs, cc, now]);
   const fresh = since === null ? [] : mine.filter((p) => p.publishedAt > since).sort((a, b) => b.publishedAt - a.publishedAt);
   // 17.12 (PRO brief, personal recommendations): ranked only by our realistic estimate — never by partner links
-  const tuned = prefs.venues.length > 0 || prefs.cats.length > 0 || prefs.part !== "all" || prefs.aims.length > 0;
+  const tuned = isTuned(prefs);
   const best = tuned ? mine.filter((p) => p.real !== undefined).sort((a, b) => b.real! - a.real!).slice(0, 3) : [];
   const soon = mine.filter((p) => p.endsAt && p.endsAt - now < 3 * 86400_000).sort((a, b) => a.endsAt! - b.endsAt!).slice(0, 5);
   const day = (ms: number) => new Date(ms).toLocaleDateString(lang === "en" ? "en-GB" : lang === "uk" ? "uk-UA" : "ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
