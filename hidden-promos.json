@@ -1,5 +1,5 @@
 {
- "at": 1798255721838,
+ "at": 1798257562826,
  "items": [
   {
    "id": "biconomy:65774863887513",
@@ -354,6 +354,13 @@
    "url": "https://t.me/HotsCoinAnnouncements/2885",
    "why": "ended",
    "of": "2026-12-23T15:59"
+  },
+  {
+   "id": "tg:HTXGlobalAnnouncementChannel/16024",
+   "venue": "HTX",
+   "title": "Don't wait for your boss to hand out a year-end bonus",
+   "url": "https://t.me/HTXGlobalAnnouncementChannel/16024",
+   "why": "news"
   },
   {
    "id": "tg:coinstore_global/10485",
@@ -883,13 +890,6 @@
    "of": "2026-12-17T23:59"
   },
   {
-   "id": "tg:Kucoin_News/37556",
-   "venue": "KuCoin",
-   "title": "Community Weekly Activity: Referral Rush",
-   "url": "https://t.me/Kucoin_News/37556",
-   "why": "news"
-  },
-  {
    "id": "biconomy:65296313836825",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – AWE, HOLO,BNKR & ACU Locked Products: Enjoy Up to 24.33% APR in Rewards!",
@@ -1117,14 +1117,6 @@
    "of": "2026-12-15T08:00"
   },
   {
-   "id": "kucoin:359317",
-   "venue": "KuCoin",
-   "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
-   "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US",
-   "why": "ended",
-   "of": "2026-12-10T08:00"
-  },
-  {
    "id": "bybit:mena-exclucsive-vip-welcome-rewards-deposit-trade-for-up-to-1-750-usdt--art10376399e577",
    "venue": "Bybit",
    "title": "[MENA Exclucsive] VIP Welcome Rewards: Deposit & Trade to Earn Up to 1,750 USDT",
@@ -1251,7 +1243,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.54
+   "netUsd": 2.61
   },
   {
    "id": "tg:MEXCofficialNews/39090",
@@ -1302,7 +1294,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24722.9,
+   "perUserUsd": 24510.4,
    "netUsd": 12.45
   },
   {
@@ -1393,7 +1385,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.73
+   "netUsd": 1.78
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1418,8 +1410,8 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1741.6,
-   "netUsd": 0.37
+   "perUserUsd": 1727.9499999999998,
+   "netUsd": 0.36
   },
   {
    "id": "tg:Phemex_Announcements/8219",
@@ -1520,7 +1512,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.52
+   "netUsd": 4.53
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1544,7 +1536,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1572.05,
+   "perUserUsd": 1562.78,
    "netUsd": 1.46
   },
   {
@@ -1626,7 +1618,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 747.8672986480001,
+   "perUserUsd": 746.1611375104001,
    "netUsd": -0.13
   },
   {
@@ -1635,7 +1627,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.88
+   "netUsd": 0.87
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1837,7 +1829,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.639,
+   "perUserUsd": 4.615,
    "netUsd": 0.02
   },
   {
@@ -1853,7 +1845,7 @@
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65557916758297--XTEN-Trading-Competition-Share-45-000-XTEN",
    "why": "small",
-   "perUserUsd": 1557.36,
+   "perUserUsd": 1556.46,
    "netUsd": 0.28
   },
   {
@@ -1916,8 +1908,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 536,
-   "netUsd": 7.97
+   "perUserUsd": 538.08,
+   "netUsd": 8
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1935,6 +1927,13 @@
    "url": "https://t.me/HotsCoinAnnouncements/2896",
    "why": "small",
    "netUsd": 0.05
+  },
+  {
+   "id": "tg:Kucoin_News/37648",
+   "venue": "KuCoin",
+   "title": "Community Weekly Activity: Referral Rush",
+   "url": "https://t.me/Kucoin_News/37648",
+   "why": "social"
   },
   {
    "id": "tg:btsenews/5779",
@@ -2075,15 +2074,6 @@
    "why": "small",
    "perUserUsd": 14,
    "netUsd": 1
-  },
-  {
-   "id": "tg:HTXGlobalAnnouncementChannel/16024",
-   "venue": "HTX",
-   "title": "Don't wait for your boss to hand out a year-end bonus",
-   "url": "https://t.me/HTXGlobalAnnouncementChannel/16024",
-   "why": "raffle",
-   "perUserUsd": 2026,
-   "netUsd": 101.3
   },
   {
    "id": "tg:coinstore_global/10483",
@@ -2565,7 +2555,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 368.2,
+   "perUserUsd": 367.36,
    "netUsd": 1.58
   },
   {
