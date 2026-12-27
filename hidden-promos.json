@@ -1,5 +1,5 @@
 {
- "at": 1798354328305,
+ "at": 1798356022183,
  "items": [
   {
    "id": "biconomy:65802496920345",
@@ -950,13 +950,6 @@
    "of": "2026-12-13T23:59"
   },
   {
-   "id": "tg:Kucoin_News/37576",
-   "venue": "KuCoin",
-   "title": "Whether you’re starting your trading journey or rallying your referral team, make every second count",
-   "url": "https://www.kucoin.com/campaigns/Relay_Game?rcode=CXEEPG3P",
-   "why": "news"
-  },
-  {
    "id": "biconomy:65321051458329",
    "venue": "Biconomy.com",
    "title": "MET Futures Carnival · Trade & Win Up to 2,130 USDT!",
@@ -1206,6 +1199,14 @@
    "why": "region"
   },
   {
+   "id": "tg:MEXCofficialNews/39102",
+   "venue": "MEXC",
+   "title": "With 5 prize tiers worth $20 to $1,000, every draw wins while prizes last!",
+   "url": "https://www.mexc.com/campaigns/TCG-Chase",
+   "why": "small",
+   "netUsd": 0.03
+  },
+  {
    "id": "tg:Phemex_Announcements/8235",
    "venue": "Phemex",
    "title": "US stock markets may be closed for Christmas, but the Phemex 7th Anniversary Lucky Draw is still live!",
@@ -1355,7 +1356,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.46
+   "netUsd": 2.4
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1397,7 +1398,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24664,
+   "perUserUsd": 24743.85,
    "netUsd": 12.45
   },
   {
@@ -1488,7 +1489,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.68
+   "netUsd": 1.63
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1504,7 +1505,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1701.35,
+   "perUserUsd": 1706.25,
    "netUsd": 0.35
   },
   {
@@ -1606,7 +1607,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.72
+   "netUsd": 4.71
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1621,7 +1622,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1582.19,
+   "perUserUsd": 1586.35,
    "netUsd": 1.46
   },
   {
@@ -1703,7 +1704,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 678.4834123856,
+   "perUserUsd": 678.199052196,
    "netUsd": -0.16
   },
   {
@@ -1914,7 +1915,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.694,
+   "perUserUsd": 4.696000000000001,
    "netUsd": 0.02
   },
   {
@@ -1991,8 +1992,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 535.6800000000001,
-   "netUsd": 7.96
+   "perUserUsd": 534.04,
+   "netUsd": 7.94
   },
   {
    "id": "tg:LBanknews/21187",
@@ -2524,7 +2525,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 334.03999999999996,
+   "perUserUsd": 333.9,
    "netUsd": 1.41
   },
   {
