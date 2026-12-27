@@ -1,5 +1,5 @@
 {
- "at": 1798374298586,
+ "at": 1798376139248,
  "items": [
   {
    "id": "biconomy:65802496920345",
@@ -293,6 +293,27 @@
    "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
    "why": "ended",
    "of": "2026-12-23T23:59"
+  },
+  {
+   "id": "biconomy:65507462009369",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – SOMI, REZ、SPK & FARTCOIN Locked Products: Enjoy Up to 24.33% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65507462009369-Biconomy-com-Earn-SOMI-REZ-SPK-FARTCOIN-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
+   "why": "news"
+  },
+  {
+   "id": "tg:Kucoin_News/37635",
+   "venue": "KuCoin",
+   "title": "The year isn’t over — Neither are the rewards",
+   "url": "https://www.kucoin.com/competition/ka_proof_TisSeason261217",
+   "why": "news"
+  },
+  {
+   "id": "tg:LBanknews/21175",
+   "venue": "LBank",
+   "title": "LBank is teaming up with @CobakOfficial to celebrate the holidays with 70,000 USDT in rewards up for grabs",
+   "url": "https://www.lbank.com/event-new/10004210-CBK-HOLIDAY?qcode=9it2j&scode=smarket-tg",
+   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37632",
@@ -1347,7 +1368,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.33
+   "netUsd": 2.31
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1389,7 +1410,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24923.85,
+   "perUserUsd": 24905,
    "netUsd": 12.45
   },
   {
@@ -1480,7 +1501,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.59
+   "netUsd": 1.58
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1496,8 +1517,8 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1710.4499999999998,
-   "netUsd": 0.36
+   "perUserUsd": 1707.3,
+   "netUsd": 0.35
   },
   {
    "id": "tg:Phemex_Announcements/8219",
@@ -1598,7 +1619,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.86
+   "netUsd": 4.82
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1613,7 +1634,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1593.32,
+   "perUserUsd": 1593,
    "netUsd": 1.46
   },
   {
@@ -1695,7 +1716,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 659.715639872,
+   "perUserUsd": 659.4312796824,
    "netUsd": -0.17
   },
   {
@@ -1897,7 +1918,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.696000000000001,
+   "perUserUsd": 4.692,
    "netUsd": 0.02
   },
   {
@@ -1974,8 +1995,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 549.52,
-   "netUsd": 8.18
+   "perUserUsd": 546.04,
+   "netUsd": 8.12
   },
   {
    "id": "tg:LBanknews/21187",
@@ -2442,31 +2463,6 @@
    "of": "tg:binance_announcements/9265 (earn)"
   },
   {
-   "id": "biconomy:65507462009369",
-   "venue": "Biconomy.com",
-   "title": "Biconomy.com Earn – SOMI, REZ、SPK & FARTCOIN Locked Products: Enjoy Up to 24.33% APR in Rewards!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65507462009369-Biconomy-com-Earn-SOMI-REZ-SPK-FARTCOIN-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
-   "why": "duplicate",
-   "of": "biconomy:65775440920985 (series)"
-  },
-  {
-   "id": "tg:Kucoin_News/37635",
-   "venue": "KuCoin",
-   "title": "The year isn’t over — Neither are the rewards",
-   "url": "https://www.kucoin.com/competition/ka_proof_TisSeason261217",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37685 (recap)"
-  },
-  {
-   "id": "tg:LBanknews/21175",
-   "venue": "LBank",
-   "title": "LBank is teaming up with @CobakOfficial to celebrate the holidays with 70,000 USDT in rewards up for grabs",
-   "url": "https://www.lbank.com/event-new/10004210-CBK-HOLIDAY?qcode=9it2j&scode=smarket-tg",
-   "why": "small",
-   "perUserUsd": 600,
-   "netUsd": 1.76
-  },
-  {
    "id": "tg:Bitget_Announcements/18786",
    "venue": "Bitget",
    "title": "Trade & Earn with Bitget Cash+ — Up to 9.5% APR!",
@@ -2498,7 +2494,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 324.79999999999995,
+   "perUserUsd": 324.65999999999997,
    "netUsd": 1.37
   },
   {
