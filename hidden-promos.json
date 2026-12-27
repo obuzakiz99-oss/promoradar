@@ -1,5 +1,5 @@
 {
- "at": 1798367019495,
+ "at": 1798368232076,
  "items": [
   {
    "id": "biconomy:65802496920345",
@@ -323,20 +323,6 @@
    "url": "https://www.okx.com/help/okx-flash-earn-lite-strn-is-now-live-subscribe-btc-okb-rlusd-or-strn-to-share-4000000-strn?channelid=ACE505900",
    "why": "ended",
    "of": "2026-12-23T07:00"
-  },
-  {
-   "id": "mexc:17827791540414",
-   "venue": "MEXC",
-   "title": "MEXC Christmas Countdown Party: Daily Festive Mystery Boxes of Up to 1 BTC",
-   "url": "https://www.mexc.com/announcements/article/mexc-christmas-countdown-party-17827791540414",
-   "why": "news"
-  },
-  {
-   "id": "mexc:17827791540412",
-   "venue": "MEXC",
-   "title": "Airdrop+: Predict.fun (PREDICT) Listing with $42,200 in PREDICT & 27,800 USDT in Rewards",
-   "url": "https://www.mexc.com/announcements/article/airdrop-17827791540412",
-   "why": "news"
   },
   {
    "id": "tg:MEXCofficialNews/39040",
@@ -1048,13 +1034,6 @@
    "of": "2026-12-23T00:00"
   },
   {
-   "id": "mexc:17827791540208",
-   "venue": "MEXC",
-   "title": "MEXC Daily Renewal Initiative: Enjoy the Lowest BTC Fees & Share Up to $10M in Rewards",
-   "url": "https://www.mexc.com/announcements/article/mexc-daily-renewal-initiative-17827791540208",
-   "why": "news"
-  },
-  {
    "id": "binance:dac02c6618d94057b46cceb12199a949",
    "venue": "Binance",
    "title": "Africa Mobile Money Buy Crypto",
@@ -1187,6 +1166,15 @@
    "title": "Nigeria P2P Featured Ads Program Update",
    "url": "https://announcements.bybit.com/en-US/article/nigeria-p2p-featured-ads-program-update--art94fce56bd86d/",
    "why": "region"
+  },
+  {
+   "id": "tg:Kucoin_News/37739",
+   "venue": "KuCoin",
+   "title": "Join KuKu’s cosmic adventure for a chance to share 20,000 USDT, plus an extra 100 USDT in community rewards!",
+   "url": "https://www.kucoin.com/campaigns/KuKu_Crypto_Zodiac",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 1.23
   },
   {
    "id": "tg:Toobit_announcements/6532",
@@ -1338,7 +1326,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.45
+   "netUsd": 2.42
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1380,7 +1368,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24890.35,
+   "perUserUsd": 24892.6,
    "netUsd": 12.45
   },
   {
@@ -1450,6 +1438,14 @@
    "netUsd": 12.31
   },
   {
+   "id": "tg:MEXCofficialNews/39081",
+   "venue": "MEXC",
+   "title": "MEXC $1,000,000 Christmas Carnival Is LIVE!",
+   "url": "https://www.mexc.com/campaigns/ChristmasCarnival",
+   "why": "raffle",
+   "netUsd": 166.67
+  },
+  {
    "id": "tg:WhiteBIT/13708",
    "venue": "WhiteBIT",
    "title": "Ready to test your knowledge? — …for a share of the 300 USDT prize pool",
@@ -1471,7 +1467,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.67
+   "netUsd": 1.65
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1487,7 +1483,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1705.8999999999999,
+   "perUserUsd": 1707.3,
    "netUsd": 0.35
   },
   {
@@ -1604,7 +1600,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1593.79,
+   "perUserUsd": 1592.74,
    "netUsd": 1.46
   },
   {
@@ -1686,7 +1682,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 654.3127962696,
+   "perUserUsd": 653.7440758904,
    "netUsd": -0.17
   },
   {
@@ -1974,8 +1970,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 542.24,
-   "netUsd": 8.06
+   "perUserUsd": 541.48,
+   "netUsd": 8.05
   },
   {
    "id": "tg:LBanknews/21187",
@@ -2129,15 +2125,6 @@
    "netUsd": 0.7
   },
   {
-   "id": "mexc:17827791540276",
-   "venue": "MEXC",
-   "title": "Daily Combo Prediction Challenge: Share 100,000 USDT in Rewards",
-   "url": "https://www.mexc.com/announcements/article/daily-combo-prediction-challenge-17827791540276",
-   "why": "small",
-   "perUserUsd": 40,
-   "netUsd": 4
-  },
-  {
    "id": "kucoin:364419",
    "venue": "KuCoin",
    "title": "KuMining Holidays: Mine Your Way Into 2027!",
@@ -2264,14 +2251,6 @@
    "netUsd": 4.97
   },
   {
-   "id": "tg:MEXCofficialNews/39081",
-   "venue": "MEXC",
-   "title": "MEXC $1,000,000 Christmas Carnival Is LIVE!",
-   "url": "https://www.mexc.com/campaigns/ChristmasCarnival",
-   "why": "duplicate",
-   "of": "mexc:17827791540252 (recap)"
-  },
-  {
    "id": "biconomy:65717048319513",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – ARX, GEN、MOODENG & BOME Locked Products: Enjoy Up to 24.33% APR in Rewards!",
@@ -2360,14 +2339,6 @@
    "why": "small",
    "perUserUsd": 200,
    "netUsd": -7.38
-  },
-  {
-   "id": "tg:Kucoin_News/37680",
-   "venue": "KuCoin",
-   "title": "Celebrate the New Year with a chance to share 20,000 USDT, plus an extra 100 USDT in social rewards",
-   "url": "https://www.kucoin.com/campaigns/KuKu_Crypto_Zodiac",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37739 (url)"
   },
   {
    "id": "tg:Kucoin_News/37677",
@@ -2506,7 +2477,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 322.14,
+   "perUserUsd": 321.86,
    "netUsd": 1.35
   },
   {
