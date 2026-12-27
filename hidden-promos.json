@@ -1,5 +1,5 @@
 {
- "at": 1798363338560,
+ "at": 1798365194231,
  "items": [
   {
    "id": "biconomy:65802496920345",
@@ -285,6 +285,13 @@
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "ended",
    "of": "2026-12-17T16:00"
+  },
+  {
+   "id": "tg:ourbitofficial/4364",
+   "venue": "Ourbit",
+   "title": "New User First Trade: Unwrap gift boxes for up to 15 USDT (100% win rate)",
+   "url": "https://www.ourbit.com/activity/kol?id=8080c90996c547f29c524b7cc386b41b",
+   "why": "news"
   },
   {
    "id": "biconomy:65501338353177",
@@ -1258,6 +1265,15 @@
    "netUsd": 100
   },
   {
+   "id": "gate:103492",
+   "venue": "Gate",
+   "title": "Convert New Year Rewards: 2 USDT for Your First Trade, Up to 100 USDT for Check-Ins",
+   "url": "https://www.gate.com/announcements/article/103492",
+   "why": "small",
+   "perUserUsd": 100,
+   "netUsd": 0.5
+  },
+  {
    "id": "tg:LBanknews/21274",
    "venue": "LBank",
    "title": "We’ve teamed up with @CobakOfficial for $CBK Holiday, with 70,000 USDT in rewards!",
@@ -1299,15 +1315,6 @@
    "netUsd": 0.21
   },
   {
-   "id": "gate:103488",
-   "venue": "Gate",
-   "title": "Trenches 7-Day Check-in Sprint Phase 8: Trade on Robinhood Chain, Claim Up to 101 USDT",
-   "url": "https://www.gate.com/announcements/article/103488",
-   "why": "small",
-   "perUserUsd": 101,
-   "netUsd": -0.6
-  },
-  {
    "id": "tg:Bitget_Announcements/18868",
    "venue": "Bitget",
    "title": "Trading futures over the holidays? — Join us for the New Year Futures Carnival",
@@ -1315,13 +1322,6 @@
    "why": "raffle",
    "perUserUsd": 2027,
    "netUsd": 0.87
-  },
-  {
-   "id": "gate:103486",
-   "venue": "Gate",
-   "title": "Gate Research: BTC Rebounds Above 49,000 USDT, Russia’s Largest Bank Launches Crypto Trading",
-   "url": "https://www.gate.com/announcements/article/103486",
-   "why": "news"
   },
   {
    "id": "tg:HotsCoinAnnouncements/2915",
@@ -1338,7 +1338,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.42
+   "netUsd": 2.44
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1380,7 +1380,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24920,
+   "perUserUsd": 24859.8,
    "netUsd": 12.45
   },
   {
@@ -1471,7 +1471,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.65
+   "netUsd": 1.66
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1487,7 +1487,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1710.4499999999998,
+   "perUserUsd": 1710.1000000000001,
    "netUsd": 0.36
   },
   {
@@ -1589,7 +1589,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.78
+   "netUsd": 4.74
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1604,7 +1604,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1598.71,
+   "perUserUsd": 1594.33,
    "netUsd": 1.46
   },
   {
@@ -1686,7 +1686,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 687.0142180736001,
+   "perUserUsd": 682.7488152296,
    "netUsd": -0.16
   },
   {
@@ -1695,7 +1695,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.81
+   "netUsd": 0.8
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -1897,7 +1897,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
    "why": "small",
-   "perUserUsd": 4.7010000000000005,
+   "perUserUsd": 4.696000000000001,
    "netUsd": 0.02
   },
   {
@@ -1974,8 +1974,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 540,
-   "netUsd": 8.03
+   "perUserUsd": 541.92,
+   "netUsd": 8.06
   },
   {
    "id": "tg:LBanknews/21187",
@@ -2362,6 +2362,14 @@
    "netUsd": -7.38
   },
   {
+   "id": "tg:Kucoin_News/37680",
+   "venue": "KuCoin",
+   "title": "Celebrate the New Year with a chance to share 20,000 USDT, plus an extra 100 USDT in social rewards",
+   "url": "https://www.kucoin.com/campaigns/KuKu_Crypto_Zodiac",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37739 (url)"
+  },
+  {
    "id": "tg:ourbitofficial/4371",
    "venue": "Ourbit",
    "title": "Predict NBA Christmas Games: Trade to Earn 200 Gems!",
@@ -2476,15 +2484,6 @@
    "netUsd": 1.76
   },
   {
-   "id": "tg:ourbitofficial/4364",
-   "venue": "Ourbit",
-   "title": "New User First Trade: Unwrap gift boxes for up to 15 USDT (100% win rate)",
-   "url": "https://www.ourbit.com/activity/kol?id=8080c90996c547f29c524b7cc386b41b",
-   "why": "raffle",
-   "perUserUsd": 15,
-   "netUsd": 1.5
-  },
-  {
    "id": "tg:Bitget_Announcements/18786",
    "venue": "Bitget",
    "title": "Trade & Earn with Bitget Cash+ — Up to 9.5% APR!",
@@ -2516,8 +2515,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 338.24,
-   "netUsd": 1.43
+   "perUserUsd": 336.14,
+   "netUsd": 1.42
   },
   {
    "id": "tg:Toobit_announcements/6423",
