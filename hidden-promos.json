@@ -1,5 +1,5 @@
 {
- "at": 1798460793318,
+ "at": 1798462609150,
  "items": [
   {
    "id": "tg:Phemex_Announcements/8235",
@@ -16,14 +16,6 @@
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65802496920345--BCH-Trading-Competition-Share-50-BCH",
    "why": "ended",
    "of": "2026-01-02T23:59"
-  },
-  {
-   "id": "biconomy:65774863887513",
-   "venue": "Biconomy.com",
-   "title": "AAVE Futures Carnival · Trade & Win Up to 2,130 USDT!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65774863887513--AAVE-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
-   "why": "ended",
-   "of": "2026-01-01T23:59"
   },
   {
    "id": "hibt:18899474322063",
@@ -266,11 +258,25 @@
    "of": "2026-12-27T23:59"
   },
   {
+   "id": "tg:LBanknews/21194",
+   "venue": "LBank",
+   "title": "$M carnival: your reward guide",
+   "url": "https://www.lbank.com/event-new/10004234-LBank-Memecore?qcode=9it2j&scode=smarket-tg",
+   "why": "news"
+  },
+  {
    "id": "tg:MEXCofficialNews/39053",
    "venue": "MEXC",
    "title": "Share a screenshot of your favorite prize from our countdown page — We're adding $500 to 20 lucky winners'…",
    "url": "https://mexc.com/campaigns/christmas-countdown-party",
-   "why": "teaser"
+   "why": "news"
+  },
+  {
+   "id": "tg:LBanknews/21193",
+   "venue": "LBank",
+   "title": "$M carnival is here! — LBank × @MemeCore_M are bringing $70,000 in rewards to the meme community",
+   "url": "https://www.lbank.com/event-new/10004234-LBank-Memecore?qcode=9it2j&scode=smarket-tg",
+   "why": "news"
   },
   {
    "id": "tg:Toobit_announcements/6459",
@@ -352,14 +358,6 @@
    "title": "Community Weekly Activity: Referral Rush",
    "url": "https://t.me/Kucoin_News/37648",
    "why": "news"
-  },
-  {
-   "id": "biconomy:65527742723737",
-   "venue": "Biconomy.com",
-   "title": "ADA Futures Carnival · Trade & Win Up to 2,130 USDT!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65527742723737--ADA-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
-   "why": "ended",
-   "of": "2026-12-25T23:59"
   },
   {
    "id": "tg:btsenews/5779",
@@ -678,6 +676,14 @@
    "title": "Don't wait for your boss to hand out a year-end bonus",
    "url": "https://t.me/HTXGlobalAnnouncementChannel/16024",
    "why": "news"
+  },
+  {
+   "id": "biconomy:65447261527833",
+   "venue": "Biconomy.com",
+   "title": "ORCL Futures Carnival · Trade & Win Up to 2,130 USDT!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65447261527833--ORCL-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+   "why": "ended",
+   "of": "2026-12-23T23:59"
   },
   {
    "id": "tg:coinstore_global/10485",
@@ -1218,30 +1224,12 @@
    "why": "news"
   },
   {
-   "id": "gate:103527",
-   "venue": "Gate",
-   "title": "Convert Lucky Draw: 100% Guaranteed Prizes, Win Up to 0.01 BTC",
-   "url": "https://www.gate.com/announcements/article/103527",
-   "why": "raffle",
-   "perUserUsd": 481.749,
-   "netUsd": 1.91
-  },
-  {
    "id": "mexc:17827791540585",
    "venue": "MEXC",
    "title": "View Your 2026 MEXC Journey: Unlock Yearly Highlights & Share a $66,666 Prize Pool",
    "url": "https://www.mexc.com/announcements/article/view-your-2026-mexc-journey-17827791540585",
    "why": "small",
    "netUsd": 2.78
-  },
-  {
-   "id": "gate:103524",
-   "venue": "Gate",
-   "title": "CFD Referral Rewards Phase 2: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
-   "url": "https://www.gate.com/announcements/article/103524",
-   "why": "small",
-   "perUserUsd": 150,
-   "netUsd": -0.95
   },
   {
    "id": "tg:MEXCofficialNews/39104",
@@ -1258,15 +1246,6 @@
    "why": "small",
    "perUserUsd": 100,
    "netUsd": -1.5
-  },
-  {
-   "id": "gate:103521",
-   "venue": "Gate",
-   "title": "Stock Futures Trading Protection: Exclusive Benefits Now Live, Earn Up to 1,110 USDT per User",
-   "url": "https://www.gate.com/announcements/article/103521",
-   "why": "small",
-   "perUserUsd": 1110,
-   "netUsd": 3.9
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16082",
@@ -1291,7 +1270,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.553,
+   "perUserUsd": 4.564,
    "netUsd": 0.02
   },
   {
@@ -1414,7 +1393,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.31
+   "netUsd": 2.29
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1522,7 +1501,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.58
+   "netUsd": 1.56
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1538,8 +1517,8 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1642.9,
-   "netUsd": 0.32
+   "perUserUsd": 1650.6,
+   "netUsd": 0.33
   },
   {
    "id": "tg:LBanknews/21248",
@@ -1614,7 +1593,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.68
+   "netUsd": 4.72
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1629,7 +1608,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1531.45,
+   "perUserUsd": 1535.66,
    "netUsd": 1.46
   },
   {
@@ -1690,6 +1669,15 @@
    "netUsd": 0.01
   },
   {
+   "id": "biconomy:65678944408985",
+   "venue": "Biconomy.com",
+   "title": "HOME Futures Carnival · Trade & Win Up to 2,130 USDT!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65678944408985--HOME-Futures-Carnival-Trade-Win-Up-to-2-130-USDT",
+   "why": "small",
+   "perUserUsd": 2130,
+   "netUsd": 1.9
+  },
+  {
    "id": "tg:MEXCofficialNews/39071",
    "venue": "MEXC",
    "title": "500 USDT Giveaway — The Ripple Effect Challenge",
@@ -1713,8 +1701,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 664.5497630952,
-   "netUsd": -0.17
+   "perUserUsd": 675.6398104896,
+   "netUsd": -0.16
   },
   {
    "id": "tg:Bitget_Announcements/18837",
@@ -1722,7 +1710,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.78
+   "netUsd": 0.79
   },
   {
    "id": "tg:Toobit_announcements/6486",
@@ -1925,15 +1913,6 @@
    "netUsd": 0.83
   },
   {
-   "id": "tg:LBanknews/21194",
-   "venue": "LBank",
-   "title": "$M carnival: your reward guide",
-   "url": "https://www.lbank.com/event-new/10004234-LBank-Memecore?qcode=9it2j&scode=smarket-tg",
-   "why": "small",
-   "perUserUsd": 600,
-   "netUsd": 1.76
-  },
-  {
    "id": "biconomy:65543292518937",
    "venue": "Biconomy.com",
    "title": "Christmas & New Year Mega Carnival — Lucky Spins · 100% Win Rate · A Chance to Win a MacBook Pro!",
@@ -1957,8 +1936,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 550.72,
-   "netUsd": 8.19
+   "perUserUsd": 545.32,
+   "netUsd": 8.11
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -2212,7 +2191,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24087.45,
+   "perUserUsd": 24158.1,
    "netUsd": 12.45
   },
   {
@@ -2376,15 +2355,6 @@
    "of": "bybit:bybit-turns-8-up-to-1-000-000-usdt-in-anniversary-rewards--art89b9b915313a (guide)"
   },
   {
-   "id": "tg:LBanknews/21193",
-   "venue": "LBank",
-   "title": "$M carnival is here! — LBank × @MemeCore_M are bringing $70,000 in rewards to the meme community",
-   "url": "https://www.lbank.com/event-new/10004234-LBank-Memecore?qcode=9it2j&scode=smarket-tg",
-   "why": "small",
-   "perUserUsd": 600,
-   "netUsd": 1.76
-  },
-  {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
    "venue": "Binance",
    "title": "Monad (MON) Locked Products: Share 349.8 Million MON in APR Rewards",
@@ -2432,8 +2402,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 327.17999999999995,
-   "netUsd": 1.38
+   "perUserUsd": 332.64,
+   "netUsd": 1.41
   },
   {
    "id": "tg:Toobit_announcements/6423",
