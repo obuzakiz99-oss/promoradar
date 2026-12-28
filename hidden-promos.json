@@ -1,5 +1,5 @@
 {
- "at": 1798499483163,
+ "at": 1798501030211,
  "items": [
   {
    "id": "tg:Phemex_Announcements/8235",
@@ -1196,8 +1196,8 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2065.7999999999997,
-   "netUsd": 0.53
+   "perUserUsd": 2100.6,
+   "netUsd": 0.55
   },
   {
    "id": "tg:LBanknews/21301",
@@ -1214,7 +1214,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24372.05,
+   "perUserUsd": 24493.4,
    "netUsd": 12.45
   },
   {
@@ -1230,8 +1230,8 @@
    "title": "Convert Lucky Draw: 100% Guaranteed Prizes, Win Up to 0.01 BTC",
    "url": "https://www.gate.com/announcements/article/103527",
    "why": "raffle",
-   "perUserUsd": 487.441,
-   "netUsd": 1.94
+   "perUserUsd": 489.86800000000005,
+   "netUsd": 1.95
   },
   {
    "id": "mexc:17827791540585",
@@ -1305,7 +1305,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.614,
+   "perUserUsd": 4.623,
    "netUsd": 0.02
   },
   {
@@ -1429,7 +1429,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.84
+   "netUsd": 2.97
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1537,7 +1537,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.93
+   "netUsd": 2.03
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1553,7 +1553,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1653.3999999999999,
+   "perUserUsd": 1661.45,
    "netUsd": 0.33
   },
   {
@@ -1644,7 +1644,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1561.57,
+   "perUserUsd": 1571.61,
    "netUsd": 1.46
   },
   {
@@ -1737,7 +1737,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 659.715639872,
+   "perUserUsd": 658.293838924,
    "netUsd": -0.17
   },
   {
@@ -1972,8 +1972,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 537.6800000000001,
-   "netUsd": 7.99
+   "perUserUsd": 538.28,
+   "netUsd": 8
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -2227,7 +2227,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24372.05,
+   "perUserUsd": 24493.4,
    "netUsd": 12.45
   },
   {
@@ -2439,8 +2439,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 324.79999999999995,
-   "netUsd": 1.37
+   "perUserUsd": 324.1,
+   "netUsd": 1.36
   },
   {
    "id": "tg:Toobit_announcements/6423",
