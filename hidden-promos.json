@@ -1,5 +1,5 @@
 {
- "at": 1798442512889,
+ "at": 1798444326140,
  "items": [
   {
    "id": "biconomy:65856504164889",
@@ -1224,6 +1224,15 @@
    "why": "region"
   },
   {
+   "id": "gate:103524",
+   "venue": "Gate",
+   "title": "CFD Referral Rewards Phase 2: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
+   "url": "https://www.gate.com/announcements/article/103524",
+   "why": "small",
+   "perUserUsd": 150,
+   "netUsd": 4
+  },
+  {
    "id": "tg:MEXCofficialNews/39104",
    "venue": "MEXC",
    "title": "Invite a friend to complete at least 1,000 USDT in Futures trading volume and earn 2 prize-draw chances",
@@ -1262,7 +1271,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.534,
+   "perUserUsd": 4.525,
    "netUsd": 0.02
   },
   {
@@ -1451,7 +1460,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 23926.9,
+   "perUserUsd": 23935.45,
    "netUsd": 12.45
   },
   {
@@ -1550,7 +1559,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1643.9499999999998,
+   "perUserUsd": 1641.15,
    "netUsd": 0.32
   },
   {
@@ -1652,7 +1661,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.66
+   "netUsd": 4.6
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1667,7 +1676,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1531.05,
+   "perUserUsd": 1527.5,
    "netUsd": 1.46
   },
   {
@@ -1742,7 +1751,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 651.7535545632,
+   "perUserUsd": 652.0379147528,
    "netUsd": -0.17
   },
   {
@@ -2004,8 +2013,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 568.72,
-   "netUsd": 8.47
+   "perUserUsd": 567.04,
+   "netUsd": 8.44
   },
   {
    "id": "tg:LBanknews/21187",
@@ -2496,7 +2505,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 320.88,
+   "perUserUsd": 321.02,
    "netUsd": 1.35
   },
   {
