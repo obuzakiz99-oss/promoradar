@@ -1,5 +1,5 @@
 {
- "at": 1798464447709,
+ "at": 1798466304694,
  "items": [
   {
    "id": "tg:Phemex_Announcements/8235",
@@ -1065,6 +1065,14 @@
    "of": "2026-12-08T23:59"
   },
   {
+   "id": "ondoperps:points-season-1-claims-open",
+   "venue": "Ondo Perps",
+   "title": "Claim Your Points Season 1 Rewards",
+   "url": "https://app.ondoperps.xyz/announcements/points-season-1-claims-open",
+   "why": "ended",
+   "of": "2026-12-28T13:30"
+  },
+  {
    "id": "bybit:new-on-bybit-pay-steam-top-up-with-up-to-10-cashback--artd767b35b0102",
    "venue": "Bybit",
    "title": "New on Bybit Pay: Steam Top-Up With Up to 10% Cashback",
@@ -1206,7 +1214,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24275.65,
+   "perUserUsd": 24302.75,
    "netUsd": 12.45
   },
   {
@@ -1222,7 +1230,7 @@
    "title": "Convert Lucky Draw: 100% Guaranteed Prizes, Win Up to 0.01 BTC",
    "url": "https://www.gate.com/announcements/article/103527",
    "why": "raffle",
-   "perUserUsd": 485.51300000000003,
+   "perUserUsd": 486.055,
    "netUsd": 1.93
   },
   {
@@ -1290,7 +1298,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.579,
+   "perUserUsd": 4.584,
    "netUsd": 0.02
   },
   {
@@ -1422,7 +1430,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.32
+   "netUsd": 2.31
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1546,7 +1554,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1653.75,
+   "perUserUsd": 1650.6,
    "netUsd": 0.33
   },
   {
@@ -1622,7 +1630,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.71
+   "netUsd": 4.72
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1637,7 +1645,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1540.41,
+   "perUserUsd": 1542.7,
    "netUsd": 1.46
   },
   {
@@ -1730,8 +1738,8 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 687.8672986424,
-   "netUsd": -0.16
+   "perUserUsd": 652.3222749424,
+   "netUsd": -0.17
   },
   {
    "id": "tg:Bitget_Announcements/18837",
@@ -1739,7 +1747,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.81
+   "netUsd": 0.76
   },
   {
    "id": "tg:Toobit_announcements/6486",
@@ -1965,8 +1973,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 544.08,
-   "netUsd": 8.09
+   "perUserUsd": 555.24,
+   "netUsd": 8.26
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -2207,12 +2215,20 @@
    "of": "bybit:the-great-holiday-unwrap-your-way-to-share-the-80-000-usdt-reward-pool--arte9b3923ed119 (recap)"
   },
   {
+   "id": "biconomy:65775440920985",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – TAG, PROS、FLOCK & ZEC Locked Products: Enjoy Up to 19.47% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65775440920985-Biconomy-com-Earn-TAG-PROS-FLOCK-ZEC-Locked-Products-Enjoy-Up-to-19-47-APR-in-Rewards",
+   "why": "duplicate",
+   "of": "biconomy:65858752354841 (series)"
+  },
+  {
    "id": "biconomy:65752033848089",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – HBAR, QNT、PI & VET Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65752033848089-Biconomy-com-Earn-HBAR-QNT-PI-VET-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65775440920985 (series)"
+   "of": "biconomy:65858752354841 (series)"
   },
   {
    "id": "tg:LBanknews/21265",
@@ -2220,7 +2236,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24275.65,
+   "perUserUsd": 24302.75,
    "netUsd": 12.45
   },
   {
@@ -2254,7 +2270,7 @@
    "title": "Biconomy.com Earn – ARX, GEN、MOODENG & BOME Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65717048319513-Biconomy-com-Earn-ARX-GEN-MOODENG-BOME-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65775440920985 (series)"
+   "of": "biconomy:65858752354841 (series)"
   },
   {
    "id": "tg:Toobit_announcements/6502",
@@ -2316,7 +2332,7 @@
    "title": "Biconomy.com Earn – MOOG, GWEI、TRUST & GRIFFAIN Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65671996857753-Biconomy-com-Earn-MOOG-GWEI-TRUST-GRIFFAIN-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65775440920985 (series)"
+   "of": "biconomy:65858752354841 (series)"
   },
   {
    "id": "tg:Toobit_announcements/6487",
@@ -2431,8 +2447,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 338.65999999999997,
-   "netUsd": 1.44
+   "perUserUsd": 321.15999999999997,
+   "netUsd": 1.35
   },
   {
    "id": "tg:Toobit_announcements/6423",
@@ -2455,14 +2471,6 @@
    "id": "tg:Kucoin_News/37598",
    "venue": "KuCoin",
    "title": "December Earn Stack Alert: Put idle USDT or U to work with a 30,000 U reward pool now",
-   "url": "https://www.kucoin.com/campaigns/BoostEarn_11_U?appNeedLang=true&loading=2&transparentTitle=true",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37649 (url)"
-  },
-  {
-   "id": "tg:Kucoin_News/37591",
-   "venue": "KuCoin",
-   "title": "Jingle All the Yield: Share 30,000 U with BoostEarn",
    "url": "https://www.kucoin.com/campaigns/BoostEarn_11_U?appNeedLang=true&loading=2&transparentTitle=true",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37649 (url)"
