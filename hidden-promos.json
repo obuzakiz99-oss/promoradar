@@ -1,5 +1,5 @@
 {
- "at": 1798435173570,
+ "at": 1798437006093,
  "items": [
   {
    "id": "biconomy:65802496920345",
@@ -255,6 +255,13 @@
    "url": "https://www.mexc.com/campaigns/opportunitycompass",
    "why": "ended",
    "of": "2026-12-25T23:59"
+  },
+  {
+   "id": "tg:HotsCoinAnnouncements/2896",
+   "venue": "Hibt",
+   "title": "Hibt Double Challenge · Big Prizes Await!",
+   "url": "https://t.me/HotsCoinAnnouncements/2896",
+   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37648",
@@ -1202,12 +1209,19 @@
    "why": "region"
   },
   {
+   "id": "gate:103519",
+   "venue": "Gate",
+   "title": "Trenches Solana Lucky Mystery Box Phase 4: New Year Draws, New & Existing Users Share 20,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103519",
+   "why": "raffle"
+  },
+  {
    "id": "binance:005ecf6c613d4618a9395fc49d0a4944",
    "venue": "Binance",
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.587,
+   "perUserUsd": 4.592,
    "netUsd": 0.02
   },
   {
@@ -1354,7 +1368,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.27
+   "netUsd": 2.3
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1396,7 +1410,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24169.1,
+   "perUserUsd": 24186.5,
    "netUsd": 12.45
   },
   {
@@ -1479,7 +1493,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.55
+   "netUsd": 1.57
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1495,7 +1509,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1663.5500000000002,
+   "perUserUsd": 1666.35,
    "netUsd": 0.33
   },
   {
@@ -1597,7 +1611,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.65
+   "netUsd": 4.68
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1612,7 +1626,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1556.38,
+   "perUserUsd": 1556.09,
    "netUsd": 1.46
   },
   {
@@ -1694,7 +1708,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 653.1753555112,
+   "perUserUsd": 659.1469194928,
    "netUsd": -0.17
   },
   {
@@ -1964,8 +1978,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 556.4,
-   "netUsd": 8.28
+   "perUserUsd": 559.12,
+   "netUsd": 8.32
   },
   {
    "id": "tg:LBanknews/21187",
@@ -1975,14 +1989,6 @@
    "why": "small",
    "perUserUsd": 20,
    "netUsd": 20
-  },
-  {
-   "id": "tg:HotsCoinAnnouncements/2896",
-   "venue": "Hibt",
-   "title": "Hibt Double Challenge · Big Prizes Await!",
-   "url": "https://t.me/HotsCoinAnnouncements/2896",
-   "why": "small",
-   "netUsd": 0.05
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -2457,8 +2463,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 321.58,
-   "netUsd": 1.35
+   "perUserUsd": 324.52,
+   "netUsd": 1.36
   },
   {
    "id": "tg:Toobit_announcements/6423",
