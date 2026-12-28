@@ -1,1 +1,1 @@
-{"id":"tg:Bitget_Announcements/18883","h":"GXvzdFZ0mlHb1sA4","v":1,"at":1798462790963,"data":{"isPromo":true,"socialOnly":false,"mech":"tiers","act":{"kind":"other"},"max":{"amount":3000,"unit":"USDT"},"pool":{"amount":50000,"unit":"USDT"}}}
+{"id":"tg:Bitget_Announcements/18883","h":"PdGIC0imWhT9PRzy","v":1,"at":1798477245579,"data":{"isPromo":true,"socialOnly":false,"mech":"first_n","act":{"kind":"trade_futures","usd":20000},"max":{"amount":3000,"unit":"USDT"},"pool":{"amount":50000,"unit":"USDT"},"days":32}}
