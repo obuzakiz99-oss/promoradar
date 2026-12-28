@@ -1,5 +1,5 @@
 {
- "at": 1798423807845,
+ "at": 1798425589933,
  "items": [
   {
    "id": "biconomy:65802496920345",
@@ -1363,13 +1363,6 @@
    "netUsd": 0.87
   },
   {
-   "id": "gate:103486",
-   "venue": "Gate",
-   "title": "Gate Research: BTC Rebounds Above 49,000 USDT, Russia’s Largest Bank Launches Crypto Trading",
-   "url": "https://www.gate.com/announcements/article/103486",
-   "why": "news"
-  },
-  {
    "id": "tg:HotsCoinAnnouncements/2915",
    "venue": "Hibt",
    "title": "Hibt Event Contracts Year-End Showdown starts Dec 26! Two leaderboards, with a 2,300 USDT bonus prize pool…",
@@ -1426,7 +1419,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24347.75,
+   "perUserUsd": 24334.6,
    "netUsd": 12.45
   },
   {
@@ -1509,7 +1502,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.56
+   "netUsd": 1.55
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1525,8 +1518,8 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1674.05,
-   "netUsd": 0.34
+   "perUserUsd": 1669.15,
+   "netUsd": 0.33
   },
   {
    "id": "tg:Phemex_Announcements/8219",
@@ -1627,7 +1620,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.68
+   "netUsd": 4.67
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1642,7 +1635,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1563.2,
+   "perUserUsd": 1561.36,
    "netUsd": 1.46
   },
   {
@@ -1724,7 +1717,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 654.02843608,
+   "perUserUsd": 652.6066351320001,
    "netUsd": -0.17
   },
   {
@@ -1994,8 +1987,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 552.6,
-   "netUsd": 8.22
+   "perUserUsd": 550.72,
+   "netUsd": 8.19
   },
   {
    "id": "tg:LBanknews/21187",
@@ -2493,7 +2486,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 322,
+   "perUserUsd": 321.3,
    "netUsd": 1.35
   },
   {
