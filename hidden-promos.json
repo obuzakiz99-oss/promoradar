@@ -1,5 +1,5 @@
 {
- "at": 1798448402442,
+ "at": 1798449824229,
  "items": [
   {
    "id": "biconomy:65856504164889",
@@ -832,6 +832,14 @@
    "of": "2026-12-19T23:59"
   },
   {
+   "id": "tg:coinwofficialchannel/8214",
+   "venue": "CoinW",
+   "title": "Top 100 traders share a 10,000 USDT prize pool",
+   "url": "https://t.me/coinwofficialchannel/8214",
+   "why": "ended",
+   "of": "2026-12-20T23:59"
+  },
+  {
    "id": "tg:Kucoin_News/37595",
    "venue": "KuCoin",
    "title": "Day 5: Reach 500 USDT in standard Futures volume (excluding copy and lead trades) today for 1 Futures Lucky…",
@@ -921,51 +929,11 @@
    "why": "news"
   },
   {
-   "id": "tg:coinstore_global/10475",
-   "venue": "Coinstore",
-   "title": "The Coinstore ATH Trading Competition is here!",
-   "url": "https://www.coinstore.com/trading_contest/detail?id=301&ts=1797237965048",
-   "why": "ended",
-   "of": "2026-12-21T15:59"
-  },
-  {
    "id": "poloniex:95051561115476",
    "venue": "Poloniex",
    "title": "Poloniex Launches 17 USDT-Margined Perpetual Futures, Including HYPE, NEAR, TSLA, AAPL, and AMZN",
    "url": "https://www.poloniex.com/announcement/95051561115476",
    "why": "news"
-  },
-  {
-   "id": "tg:coinstore_global/10474",
-   "venue": "Coinstore",
-   "title": "Put your $ATH holdings to work with Coinstore Earn and enjoy attractive staking rewards!",
-   "url": "https://www.coinstore.com/earn/order?investmentCurrency=ATHUTXO&fid=3862&ts=1797237985409",
-   "why": "ended",
-   "of": "2026-12-19T09:00"
-  },
-  {
-   "id": "tg:Kucoin_News/37582",
-   "venue": "KuCoin",
-   "title": "Let the snowballs fly — Let the rewards roll!",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "ended",
-   "of": "2026-12-23T23:59"
-  },
-  {
-   "id": "tg:coinwofficialchannel/8202",
-   "venue": "CoinW",
-   "title": "Top 100 traders share a 10,000 USDT prize pool!",
-   "url": "https://t.me/coinwofficialchannel/8202",
-   "why": "ended",
-   "of": "2026-12-20T23:59"
-  },
-  {
-   "id": "tg:MEXCofficialNews/39017",
-   "venue": "MEXC",
-   "title": "7 days left for a chance to win gold, BTC and more",
-   "url": "https://mexc.com/futures-activity/golden-age/2130",
-   "why": "ended",
-   "of": "2026-12-20T23:59"
   },
   {
    "id": "biconomy:65381276011417",
@@ -1257,7 +1225,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.545,
+   "perUserUsd": 4.558,
    "netUsd": 0.02
   },
   {
@@ -1397,7 +1365,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.26
+   "netUsd": 2.25
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1439,7 +1407,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24104.9,
+   "perUserUsd": 24162.7,
    "netUsd": 12.45
   },
   {
@@ -1538,7 +1506,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1639.75,
+   "perUserUsd": 1647.45,
    "netUsd": 0.32
   },
   {
@@ -1640,7 +1608,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.65
+   "netUsd": 4.67
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1655,7 +1623,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1533.89,
+   "perUserUsd": 1537.13,
    "netUsd": 1.46
   },
   {
@@ -1992,8 +1960,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 566.28,
-   "netUsd": 8.43
+   "perUserUsd": 559.12,
+   "netUsd": 8.32
   },
   {
    "id": "tg:lighter_announcements/510",
