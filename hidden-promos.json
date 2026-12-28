@@ -1,5 +1,5 @@
 {
- "at": 1798451654517,
+ "at": 1798453480923,
  "items": [
   {
    "id": "biconomy:65856504164889",
@@ -8,6 +8,14 @@
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65856504164889--USDC-Futures-Mega-Launch-Unlock-Up-to-3-500-in-Voucher-Rewards",
    "why": "ended",
    "of": "2026-01-29T23:59"
+  },
+  {
+   "id": "tg:Phemex_Announcements/8235",
+   "venue": "Phemex",
+   "title": "US stock markets may be closed for Christmas, but the Phemex 7th Anniversary Lucky Draw is still live!",
+   "url": "https://phemex.com/announcements/phemex-7th-anniversary-lucky-draw-is-live-trade-spin-for-a-share-20261126115809",
+   "why": "ended",
+   "of": "2026-12-28T10:00"
   },
   {
    "id": "biconomy:65802496920345",
@@ -42,6 +50,14 @@
    "of": "2026-12-26T23:59"
   },
   {
+   "id": "tg:Phemex_Announcements/8227",
+   "venue": "Phemex",
+   "title": "$10.6 billion in BTC and ETH options are set to expire tomorrow, while unused Phemex 7th Anniversary Lucky…",
+   "url": "https://phemex.com/events/7th-anniversary",
+   "why": "ended",
+   "of": "2026-12-28T10:00"
+  },
+  {
    "id": "tg:Kucoin_News/37708",
    "venue": "KuCoin",
    "title": "Day 15: Trade 600 USDT in standard Futures volume today for a 30 USDT Airdrop Position",
@@ -58,12 +74,28 @@
    "of": "2026-12-26T12:00"
   },
   {
+   "id": "tg:Phemex_Announcements/8219",
+   "venue": "Phemex",
+   "title": "Your Feedback Matters — Phemex Community Giveaway",
+   "url": "https://t.me/Phemex_Announcements/8219",
+   "why": "ended",
+   "of": "2026-12-28T10:00"
+  },
+  {
    "id": "hibt:18880683338895",
    "venue": "Hibt",
    "title": "Hibt Launches \"Trade AEONBASE – Share a 19,000,000 AEONBASE Reward Pool\" Campaign",
    "url": "https://support.hibt.com/hc/en-us/articles/18880683338895-Hibt-Launches-Trade-AEONBASE-Share-a-19-000-000-AEONBASE-Reward-Pool-Campaign",
    "why": "ended",
    "of": "2026-12-25T16:00"
+  },
+  {
+   "id": "tg:Phemex_Announcements/8215",
+   "venue": "Phemex",
+   "title": "The 7th Anniversary Lucky Draw closes on December 28 at 10:00 UTC!",
+   "url": "https://phemex.com/announcements/phemex-7th-anniversary-lucky-draw-trade-and-spin-for-a-share-of-500,000-usdt",
+   "why": "ended",
+   "of": "2026-12-28T10:00"
   },
   {
    "id": "tg:Phemex_Announcements/8213",
@@ -136,6 +168,14 @@
    "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
    "why": "ended",
    "of": "2026-12-17T16:00"
+  },
+  {
+   "id": "tg:Phemex_Announcements/8201",
+   "venue": "Phemex",
+   "title": "The $500,000 Lucky Draw ends on December 28 at 10:00 UTC!",
+   "url": "https://phemex.com/announcements/phemex-7th-anniversary-lucky-draw-trade-and-spin-for-a-share-of-500,000-usdt",
+   "why": "ended",
+   "of": "2026-12-28T10:00"
   },
   {
    "id": "tg:Kucoin_News/37681",
@@ -914,21 +954,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Bybit_Announcements/10283",
-   "venue": "Bybit",
-   "title": "Up to 150,000 USDT in this week’s Pieces of 8 pool, plus iPhone Duo prizes in the Lucky Draw",
-   "url": "https://t.me/Bybit_Announcements/10283",
-   "why": "ended",
-   "of": "2026-12-20T23:59"
-  },
-  {
-   "id": "tg:Bitget_Announcements/18748",
-   "venue": "Bitget",
-   "title": "Limited-Time Stock Rewards — AI ↗",
-   "url": "https://www.bitget.com/launchhub/trading-club/234107",
-   "why": "news"
-  },
-  {
    "id": "poloniex:95051561115476",
    "venue": "Poloniex",
    "title": "Poloniex Launches 17 USDT-Margined Perpetual Futures, Including HYPE, NEAR, TSLA, AAPL, and AMZN",
@@ -1169,6 +1194,23 @@
    "why": "region"
   },
   {
+   "id": "gate:103527",
+   "venue": "Gate",
+   "title": "Convert Lucky Draw: 100% Guaranteed Prizes, Win Up to 0.01 BTC",
+   "url": "https://www.gate.com/announcements/article/103527",
+   "why": "raffle",
+   "perUserUsd": 483.222,
+   "netUsd": 1.92
+  },
+  {
+   "id": "mexc:17827791540585",
+   "venue": "MEXC",
+   "title": "View Your 2026 MEXC Journey: Unlock Yearly Highlights & Share a $66,666 Prize Pool",
+   "url": "https://www.mexc.com/announcements/article/view-your-2026-mexc-journey-17827791540585",
+   "why": "small",
+   "netUsd": 2.22
+  },
+  {
    "id": "gate:103524",
    "venue": "Gate",
    "title": "CFD Referral Rewards Phase 2: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
@@ -1225,7 +1267,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.559,
+   "perUserUsd": 4.561,
    "netUsd": 0.02
   },
   {
@@ -1254,14 +1296,6 @@
    "why": "small",
    "perUserUsd": 200,
    "netUsd": 5
-  },
-  {
-   "id": "tg:Phemex_Announcements/8235",
-   "venue": "Phemex",
-   "title": "US stock markets may be closed for Christmas, but the Phemex 7th Anniversary Lucky Draw is still live!",
-   "url": "https://phemex.com/announcements/phemex-7th-anniversary-lucky-draw-is-live-trade-spin-for-a-share-20261126115809",
-   "why": "raffle",
-   "netUsd": 250
   },
   {
    "id": "tg:Kucoin_News/37732",
@@ -1385,14 +1419,6 @@
    "netUsd": -9.8
   },
   {
-   "id": "tg:Phemex_Announcements/8227",
-   "venue": "Phemex",
-   "title": "$10.6 billion in BTC and ETH options are set to expire tomorrow, while unused Phemex 7th Anniversary Lucky…",
-   "url": "https://phemex.com/events/7th-anniversary",
-   "why": "raffle",
-   "netUsd": 250
-  },
-  {
    "id": "tg:Toobit_announcements/6517",
    "venue": "Toobit",
    "title": "Your activity on Toobit can pop open a glowing, ribbon-wrapped crate loaded with $ vouchers, USDT, and…",
@@ -1407,7 +1433,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24183.7,
+   "perUserUsd": 24161.1,
    "netUsd": 12.45
   },
   {
@@ -1490,7 +1516,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 1.54
+   "netUsd": 1.53
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1506,17 +1532,8 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1648.15,
-   "netUsd": 0.32
-  },
-  {
-   "id": "tg:Phemex_Announcements/8219",
-   "venue": "Phemex",
-   "title": "Your Feedback Matters — Phemex Community Giveaway",
-   "url": "https://t.me/Phemex_Announcements/8219",
-   "why": "social",
-   "perUserUsd": 10,
-   "netUsd": 0.05
+   "perUserUsd": 1651.65,
+   "netUsd": 0.33
   },
   {
    "id": "tg:LBanknews/21248",
@@ -1579,14 +1596,6 @@
    "netUsd": 12.5
   },
   {
-   "id": "tg:Phemex_Announcements/8215",
-   "venue": "Phemex",
-   "title": "The 7th Anniversary Lucky Draw closes on December 28 at 10:00 UTC!",
-   "url": "https://phemex.com/announcements/phemex-7th-anniversary-lucky-draw-trade-and-spin-for-a-share-of-500,000-usdt",
-   "why": "raffle",
-   "netUsd": 250
-  },
-  {
    "id": "tg:HTXGlobalAnnouncementChannel/16062",
    "venue": "HTX",
    "title": "Congratulations HTX Thanksgiving “Charity Fund Trading Challenge” Winners ⭐",
@@ -1599,7 +1608,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.69
+   "netUsd": 4.7
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1614,7 +1623,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1537.7,
+   "perUserUsd": 1536.64,
    "netUsd": 1.46
   },
   {
@@ -1648,6 +1657,15 @@
    "title": "2026 CFD market review — Gold spotlight",
    "url": "https://www.bitget.com/campaigns/dd068792072b455286173968d079c774",
    "why": "news"
+  },
+  {
+   "id": "tg:Phemex_Announcements/8211",
+   "venue": "Phemex",
+   "title": "Phemex 7 Lucky Draw — Final Week",
+   "url": "https://phemex.com/announcements/phemex-7th-anniversary-lucky-draw-trade-and-spin-for-a-share-of-500,000-usdt",
+   "why": "small",
+   "perUserUsd": 20,
+   "netUsd": 0.5
   },
   {
    "id": "tg:WhiteBIT/13693",
@@ -1951,8 +1969,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 555.68,
-   "netUsd": 8.27
+   "perUserUsd": 553,
+   "netUsd": 8.23
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -2210,14 +2228,6 @@
    "netUsd": 4.97
   },
   {
-   "id": "tg:MEXCofficialNews/39081",
-   "venue": "MEXC",
-   "title": "MEXC $1,000,000 Christmas Carnival Is LIVE!",
-   "url": "https://www.mexc.com/campaigns/ChristmasCarnival",
-   "why": "duplicate",
-   "of": "mexc:17827791540252 (recap)"
-  },
-  {
    "id": "tg:Bitrue_official/11376",
    "venue": "Bitrue",
    "title": "Trade $ZEC for a chance to share 5,000 USDT in daily airdrops",
@@ -2288,15 +2298,6 @@
    "of": "tg:Kucoin_News/37720 (url)"
   },
   {
-   "id": "tg:Phemex_Announcements/8211",
-   "venue": "Phemex",
-   "title": "Phemex 7 Lucky Draw — Final Week",
-   "url": "https://phemex.com/announcements/phemex-7th-anniversary-lucky-draw-trade-and-spin-for-a-share-of-500,000-usdt",
-   "why": "small",
-   "perUserUsd": 20,
-   "netUsd": 0.5
-  },
-  {
    "id": "biconomy:65671996857753",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – MOOG, GWEI、TRUST & GRIFFAIN Locked Products: Enjoy Up to 24.33% APR in Rewards!",
@@ -2320,14 +2321,6 @@
    "url": "https://www.kucoin.com/competition/ka_proof_TisSeason261217",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37745 (url)"
-  },
-  {
-   "id": "tg:Phemex_Announcements/8201",
-   "venue": "Phemex",
-   "title": "The $500,000 Lucky Draw ends on December 28 at 10:00 UTC!",
-   "url": "https://phemex.com/announcements/phemex-7th-anniversary-lucky-draw-trade-and-spin-for-a-share-of-500,000-usdt",
-   "why": "raffle",
-   "netUsd": 250
   },
   {
    "id": "tg:Kucoin_News/37677",
