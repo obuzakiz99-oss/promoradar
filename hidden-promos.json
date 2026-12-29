@@ -1,5 +1,5 @@
 {
- "at": 1798558210880,
+ "at": 1798560036436,
  "items": [
   {
    "id": "tg:KCEX_announcements/6007",
@@ -119,6 +119,14 @@
    "url": "https://xtsupport.zendesk.com/hc/en-us/articles/65702729575705-XT-Crazy-Wednesday-Phase-105-Earn-Up-to-100-APR-on-7-Day-Fixed-Term-Savings-Products",
    "why": "ended",
    "of": "2026-12-24T10:00"
+  },
+  {
+   "id": "tg:HotsCoinAnnouncements/2908",
+   "venue": "Hibt",
+   "title": "Complete Event Contracts and Perpetual Futures trading tasks or invite friends to earn Gacha chances",
+   "url": "https://t.me/HotsCoinAnnouncements/2908",
+   "why": "ended",
+   "of": "2026-12-29T15:59"
   },
   {
    "id": "tg:Kucoin_News/37696",
@@ -555,6 +563,14 @@
    "of": "2026-12-24T23:59"
   },
   {
+   "id": "tg:Bitget_Announcements/18786",
+   "venue": "Bitget",
+   "title": "Trade & Earn with Bitget Cash+ — Up to 9.5% APR!",
+   "url": "https://www.bitget.com/activity-hub/cash-boost",
+   "why": "ended",
+   "of": "2026-12-29T15:59"
+  },
+  {
    "id": "tg:LBanknews/21168",
    "venue": "LBank",
    "title": "Enjoy premium perks, exclusive rewards and more",
@@ -669,6 +685,14 @@
    "title": "Keywords: Hibt, Win Streak Challenge, Demo Trading, Bitcoin, ETH, ARK Invest, Tokenized ETFs, Zcash",
    "url": "https://t.me/HotsCoinAnnouncements/2890",
    "why": "news"
+  },
+  {
+   "id": "tg:Bitget_Announcements/18775",
+   "venue": "Bitget",
+   "title": "Gold & Oil Futures Trading Competition - Share 50,000 USDT!",
+   "url": "https://www.bitget.com/launchhub/trading-club/234114",
+   "why": "ended",
+   "of": "2026-12-29T15:59"
   },
   {
    "id": "tg:HotsCoinAnnouncements/2889",
@@ -812,14 +836,6 @@
    "title": "Phemex 7th Anniversary — More Tasks, More Lucky Draw Tickets!",
    "url": "https://phemex.com/events/7th-anniversary",
    "why": "news"
-  },
-  {
-   "id": "tg:coinwofficialchannel/8238",
-   "venue": "CoinW",
-   "title": "Dec 15: 50–1,000 USDT Futures Super Bonus",
-   "url": "https://www.coinw.com/event/cwc-holding-benefits",
-   "why": "ended",
-   "of": "2026-12-15T23:59"
   },
   {
    "id": "kucoin:367074",
@@ -1105,7 +1121,7 @@
    "title": "JST Trading Competition — Share 50,000 JST!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65906234491161--JST-Trading-Competition-Share-50-000-JST",
    "why": "small",
-   "perUserUsd": 1795.7,
+   "perUserUsd": 1797.1999999999998,
    "netUsd": -4.1
   },
   {
@@ -1123,7 +1139,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24126.5,
+   "perUserUsd": 24129.45,
    "netUsd": 12.45
   },
   {
@@ -1139,7 +1155,7 @@
    "title": "Binance Alpha Trading Competition: Trade UnifAI Network (UAI) and Share $200K Worth of Rewards (2026-12-29)",
    "url": "https://www.binance.com/en/support/announcement/detail/fc4721806b9f42d1a8e96a9726a017fa",
    "why": "small",
-   "perUserUsd": 65.58,
+   "perUserUsd": 64.97,
    "netUsd": 0.87
   },
   {
@@ -1191,7 +1207,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 110.136,
+   "perUserUsd": 109.96799999999999,
    "netUsd": 2.09
   },
   {
@@ -1200,8 +1216,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4825.3,
-   "netUsd": 168.88
+   "perUserUsd": 4825.89,
+   "netUsd": 168.9
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1273,7 +1289,7 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2053.7999999999997,
+   "perUserUsd": 2068.8,
    "netUsd": 0.53
   },
   {
@@ -1321,7 +1337,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.5889999999999995,
+   "perUserUsd": 4.582,
    "netUsd": 0.02
   },
   {
@@ -1427,7 +1443,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.94
+   "netUsd": 3.09
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1535,7 +1551,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 2
+   "netUsd": 2.11
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1551,7 +1567,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1615.95,
+   "perUserUsd": 1613.85,
    "netUsd": 0.31
   },
   {
@@ -1610,7 +1626,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.42
+   "netUsd": 4.49
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1625,7 +1641,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1546.68,
+   "perUserUsd": 1544.64,
    "netUsd": 1.46
   },
   {
@@ -1636,15 +1652,6 @@
    "why": "small",
    "perUserUsd": 2000,
    "netUsd": -1
-  },
-  {
-   "id": "tg:HotsCoinAnnouncements/2908",
-   "venue": "Hibt",
-   "title": "Complete Event Contracts and Perpetual Futures trading tasks or invite friends to earn Gacha chances",
-   "url": "https://t.me/HotsCoinAnnouncements/2908",
-   "why": "raffle",
-   "perUserUsd": 66,
-   "netUsd": 1.32
   },
   {
    "id": "binance:3f1999d750e342db9e2d6481a7fdceca",
@@ -1700,7 +1707,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 629.5734597744,
+   "perUserUsd": 622.1800948448,
    "netUsd": -0.19
   },
   {
@@ -1912,8 +1919,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 504,
-   "netUsd": 7.48
+   "perUserUsd": 502.2,
+   "netUsd": 7.45
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -1965,15 +1972,6 @@
    "why": "small",
    "perUserUsd": 4000,
    "netUsd": 1.67
-  },
-  {
-   "id": "tg:Bitget_Announcements/18775",
-   "venue": "Bitget",
-   "title": "Gold & Oil Futures Trading Competition - Share 50,000 USDT!",
-   "url": "https://www.bitget.com/launchhub/trading-club/234114",
-   "why": "small",
-   "perUserUsd": 3000,
-   "netUsd": 0.83
   },
   {
    "id": "binance:888a66bd134b463b853b9b6896f3a36d",
@@ -2100,7 +2098,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24126.5,
+   "perUserUsd": 24129.45,
    "netUsd": 12.45
   },
   {
@@ -2173,7 +2171,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24126.5,
+   "perUserUsd": 24129.45,
    "netUsd": 12.45
   },
   {
@@ -2353,14 +2351,6 @@
    "of": "tg:binance_announcements/9265 (earn)"
   },
   {
-   "id": "tg:Bitget_Announcements/18786",
-   "venue": "Bitget",
-   "title": "Trade & Earn with Bitget Cash+ — Up to 9.5% APR!",
-   "url": "https://www.bitget.com/activity-hub/cash-boost",
-   "why": "duplicate",
-   "of": "tg:Bitget_Announcements/18829 (link)"
-  },
-  {
    "id": "tg:Toobit_announcements/6433",
    "venue": "Toobit",
    "title": "The Christmas Rewards Are Growing!",
@@ -2392,8 +2382,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 309.96,
-   "netUsd": 1.29
+   "perUserUsd": 306.32,
+   "netUsd": 1.27
   }
  ]
 }
