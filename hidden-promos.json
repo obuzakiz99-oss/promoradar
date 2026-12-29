@@ -1,5 +1,5 @@
 {
- "at": 1798563724557,
+ "at": 1798565162154,
  "items": [
   {
    "id": "tg:KCEX_announcements/6007",
@@ -1109,11 +1109,20 @@
    "why": "region"
   },
   {
+   "id": "tg:coinwofficialchannel/8272",
+   "venue": "CoinW",
+   "title": "62.6% live return in 90 days, 92.9% win rate",
+   "url": "https://www.coinw.com/copy-trading/smart-money/trader-home/117398",
+   "why": "news"
+  },
+  {
    "id": "tg:Phemex_Announcements/8244",
    "venue": "Phemex",
    "title": "Ask Phemex AI Agent & Win a Trading Bonus!",
    "url": "https://t.me/Phemex_Announcements/8244",
-   "why": "social"
+   "why": "social",
+   "perUserUsd": 10,
+   "netUsd": 0.05
   },
   {
    "id": "biconomy:65906234491161",
@@ -1139,7 +1148,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24080.8,
+   "perUserUsd": 24140.05,
    "netUsd": 12.45
   },
   {
@@ -1155,7 +1164,7 @@
    "title": "Binance Alpha Trading Competition: Trade UnifAI Network (UAI) and Share $200K Worth of Rewards (2026-12-29)",
    "url": "https://www.binance.com/en/support/announcement/detail/fc4721806b9f42d1a8e96a9726a017fa",
    "why": "small",
-   "perUserUsd": 65.75,
+   "perUserUsd": 66,
    "netUsd": 0.88
   },
   {
@@ -1207,7 +1216,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 109.992,
+   "perUserUsd": 110.304,
    "netUsd": 2.09
   },
   {
@@ -1216,8 +1225,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4816.16,
-   "netUsd": 168.56
+   "perUserUsd": 4828.01,
+   "netUsd": 168.98
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1289,8 +1298,8 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2091,
-   "netUsd": 0.55
+   "perUserUsd": 2116.2000000000003,
+   "netUsd": 0.56
   },
   {
    "id": "tg:LBanknews/21301",
@@ -1337,7 +1346,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.583,
+   "perUserUsd": 4.596,
    "netUsd": 0.02
   },
   {
@@ -1551,7 +1560,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 2
+   "netUsd": 2.01
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1567,7 +1576,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1614.2,
+   "perUserUsd": 1623.65,
    "netUsd": 0.31
   },
   {
@@ -1626,7 +1635,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.61
+   "netUsd": 4.62
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1641,7 +1650,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1542.92,
+   "perUserUsd": 1546.9,
    "netUsd": 1.46
   },
   {
@@ -1707,7 +1716,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 664.8341232848001,
+   "perUserUsd": 667.1090048016001,
    "netUsd": -0.17
   },
   {
@@ -1919,8 +1928,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 487.03999999999996,
-   "netUsd": 7.22
+   "perUserUsd": 489.59999999999997,
+   "netUsd": 7.26
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -2098,7 +2107,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24080.8,
+   "perUserUsd": 24140.05,
    "netUsd": 12.45
   },
   {
@@ -2171,7 +2180,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24080.8,
+   "perUserUsd": 24140.05,
    "netUsd": 12.45
   },
   {
@@ -2382,7 +2391,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 327.32,
+   "perUserUsd": 328.44,
    "netUsd": 1.38
   }
  ]
