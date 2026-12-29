@@ -1,5 +1,5 @@
 {
- "at": 1798547218117,
+ "at": 1798549034919,
  "items": [
   {
    "id": "tg:Phemex_Announcements/8235",
@@ -1115,7 +1115,7 @@
    "title": "Binance Alpha Trading Competition: Trade UnifAI Network (UAI) and Share $200K Worth of Rewards (2026-12-29)",
    "url": "https://www.binance.com/en/support/announcement/detail/fc4721806b9f42d1a8e96a9726a017fa",
    "why": "small",
-   "perUserUsd": 67.1,
+   "perUserUsd": 67.25,
    "netUsd": 1.33
   },
   {
@@ -1160,7 +1160,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 110.184,
+   "perUserUsd": 110.28,
    "netUsd": 2.09
   },
   {
@@ -1169,8 +1169,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4834.13,
-   "netUsd": 169.19
+   "perUserUsd": 4836.61,
+   "netUsd": 169.28
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1242,8 +1242,8 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2043,
-   "netUsd": 0.52
+   "perUserUsd": 2059.7999999999997,
+   "netUsd": 0.53
   },
   {
    "id": "tg:LBanknews/21301",
@@ -1267,7 +1267,7 @@
    "title": "Convert Lucky Draw: 100% Guaranteed Prizes, Win Up to 0.01 BTC",
    "url": "https://www.gate.com/announcements/article/103527",
    "why": "raffle",
-   "perUserUsd": 483.413,
+   "perUserUsd": 483.661,
    "netUsd": 1.92
   },
   {
@@ -1277,15 +1277,6 @@
    "url": "https://www.mexc.com/announcements/article/view-your-2026-mexc-journey-17827791540585",
    "why": "small",
    "netUsd": 2.78
-  },
-  {
-   "id": "gate:103524",
-   "venue": "Gate",
-   "title": "CFD Referral Rewards Phase 2: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
-   "url": "https://www.gate.com/announcements/article/103524",
-   "why": "small",
-   "perUserUsd": 150,
-   "netUsd": -0.95
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16082",
@@ -1308,7 +1299,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.591,
+   "perUserUsd": 4.595,
    "netUsd": 0.02
   },
   {
@@ -1414,7 +1405,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 3.02
+   "netUsd": 3.01
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1513,7 +1504,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 2.06
+   "netUsd": 2.05
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1529,7 +1520,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1620.1499999999999,
+   "perUserUsd": 1624,
    "netUsd": 0.31
   },
   {
@@ -1588,7 +1579,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.54
+   "netUsd": 4.55
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1603,7 +1594,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1548.62,
+   "perUserUsd": 1549.3,
    "netUsd": 1.46
   },
   {
@@ -1687,7 +1678,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 615.0710901048001,
+   "perUserUsd": 623.3175356032,
    "netUsd": -0.19
   },
   {
@@ -1906,8 +1897,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 518.9599999999999,
-   "netUsd": 7.71
+   "perUserUsd": 515.12,
+   "netUsd": 7.65
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -2401,8 +2392,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 302.82,
-   "netUsd": 1.26
+   "perUserUsd": 306.88,
+   "netUsd": 1.28
   }
  ]
 }
