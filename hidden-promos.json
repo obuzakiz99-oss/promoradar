@@ -1,5 +1,5 @@
 {
- "at": 1798511965038,
+ "at": 1798513783064,
  "items": [
   {
    "id": "tg:Phemex_Announcements/8235",
@@ -1192,6 +1192,28 @@
    "why": "region"
   },
   {
+   "id": "hotcoin:reward-tradfi-0-fee-carnival-round-2",
+   "venue": "Hotcoin",
+   "title": "TradFi 0 Fee Carnival Round 2: Share a 600,000 USDT Prize Pool!",
+   "url": "https://www.hotcoin.com/en_US/announcement/reward-tradfi-0-fee-carnival-round-2/",
+   "why": "news"
+  },
+  {
+   "id": "hotcoin:reward-stardrop-gen",
+   "venue": "Hotcoin",
+   "title": "Kick Off the Action, Earn Stars & Share a $10,000 Airdrop!",
+   "url": "https://www.hotcoin.com/en_US/announcement/reward-stardrop-gen/",
+   "why": "news"
+  },
+  {
+   "id": "tg:MEXCofficialNews/39109",
+   "venue": "MEXC",
+   "title": "$50,260 in rewards claimed",
+   "url": "https://www.mexc.com/campaigns/christmas-countdown-party",
+   "why": "raffle",
+   "netUsd": 8.38
+  },
+  {
    "id": "tg:CEXIO_Announcements/3579",
    "venue": "CEX.IO",
    "title": "Final week: the competition closes Jan",
@@ -1213,7 +1235,7 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2119.8,
+   "perUserUsd": 2113.2,
    "netUsd": 0.56
   },
   {
@@ -1231,7 +1253,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24510.5,
+   "perUserUsd": 24442.9,
    "netUsd": 12.45
   },
   {
@@ -1247,8 +1269,8 @@
    "title": "Convert Lucky Draw: 100% Guaranteed Prizes, Win Up to 0.01 BTC",
    "url": "https://www.gate.com/announcements/article/103527",
    "why": "raffle",
-   "perUserUsd": 490.21000000000004,
-   "netUsd": 1.95
+   "perUserUsd": 488.85800000000006,
+   "netUsd": 1.94
   },
   {
    "id": "mexc:17827791540585",
@@ -1315,7 +1337,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.625,
+   "perUserUsd": 4.624,
    "netUsd": 0.02
   },
   {
@@ -1430,7 +1452,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.99
+   "netUsd": 2.97
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1538,7 +1560,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 2.04
+   "netUsd": 2.03
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1554,7 +1576,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1661.1000000000001,
+   "perUserUsd": 1662.85,
    "netUsd": 0.33
   },
   {
@@ -1630,7 +1652,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.56
+   "netUsd": 4.59
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1645,7 +1667,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1575.38,
+   "perUserUsd": 1575.67,
    "netUsd": 1.46
   },
   {
@@ -1729,7 +1751,7 @@
    "title": "TokenSpark — Biconomy × GenLayer : Share 260,000 GEN!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65677022507033--TokenSpark-Biconomy-GenLayer-Share-260-000-GEN",
    "why": "small",
-   "perUserUsd": 644.9289100128,
+   "perUserUsd": 643.2227488752001,
    "netUsd": -0.18
   },
   {
@@ -1738,7 +1760,7 @@
    "title": "Bitget PoolX Lists GenLayer (GEN) - Lock ETH to Share 1,600,000 GEN!",
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "small",
-   "netUsd": 0.76
+   "netUsd": 0.75
   },
   {
    "id": "tg:Toobit_announcements/6486",
@@ -1956,8 +1978,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 519.24,
-   "netUsd": 7.71
+   "perUserUsd": 535.2,
+   "netUsd": 7.96
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -2161,8 +2183,7 @@
    "venue": "MEXC",
    "title": "Invite a friend to complete at least 1,000 USDT in Futures trading volume and earn 2 prize-draw chances",
    "url": "https://www.mexc.com/campaigns/christmas-countdown-party",
-   "why": "duplicate",
-   "of": "tg:MEXCofficialNews/39109 (url)"
+   "why": "raffle"
   },
   {
    "id": "tg:Toobit_announcements/6530",
@@ -2219,7 +2240,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24510.5,
+   "perUserUsd": 24442.9,
    "netUsd": 12.45
   },
   {
@@ -2299,8 +2320,7 @@
    "venue": "MEXC",
    "title": "Complete today’s mission to earn a prize-draw chance",
    "url": "https://www.mexc.com/campaigns/christmas-countdown-party",
-   "why": "duplicate",
-   "of": "tg:MEXCofficialNews/39109 (url)"
+   "why": "raffle"
   },
   {
    "id": "tg:Kucoin_News/37698",
@@ -2432,7 +2452,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 317.52,
+   "perUserUsd": 316.68,
    "netUsd": 1.33
   },
   {
