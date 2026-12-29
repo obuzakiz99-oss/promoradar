@@ -1,5 +1,5 @@
 {
- "at": 1798528978515,
+ "at": 1798530737877,
  "items": [
   {
    "id": "tg:Phemex_Announcements/8235",
@@ -517,17 +517,18 @@
    "why": "news"
   },
   {
+   "id": "tg:OKXAnnouncements/7472",
+   "venue": "OKX",
+   "title": "We are launching Flash Earn Lite with STRN (Saturn) to share 4,000,000 STRN in rewards",
+   "url": "https://www.okx.com/help/okx-flash-earn-lite-strn-is-now-live-subscribe-btc-okb-rlusd-or-strn-to-share-4000000-strn?channelid=ACE505900",
+   "why": "ended",
+   "of": "2026-12-23T07:00"
+  },
+  {
    "id": "mexc:17827791540414",
    "venue": "MEXC",
    "title": "MEXC Christmas Countdown Party: Daily Festive Mystery Boxes of Up to 1 BTC",
    "url": "https://www.mexc.com/announcements/article/mexc-christmas-countdown-party-17827791540414",
-   "why": "news"
-  },
-  {
-   "id": "okx:okx-flash-earn-lite-strn-is-now-live-subscribe-btc-okb-rlusd-or-strn-to-share-4000000-strn",
-   "venue": "OKX",
-   "title": "OKX Flash Earn Lite (STRN) is Now Live! — Subscribe BTC, OKB, RLUSD or STRN to share 4,000,000 STRN",
-   "url": "https://www.okx.com/help/okx-flash-earn-lite-strn-is-now-live-subscribe-btc-okb-rlusd-or-strn-to-share-4000000-strn",
    "why": "news"
   },
   {
@@ -875,13 +876,6 @@
    "why": "news"
   },
   {
-   "id": "tg:HTXGlobalAnnouncementChannel/16018",
-   "venue": "HTX",
-   "title": "Why wait for a year-end bonus when you can claim it on HTX this December?",
-   "url": "https://www.htx.com/en-us/topic/activities/h5/inviteEarnCoin",
-   "why": "news"
-  },
-  {
    "id": "hibt:18777500948111",
    "venue": "Hibt",
    "title": "Hibt Futures Demo Trading Competition",
@@ -918,13 +912,6 @@
    "url": "https://www.binance.com/en/support/announcement/detail/4c92625b5d8a4d7d894d264a8422435a",
    "why": "ended",
    "of": "2026-12-16T23:59"
-  },
-  {
-   "id": "okx:okx-hold-to-earn-hold-select-tokenised-stocks-to-share-500000-usdt",
-   "venue": "OKX",
-   "title": "OKX Flash Earn Hold to Earn: Hold Selected Tokens to Share 500,000 USDT",
-   "url": "https://www.okx.com/help/okx-hold-to-earn-hold-select-tokenised-stocks-to-share-500000-usdt",
-   "why": "news"
   },
   {
    "id": "poloniex:95051561115476",
@@ -988,13 +975,6 @@
    "of": "2026-12-24T16:00"
   },
   {
-   "id": "okx:okx-zeta-trade-to-earn-trade-to-share-3-000-000-zeta",
-   "venue": "OKX",
-   "title": "OKX × ZETA Trade to Earn: Trade to Share 3,000,000 ZETA",
-   "url": "https://www.okx.com/help/okx-zeta-trade-to-earn-trade-to-share-3-000-000-zeta",
-   "why": "news"
-  },
-  {
    "id": "bybit:2026-recap-is-ready-your-year-piece-by-piece--arta38f52430e5d",
    "venue": "Bybit",
    "title": "2026 Recap Is Ready: Your Year, Piece by Piece",
@@ -1015,13 +995,6 @@
    "title": "Binance VIP: Climb VIP Tiers for a Chance to Play Golf With A Pro in Dubai",
    "url": "https://www.binance.com/en/support/announcement/detail/a8199869afcb4498bdee473ba2587464",
    "why": "region"
-  },
-  {
-   "id": "okx:okx-strn-trade-to-earn-trade-strn-to-share-a-1-800-000-strn-reward-pool",
-   "venue": "OKX",
-   "title": "OKX × STRN Trade to Earn: Trade STRN to Share a 1,800,000 STRN Reward Pool",
-   "url": "https://www.okx.com/help/okx-strn-trade-to-earn-trade-strn-to-share-a-1-800-000-strn-reward-pool",
-   "why": "news"
   },
   {
    "id": "binance:71bf973bdbe342b287a2c2e9a3299deb",
@@ -1066,13 +1039,6 @@
    "venue": "Bybit",
    "title": "New on Bybit Pay: Steam Top-Up With Up to 10% Cashback",
    "url": "https://announcements.bybit.com/en-US/article/new-on-bybit-pay-steam-top-up-with-up-to-10-cashback--artd767b35b0102/",
-   "why": "news"
-  },
-  {
-   "id": "okx:hold-to-earn-usdc-to-share-438000-usdc",
-   "venue": "OKX",
-   "title": "OKX Flash Earn Hold to Earn: VIP exclusive — Hold USDC to share 438,000 USDC",
-   "url": "https://www.okx.com/help/hold-to-earn-usdc-to-share-438000-usdc",
    "why": "news"
   },
   {
@@ -1181,6 +1147,13 @@
    "why": "region"
   },
   {
+   "id": "tg:HTXGlobalAnnouncementChannel/16093",
+   "venue": "HTX",
+   "title": "HTX Learn & Earn! — Share $1,000 in Rewards",
+   "url": "https://t.me/HTXGlobalAnnouncementChannel/16093",
+   "why": "social"
+  },
+  {
    "id": "gate:103535",
    "venue": "Gate",
    "title": "Gate Web3 TradFi New Year: Trade Tech Stocks, Get Up to 30% Fee Cashback",
@@ -1188,15 +1161,6 @@
    "why": "small",
    "perUserUsd": 20,
    "netUsd": 1.5
-  },
-  {
-   "id": "gate:103534",
-   "venue": "Gate",
-   "title": "Gate Prediction Markets × Event Contracts New Year Crypto Trading Challenge: Share 40,000 USDT",
-   "url": "https://www.gate.com/announcements/article/103534",
-   "why": "small",
-   "perUserUsd": 400,
-   "netUsd": 0.43
   },
   {
    "id": "tg:coinwofficialchannel/8267",
@@ -1251,7 +1215,7 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2070.6,
+   "perUserUsd": 2076,
    "netUsd": 0.54
   },
   {
@@ -1269,7 +1233,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24431.2,
+   "perUserUsd": 24347.2,
    "netUsd": 12.45
   },
   {
@@ -1280,30 +1244,12 @@
    "why": "news"
   },
   {
-   "id": "gate:103527",
-   "venue": "Gate",
-   "title": "Convert Lucky Draw: 100% Guaranteed Prizes, Win Up to 0.01 BTC",
-   "url": "https://www.gate.com/announcements/article/103527",
-   "why": "raffle",
-   "perUserUsd": 488.624,
-   "netUsd": 1.94
-  },
-  {
    "id": "mexc:17827791540585",
    "venue": "MEXC",
    "title": "View Your 2026 MEXC Journey: Unlock Yearly Highlights & Share a $66,666 Prize Pool",
    "url": "https://www.mexc.com/announcements/article/view-your-2026-mexc-journey-17827791540585",
    "why": "small",
    "netUsd": 2.78
-  },
-  {
-   "id": "gate:103524",
-   "venue": "Gate",
-   "title": "CFD Referral Rewards Phase 2: Invite Friends to Trade and Win XAUT or Other Prizes on Every Draw",
-   "url": "https://www.gate.com/announcements/article/103524",
-   "why": "small",
-   "perUserUsd": 150,
-   "netUsd": -0.95
   },
   {
    "id": "gate:103522",
@@ -1315,21 +1261,21 @@
    "netUsd": -1.5
   },
   {
-   "id": "gate:103521",
-   "venue": "Gate",
-   "title": "Stock Futures Trading Protection: Exclusive Benefits Now Live, Earn Up to 1,110 USDT per User",
-   "url": "https://www.gate.com/announcements/article/103521",
-   "why": "small",
-   "perUserUsd": 1110,
-   "netUsd": 3.9
-  },
-  {
    "id": "tg:HTXGlobalAnnouncementChannel/16082",
    "venue": "HTX",
    "title": "HTX's BTC — ETH Weekly Spot Trading Rewards #4 is now live! — …days of rewards with a 200,000 USDT total…",
    "url": "https://www.htx.com/en-us/mars/web/activity-center?callId=179801317305672",
    "why": "small",
    "netUsd": 9.99
+  },
+  {
+   "id": "gate:103519",
+   "venue": "Gate",
+   "title": "Trenches Solana Lucky Mystery Box Phase 4: New Year Draws, New & Existing Users Share 20,000 USDT",
+   "url": "https://www.gate.com/announcements/article/103519",
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 1.9
   },
   {
    "id": "xt:65847463170585",
@@ -1344,7 +1290,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.621,
+   "perUserUsd": 4.6160000000000005,
    "netUsd": 0.02
   },
   {
@@ -1450,7 +1396,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 3.21
+   "netUsd": 3.16
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1549,7 +1495,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 2.19
+   "netUsd": 2.15
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1565,8 +1511,8 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1657.95,
-   "netUsd": 0.33
+   "perUserUsd": 1649.2,
+   "netUsd": 0.32
   },
   {
    "id": "tg:LBanknews/21248",
@@ -1641,7 +1587,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.57
+   "netUsd": 4.56
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1656,7 +1602,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1569,
+   "perUserUsd": 1561.46,
    "netUsd": 1.46
   },
   {
@@ -1967,8 +1913,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 529.28,
-   "netUsd": 7.87
+   "perUserUsd": 526.08,
+   "netUsd": 7.82
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -2237,7 +2183,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24431.2,
+   "perUserUsd": 24347.2,
    "netUsd": 12.45
   },
   {
