@@ -1,5 +1,5 @@
 {
- "at": 1798601329852,
+ "at": 1798602365419,
  "items": [
   {
    "id": "tg:KCEX_announcements/6007",
@@ -609,6 +609,20 @@
    "of": "2026-12-23T07:00"
   },
   {
+   "id": "mexc:17827791540414",
+   "venue": "MEXC",
+   "title": "MEXC Christmas Countdown Party: Daily Festive Mystery Boxes of Up to 1 BTC",
+   "url": "https://www.mexc.com/announcements/article/mexc-christmas-countdown-party-17827791540414",
+   "why": "news"
+  },
+  {
+   "id": "mexc:17827791540412",
+   "venue": "MEXC",
+   "title": "Airdrop+: Predict.fun (PREDICT) Listing with $42,200 in PREDICT & 27,800 USDT in Rewards",
+   "url": "https://www.mexc.com/announcements/article/airdrop-17827791540412",
+   "why": "news"
+  },
+  {
    "id": "tg:MEXCofficialNews/39040",
    "venue": "MEXC",
    "title": "Flip daily, earn points, and win your share before it's too late!",
@@ -953,6 +967,13 @@
    "of": "2026-12-23T00:00"
   },
   {
+   "id": "mexc:17827791540208",
+   "venue": "MEXC",
+   "title": "MEXC Daily Renewal Initiative: Enjoy the Lowest BTC Fees & Share Up to $10M in Rewards",
+   "url": "https://www.mexc.com/announcements/article/mexc-daily-renewal-initiative-17827791540208",
+   "why": "news"
+  },
+  {
    "id": "binance:dac02c6618d94057b46cceb12199a949",
    "venue": "Binance",
    "title": "Africa Mobile Money Buy Crypto",
@@ -1110,7 +1131,7 @@
    "title": "JST Trading Competition — Share 50,000 JST!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65906234491161--JST-Trading-Competition-Share-50-000-JST",
    "why": "small",
-   "perUserUsd": 1870,
+   "perUserUsd": 1877.9,
    "netUsd": -4.06
   },
   {
@@ -1128,7 +1149,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24119.65,
+   "perUserUsd": 24067.4,
    "netUsd": 12.45
   },
   {
@@ -1144,7 +1165,7 @@
    "title": "Binance Alpha Trading Competition: Trade UnifAI Network (UAI) and Share $200K Worth of Rewards (2026-12-29)",
    "url": "https://www.binance.com/en/support/announcement/detail/fc4721806b9f42d1a8e96a9726a017fa",
    "why": "small",
-   "perUserUsd": 68.13,
+   "perUserUsd": 67.93,
    "netUsd": 0.91
   },
   {
@@ -1196,7 +1217,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 109.512,
+   "perUserUsd": 109.53599999999999,
    "netUsd": 2.08
   },
   {
@@ -1205,8 +1226,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4823.93,
-   "netUsd": 168.83
+   "perUserUsd": 4813.4800000000005,
+   "netUsd": 168.47
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1283,19 +1304,19 @@
    "netUsd": 10
   },
   {
-   "id": "tg:MEXCofficialNews/39107",
-   "venue": "MEXC",
-   "title": "Celebrate a year together for a chance to win a share of the $66,666 prize pool!",
-   "url": "https://www.mexc.com/annual-report-2026",
-   "why": "raffle",
-   "netUsd": 2.22
-  },
-  {
    "id": "tg:Bitrue_official/11387",
    "venue": "Bitrue",
    "title": "Milestone: 10,000+ traders joined the BitrueAI Trading Challenge!",
    "url": "https://www.bitrue.com/bitrue-ai-strategy?cn=570012",
    "why": "news"
+  },
+  {
+   "id": "mexc:17827791540585",
+   "venue": "MEXC",
+   "title": "View Your 2026 MEXC Journey: Unlock Yearly Highlights & Share a $66,666 Prize Pool",
+   "url": "https://www.mexc.com/announcements/article/view-your-2026-mexc-journey-17827791540585",
+   "why": "small",
+   "netUsd": 2.78
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16082",
@@ -1318,7 +1339,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.563000000000001,
+   "perUserUsd": 4.564,
    "netUsd": 0.02
   },
   {
@@ -1410,6 +1431,15 @@
    "netUsd": 0.87
   },
   {
+   "id": "xt:65767745913625",
+   "venue": "XT.com",
+   "title": "XT Square Creator Challenge — Post to Earn Up to 225 USDT!",
+   "url": "https://xtsupport.zendesk.com/hc/en-us/articles/65767745913625-XT-Square-Creator-Challenge-Post-to-Earn-Up-to-225-USDT",
+   "why": "small",
+   "perUserUsd": 20,
+   "netUsd": 0.01
+  },
+  {
    "id": "tg:HotsCoinAnnouncements/2915",
    "venue": "Hibt",
    "title": "Hibt Event Contracts Year-End Showdown starts Dec 26! Two leaderboards, with a 2,300 USDT bonus prize pool…",
@@ -1424,7 +1454,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.95
+   "netUsd": 2.94
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1532,7 +1562,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 2.01
+   "netUsd": 2
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1548,7 +1578,7 @@
    "title": "DOGE Trading Competition — Share 175,000 DOGE!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65715537165977--DOGE-Trading-Competition-Share-175-000-DOGE",
    "why": "small",
-   "perUserUsd": 1611.75,
+   "perUserUsd": 1610.7,
    "netUsd": 0.31
   },
   {
@@ -1607,7 +1637,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.61
+   "netUsd": 4.6
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1622,7 +1652,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1546.31,
+   "perUserUsd": 1544.51,
    "netUsd": 1.46
   },
   {
@@ -1882,8 +1912,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 527.24,
-   "netUsd": 7.83
+   "perUserUsd": 529.5999999999999,
+   "netUsd": 7.87
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -1962,6 +1992,15 @@
    "why": "small",
    "perUserUsd": 99,
    "netUsd": 0.7
+  },
+  {
+   "id": "mexc:17827791540276",
+   "venue": "MEXC",
+   "title": "Daily Combo Prediction Challenge: Share 100,000 USDT in Rewards",
+   "url": "https://www.mexc.com/announcements/article/daily-combo-prediction-challenge-17827791540276",
+   "why": "small",
+   "perUserUsd": 40,
+   "netUsd": 4
   },
   {
    "id": "kucoin:364419",
@@ -2051,7 +2090,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24119.65,
+   "perUserUsd": 24067.4,
    "netUsd": 12.45
   },
   {
@@ -2125,7 +2164,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24119.65,
+   "perUserUsd": 24067.4,
    "netUsd": 12.45
   },
   {
@@ -2152,14 +2191,6 @@
    "url": "https://www.mexc.com/earn-center/futures-auto-earn",
    "why": "duplicate",
    "of": "tg:MEXCofficialNews/39116 (url)"
-  },
-  {
-   "id": "tg:MEXCofficialNews/39081",
-   "venue": "MEXC",
-   "title": "MEXC $1,000,000 Christmas Carnival Is LIVE!",
-   "url": "https://www.mexc.com/campaigns/ChristmasCarnival",
-   "why": "duplicate",
-   "of": "mexc:17827791540252 (recap)"
   },
   {
    "id": "tg:Bitrue_official/11376",
@@ -2345,7 +2376,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 406,
+   "perUserUsd": 406.7,
    "netUsd": 1.77
   }
  ]
