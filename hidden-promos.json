@@ -1,5 +1,5 @@
 {
- "at": 1798623484094,
+ "at": 1798624454788,
  "items": [
   {
    "id": "tg:KCEX_announcements/6007",
@@ -1089,8 +1089,8 @@
    "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1",
    "why": "small",
-   "perUserUsd": 2241,
-   "netUsd": 0.55
+   "perUserUsd": 2231,
+   "netUsd": 0.54
   },
   {
    "id": "gate:103553",
@@ -1154,7 +1154,7 @@
    "title": "JST Trading Competition — Share 50,000 JST!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65906234491161--JST-Trading-Competition-Share-50-000-JST",
    "why": "small",
-   "perUserUsd": 1903.6,
+   "perUserUsd": 1909.2,
    "netUsd": -4.05
   },
   {
@@ -1179,7 +1179,7 @@
    "title": "Binance Alpha Trading Competition: Trade UnifAI Network (UAI) and Share $200K Worth of Rewards (2026-12-29)",
    "url": "https://www.binance.com/en/support/announcement/detail/fc4721806b9f42d1a8e96a9726a017fa",
    "why": "small",
-   "perUserUsd": 69.08,
+   "perUserUsd": 69.1,
    "netUsd": 0.92
   },
   {
@@ -1215,7 +1215,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 110.352,
+   "perUserUsd": 110.496,
    "netUsd": 2.1
   },
   {
@@ -1224,8 +1224,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4868.25,
-   "netUsd": 170.38
+   "perUserUsd": 4868.5199999999995,
+   "netUsd": 170.39
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1280,7 +1280,7 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2077.8,
+   "perUserUsd": 2078.4,
    "netUsd": 0.54
   },
   {
@@ -1328,7 +1328,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.598,
+   "perUserUsd": 4.604,
    "netUsd": 0.02
   },
   {
@@ -1443,7 +1443,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.93
+   "netUsd": 2.92
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1452,6 +1452,15 @@
    "url": "https://blog.whitebit.com/en/qa-session-with-qrl/",
    "why": "small",
    "netUsd": 4.5
+  },
+  {
+   "id": "hotcoin:tradfi-christmas-delivery",
+   "venue": "Hotcoin",
+   "title": "Kick Off 2027 Strong! — Claim Your Share of 500,000 USDT in TradFi New Year Rewards!",
+   "url": "https://www.hotcoin.com/en_US/announcement/tradfi-christmas-delivery/",
+   "why": "small",
+   "perUserUsd": 200,
+   "netUsd": -4.8
   },
   {
    "id": "biconomy:65752459805081",
@@ -1542,7 +1551,7 @@
    "title": "CandyBomb x STRATO - Share 75,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904077",
    "why": "small",
-   "netUsd": 2
+   "netUsd": 1.99
   },
   {
    "id": "tg:Bitget_Announcements/18857",
@@ -1624,7 +1633,7 @@
    "title": "8 Hot Tokens Trading Carnival: Trade eligible futures, including ZEC, SOL and HYPE, for a share of 70,000…",
    "url": "https://www.bitget.com/launchhub/trading-club/234117",
    "why": "small",
-   "perUserUsd": 1573.69,
+   "perUserUsd": 1575.67,
    "netUsd": 1.46
   },
   {
@@ -1885,8 +1894,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 475.16,
-   "netUsd": 7.04
+   "perUserUsd": 470.64,
+   "netUsd": 6.97
   },
   {
    "id": "tg:lighter_announcements/510",
@@ -2038,8 +2047,16 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24341.25,
+   "perUserUsd": 24342.6,
    "netUsd": 12.45
+  },
+  {
+   "id": "biconomy:65900063323033",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – SUN, TIA、WLFI & ZIL Locked Products: Enjoy Up to 24.36% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65900063323033-Biconomy-com-Earn-SUN-TIA-WLFI-ZIL-Locked-Products-Enjoy-Up-to-24-36-APR-in-Rewards",
+   "why": "duplicate",
+   "of": "biconomy:65941335037593 (series)"
   },
   {
    "id": "tg:Bitget_Announcements/18891",
@@ -2063,7 +2080,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24341.25,
+   "perUserUsd": 24342.6,
    "netUsd": 12.45
   },
   {
@@ -2072,7 +2089,7 @@
    "title": "Biconomy.com Earn – METAX, IGVB、PLTRB & QNT Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65858752354841-Biconomy-com-Earn-METAX-IGVB-PLTRB-QNT-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65900063323033 (series)"
+   "of": "biconomy:65941335037593 (series)"
   },
   {
    "id": "tg:MEXCofficialNews/39104",
@@ -2129,7 +2146,7 @@
    "title": "Biconomy.com Earn – TAG, PROS、FLOCK & ZEC Locked Products: Enjoy Up to 19.47% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65775440920985-Biconomy-com-Earn-TAG-PROS-FLOCK-ZEC-Locked-Products-Enjoy-Up-to-19-47-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65900063323033 (series)"
+   "of": "biconomy:65941335037593 (series)"
   },
   {
    "id": "biconomy:65752033848089",
@@ -2137,7 +2154,7 @@
    "title": "Biconomy.com Earn – HBAR, QNT、PI & VET Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65752033848089-Biconomy-com-Earn-HBAR-QNT-PI-VET-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65900063323033 (series)"
+   "of": "biconomy:65941335037593 (series)"
   },
   {
    "id": "tg:LBanknews/21265",
@@ -2145,7 +2162,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24341.25,
+   "perUserUsd": 24342.6,
    "netUsd": 12.45
   },
   {
@@ -2187,7 +2204,7 @@
    "title": "Biconomy.com Earn – ARX, GEN、MOODENG & BOME Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65717048319513-Biconomy-com-Earn-ARX-GEN-MOODENG-BOME-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65900063323033 (series)"
+   "of": "biconomy:65941335037593 (series)"
   },
   {
    "id": "tg:LBanknews/21248",
@@ -2258,7 +2275,7 @@
    "title": "Biconomy.com Earn – MOOG, GWEI、TRUST & GRIFFAIN Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65671996857753-Biconomy-com-Earn-MOOG-GWEI-TRUST-GRIFFAIN-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65900063323033 (series)"
+   "of": "biconomy:65941335037593 (series)"
   },
   {
    "id": "tg:Toobit_announcements/6487",
@@ -2349,8 +2366,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 432.32,
-   "netUsd": 1.9
+   "perUserUsd": 409.21999999999997,
+   "netUsd": 1.79
   }
  ]
 }
