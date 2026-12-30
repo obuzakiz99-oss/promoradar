@@ -9,12 +9,12 @@ import { useSaved, toggleSaved } from "./SaveButton";
 import { VenueLogo } from "./VenueLogo";
 import { Select } from "./Select";
 import { deadlineReminder, icsFile } from "@/lib/ics";
+import { loadTrack, patchTrack, saveTrack, STATUSES, trackStats, TRACK_EVT, type Status, type Track } from "@/lib/track";
 
-export interface MyPromo { id: string; title: string; venue: Venue; url: string; href: string; endsAt?: number; category: string; reward?: string }
-type Status = "saved" | "joined" | "done" | "skipped";
-interface Track { status: Status; earned?: number; note?: string; title?: string; venue?: string }
-
-const KEY = "pr:track";
+export interface MyPromo { id: string; title: string; venue: Venue; url: string; href: string; endsAt?: number; category: string; reward?: string; changedAt?: number }
+// 24.12 (audit brief 2.4): the rules changed after the reader set their status — worth a second look
+const CHG: Record<Locale, (d: string) => string> = { uk: (d) => `⚠ умови змінилися ${d}`, en: (d) => `⚠ rules changed ${d}`, ru: (d) => `⚠ условия изменились ${d}` };
+const CHG_DAYS = 30 * 86400_000;
 const CAL_T: Record<Locale, string> = { uk: "Дедлайн акції", en: "Promo deadline", ru: "Дедлайн акции" };
 const CAL_ALL: Record<Locale, string> = { uk: "Дедлайни в календар (.ics) — нагадування за день", en: "Deadlines to calendar (.ics) — a day-before reminder", ru: "Дедлайны в календарь (.ics) — напоминание за день" };
 type Sort = "deadline" | "recent" | "earned" | "venue";
@@ -25,22 +25,33 @@ const F: Record<Locale, { all: string; ended: string; sort: string; venue: strin
   ru: { all: "Все", ended: "Завершились", sort: "Сортировка", venue: "Биржа", anyVenue: "Все биржи", search: "Поиск в моих акциях", sorts: { deadline: "Скоро дедлайн", recent: "Недавно сохранённые", earned: "Больше заработал", venue: "По бирже" }, empty: "Ничего не найдено — измените фильтр" },
 };
 const PREF = "pr:my:view";
-const load = (): Record<string, Track> => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
+// 24.12 (audit brief 2.2): the tracker's numbers are the reader's own — said so next to them
+const STATS: Record<Locale, { month: string; waiting: string; expect: string; doneN: (n: number) => string; own: string; cal: string }> = {
+  uk: { month: "Отримано цього місяця", waiting: "Очікую винагороду", expect: "Очікую, $", doneN: (n) => `завершено акцій: ${n}`, own: "Суми вводите ви — біржа їх не підтверджує, сайт нікуди їх не надсилає.", cal: "Дедлайни в календар" },
+  en: { month: "Received this month", waiting: "Awaiting reward", expect: "Expecting, $", doneN: (n) => `promos finished: ${n}`, own: "You type the amounts in — the exchange does not confirm them and the site sends them nowhere.", cal: "Deadlines to calendar" },
+  ru: { month: "Получено в этом месяце", waiting: "Жду награду", expect: "Жду, $", doneN: (n) => `завершено акций: ${n}`, own: "Суммы вводите вы — биржа их не подтверждает, сайт никуда их не отправляет.", cal: "Дедлайны в календарь" },
+};
 
 export function MyBoard({ promos, lang }: { promos: MyPromo[]; lang: Locale }) {
   const T = TOOLS[lang], t = getDict(lang);
   const saved = useSaved();
   const [track, setTrack] = useState<Record<string, Track>>({});
   const [now, setNow] = useState(Date.now());
-  useEffect(() => { setTrack(load()); const i = setInterval(() => setNow(Date.now()), 60_000); return () => clearInterval(i); }, []);
-  const save = (next: Record<string, Track>) => { setTrack(next); try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {} };
+  useEffect(() => {
+    setTrack(loadTrack());
+    const sync = () => setTrack(loadTrack());   // the promo page's «Моя участь» in another tab
+    window.addEventListener(TRACK_EVT, sync); window.addEventListener("storage", sync);
+    const i = setInterval(() => setNow(Date.now()), 60_000);
+    return () => { clearInterval(i); window.removeEventListener(TRACK_EVT, sync); window.removeEventListener("storage", sync); };
+  }, []);
+  const save = (next: Record<string, Track>) => { setTrack(next); saveTrack(next); };
   const update = (id: string, patch: Partial<Track>, p?: MyPromo) =>
-    save({ ...track, [id]: { ...(track[id] ?? { status: "saved" as Status }), ...(p ? { title: p.title, venue: p.venue.name } : {}), ...patch } });
+    save(patchTrack(track, id, { ...(p ? { title: p.title, venue: p.venue.name } : {}), ...patch }));
 
   const byId = useMemo(() => new Map(promos.map((p) => [p.id, p])), [promos]);
   const rows = saved.map((id) => ({ id, p: byId.get(id), tr: track[id] ?? { status: "saved" as Status } }));
-  const total = saved.reduce((s, id) => s + (track[id]?.earned ?? 0), 0);   // removed rows no longer count (audit 14.11)
-  const activeN = rows.filter((r) => r.tr.status === "joined").length;
+  const st = trackStats(saved, track, now);   // removed rows no longer count (audit 14.11)
+  const S = STATS[lang];
 
   // filter + sort (owner 13.11): status chips with counts, exchange, search; the choice is remembered in this browser
   const L = F[lang];
@@ -92,16 +103,21 @@ export function MyBoard({ promos, lang }: { promos: MyPromo[]; lang: Locale }) {
   if (!rows.length) return <div data-tour="my-empty" className="mt-10 rounded-3xl border border-dashed border-line-2 px-6 py-16 text-center text-ink-2">{T.emptyMy}</div>;
   return (
     <div className="mt-8">
-      <div data-tour="my-stats" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div data-tour="my-stats" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {/* audit 07.12 (wave 3): lime only on the earned total; tile labels 14px; deadline soon = rose */}
-        <div className="card p-4 hover:transform-none"><div className="text-3xl font-bold text-lime">{money(total, "USD", lang)}</div><div className="mt-1 text-sm text-ink-3">{T.totalEarned}</div></div>
-        <div className="card p-4 hover:transform-none"><div className="text-3xl font-bold">{activeN}</div><div className="mt-1 text-sm text-ink-3">{T.status.joined} · {T.active}</div></div>
-        <button onClick={exportCsv} className="card p-4 text-left"><div className="text-3xl font-bold">⇩</div><div className="mt-1 text-sm text-ink-3">{T.export}</div></button>
-        <button onClick={exportIcs} disabled={!withEnd.length} className="card p-4 text-left disabled:opacity-50"><div className="text-3xl font-bold">{withEnd.length}</div><div className="mt-1 text-sm text-ink-3">{CAL_ALL[lang]}</div></button>
+        <div className="card p-4 hover:transform-none"><div className="text-2xl font-bold text-lime sm:text-3xl">{money(st.received, "USD", lang)}</div><div className="mt-1 text-sm text-ink-3">{T.totalEarned} · {S.doneN(st.doneN)}</div></div>
+        <div className="card p-4 hover:transform-none"><div className="text-2xl font-bold sm:text-3xl">{money(st.month, "USD", lang)}</div><div className="mt-1 text-sm text-ink-3">{S.month}</div></div>
+        <div className="card p-4 hover:transform-none"><div className="text-2xl font-bold sm:text-3xl">{st.activeN}</div><div className="mt-1 text-sm text-ink-3">{T.status.joined} · {T.active}</div></div>
+        <div className="card p-4 hover:transform-none"><div className="text-2xl font-bold sm:text-3xl">{st.waitingN}</div><div className="mt-1 text-sm text-ink-3">{S.waiting}{st.expected > 0 ? ` · ≈ ${money(st.expected, "USD", lang)}` : ""}</div></div>
+      </div>
+      <p className="mt-2 text-sm text-ink-3">{S.own}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" onClick={exportCsv} className="btn btn-ghost h-10 px-4 text-sm">⇩ {T.export}</button>
+        <button type="button" onClick={exportIcs} disabled={!withEnd.length} title={CAL_ALL[lang]} className="btn btn-ghost h-10 px-4 text-sm disabled:opacity-50">{S.cal} ({withEnd.length})</button>
       </div>
       <div data-tour="my-filters" className="mt-6 flex flex-wrap items-center gap-2">
         <div className="scroll-x -mx-1 flex min-w-0 flex-1 gap-2 px-1" role="tablist" aria-label={L.all}>
-          {(["all", "joined", "saved", "done", "skipped", "ended"] as Show[]).filter((k) => k === "all" || counts[k] || show === k).map((k) => (
+          {(["all", "joined", "waiting", "saved", "done", "skipped", "ended"] as Show[]).filter((k) => k === "all" || counts[k] || show === k).map((k) => (
             <button key={k} type="button" className="chip" data-on={show === k} role="tab" aria-selected={show === k} onClick={() => setShow(k)}>
               {k === "all" ? L.all : k === "ended" ? L.ended : T.status[k]} <span className="chip-count">{counts[k] ?? 0}</span>
             </button>
@@ -137,12 +153,15 @@ export function MyBoard({ promos, lang }: { promos: MyPromo[]; lang: Locale }) {
                     {p ? p.venue.name : `${tr.venue ?? ""} · ${T.gone}`}
                     {left !== undefined && left > 0 && <span className={soon ? " text-rose" : ""}> · {t.card.endsIn} {duration(left, t.time)}{soon ? ` · ${T.deadlineSoon}` : ""}</span>}
                   </div>
+                  {p?.changedAt && p.changedAt > (tr.at ?? 0) && now - p.changedAt < CHG_DAYS && tr.status !== "skipped" && tr.status !== "done" && (
+                    <a href={`${p.href}#changed`} data-track="my-changed" className="mt-1 inline-block text-sm font-bold text-amber underline">{CHG[lang](new Date(p.changedAt).toLocaleDateString(lang === "en" ? "en-GB" : lang === "uk" ? "uk-UA" : "ru-RU", { day: "numeric", month: "short" }))}</a>
+                  )}
                 </div>
               </div>
               <Select label={T.status[tr.status]} value={tr.status} onChange={(v) => update(id, { status: v }, p)}
                 className="h-10 rounded-xl border border-line bg-surface pl-3 pr-2.5 text-sm font-bold text-ink"
-                options={(["saved", "joined", "done", "skipped"] as Status[]).map((s) => ({ value: s, label: T.status[s] }))} />
-              <label className="flex items-center gap-2 text-sm text-ink-3">{T.earned}
+                options={STATUSES.map((s) => ({ value: s, label: T.status[s] }))} />
+              <label className="flex items-center gap-2 text-sm text-ink-3">{tr.status === "waiting" ? S.expect : T.earned}
                 <input inputMode="decimal" defaultValue={tr.earned ?? ""} onBlur={(e) => update(id, { earned: Number(e.target.value.replace(/[^\d.,-]/g, "").replace(",", ".")) || 0 }, p)}
                   className="h-10 w-24 rounded-xl border border-line bg-white/[0.03] px-3 font-mono text-sm text-ink focus:border-lime/50 focus:outline-none" />
               </label>

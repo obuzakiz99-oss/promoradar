@@ -25,7 +25,7 @@ const uk = {
   noEvents: "Найближчим часом подій немає",
   // tracker
   myTitle: "Збережені акції", mySub: "Збережені акції (★) з вашим статусом і заробітком. Дані лише у вашому браузері.",
-  status: { saved: "Збережено", joined: "Беру участь", done: "Завершено", skipped: "Пропустив" } as Record<string, string>,
+  status: { saved: "Збережено", joined: "Беру участь", waiting: "Очікую винагороду", done: "Отримав / завершив", skipped: "Не підходить" } as Record<string, string>,
   earned: "Заробив, $", note: "Нотатка", totalEarned: "Усього заробили", active: "активних", deadlineSoon: "дедлайн скоро",
   emptyMy: "Поки нічого не збережено. Натисніть ★ на будь-якій акції.", export: "Експорт CSV", gone: "Акція вже не активна",
   // hedge
@@ -68,7 +68,7 @@ const en: T = {
   starts: "Starts", ends: "Ends", today: "Today", tomorrow: "Tomorrow", addGoogle: "Google Calendar", addIcs: "iPhone / Outlook (.ics)",
   noEvents: "No upcoming events",
   myTitle: "Saved promos", mySub: "Saved promos (★) with your status and earnings. Stored only in your browser.",
-  status: { saved: "Saved", joined: "Joined", done: "Done", skipped: "Skipped" },
+  status: { saved: "Saved", joined: "Taking part", waiting: "Awaiting reward", done: "Received / finished", skipped: "Not for me" },
   earned: "Earned, $", note: "Note", totalEarned: "Total earned", active: "active", deadlineSoon: "deadline soon",
   emptyMy: "Nothing saved yet. Tap ★ on any promo.", export: "Export CSV", gone: "No longer live",
   hedgeTitle: "Hedge calculator: stake + short", hedgeSub: "Stake a coin in a Launchpool and short it on perps at the same time — earn the APR with little price risk. A sharp rise can still liquidate the short, and funding can turn negative.",
@@ -107,7 +107,7 @@ const ru: T = {
   starts: "Старт", ends: "Конец", today: "Сегодня", tomorrow: "Завтра", addGoogle: "Google Calendar", addIcs: "iPhone / Outlook (.ics)",
   noEvents: "Ближайших событий нет",
   myTitle: "Сохранённые акции", mySub: "Сохранённые акции (★) с вашим статусом и заработком. Данные только в вашем браузере.",
-  status: { saved: "Сохранено", joined: "Участвую", done: "Завершено", skipped: "Пропустил" },
+  status: { saved: "Сохранено", joined: "Участвую", waiting: "Жду награду", done: "Получил / завершил", skipped: "Не подходит" },
   earned: "Заработал, $", note: "Заметка", totalEarned: "Всего заработали", active: "активных", deadlineSoon: "дедлайн скоро",
   emptyMy: "Пока ничего не сохранено. Нажмите ★ на любой акции.", export: "Экспорт CSV", gone: "Акция уже не активна",
   hedgeTitle: "Калькулятор хеджа: стейк + шорт", hedgeSub: "Стейкаете монету в Launchpool и одновременно шортите её на фьючерсах — зарабатываете APR почти без риска цены. Но резкий рост может ликвидировать шорт, а фандинг — стать отрицательным.",

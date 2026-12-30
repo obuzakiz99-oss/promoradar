@@ -67,6 +67,7 @@ function localize(c: Collected, lang: "uk" | "ru"): Collected {
   // Bitrue "🔸 xdce-crowd-sale:native. 2,8% APY" (a raw asset id), MEXC "… на 500 USDT 👉 Долучитися тут" (the link was stripped)
   FIX.push(
     [/\s+\|\s+/g, " · "],
+    [/^(?:\d{1,2}\s*[,、)）]|[①-⑳])\s*(?=\p{L})/u, ""],   // 24.12: "1, Hibt Christmas Gacha вже запущено!" (a list number kept by the translator)
     [/\b([a-z][a-z0-9]{1,11})(?:-[a-z0-9]+)*:native\b\.?/g, (_m: string, t: string) => t.toUpperCase()],
     [/\s*👉\s*[\p{L}\s]{0,30}(тут|здесь|here)[.!]?\s*$/u, ""],
   );

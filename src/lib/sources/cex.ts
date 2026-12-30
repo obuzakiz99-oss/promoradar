@@ -51,7 +51,9 @@ export async function bitget(): Promise<Raw[]> {
     getText("https://www.bitget.com/support/sections/4413154768537", 15_000).catch(() => ""),
   ]);
   const out = new Map<string, Raw>();
-  for (const a of j?.data ?? []) out.set(String(a.annId), { venue: "bitget", id: String(a.annId), title: a.annTitle, url: a.annUrl, publishedAt: Number(a.cTime), hint: a.annSubType });
+  // 24.12: the API moved the list into data.list and cTime → createdTime ("object is not iterable" broke the whole source)
+  const anns = Array.isArray(j?.data) ? j.data : Array.isArray(j?.data?.list) ? j.data.list : [];
+  for (const a of anns) out.set(String(a.annId), { venue: "bitget", id: String(a.annId), title: a.annTitle, url: a.annUrl, publishedAt: Number(a.cTime ?? a.createdTime), hint: a.annSubType });
   for (const m of html.matchAll(/"contentId":"(\d+)"[^{}]*?"showTime":"(\d+)"[^{}]*?"title":"((?:[^"\\]|\\.)+)"/g)) {
     if (!out.has(m[1])) out.set(m[1], { venue: "bitget", id: m[1], title: JSON.parse(`"${m[3]}"`), url: `https://www.bitget.com/support/articles/${m[1]}`, publishedAt: Number(m[2]) });
   }
@@ -97,6 +99,8 @@ export const hibt = zendesk("hibt", "support.hibt.com", [8195235142415]);   // 1
 export const bitvavo = zendesk("bitvavo", "support.bitvavo.com");
 export const zoomex = zendesk("zoomex", "zoomex.zendesk.com");
 export const alphax = zendesk("alphax", "announcement.alphax.com", [14502516054927]);   // 19.12 «Latest campaigns»
+// 24.12: webseahelp.zendesk.com now answers 404 on every path (the whole help centre is gone) and websea.com links no
+// other public announcements page — the source is off (not in CEX_SOURCES) until Websea publishes one; nothing is invented
 export const websea = zendesk("websea", "webseahelp.zendesk.com", [8895097566095]);   // 14.11 "latest events"
 export const gemini = zendesk("gemini", "support.gemini.com");   // 14.11 help centre, filtered to promos
 
@@ -205,4 +209,4 @@ export async function kraken(): Promise<Raw[]> {
 }
 
 /** Direct exchange APIs/pages. Exchanges not listed here are covered via their official Telegram channel. */
-export const CEX_SOURCES: Partial<Record<keyof typeof CEX, () => Promise<Raw[]>>> = { binance, bybit, okx, bitget, kucoin, gate, xt, bitunix, weex, bitbase, biconomy, hibt, bitvavo, zoomex, websea, alphax, bitfinex, blofin, kraken, gemini, hotcoin, bydfi, poloniex, pionex, mexc, toobit };
+export const CEX_SOURCES: Partial<Record<keyof typeof CEX, () => Promise<Raw[]>>> = { binance, bybit, okx, bitget, kucoin, gate, xt, bitunix, weex, bitbase, biconomy, hibt, bitvavo, zoomex, alphax, bitfinex, blofin, kraken, gemini, hotcoin, bydfi, poloniex, pionex, mexc, toobit };

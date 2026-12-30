@@ -843,7 +843,10 @@ export async function getDetails(promos: Promo[]): Promise<Record<string, PromoD
     if (!r?.html) continue;
     const blocks = htmlToBlocks(r.html);
     const cur = store[p.id];
-    if (blocks.length && (!cur || cur.partial || len(cur) < blocks.reduce((n, b) => n + b.x.length, 0) * 0.6)) {
+    const n = blocks.reduce((s, b) => s + b.x.length, 0);
+    // 24.12 (audit brief 2.4, condition changes): the laptop now re-reads live pages every 2 days — a newer read of about the
+    // same size replaces the stored one (before, only a much longer one did, so a changed page was never taken)
+    if (blocks.length && (!cur || cur.partial || len(cur) < n * 0.6 || (r.at > cur.at && n >= len(cur) * 0.6))) {
       store[p.id] = { blocks, facts: factsOf(blocks), at: now, v: VER };
     }
   }
@@ -866,7 +869,9 @@ export async function getDetails(promos: Promo[]): Promise<Record<string, PromoD
     // audit 23.11: the FAQ said "only a one-line preview was available" for Bybit WSOT / Bitrue ANTX although the laptop had read
     // the full exchange page — once a real page (> 600 chars) is appended the rules are no longer partial
     const full = page.reduce((n, b) => n + b.x.length, 0) > 600;
-    out[p.id] = { ...store[p.id], ...(full ? { partial: false } : {}), blocks, facts: factsOf(blocks) };
+    // 24.12: the appended page's own read time counts — a re-read of the exchange page is a re-read of the rules
+    const rrAt = page.length ? RR[browserKey(p.url)]?.at ?? 0 : 0;
+    out[p.id] = { ...store[p.id], ...(full ? { partial: false } : {}), ...(rrAt > store[p.id].at ? { at: rrAt } : {}), blocks, facts: factsOf(blocks) };
   }
   return out;
 }

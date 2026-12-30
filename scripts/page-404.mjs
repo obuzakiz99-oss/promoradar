@@ -32,6 +32,16 @@ const html = `<!doctype html>
   var MOVED = { "/funding": "/unlocks/" };
   var key = rest.replace(/\\/+$/, "");
   var to = MOVED[key];
+  // 24.12: a promo link whose headline words changed — the hash before the first "-" still names the promo
+  var ph = rest.match(/^\\/p\\/([a-z0-9]+)-/);
+  if (!to && ph) {
+    var go = function (slug) { location.replace(base + "/" + lang + (slug ? "/p/" + slug + "/" : "/")); };
+    try {
+      fetch(base + "/api/slugs.json", { cache: "no-store" }).then(function (r) { return r.json(); })
+        .then(function (map) { var s = map[ph[1]]; go(s && ("/p/" + s + "/") !== rest ? s : null); }, function () { go(null); });
+    } catch (e) { go(null); }
+    return;
+  }
   if (!to && /^\\/p\\//.test(rest)) to = "/";              // a promo that has ended → the promo list
   if (!to && /^\\/lp\\//.test(rest)) to = "/launchpools/";  // an old launchpool → all launchpools
   if (!to && /^\\/t\\//.test(rest)) to = "/t/";              // a token page that is gone → token search

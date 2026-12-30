@@ -3,7 +3,7 @@ import { readStore, writeStore } from "./store";
 import { slugOf } from "./slug";
 import { fixWording } from "./format";
 import type { Category, Promo } from "./types";
-import type { PromoDetails } from "./details";
+import type { Fact, FactKey, PromoDetails } from "./details";
 import type { Payout } from "./sources/telegram";
 
 /**
@@ -23,6 +23,8 @@ export interface Ended {
   endsAt?: number;
   fp?: string; fv?: number; at?: number;   // fingerprint of the rules' facts, the rules' reader version and read time
   changes?: number[];   // when a re-read of the rules found different facts
+  ff?: Fact[];          // 24.12: the facts at the last read …
+  was?: { at: number; facts: Fact[] };   // … and the facts before the last change (for «було → стало»)
   payout?: { at: number; head: string; url: string; by: "link" | "name" };
 }
 const FILE = () => path.join(process.cwd(), "data", "ended.json");
@@ -56,13 +58,16 @@ export function recordLive(promos: Promo[], i18n?: Partial<Record<"uk" | "ru", R
       real: v?.net !== undefined && v.mech !== "apr" && Math.round(v.net) >= 1 ? Math.round(v.net) : old?.real,
       conf: v?.net !== undefined && v.mech !== "apr" && Math.round(v.net) >= 1 ? v.conf : old?.conf,
       endsAt: p.endsAt ?? old?.endsAt,
-      fp: old?.fp, fv: old?.fv, at: old?.at, changes: old?.changes, payout: old?.payout,
+      fp: old?.fp, fv: old?.fv, at: old?.at, changes: old?.changes, payout: old?.payout, ff: old?.ff, was: old?.was,
     };
     // a change counts only when the rules were really re-read by the same reader version and their facts differ
     if (d && d.facts.length && !d.partial) {
       const fp = factsFp(d);
-      if (e.fp && e.fv === d.v && e.at !== d.at && e.fp !== fp) e.changes = [...(e.changes ?? []), d.at].slice(-10);
-      e.fp = fp; e.fv = d.v; e.at = d.at;
+      if (e.fp && e.fv === d.v && e.at !== d.at && e.fp !== fp) {
+        e.changes = [...(e.changes ?? []), d.at].slice(-10);
+        if (e.ff) e.was = { at: e.at ?? d.at, facts: e.ff };
+      }
+      e.fp = fp; e.fv = d.v; e.at = d.at; e.ff = d.facts.slice(0, 20).map((f) => ({ k: f.k, text: f.text.slice(0, 300) }));
     }
     db[slugOf(p)] = e;
   }
@@ -96,6 +101,21 @@ export function matchPayouts(pays: Payout[]): void {
 }
 
 /** Promos that were on the site in the last KEEP_DAYS but are not live now. */
+export interface CondChange { at: number; n: number; keys: FactKey[]; was: Fact[]; now: Fact[] }
+const norm = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}%$.]+/gu, " ").trim();
+/**
+ * 24.12 (owner's audit brief 2.4): the last time a re-read found the rules' facts different — for the live promo page and
+ * «Моє». keys = the fact kinds whose wording changed (empty when the earlier facts were not kept yet, before 24.12).
+ */
+export function condChange(p: Pick<Promo, "id" | "venue" | "title">): CondChange | undefined {
+  const e = load()[slugOf(p as Promo)];
+  if (!e?.changes?.length) return undefined;
+  const now = e.ff ?? [], was = e.was?.facts ?? [];
+  const set = (fs: Fact[], k: FactKey) => fs.filter((f) => f.k === k).map((f) => norm(f.text)).sort().join("|");
+  const keys = e.was ? [...new Set([...was, ...now].map((f) => f.k))].filter((k) => set(was, k) !== set(now, k)) : [];
+  return { at: e.changes[e.changes.length - 1], n: e.changes.length, keys, was: e.was ? was.filter((f) => keys.includes(f.k)) : [], now: now.filter((f) => keys.includes(f.k)) };
+}
+
 export function endedPromos(live: Promo[]): Ended[] {
   const liveSlugs = new Set(live.map((p) => slugOf(p)));
   const liveIds = new Set(live.map((p) => p.id));

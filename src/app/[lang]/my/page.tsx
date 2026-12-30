@@ -8,9 +8,10 @@ import { getPromos } from "@/lib/promos";
 import { slugOf } from "@/lib/slug";
 import { withBase } from "@/lib/base";
 import { MyBoard, type MyPromo } from "@/components/MyBoard";
-import { MyRadar, type Need, type RadarPromo } from "@/components/MyRadar";
+import { MyRadar, type RadarPromo } from "@/components/MyRadar";
+import { needOf } from "@/lib/radar";
 import type { Promo } from "@/lib/types";
-import { endedPromos } from "@/lib/archive";
+import { condChange, endedPromos } from "@/lib/archive";
 import { realOf } from "@/lib/titletpl";
 import { VENUES } from "@/config/site";
 import { VENUE_KYC } from "@/config/venue-facts";
@@ -29,21 +30,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return withOg({ alternates: alt(lang, "/my"), title: TOOLS[lang].myTitle, robots: { index: false } });
 }
 
-// what taking part needs (for «Мій радар»): the parsed entry rule first, then Claude's reading of the rules
 const ARCH: Record<Locale, { title: (n: number) => string; sub: string }> = {
   uk: { title: (n) => `Архів завершених акцій (${n})`, sub: "Завершені за останні 90 днів — умови лишаються на сторінках акцій. Дата — коли акція востаннє була на сайті." },
   en: { title: (n) => `Archive of ended promos (${n})`, sub: "Ended in the last 90 days — the terms stay on their pages. The date is when the promo was last listed." },
   ru: { title: (n) => `Архив завершённых акций (${n})`, sub: "Завершились за последние 90 дней — условия остаются на страницах акций. Дата — когда акция последний раз была на сайте." },
 };
 
-function needOf(p: Promo): Need {
-  const m = p.meta, act = m?.value?.act;
-  if (m?.noDeposit) return "none";
-  if (p.category === "competition" || m?.minEntry?.kind === "trade" || act === "trade" || act === "trade_spot" || act === "trade_futures") return "trade";
-  if (m?.minEntry || act === "deposit" || act === "stake" || act === "hold" || act === "buy" || p.category === "earn") return "deposit";
-  if (act === "none" || act === "register") return "none";
-  return "unknown";
-}
 
 export default async function My({ params }: { params: Params }) {
   const { lang } = await params;
@@ -51,7 +43,7 @@ export default async function My({ params }: { params: Params }) {
   const t = getDict(lang), T = TOOLS[lang];
   const { promos, fetchedAt } = await getPromos(lang);
   const light: MyPromo[] = promos.map((p) => ({
-    id: p.id, title: p.title, venue: p.venue, url: p.url, href: withBase(`/${lang}/p/${slugOf(p)}/`), endsAt: p.endsAt, category: p.category, reward: p.reward?.label && fmtLabel(p.reward.label, lang),
+    id: p.id, title: p.title, venue: p.venue, url: p.url, href: withBase(`/${lang}/p/${slugOf(p)}/`), endsAt: p.endsAt, category: p.category, reward: p.reward?.label && fmtLabel(p.reward.label, lang), changedAt: condChange(p)?.at,
   }));
   // 17.12 «Мій радар»: what is new for the reader's exchanges / types since the last visit (exchange promos only)
   const radar: RadarPromo[] = promos.filter((p) => !p.sponsored && p.category !== "farming").map((p) => ({
