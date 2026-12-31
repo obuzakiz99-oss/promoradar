@@ -1,5 +1,5 @@
 {
- "at": 1798690727649,
+ "at": 1798692542891,
  "items": [
   {
    "id": "tg:Phemex_Announcements/8251",
@@ -1166,7 +1166,7 @@
    "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1",
    "why": "small",
-   "perUserUsd": 2155,
+   "perUserUsd": 2171,
    "netUsd": 0.51
   },
   {
@@ -1249,8 +1249,8 @@
    "title": "JST Trading Competition — Share 50,000 JST!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65906234491161--JST-Trading-Competition-Share-50-000-JST",
    "why": "small",
-   "perUserUsd": 1841.2,
-   "netUsd": -4.08
+   "perUserUsd": 1827.4,
+   "netUsd": -4.09
   },
   {
    "id": "tg:CEXIO_Announcements/3581",
@@ -1274,7 +1274,7 @@
    "title": "Binance Alpha Trading Competition: Trade UnifAI Network (UAI) and Share $200K Worth of Rewards (2026-12-29)",
    "url": "https://www.binance.com/en/support/announcement/detail/fc4721806b9f42d1a8e96a9726a017fa",
    "why": "small",
-   "perUserUsd": 68.55,
+   "perUserUsd": 68.2,
    "netUsd": 0.91
   },
   {
@@ -1310,7 +1310,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 114.648,
+   "perUserUsd": 114.576,
    "netUsd": 2.18
   },
   {
@@ -1319,8 +1319,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 5131.96,
-   "netUsd": 179.61
+   "perUserUsd": 5129.68,
+   "netUsd": 179.53
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1375,8 +1375,8 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2203.8,
-   "netUsd": 0.6
+   "perUserUsd": 2222.4,
+   "netUsd": 0.61
   },
   {
    "id": "tg:LBanknews/21301",
@@ -1423,7 +1423,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.777,
+   "perUserUsd": 4.774,
    "netUsd": 0.02
   },
   {
@@ -1538,7 +1538,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.5
+   "netUsd": 2.52
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1669,7 +1669,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.68
+   "netUsd": 4.66
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1947,8 +1947,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 367.92,
-   "netUsd": 1.58
+   "perUserUsd": 353.92,
+   "netUsd": 1.51
   },
   {
    "id": "binance:9cbde00c118743c19a1c3a89925c52ff",
@@ -2031,7 +2031,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 25659.8,
+   "perUserUsd": 25648.4,
    "netUsd": 12.45
   },
   {
@@ -2072,7 +2072,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 25659.8,
+   "perUserUsd": 25648.4,
    "netUsd": 12.45
   },
   {
@@ -2154,7 +2154,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 25659.8,
+   "perUserUsd": 25648.4,
    "netUsd": 12.45
   },
   {
@@ -2332,8 +2332,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 466.4,
-   "netUsd": 6.9
+   "perUserUsd": 461.76,
+   "netUsd": 6.83
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
