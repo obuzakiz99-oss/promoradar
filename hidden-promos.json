@@ -1,5 +1,5 @@
 {
- "at": 1798710836598,
+ "at": 1798711606946,
  "items": [
   {
    "id": "tg:HotsCoinAnnouncements/2934",
@@ -23,6 +23,22 @@
    "title": "Region-Exclusive Referral Rush Round 2: Invite Friends to Share 250,000 USDT in Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/c02f7849259b4085beea0f2ac61db07e",
    "why": "region"
+  },
+  {
+   "id": "xt:65934885244441",
+   "venue": "XT.com",
+   "title": "XT Crazy Wednesday (Phase 106): Earn Up to 100% APR on 7-Day Fixed-Term Savings Products",
+   "url": "https://xtsupport.zendesk.com/hc/en-us/articles/65934885244441-XT-Crazy-Wednesday-Phase-106-Earn-Up-to-100-APR-on-7-Day-Fixed-Term-Savings-Products",
+   "why": "ended",
+   "of": "2026-12-31T10:00"
+  },
+  {
+   "id": "tg:Phemex_Announcements/8244",
+   "venue": "Phemex",
+   "title": "Ask Phemex AI Agent & Win a Trading Bonus!",
+   "url": "https://t.me/Phemex_Announcements/8244",
+   "why": "ended",
+   "of": "2026-12-31T10:00"
   },
   {
    "id": "tg:KCEX_announcements/6007",
@@ -95,6 +111,14 @@
    "url": "https://phemex.com/events/7th-anniversary",
    "why": "ended",
    "of": "2026-12-28T10:00"
+  },
+  {
+   "id": "tg:ourbitofficial/4380",
+   "venue": "Ourbit",
+   "title": "US Stocks Special — 80,000 USDT in Year-End Rewards!",
+   "url": "https://www.ourbit.com/activity/kol?id=4701e00be8ba4a3baa4c2046a8b99d34",
+   "why": "ended",
+   "of": "2026-12-31T10:00"
   },
   {
    "id": "tg:Kucoin_News/37708",
@@ -419,13 +443,6 @@
    "venue": "MEXC",
    "title": "Invite Friends to Return and Get Up to 1,000 USDT Plus 50% Commission",
    "url": "https://www.mexc.com/announcements/article/invite-friends-to-return-and-get-up-to-1-000-usdt-plus-50-commission-17827791540459",
-   "why": "news"
-  },
-  {
-   "id": "mexc:17827791540457",
-   "venue": "MEXC",
-   "title": "Airdrop+: Celebrate Extended (XTEN) Party with a 50,000 USDT Prize Pool!",
-   "url": "https://www.mexc.com/announcements/article/airdrop-17827791540457",
    "why": "news"
   },
   {
@@ -779,6 +796,13 @@
    "why": "news"
   },
   {
+   "id": "mexc:17827791540412",
+   "venue": "MEXC",
+   "title": "Airdrop+: Predict.fun (PREDICT) Listing with $42,200 in PREDICT & 27,800 USDT in Rewards",
+   "url": "https://www.mexc.com/announcements/article/airdrop-17827791540412",
+   "why": "news"
+  },
+  {
    "id": "kraken:https://blog.kraken.com/product/fixed-rate-rewards/oir-is-live-in-europe",
    "venue": "Kraken",
    "title": "Up to 6.15% APY on your stablecoins, now live in Europe",
@@ -1060,6 +1084,23 @@
    "why": "region"
   },
   {
+   "id": "tg:ourbitofficial/4405",
+   "venue": "Ourbit",
+   "title": "US Stocks Special · Phase 2: Share 320,000 USDT in New Year Rewards!",
+   "url": "https://www.ourbit.com/activity/kol?id=6dbd66c8789e4f1d878aa9a3eb028b04",
+   "why": "small",
+   "perUserUsd": 500,
+   "netUsd": 7.45
+  },
+  {
+   "id": "tg:Bitrue_official/11408",
+   "venue": "Bitrue",
+   "title": "Explore the Quantum Frontier on Bitrue and share 80,000 USDT in rewards!",
+   "url": "https://www.bitrue.com/land/quantum_frontier_campaign?cn=399990",
+   "why": "small",
+   "netUsd": 10
+  },
+  {
    "id": "gate:103576",
    "venue": "Gate",
    "title": "Gate Live Mining Program Bonuses Distribution Announcement (December 21 - December 27)",
@@ -1092,6 +1133,14 @@
    "why": "small",
    "perUserUsd": 700,
    "netUsd": 10
+  },
+  {
+   "id": "xt:65973323372697",
+   "venue": "XT.com",
+   "title": "XT P2P New Merchant Rewards: Join & Earn 5 USDT, Compete for Up to 500 USDT More!",
+   "url": "https://xtsupport.zendesk.com/hc/en-us/articles/65973323372697-XT-P2P-New-Merchant-Rewards-Join-Earn-5-USDT-Compete-for-Up-to-500-USDT-More",
+   "why": "small",
+   "perUserUsd": 5
   },
   {
    "id": "gate:103571",
@@ -1167,7 +1216,8 @@
    "title": "Biconomy EarnAirdrop Launches DOGE: Lock BXN to Share Up to Approximately 1,049.56 DOGE in Airdrop Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65968755058585-Biconomy-EarnAirdrop-Launches-DOGE-Lock-BXN-to-Share-Up-to-Approximately-1-049-56-DOGE-in-Airdrop-Rewards",
    "why": "small",
-   "perUserUsd": 15
+   "perUserUsd": 15,
+   "netUsd": 1.73
   },
   {
    "id": "kucoin:371639",
@@ -1307,22 +1357,13 @@
    "why": "news"
   },
   {
-   "id": "tg:Phemex_Announcements/8244",
-   "venue": "Phemex",
-   "title": "Ask Phemex AI Agent & Win a Trading Bonus!",
-   "url": "https://t.me/Phemex_Announcements/8244",
-   "why": "social",
-   "perUserUsd": 10,
-   "netUsd": 0.05
-  },
-  {
    "id": "biconomy:65906234491161",
    "venue": "Biconomy.com",
    "title": "JST Trading Competition — Share 50,000 JST!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65906234491161--JST-Trading-Competition-Share-50-000-JST",
    "why": "small",
-   "perUserUsd": 1811.6,
-   "netUsd": -4.09
+   "perUserUsd": 1806.8999999999999,
+   "netUsd": -4.1
   },
   {
    "id": "tg:CEXIO_Announcements/3581",
@@ -1346,7 +1387,7 @@
    "title": "Binance Alpha Trading Competition: Trade UnifAI Network (UAI) and Share $200K Worth of Rewards (2026-12-29)",
    "url": "https://www.binance.com/en/support/announcement/detail/fc4721806b9f42d1a8e96a9726a017fa",
    "why": "small",
-   "perUserUsd": 67.38,
+   "perUserUsd": 67.25,
    "netUsd": 0.9
   },
   {
@@ -1382,7 +1423,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 113.68799999999999,
+   "perUserUsd": 113.664,
    "netUsd": 2.16
   },
   {
@@ -1391,8 +1432,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 5091.330000000001,
-   "netUsd": 178.19
+   "perUserUsd": 5088.09,
+   "netUsd": 178.08
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1447,7 +1488,7 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2167.2000000000003,
+   "perUserUsd": 2152.8,
    "netUsd": 0.58
   },
   {
@@ -1495,7 +1536,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.737,
+   "perUserUsd": 4.736000000000001,
    "netUsd": 0.02
   },
   {
@@ -1514,15 +1555,6 @@
    "url": "https://www.mexc.com/campaigns/opportunitycompass",
    "why": "raffle",
    "netUsd": 0.03
-  },
-  {
-   "id": "tg:ourbitofficial/4384",
-   "venue": "Ourbit",
-   "title": "Deposit and trade to share 71,000 USDT!",
-   "url": "https://www.ourbit.com/activity/kol?id=9d071ceb749e4f6799e45d024f9be5bf",
-   "why": "small",
-   "perUserUsd": 200,
-   "netUsd": 7.45
   },
   {
    "id": "tg:Bitget_Announcements/18871",
@@ -1592,7 +1624,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.57
+   "netUsd": 2.53
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -2004,15 +2036,6 @@
    "why": "raffle"
   },
   {
-   "id": "bydfi:17827791534801",
-   "venue": "BYDFi",
-   "title": "BYDFi Christmas Mystery Party: 200K in Prizes, Including 100g Gold!",
-   "url": "https://www.bydfi.com/announcements/article/bydfi-christmas-mystery-party-17827791534801",
-   "why": "small",
-   "perUserUsd": 0.5,
-   "netUsd": 0.35
-  },
-  {
    "id": "bybit:fiat-to-crypto-frenzy-complete-simple-tasks-for-a-chance-to-win-a-share-of-80-000-usdt--art9bfd4ee5f492",
    "venue": "Bybit",
    "title": "Fiat-to-Crypto Frenzy: Complete Simple Tasks for a Chance to Win a Share of 80,000 USDT",
@@ -2034,7 +2057,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 25456.65,
+   "perUserUsd": 25440.45,
    "netUsd": 12.45
   },
   {
@@ -2067,7 +2090,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 25456.65,
+   "perUserUsd": 25440.45,
    "netUsd": 12.45
   },
   {
@@ -2130,6 +2153,15 @@
    "netUsd": 10
   },
   {
+   "id": "tg:ourbitofficial/4384",
+   "venue": "Ourbit",
+   "title": "Deposit and trade to share 71,000 USDT!",
+   "url": "https://www.ourbit.com/activity/kol?id=9d071ceb749e4f6799e45d024f9be5bf",
+   "why": "small",
+   "perUserUsd": 200,
+   "netUsd": 7.45
+  },
+  {
    "id": "tg:Kucoin_News/37720",
    "venue": "KuCoin",
    "title": "Unlock up to 8% APR on USDT with qualifying net deposits",
@@ -2167,7 +2199,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 25456.65,
+   "perUserUsd": 25440.45,
    "netUsd": 12.45
   },
   {
@@ -2177,15 +2209,6 @@
    "url": "https://support.hibt.com/hc/en-us/articles/18880529481999",
    "why": "duplicate",
    "of": "tg:HotsCoinAnnouncements/2924 (url)"
-  },
-  {
-   "id": "tg:ourbitofficial/4380",
-   "venue": "Ourbit",
-   "title": "US Stocks Special — 80,000 USDT in Year-End Rewards!",
-   "url": "https://www.ourbit.com/activity/kol?id=4701e00be8ba4a3baa4c2046a8b99d34",
-   "why": "small",
-   "perUserUsd": 200,
-   "netUsd": 4.97
   },
   {
    "id": "tg:MEXCofficialNews/39083",
@@ -2322,8 +2345,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 461.84,
-   "netUsd": 6.83
+   "perUserUsd": 463.88,
+   "netUsd": 6.86
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
