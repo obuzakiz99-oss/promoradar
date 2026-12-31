@@ -1,5 +1,5 @@
 {
- "at": 1798699921899,
+ "at": 1798701710093,
  "items": [
   {
    "id": "tg:HotsCoinAnnouncements/2934",
@@ -1068,6 +1068,14 @@
    "why": "region"
   },
   {
+   "id": "tg:Bitrue_official/11405",
+   "venue": "Bitrue",
+   "title": "Christmas Trading Wonderland's New Year Bonuses just dropped",
+   "url": "https://www.bitrue.com/christmas-2026?cn=399990",
+   "why": "small",
+   "netUsd": 12
+  },
+  {
    "id": "tg:btsenews/5792",
    "venue": "BTSE",
    "title": "BTSE Trading Masters Challenge is live",
@@ -1188,8 +1196,8 @@
    "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1",
    "why": "small",
-   "perUserUsd": 2150,
-   "netUsd": 0.5
+   "perUserUsd": 2173,
+   "netUsd": 0.51
   },
   {
    "id": "xt:65934897805209",
@@ -1262,8 +1270,8 @@
    "title": "JST Trading Competition — Share 50,000 JST!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65906234491161--JST-Trading-Competition-Share-50-000-JST",
    "why": "small",
-   "perUserUsd": 1774.6999999999998,
-   "netUsd": -4.11
+   "perUserUsd": 1765.2,
+   "netUsd": -4.12
   },
   {
    "id": "tg:CEXIO_Announcements/3581",
@@ -1287,7 +1295,7 @@
    "title": "Binance Alpha Trading Competition: Trade UnifAI Network (UAI) and Share $200K Worth of Rewards (2026-12-29)",
    "url": "https://www.binance.com/en/support/announcement/detail/fc4721806b9f42d1a8e96a9726a017fa",
    "why": "small",
-   "perUserUsd": 68.25,
+   "perUserUsd": 67.95,
    "netUsd": 0.91
   },
   {
@@ -1332,8 +1340,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 5104.150000000001,
-   "netUsd": 178.64
+   "perUserUsd": 5098.1,
+   "netUsd": 178.43
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1388,8 +1396,8 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2136,
-   "netUsd": 0.57
+   "perUserUsd": 2166,
+   "netUsd": 0.58
   },
   {
    "id": "tg:LBanknews/21301",
@@ -1438,15 +1446,6 @@
    "why": "small",
    "perUserUsd": 4.75,
    "netUsd": 0.02
-  },
-  {
-   "id": "tg:Kucoin_News/37739",
-   "venue": "KuCoin",
-   "title": "Join KuKu’s cosmic adventure for a chance to share 20,000 USDT, plus an extra 100 USDT in community rewards!",
-   "url": "https://www.kucoin.com/campaigns/KuKu_Crypto_Zodiac",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 1.23
   },
   {
    "id": "tg:Toobit_announcements/6532",
@@ -1542,7 +1541,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.55
+   "netUsd": 2.54
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1673,7 +1672,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.64
+   "netUsd": 4.65
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1762,15 +1761,6 @@
    "url": "https://t.me/HotsCoinAnnouncements/2904",
    "why": "raffle",
    "netUsd": 0.01
-  },
-  {
-   "id": "tg:Kucoin_News/37689",
-   "venue": "KuCoin",
-   "title": "Taurus — The patient hodler",
-   "url": "https://t.me/Kucoin_News/37689",
-   "why": "raffle",
-   "perUserUsd": 100,
-   "netUsd": 3.23
   },
   {
    "id": "binance:0592fa193d8741afba2c38d85c754955",
@@ -1928,15 +1918,6 @@
    "netUsd": 3.5
   },
   {
-   "id": "tg:Bitget_Announcements/18783",
-   "venue": "Bitget",
-   "title": "Bitget x @BanxaOfficial Christmas Carnival has started!",
-   "url": "https://www.bitget.com/events/activities/new/5950a7c91d955c2bbfd5bcab801fe00b?color=dark",
-   "why": "raffle",
-   "perUserUsd": 25,
-   "netUsd": 1.25
-  },
-  {
    "id": "binance:888a66bd134b463b853b9b6896f3a36d",
    "venue": "Binance",
    "title": "Year-End Exclusive: Deposit Fiat or Buy Crypto to Share $20,000 in USDC Token Vouchers!",
@@ -1951,8 +1932,8 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 344.96,
-   "netUsd": 1.47
+   "perUserUsd": 334.46000000000004,
+   "netUsd": 1.41
   },
   {
    "id": "binance:9cbde00c118743c19a1c3a89925c52ff",
@@ -2035,7 +2016,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 25520.75,
+   "perUserUsd": 25490.5,
    "netUsd": 12.45
   },
   {
@@ -2068,7 +2049,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 25520.75,
+   "perUserUsd": 25490.5,
    "netUsd": 12.45
   },
   {
@@ -2086,6 +2067,14 @@
    "url": "https://www.mexc.com/campaigns/christmas-countdown-party",
    "why": "duplicate",
    "of": "tg:MEXCofficialNews/39118 (url)"
+  },
+  {
+   "id": "tg:Kucoin_News/37739",
+   "venue": "KuCoin",
+   "title": "Join KuKu’s cosmic adventure for a chance to share 20,000 USDT, plus an extra 100 USDT in community rewards!",
+   "url": "https://www.kucoin.com/campaigns/KuKu_Crypto_Zodiac",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37783 (recap)"
   },
   {
    "id": "tg:Kucoin_News/37732",
@@ -2158,7 +2147,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 25520.75,
+   "perUserUsd": 25490.5,
    "netUsd": 12.45
   },
   {
@@ -2192,7 +2181,7 @@
    "title": "Trade $ZEC for a chance to share 5,000 USDT in daily airdrops",
    "url": "https://www.bitrue.com/christmas-2026?cn=399990",
    "why": "duplicate",
-   "of": "tg:Bitrue_official/11382 (url)"
+   "of": "tg:Bitrue_official/11405 (url)"
   },
   {
    "id": "biconomy:65717048319513",
@@ -2283,12 +2272,28 @@
    "netUsd": 0.2
   },
   {
+   "id": "tg:Kucoin_News/37689",
+   "venue": "KuCoin",
+   "title": "Taurus — The patient hodler",
+   "url": "https://t.me/Kucoin_News/37689",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37783 (recap)"
+  },
+  {
    "id": "tg:Kucoin_News/37685",
    "venue": "KuCoin",
    "title": "The competition is heating up at the KuCoin VIP Annual Carnival",
    "url": "https://www.kucoin.com/competition/ka_proof_TisSeason261217",
    "why": "duplicate",
    "of": "tg:Kucoin_News/37763 (url)"
+  },
+  {
+   "id": "tg:Kucoin_News/37680",
+   "venue": "KuCoin",
+   "title": "Celebrate the New Year with a chance to share 20,000 USDT, plus an extra 100 USDT in social rewards",
+   "url": "https://www.kucoin.com/campaigns/KuKu_Crypto_Zodiac",
+   "why": "duplicate",
+   "of": "tg:Kucoin_News/37783 (recap)"
   },
   {
    "id": "tg:Kucoin_News/37677",
@@ -2304,8 +2309,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 463.92,
-   "netUsd": 6.86
+   "perUserUsd": 460.48,
+   "netUsd": 6.81
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
