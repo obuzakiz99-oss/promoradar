@@ -1,5 +1,5 @@
 {
- "at": 1798786269273,
+ "at": 1798786826989,
  "items": [
   {
    "id": "tg:HotsCoinAnnouncements/2934",
@@ -830,13 +830,6 @@
    "of": "2026-12-23T23:59"
   },
   {
-   "id": "tg:Kucoin_News/37651",
-   "venue": "KuCoin",
-   "title": "Holiday Edition Spot Lucky Draw is LIVE, with a massive 100,000 USDT prize pool!",
-   "url": "https://www.kucoin.com/campaigns/spotline_legoauto_holiday261217?appNeedLang=true&loading=2&transparentTitle=true&%3Futm_source=SpotTG",
-   "why": "news"
-  },
-  {
    "id": "biconomy:65527742723737",
    "venue": "Biconomy.com",
    "title": "ADA Futures Carnival · Trade & Win Up to 2,130 USDT!",
@@ -1141,39 +1134,22 @@
    "why": "region"
   },
   {
-   "id": "gate:103584",
-   "venue": "Gate",
-   "title": "Trenches 7-Day Check-in Sprint Phase 9: New Year Daily Check-ins, Share 20,000 USDT in Triple Reward..",
-   "url": "https://www.gate.com/announcements/article/103584",
+   "id": "tg:Kucoin_News/37793",
+   "venue": "KuCoin",
+   "title": "Start the year with a 100 USDT win: sign up and trade 200+ USDT in Futures",
+   "url": "https://www.kucoin.com/campaigns/New_Year_with_Kuku",
    "why": "small",
-   "perUserUsd": 10
+   "perUserUsd": 2,
+   "netUsd": -0.04
   },
   {
-   "id": "gate:103582",
-   "venue": "Gate",
-   "title": "Gate Live New Streamer Launch Gift: Win Up to 100 USDT & Limited-Time Referral Boost",
-   "url": "https://www.gate.com/announcements/article/103582",
-   "why": "social",
-   "perUserUsd": 100,
-   "netUsd": 1
-  },
-  {
-   "id": "gate:103580",
-   "venue": "Gate",
-   "title": "Weekly Global Streamer Growth Program: Guaranteed Reward",
-   "url": "https://www.gate.com/announcements/article/103580",
+   "id": "tg:Kucoin_News/37791",
+   "venue": "KuCoin",
+   "title": "Sign up on KuCoin before 4 Jan and complete a trade to claim your 100 USDT reward",
+   "url": "https://www.kucoin.com/campaigns/Winter_Solstice_Gameday_01",
    "why": "small",
-   "perUserUsd": 20,
-   "netUsd": 0
-  },
-  {
-   "id": "gate:103579",
-   "venue": "Gate",
-   "title": "Gate Square Post to Earn: Post & Win Cash Weekly",
-   "url": "https://www.gate.com/announcements/article/103579",
-   "why": "social",
-   "perUserUsd": 10,
-   "netUsd": 0.25
+   "perUserUsd": 2,
+   "netUsd": 0.1
   },
   {
    "id": "toobit:1006858",
@@ -1183,15 +1159,6 @@
    "why": "small",
    "perUserUsd": 300,
    "netUsd": 0.05
-  },
-  {
-   "id": "gate:103578",
-   "venue": "Gate",
-   "title": "Gate Square New Creator Rewards: Get 10 USDT for Your First Post, Earn Up to 50 USDT",
-   "url": "https://www.gate.com/announcements/article/103578",
-   "why": "social",
-   "perUserUsd": 50,
-   "netUsd": 1.25
   },
   {
    "id": "toobit:1006865",
@@ -1224,8 +1191,8 @@
    "title": "Binance Alpha Trading Competition: Trade Impossible Cloud Network (ICNT) and Share $200K Worth of Rewards…",
    "url": "https://www.binance.com/en/support/announcement/detail/3e270736bd414948bd2b0eb237365d29",
    "why": "small",
-   "perUserUsd": 36.1,
-   "netUsd": 0.48
+   "perUserUsd": 36.45,
+   "netUsd": 0.49
   },
   {
    "id": "tg:ourbitofficial/4405",
@@ -1295,11 +1262,13 @@
    "netUsd": 10
   },
   {
-   "id": "gate:103571",
+   "id": "gate:103568",
    "venue": "Gate",
-   "title": "Gate Partners with Plume to Launch nOPAL on Gate Earn, Expanding Access to Real-World Credit",
-   "url": "https://www.gate.com/announcements/article/103571",
-   "why": "news"
+   "title": "BTC vs. ETH: Ride the Market Momentum, Share $30,000 Worth of NVDAG",
+   "url": "https://www.gate.com/announcements/article/103568",
+   "why": "small",
+   "perUserUsd": 5000,
+   "netUsd": 0.75
   },
   {
    "id": "tg:Bitrue_official/11405",
@@ -1409,6 +1378,15 @@
    "why": "news"
   },
   {
+   "id": "gate:103557",
+   "venue": "Gate",
+   "title": "Grid Bot Trading Challenge 13, Share 100,000 USDT Prize Pool",
+   "url": "https://www.gate.com/announcements/article/103557",
+   "why": "small",
+   "perUserUsd": 45000,
+   "netUsd": 0.33
+  },
+  {
    "id": "tg:MEXCofficialNews/39120",
    "venue": "MEXC",
    "title": "Exclusive Earn rewards for eligible new users",
@@ -1416,6 +1394,15 @@
    "why": "small",
    "perUserUsd": 17,
    "netUsd": 17
+  },
+  {
+   "id": "gate:103555",
+   "venue": "Gate",
+   "title": "Gate Futures Loss Support: Share a 200,000 USDT Reward Pool",
+   "url": "https://www.gate.com/announcements/article/103555",
+   "why": "small",
+   "perUserUsd": 250,
+   "netUsd": 0.81
   },
   {
    "id": "binance:07139effa8de4ab2b16f23a35f8e4df1",
@@ -1514,7 +1501,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 111.33599999999998,
+   "perUserUsd": 111.288,
    "netUsd": 2.11
   },
   {
@@ -1523,8 +1510,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4939.32,
-   "netUsd": 172.87
+   "perUserUsd": 4937.630000000001,
+   "netUsd": 172.81
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1579,7 +1566,7 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2181.6,
+   "perUserUsd": 2178,
    "netUsd": 0.59
   },
   {
@@ -1618,7 +1605,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.639,
+   "perUserUsd": 4.637,
    "netUsd": 0.02
   },
   {
@@ -1713,7 +1700,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.81
+   "netUsd": 2.94
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1816,7 +1803,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.39
+   "netUsd": 4.36
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1997,8 +1984,9 @@
    "venue": "KuCoin",
    "title": "3, 2, 1... Win with kuku!",
    "url": "https://www.kucoin.com/campaigns/New_Year_with_Kuku",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37793 (url)"
+   "why": "small",
+   "perUserUsd": 100,
+   "netUsd": 9.9
   },
   {
    "id": "biconomy:65941335037593",
@@ -2014,7 +2002,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24696.6,
+   "perUserUsd": 24688.15,
    "netUsd": 12.45
   },
   {
@@ -2047,7 +2035,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24696.6,
+   "perUserUsd": 24688.15,
    "netUsd": 12.45
   },
   {
@@ -2071,16 +2059,18 @@
    "venue": "KuCoin",
    "title": "Join KuKu’s cosmic adventure for a chance to share 20,000 USDT, plus an extra 100 USDT in community rewards!",
    "url": "https://www.kucoin.com/campaigns/KuKu_Crypto_Zodiac",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37783 (recap)"
+   "why": "raffle",
+   "perUserUsd": 100,
+   "netUsd": 1.23
   },
   {
    "id": "tg:Kucoin_News/37732",
    "venue": "KuCoin",
    "title": "Sign up, make your first Futures trade with 200+ USDT in total volume, and win 100 USDT!",
    "url": "https://www.kucoin.com/campaigns/New_Year_With_KuKu",
-   "why": "duplicate",
-   "of": "tg:Kucoin_News/37793 (url)"
+   "why": "small",
+   "perUserUsd": 100,
+   "netUsd": 2.9
   },
   {
    "id": "tg:Toobit_announcements/6530",
@@ -2154,7 +2144,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24696.6,
+   "perUserUsd": 24688.15,
    "netUsd": 12.45
   },
   {
@@ -2276,8 +2266,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 349,
-   "netUsd": 5.1
+   "perUserUsd": 360.92,
+   "netUsd": 5.28
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
