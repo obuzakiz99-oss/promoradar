@@ -1,5 +1,5 @@
 {
- "at": 1798832080786,
+ "at": 1798833911681,
  "items": [
   {
    "id": "alphax:18966502056335",
@@ -1131,7 +1131,7 @@
    "title": "NEAR Trading Competition — Share 3,000 NEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/66010160401177--NEAR-Trading-Competition-Share-3-000-NEAR",
    "why": "small",
-   "perUserUsd": 1610.4,
+   "perUserUsd": 1612.8000000000002,
    "netUsd": 0.31
   },
   {
@@ -1262,7 +1262,7 @@
    "title": "Binance Alpha Trading Competition: Trade Impossible Cloud Network (ICNT) and Share $200K Worth of Rewards…",
    "url": "https://www.binance.com/en/support/announcement/detail/3e270736bd414948bd2b0eb237365d29",
    "why": "small",
-   "perUserUsd": 36.17,
+   "perUserUsd": 35.74,
    "netUsd": 0.48
   },
   {
@@ -1461,7 +1461,7 @@
    "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1",
    "why": "small",
-   "perUserUsd": 2091,
+   "perUserUsd": 2097,
    "netUsd": 0.48
   },
   {
@@ -1509,8 +1509,8 @@
    "title": "JST Trading Competition — Share 50,000 JST!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65906234491161--JST-Trading-Competition-Share-50-000-JST",
    "why": "small",
-   "perUserUsd": 1743.5,
-   "netUsd": -4.13
+   "perUserUsd": 1756.3999999999999,
+   "netUsd": -4.12
   },
   {
    "id": "tg:LBanknews/21311",
@@ -1561,8 +1561,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4916.57,
-   "netUsd": 172.07
+   "perUserUsd": 4912.2,
+   "netUsd": 171.92
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1610,7 +1610,7 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2287.2,
+   "perUserUsd": 2286.6,
    "netUsd": 0.64
   },
   {
@@ -1848,7 +1848,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.47
+   "netUsd": 4.45
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -2032,7 +2032,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24582.85,
+   "perUserUsd": 24561,
    "netUsd": 12.45
   },
   {
@@ -2073,7 +2073,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24582.85,
+   "perUserUsd": 24561,
    "netUsd": 12.45
   },
   {
@@ -2182,7 +2182,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24582.85,
+   "perUserUsd": 24561,
    "netUsd": 12.45
   },
   {
@@ -2279,8 +2279,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 383.44,
-   "netUsd": 5.63
+   "perUserUsd": 384.52,
+   "netUsd": 5.65
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
