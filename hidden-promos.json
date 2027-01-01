@@ -1,5 +1,5 @@
 {
- "at": 1798817394495,
+ "at": 1798819233001,
  "items": [
   {
    "id": "alphax:18966502056335",
@@ -14,7 +14,7 @@
    "venue": "Hibt",
    "title": "Final Sprint! — Hibt Year-End Event Contracts Trading & Referral Challenge Is Coming to a Close!",
    "url": "https://support.hibt.com/hc/en-us/articles/18880529481999",
-   "why": "teaser",
+   "why": "ended",
    "of": "2027-01-01T15:59"
   },
   {
@@ -71,6 +71,14 @@
    "url": "https://go.cex.io/ykos?c=7&a=17&o=2&s=sc",
    "why": "ended",
    "of": "2026-12-31T23:59"
+  },
+  {
+   "id": "tg:HotsCoinAnnouncements/2924",
+   "venue": "Hibt",
+   "title": "The competition is halfway through!",
+   "url": "https://support.hibt.com/hc/en-us/articles/18880529481999",
+   "why": "ended",
+   "of": "2027-01-01T15:59"
   },
   {
    "id": "tg:LBanknews/21301",
@@ -281,6 +289,14 @@
    "of": "2026-12-25T16:00"
   },
   {
+   "id": "hibt:18880529481999",
+   "venue": "Hibt",
+   "title": "Hibt Year-End Event Contracts Trading & Referral Challenge",
+   "url": "https://support.hibt.com/hc/en-us/articles/18880529481999-Hibt-Year-End-Event-Contracts-Trading-Referral-Challenge",
+   "why": "ended",
+   "of": "2027-01-01T15:59"
+  },
+  {
    "id": "tg:Phemex_Announcements/8215",
    "venue": "Phemex",
    "title": "The 7th Anniversary Lucky Draw closes on December 28 at 10:00 UTC!",
@@ -343,6 +359,13 @@
    "url": "https://phemex.com/announcements/phemex-7th-anniversary-lucky-draw-trade-and-spin-for-a-share-of-500,000-usdt",
    "why": "ended",
    "of": "2026-12-28T23:59"
+  },
+  {
+   "id": "mexc:17827791540496",
+   "venue": "MEXC",
+   "title": "Prediction Markets Christmas Carnival: Win 20g of Gold and Share 1,000,000 USDT in Rewards",
+   "url": "https://www.mexc.com/announcements/article/prediction-markets-christmas-carnival-17827791540496",
+   "why": "news"
   },
   {
    "id": "tg:CEXIO_Announcements/3572",
@@ -813,20 +836,6 @@
    "of": "2026-12-31T23:59"
   },
   {
-   "id": "tg:LBanknews/21196",
-   "venue": "LBank",
-   "title": "$30,000 in rewards are up for grabs in the LBank Bitcoin Points Challenge!",
-   "url": "https://www.lbank.com/event-new/pointmall/10004196-bitcoin-pointsevent-ponke?qcode=9ira8&scode=smarket-tg",
-   "why": "news"
-  },
-  {
-   "id": "tg:Bybit_Announcements/10293",
-   "venue": "Bybit",
-   "title": "Week 3. More 8th anniversary rewards",
-   "url": "https://www.bybit.com/en/bybit-anniversary-pieces-of-8",
-   "why": "news"
-  },
-  {
    "id": "biconomy:65538513761945",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – RSGP, SHAZB、BOTB & MOODENG Locked Products: Enjoy Up to 12.17% APR in Rewards!",
@@ -1123,6 +1132,15 @@
    "why": "region"
   },
   {
+   "id": "biconomy:66010160401177",
+   "venue": "Biconomy.com",
+   "title": "NEAR Trading Competition — Share 3,000 NEAR!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/66010160401177--NEAR-Trading-Competition-Share-3-000-NEAR",
+   "why": "small",
+   "perUserUsd": 1609.2,
+   "netUsd": 0.3
+  },
+  {
    "id": "poloniex:95053021700391",
    "venue": "Poloniex",
    "title": "Celebrate Palladium (PLLD) Listing on Poloniex! — Trade to Grab Your Share of $4,500 in PLLD Airdrops",
@@ -1148,6 +1166,15 @@
    "netUsd": 0.25
   },
   {
+   "id": "gate:103584",
+   "venue": "Gate",
+   "title": "Trenches 7-Day Check-in Sprint Phase 9: New Year Daily Check-ins, Share 20,000 USDT in Triple Reward..",
+   "url": "https://www.gate.com/announcements/article/103584",
+   "why": "small",
+   "perUserUsd": 75,
+   "netUsd": -0.6
+  },
+  {
    "id": "tg:Kucoin_News/37793",
    "venue": "KuCoin",
    "title": "Start the year with a 100 USDT win: sign up and trade 200+ USDT in Futures",
@@ -1166,6 +1193,33 @@
    "netUsd": 0.1
   },
   {
+   "id": "gate:103582",
+   "venue": "Gate",
+   "title": "Gate Live New Streamer Launch Gift: Win Up to 100 USDT & Limited-Time Referral Boost",
+   "url": "https://www.gate.com/announcements/article/103582",
+   "why": "social",
+   "perUserUsd": 100,
+   "netUsd": 1
+  },
+  {
+   "id": "gate:103580",
+   "venue": "Gate",
+   "title": "Weekly Global Streamer Growth Program: Guaranteed Reward",
+   "url": "https://www.gate.com/announcements/article/103580",
+   "why": "small",
+   "perUserUsd": 20,
+   "netUsd": 0
+  },
+  {
+   "id": "gate:103579",
+   "venue": "Gate",
+   "title": "Gate Square Post to Earn: Post & Win Cash Weekly",
+   "url": "https://www.gate.com/announcements/article/103579",
+   "why": "social",
+   "perUserUsd": 10,
+   "netUsd": 0.25
+  },
+  {
    "id": "toobit:1006858",
    "venue": "Toobit",
    "title": "Turn friends into traders and earn up to 300 USDT (2027-01)",
@@ -1173,6 +1227,15 @@
    "why": "small",
    "perUserUsd": 300,
    "netUsd": 0.05
+  },
+  {
+   "id": "gate:103578",
+   "venue": "Gate",
+   "title": "Gate Square New Creator Rewards: Get 10 USDT for Your First Post, Earn Up to 50 USDT",
+   "url": "https://www.gate.com/announcements/article/103578",
+   "why": "social",
+   "perUserUsd": 50,
+   "netUsd": 1.25
   },
   {
    "id": "toobit:1006865",
@@ -1205,7 +1268,7 @@
    "title": "Binance Alpha Trading Competition: Trade Impossible Cloud Network (ICNT) and Share $200K Worth of Rewards…",
    "url": "https://www.binance.com/en/support/announcement/detail/3e270736bd414948bd2b0eb237365d29",
    "why": "small",
-   "perUserUsd": 35.63,
+   "perUserUsd": 35.96,
    "netUsd": 0.48
   },
   {
@@ -1276,13 +1339,11 @@
    "netUsd": 10
   },
   {
-   "id": "gate:103568",
+   "id": "gate:103571",
    "venue": "Gate",
-   "title": "BTC vs. ETH: Ride the Market Momentum, Share $30,000 Worth of NVDAG",
-   "url": "https://www.gate.com/announcements/article/103568",
-   "why": "small",
-   "perUserUsd": 5000,
-   "netUsd": 0.75
+   "title": "Gate Partners with Plume to Launch nOPAL on Gate Earn, Expanding Access to Real-World Credit",
+   "url": "https://www.gate.com/announcements/article/103571",
+   "why": "news"
   },
   {
    "id": "tg:Bitrue_official/11405",
@@ -1392,15 +1453,6 @@
    "why": "news"
   },
   {
-   "id": "gate:103557",
-   "venue": "Gate",
-   "title": "Grid Bot Trading Challenge 13, Share 100,000 USDT Prize Pool",
-   "url": "https://www.gate.com/announcements/article/103557",
-   "why": "small",
-   "perUserUsd": 45000,
-   "netUsd": 0.33
-  },
-  {
    "id": "tg:MEXCofficialNews/39120",
    "venue": "MEXC",
    "title": "Exclusive Earn rewards for eligible new users",
@@ -1408,15 +1460,6 @@
    "why": "small",
    "perUserUsd": 17,
    "netUsd": 17
-  },
-  {
-   "id": "gate:103555",
-   "venue": "Gate",
-   "title": "Gate Futures Loss Support: Share a 200,000 USDT Reward Pool",
-   "url": "https://www.gate.com/announcements/article/103555",
-   "why": "small",
-   "perUserUsd": 250,
-   "netUsd": 0.5
   },
   {
    "id": "binance:07139effa8de4ab2b16f23a35f8e4df1",
@@ -1472,7 +1515,7 @@
    "title": "JST Trading Competition — Share 50,000 JST!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65906234491161--JST-Trading-Competition-Share-50-000-JST",
    "why": "small",
-   "perUserUsd": 1744.5,
+   "perUserUsd": 1739.6000000000001,
    "netUsd": -4.13
   },
   {
@@ -1515,7 +1558,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 110.952,
+   "perUserUsd": 111.216,
    "netUsd": 2.11
   },
   {
@@ -1524,8 +1567,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4895.5199999999995,
-   "netUsd": 171.34
+   "perUserUsd": 4910.6900000000005,
+   "netUsd": 171.87
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1573,8 +1616,8 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2272.8,
-   "netUsd": 0.64
+   "perUserUsd": 2259,
+   "netUsd": 0.63
   },
   {
    "id": "tg:Bitrue_official/11387",
@@ -1612,7 +1655,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.623,
+   "perUserUsd": 4.6339999999999995,
    "netUsd": 0.02
   },
   {
@@ -1717,6 +1760,15 @@
    "why": "raffle"
   },
   {
+   "id": "tg:HotsCoinAnnouncements/2913",
+   "venue": "Hibt",
+   "title": "Year-End Showdown! — Hibt Event Contracts Two-Track Competition Is Coming!",
+   "url": "https://support.hibt.com/hc/en-us/articles/18880529481999",
+   "why": "small",
+   "perUserUsd": 800,
+   "netUsd": 0.23
+  },
+  {
    "id": "tg:HTXGlobalAnnouncementChannel/16066",
    "venue": "HTX",
    "title": "The holidays are around the corner, and it's time to try your luck in HTX's Year-End Luxury Watch Lucky Draw!",
@@ -1782,15 +1834,6 @@
    "why": "raffle"
   },
   {
-   "id": "hibt:18880529481999",
-   "venue": "Hibt",
-   "title": "Hibt Year-End Event Contracts Trading & Referral Challenge",
-   "url": "https://support.hibt.com/hc/en-us/articles/18880529481999-Hibt-Year-End-Event-Contracts-Trading-Referral-Challenge",
-   "why": "small",
-   "perUserUsd": 800,
-   "netUsd": 0.09
-  },
-  {
    "id": "binance:c79d1adac88846b9b9c01f90d6288127",
    "venue": "Binance",
    "title": "Hold U in Any Binance Accounts to Earn Up to 2.0x the Base APR",
@@ -1811,7 +1854,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.47
+   "netUsd": 4.49
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1995,7 +2038,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24477.6,
+   "perUserUsd": 24553.45,
    "netUsd": 12.45
   },
   {
@@ -2036,7 +2079,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24477.6,
+   "perUserUsd": 24553.45,
    "netUsd": 12.45
   },
   {
@@ -2145,16 +2188,8 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24477.6,
+   "perUserUsd": 24553.45,
    "netUsd": 12.45
-  },
-  {
-   "id": "tg:HotsCoinAnnouncements/2913",
-   "venue": "Hibt",
-   "title": "Year-End Showdown! — Hibt Event Contracts Two-Track Competition Is Coming!",
-   "url": "https://support.hibt.com/hc/en-us/articles/18880529481999",
-   "why": "duplicate",
-   "of": "tg:HotsCoinAnnouncements/2924 (url)"
   },
   {
    "id": "tg:MEXCofficialNews/39083",
@@ -2250,8 +2285,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 362.84,
-   "netUsd": 5.31
+   "perUserUsd": 399.08,
+   "netUsd": 5.87
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
