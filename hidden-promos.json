@@ -1,5 +1,5 @@
 {
- "at": 1798815585934,
+ "at": 1798816174381,
  "items": [
   {
    "id": "alphax:18966502056335",
@@ -693,13 +693,6 @@
    "of": "2026-12-21T23:59"
   },
   {
-   "id": "mexc:17827791540459",
-   "venue": "MEXC",
-   "title": "Invite Friends to Return and Get Up to 1,000 USDT Plus 50% Commission",
-   "url": "https://www.mexc.com/announcements/article/invite-friends-to-return-and-get-up-to-1-000-usdt-plus-50-commission-17827791540459",
-   "why": "news"
-  },
-  {
    "id": "kraken:https://blog.kraken.com/product/staking/ton-gram-13-apy",
    "venue": "Kraken",
    "title": "Up to 13% APY staking GRAM, the native token of the TON network",
@@ -847,20 +840,6 @@
    "title": "[MENA exclusive] VIP Festive Weekend Boost: A Weekend Worth Unwrapping",
    "url": "https://announcements.bybit.com/en-US/article/mena-exclusive-mena-vip-festive-weekend-boost-a-weekend-worth-unwrapping--art69938219ea69/",
    "why": "region"
-  },
-  {
-   "id": "mexc:17827791540414",
-   "venue": "MEXC",
-   "title": "MEXC Christmas Countdown Party: Daily Festive Mystery Boxes of Up to 1 BTC",
-   "url": "https://www.mexc.com/announcements/article/mexc-christmas-countdown-party-17827791540414",
-   "why": "news"
-  },
-  {
-   "id": "mexc:17827791540412",
-   "venue": "MEXC",
-   "title": "Airdrop+: Predict.fun (PREDICT) Listing with $42,200 in PREDICT & 27,800 USDT in Rewards",
-   "url": "https://www.mexc.com/announcements/article/airdrop-17827791540412",
-   "why": "news"
   },
   {
    "id": "kraken:https://blog.kraken.com/product/fixed-rate-rewards/oir-is-live-in-europe",
@@ -1046,13 +1025,6 @@
    "of": "2026-12-23T00:00"
   },
   {
-   "id": "mexc:17827791540208",
-   "venue": "MEXC",
-   "title": "MEXC Daily Renewal Initiative: Enjoy the Lowest BTC Fees & Share Up to $10M in Rewards",
-   "url": "https://www.mexc.com/announcements/article/mexc-daily-renewal-initiative-17827791540208",
-   "why": "news"
-  },
-  {
    "id": "binance:dac02c6618d94057b46cceb12199a949",
    "venue": "Binance",
    "title": "Africa Mobile Money Buy Crypto",
@@ -1121,14 +1093,6 @@
    "title": "Nigeria P2P Featured Ads Program Update",
    "url": "https://announcements.bybit.com/en-US/article/nigeria-p2p-featured-ads-program-update--art94fce56bd86d/",
    "why": "region"
-  },
-  {
-   "id": "tg:WhiteBIT/13764",
-   "venue": "WhiteBIT",
-   "title": "So, who will win today",
-   "url": "https://whitebit.com/terms/battle-of-the-bullion",
-   "why": "small",
-   "netUsd": 0
   },
   {
    "id": "poloniex:95053021700391",
@@ -1258,7 +1222,7 @@
    "title": "Binance Alpha Trading Competition: Trade Impossible Cloud Network (ICNT) and Share $200K Worth of Rewards…",
    "url": "https://www.binance.com/en/support/announcement/detail/3e270736bd414948bd2b0eb237365d29",
    "why": "small",
-   "perUserUsd": 35.74,
+   "perUserUsd": 35.94,
    "netUsd": 0.48
   },
   {
@@ -1457,8 +1421,8 @@
    "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1",
    "why": "small",
-   "perUserUsd": 2076,
-   "netUsd": 0.47
+   "perUserUsd": 2097,
+   "netUsd": 0.48
   },
   {
    "id": "xt:65934897805209",
@@ -1557,8 +1521,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4894.990000000001,
-   "netUsd": 171.32
+   "perUserUsd": 4904.35,
+   "netUsd": 171.65
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1606,8 +1570,16 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2259,
+   "perUserUsd": 2257.7999999999997,
    "netUsd": 0.63
+  },
+  {
+   "id": "tg:MEXCofficialNews/39107",
+   "venue": "MEXC",
+   "title": "Celebrate a year together for a chance to win a share of the $66,666 prize pool!",
+   "url": "https://www.mexc.com/annual-report-2026",
+   "why": "raffle",
+   "netUsd": 2.22
   },
   {
    "id": "tg:Bitrue_official/11387",
@@ -1615,14 +1587,6 @@
    "title": "Milestone: 10,000+ traders joined the BitrueAI Trading Challenge!",
    "url": "https://www.bitrue.com/bitrue-ai-strategy?cn=570012",
    "why": "news"
-  },
-  {
-   "id": "mexc:17827791540585",
-   "venue": "MEXC",
-   "title": "View Your 2026 MEXC Journey: Unlock Yearly Highlights & Share a $66,666 Prize Pool",
-   "url": "https://www.mexc.com/announcements/article/view-your-2026-mexc-journey-17827791540585",
-   "why": "small",
-   "netUsd": 2.78
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16082",
@@ -2028,8 +1992,16 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24474.95,
+   "perUserUsd": 24521.75,
    "netUsd": 12.45
+  },
+  {
+   "id": "tg:MEXCofficialNews/39114",
+   "venue": "MEXC",
+   "title": "BTC Launchpool is live! — VVIP users can stake $USDT to share $50,000 in $BTC",
+   "url": "https://mexc.com/launchpool/bitcoin/37",
+   "why": "duplicate",
+   "of": "tg:MEXCofficialNews/39124 (url)"
   },
   {
    "id": "biconomy:65900063323033",
@@ -2060,7 +2032,8 @@
    "venue": "WhiteBIT",
    "title": "More chances to win the Daily Bonus! — …a total of at least 50 USDT during a campaign day to earn an extra…",
    "url": "https://whitebit.com/terms/battle-of-the-bullion",
-   "why": "raffle"
+   "why": "duplicate",
+   "of": "tg:WhiteBIT/13764 (url)"
   },
   {
    "id": "tg:LBanknews/21300",
@@ -2068,7 +2041,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24474.95,
+   "perUserUsd": 24521.75,
    "netUsd": 12.45
   },
   {
@@ -2127,8 +2100,8 @@
    "venue": "WhiteBIT",
    "title": "Get ready for 60-second work sprints, daily giveaways, and a chance to compete for a share of the total…",
    "url": "https://whitebit.com/terms/battle-of-the-bullion",
-   "why": "raffle",
-   "netUsd": 10
+   "why": "duplicate",
+   "of": "tg:WhiteBIT/13764 (url)"
   },
   {
    "id": "tg:ourbitofficial/4384",
@@ -2177,7 +2150,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24474.95,
+   "perUserUsd": 24521.75,
    "netUsd": 12.45
   },
   {
@@ -2195,6 +2168,14 @@
    "url": "https://www.mexc.com/earn-center/futures-auto-earn",
    "why": "duplicate",
    "of": "tg:MEXCofficialNews/39116 (url)"
+  },
+  {
+   "id": "tg:MEXCofficialNews/39081",
+   "venue": "MEXC",
+   "title": "MEXC $1,000,000 Christmas Carnival Is LIVE!",
+   "url": "https://www.mexc.com/campaigns/ChristmasCarnival",
+   "why": "duplicate",
+   "of": "mexc:17827791540252 (recap)"
   },
   {
    "id": "tg:Bitrue_official/11376",
@@ -2282,8 +2263,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 350.36,
-   "netUsd": 5.12
+   "perUserUsd": 354.6,
+   "netUsd": 5.19
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
