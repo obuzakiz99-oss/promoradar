@@ -1,5 +1,5 @@
 {
- "at": 1798808258995,
+ "at": 1798808808345,
  "items": [
   {
    "id": "alphax:18966502056335",
@@ -343,6 +343,13 @@
    "url": "https://cex.io/competition-margin-december-2026?c=7&a=17&o=2&s=sc",
    "why": "ended",
    "of": "2026-01-03T23:59"
+  },
+  {
+   "id": "tg:WhiteBIT/13693",
+   "venue": "WhiteBIT",
+   "title": "Together with QRL (Quantum Resistant Ledger), we’ve prepared a series of festive activities with a total prize pool of 1,300 USDT.",
+   "url": "https://t.me/WhiteBIT/13693",
+   "why": "news"
   },
   {
    "id": "binance:d35396f2e2cf421fa2ed9df443c695c3",
@@ -1137,18 +1144,9 @@
    "venue": "CoinW",
    "title": "$2,000 worth of $CWC in rewards!",
    "url": "https://www.coinw.com/spot/cwcusdt",
-   "why": "small",
+   "why": "raffle",
    "perUserUsd": 50,
-   "netUsd": 0.2
-  },
-  {
-   "id": "gate:103584",
-   "venue": "Gate",
-   "title": "Trenches 7-Day Check-in Sprint Phase 9: New Year Daily Check-ins, Share 20,000 USDT in Triple Reward..",
-   "url": "https://www.gate.com/announcements/article/103584",
-   "why": "small",
-   "perUserUsd": 75,
-   "netUsd": -0.6
+   "netUsd": 0.25
   },
   {
    "id": "tg:Kucoin_News/37793",
@@ -1169,33 +1167,6 @@
    "netUsd": 0.1
   },
   {
-   "id": "gate:103582",
-   "venue": "Gate",
-   "title": "Gate Live New Streamer Launch Gift: Win Up to 100 USDT & Limited-Time Referral Boost",
-   "url": "https://www.gate.com/announcements/article/103582",
-   "why": "social",
-   "perUserUsd": 100,
-   "netUsd": 1
-  },
-  {
-   "id": "gate:103580",
-   "venue": "Gate",
-   "title": "Weekly Global Streamer Growth Program: Guaranteed Reward",
-   "url": "https://www.gate.com/announcements/article/103580",
-   "why": "small",
-   "perUserUsd": 20,
-   "netUsd": 0
-  },
-  {
-   "id": "gate:103579",
-   "venue": "Gate",
-   "title": "Gate Square Post to Earn: Post & Win Cash Weekly",
-   "url": "https://www.gate.com/announcements/article/103579",
-   "why": "social",
-   "perUserUsd": 10,
-   "netUsd": 0.25
-  },
-  {
    "id": "toobit:1006858",
    "venue": "Toobit",
    "title": "Turn friends into traders and earn up to 300 USDT (2027-01)",
@@ -1203,15 +1174,6 @@
    "why": "small",
    "perUserUsd": 300,
    "netUsd": 0.05
-  },
-  {
-   "id": "gate:103578",
-   "venue": "Gate",
-   "title": "Gate Square New Creator Rewards: Get 10 USDT for Your First Post, Earn Up to 50 USDT",
-   "url": "https://www.gate.com/announcements/article/103578",
-   "why": "social",
-   "perUserUsd": 50,
-   "netUsd": 1.25
   },
   {
    "id": "toobit:1006865",
@@ -1244,7 +1206,7 @@
    "title": "Binance Alpha Trading Competition: Trade Impossible Cloud Network (ICNT) and Share $200K Worth of Rewards…",
    "url": "https://www.binance.com/en/support/announcement/detail/3e270736bd414948bd2b0eb237365d29",
    "why": "small",
-   "perUserUsd": 35.02,
+   "perUserUsd": 34.88,
    "netUsd": 0.47
   },
   {
@@ -1315,11 +1277,13 @@
    "netUsd": 10
   },
   {
-   "id": "gate:103571",
+   "id": "gate:103568",
    "venue": "Gate",
-   "title": "Gate Partners with Plume to Launch nOPAL on Gate Earn, Expanding Access to Real-World Credit",
-   "url": "https://www.gate.com/announcements/article/103571",
-   "why": "news"
+   "title": "BTC vs. ETH: Ride the Market Momentum, Share $30,000 Worth of NVDAG",
+   "url": "https://www.gate.com/announcements/article/103568",
+   "why": "small",
+   "perUserUsd": 5000,
+   "netUsd": 0.75
   },
   {
    "id": "tg:Bitrue_official/11405",
@@ -1429,6 +1393,15 @@
    "why": "news"
   },
   {
+   "id": "gate:103557",
+   "venue": "Gate",
+   "title": "Grid Bot Trading Challenge 13, Share 100,000 USDT Prize Pool",
+   "url": "https://www.gate.com/announcements/article/103557",
+   "why": "small",
+   "perUserUsd": 45000,
+   "netUsd": 0.33
+  },
+  {
    "id": "tg:MEXCofficialNews/39120",
    "venue": "MEXC",
    "title": "Exclusive Earn rewards for eligible new users",
@@ -1436,6 +1409,15 @@
    "why": "small",
    "perUserUsd": 17,
    "netUsd": 17
+  },
+  {
+   "id": "gate:103555",
+   "venue": "Gate",
+   "title": "Gate Futures Loss Support: Share a 200,000 USDT Reward Pool",
+   "url": "https://www.gate.com/announcements/article/103555",
+   "why": "small",
+   "perUserUsd": 250,
+   "netUsd": 0.5
   },
   {
    "id": "binance:07139effa8de4ab2b16f23a35f8e4df1",
@@ -1534,8 +1516,8 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 111.264,
-   "netUsd": 2.11
+   "perUserUsd": 111.36,
+   "netUsd": 2.12
   },
   {
    "id": "alphax:18935903394959",
@@ -1543,8 +1525,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4937.92,
-   "netUsd": 172.82
+   "perUserUsd": 4946.17,
+   "netUsd": 173.11
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1599,7 +1581,7 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2251.2000000000003,
+   "perUserUsd": 2254.8,
    "netUsd": 0.63
   },
   {
@@ -1638,7 +1620,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.636,
+   "perUserUsd": 4.64,
    "netUsd": 0.02
   },
   {
@@ -1788,8 +1770,8 @@
    "title": "A fresh perspective can change the way you approach the market — …and aim for a share of 150,000 USDT",
    "url": "https://www.toobit.com/activities/c/deccopytrading26",
    "why": "small",
-   "perUserUsd": 25,
-   "netUsd": -3.5
+   "perUserUsd": 25000,
+   "netUsd": 0
   },
   {
    "id": "poloniex:85052333541943",
@@ -1837,7 +1819,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.46
+   "netUsd": 4.47
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -1867,13 +1849,6 @@
    "venue": "Bitget",
    "title": "2026 CFD market review — Gold spotlight",
    "url": "https://www.bitget.com/campaigns/dd068792072b455286173968d079c774",
-   "why": "news"
-  },
-  {
-   "id": "tg:WhiteBIT/13693",
-   "venue": "WhiteBIT",
-   "title": "Together with QRL (Quantum Resistant Ledger), we’ve prepared a series of festive activities with a total prize pool of 1,300 USDT.",
-   "url": "https://t.me/WhiteBIT/13693",
    "why": "news"
   },
   {
@@ -2028,7 +2003,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24689.6,
+   "perUserUsd": 24730.85,
    "netUsd": 12.45
   },
   {
@@ -2061,7 +2036,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24689.6,
+   "perUserUsd": 24730.85,
    "netUsd": 12.45
   },
   {
@@ -2170,7 +2145,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24689.6,
+   "perUserUsd": 24730.85,
    "netUsd": 12.45
   },
   {
@@ -2275,8 +2250,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 379.96000000000004,
-   "netUsd": 5.58
+   "perUserUsd": 383.16,
+   "netUsd": 5.63
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
