@@ -1,5 +1,5 @@
 {
- "at": 1798784438248,
+ "at": 1798786269273,
  "items": [
   {
    "id": "tg:HotsCoinAnnouncements/2934",
@@ -143,6 +143,14 @@
    "url": "https://phemex.com/events/7th-anniversary",
    "why": "ended",
    "of": "2026-12-28T10:00"
+  },
+  {
+   "id": "tg:Toobit_announcements/6517",
+   "venue": "Toobit",
+   "title": "Your activity on Toobit can pop open a glowing, ribbon-wrapped crate loaded with $ vouchers, USDT, and…",
+   "url": "https://www.toobit.com/en-US/activities/christmas-2026",
+   "why": "ended",
+   "of": "2027-01-01T06:26"
   },
   {
    "id": "tg:ourbitofficial/4380",
@@ -829,21 +837,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Kucoin_News/37650",
-   "venue": "KuCoin",
-   "title": "Day 9: Make a 250 USDT net deposit into your Copy Trading account today for 1 Futures Lucky Draw entry",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "ended",
-   "of": "2026-12-24T16:00"
-  },
-  {
-   "id": "tg:HTXGlobalAnnouncementChannel/16034",
-   "venue": "HTX",
-   "title": "Subscribe to the 30-day NewList product and enjoy up to 100% APY",
-   "url": "https://t.me/HTXGlobalAnnouncementChannel/16034",
-   "why": "news"
-  },
-  {
    "id": "biconomy:65527742723737",
    "venue": "Biconomy.com",
    "title": "ADA Futures Carnival · Trade & Win Up to 2,130 USDT!",
@@ -1231,7 +1224,7 @@
    "title": "Binance Alpha Trading Competition: Trade Impossible Cloud Network (ICNT) and Share $200K Worth of Rewards…",
    "url": "https://www.binance.com/en/support/announcement/detail/3e270736bd414948bd2b0eb237365d29",
    "why": "small",
-   "perUserUsd": 35.77,
+   "perUserUsd": 36.1,
    "netUsd": 0.48
   },
   {
@@ -1521,7 +1514,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 111,
+   "perUserUsd": 111.33599999999998,
    "netUsd": 2.11
   },
   {
@@ -1530,8 +1523,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4924.8,
-   "netUsd": 172.36
+   "perUserUsd": 4939.32,
+   "netUsd": 172.87
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1586,7 +1579,7 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2175.6,
+   "perUserUsd": 2181.6,
    "netUsd": 0.59
   },
   {
@@ -1625,7 +1618,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.625,
+   "perUserUsd": 4.639,
    "netUsd": 0.02
   },
   {
@@ -1720,7 +1713,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.84
+   "netUsd": 2.81
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1729,15 +1722,6 @@
    "url": "https://blog.whitebit.com/en/qa-session-with-qrl/",
    "why": "small",
    "netUsd": 4.5
-  },
-  {
-   "id": "tg:Toobit_announcements/6517",
-   "venue": "Toobit",
-   "title": "Your activity on Toobit can pop open a glowing, ribbon-wrapped crate loaded with $ vouchers, USDT, and…",
-   "url": "https://www.toobit.com/en-US/activities/christmas-2026",
-   "why": "raffle",
-   "perUserUsd": 500,
-   "netUsd": 24.98
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16068",
@@ -1796,6 +1780,13 @@
    "netUsd": 1.99
   },
   {
+   "id": "tg:Toobit_announcements/6502",
+   "venue": "Toobit",
+   "title": "Never traded futures before? Your very first step could come with a festive mystery surprise from USDT vouchers to sleek VIP prizes (smartwatch, mini tablet, and…",
+   "url": "https://t.me/Toobit_announcements/6502",
+   "why": "raffle"
+  },
+  {
    "id": "hibt:18880529481999",
    "venue": "Hibt",
    "title": "Hibt Year-End Event Contracts Trading & Referral Challenge",
@@ -1825,7 +1816,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.42
+   "netUsd": 4.39
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -2023,7 +2014,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24624,
+   "perUserUsd": 24696.6,
    "netUsd": 12.45
   },
   {
@@ -2056,7 +2047,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24624,
+   "perUserUsd": 24696.6,
    "netUsd": 12.45
   },
   {
@@ -2163,7 +2154,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24624,
+   "perUserUsd": 24696.6,
    "netUsd": 12.45
   },
   {
@@ -2205,13 +2196,6 @@
    "url": "https://www.lbank.com/event-new/special/annual-recap-2026?qcode=9ira8&scode=smarket-tg",
    "why": "raffle",
    "netUsd": 50
-  },
-  {
-   "id": "tg:Toobit_announcements/6502",
-   "venue": "Toobit",
-   "title": "Never traded futures before? Your very first step could come with a festive mystery surprise from USDT vouchers to sleek VIP prizes (smartwatch, mini tablet, and…",
-   "url": "https://t.me/Toobit_announcements/6502",
-   "why": "raffle"
   },
   {
    "id": "tg:LBanknews/21247",
@@ -2292,8 +2276,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 368.76,
-   "netUsd": 5.4
+   "perUserUsd": 349,
+   "netUsd": 5.1
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
