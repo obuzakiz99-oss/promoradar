@@ -1,5 +1,5 @@
 {
- "at": 1798797240164,
+ "at": 1798799088341,
  "items": [
   {
    "id": "alphax:18966502056335",
@@ -135,6 +135,14 @@
    "url": "https://support.hibt.com/hc/en-us/articles/18899474322063-Hibt-Launches-Trade-SKYNET-Share-a-140-000-SKYNET-Reward-Pool-Campaign",
    "why": "ended",
    "of": "2026-12-27T16:00"
+  },
+  {
+   "id": "tg:Bitget_Announcements/18866",
+   "venue": "Bitget",
+   "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
+   "url": "https://www.bitget.com/support/articles/12560603904213",
+   "why": "ended",
+   "of": "2027-01-01T10:00"
   },
   {
    "id": "tg:MEXCofficialNews/39090",
@@ -1170,6 +1178,15 @@
    "netUsd": 0.2
   },
   {
+   "id": "gate:103584",
+   "venue": "Gate",
+   "title": "Trenches 7-Day Check-in Sprint Phase 9: New Year Daily Check-ins, Share 20,000 USDT in Triple Reward..",
+   "url": "https://www.gate.com/announcements/article/103584",
+   "why": "small",
+   "perUserUsd": 75,
+   "netUsd": -0.6
+  },
+  {
    "id": "tg:Kucoin_News/37793",
    "venue": "KuCoin",
    "title": "Start the year with a 100 USDT win: sign up and trade 200+ USDT in Futures",
@@ -1188,6 +1205,33 @@
    "netUsd": 0.1
   },
   {
+   "id": "gate:103582",
+   "venue": "Gate",
+   "title": "Gate Live New Streamer Launch Gift: Win Up to 100 USDT & Limited-Time Referral Boost",
+   "url": "https://www.gate.com/announcements/article/103582",
+   "why": "social",
+   "perUserUsd": 100,
+   "netUsd": 1
+  },
+  {
+   "id": "gate:103580",
+   "venue": "Gate",
+   "title": "Weekly Global Streamer Growth Program: Guaranteed Reward",
+   "url": "https://www.gate.com/announcements/article/103580",
+   "why": "small",
+   "perUserUsd": 20,
+   "netUsd": 0
+  },
+  {
+   "id": "gate:103579",
+   "venue": "Gate",
+   "title": "Gate Square Post to Earn: Post & Win Cash Weekly",
+   "url": "https://www.gate.com/announcements/article/103579",
+   "why": "social",
+   "perUserUsd": 10,
+   "netUsd": 0.25
+  },
+  {
    "id": "toobit:1006858",
    "venue": "Toobit",
    "title": "Turn friends into traders and earn up to 300 USDT (2027-01)",
@@ -1195,6 +1239,15 @@
    "why": "small",
    "perUserUsd": 300,
    "netUsd": 0.05
+  },
+  {
+   "id": "gate:103578",
+   "venue": "Gate",
+   "title": "Gate Square New Creator Rewards: Get 10 USDT for Your First Post, Earn Up to 50 USDT",
+   "url": "https://www.gate.com/announcements/article/103578",
+   "why": "social",
+   "perUserUsd": 50,
+   "netUsd": 1.25
   },
   {
    "id": "toobit:1006865",
@@ -1227,8 +1280,8 @@
    "title": "Binance Alpha Trading Competition: Trade Impossible Cloud Network (ICNT) and Share $200K Worth of Rewards…",
    "url": "https://www.binance.com/en/support/announcement/detail/3e270736bd414948bd2b0eb237365d29",
    "why": "small",
-   "perUserUsd": 34.67,
-   "netUsd": 0.46
+   "perUserUsd": 34.93,
+   "netUsd": 0.47
   },
   {
    "id": "tg:ourbitofficial/4405",
@@ -1298,13 +1351,11 @@
    "netUsd": 10
   },
   {
-   "id": "gate:103568",
+   "id": "gate:103571",
    "venue": "Gate",
-   "title": "BTC vs. ETH: Ride the Market Momentum, Share $30,000 Worth of NVDAG",
-   "url": "https://www.gate.com/announcements/article/103568",
-   "why": "small",
-   "perUserUsd": 5000,
-   "netUsd": 0.75
+   "title": "Gate Partners with Plume to Launch nOPAL on Gate Earn, Expanding Access to Real-World Credit",
+   "url": "https://www.gate.com/announcements/article/103571",
+   "why": "news"
   },
   {
    "id": "tg:Bitrue_official/11405",
@@ -1414,15 +1465,6 @@
    "why": "news"
   },
   {
-   "id": "gate:103557",
-   "venue": "Gate",
-   "title": "Grid Bot Trading Challenge 13, Share 100,000 USDT Prize Pool",
-   "url": "https://www.gate.com/announcements/article/103557",
-   "why": "small",
-   "perUserUsd": 45000,
-   "netUsd": 0.33
-  },
-  {
    "id": "tg:MEXCofficialNews/39120",
    "venue": "MEXC",
    "title": "Exclusive Earn rewards for eligible new users",
@@ -1432,22 +1474,13 @@
    "netUsd": 17
   },
   {
-   "id": "gate:103555",
-   "venue": "Gate",
-   "title": "Gate Futures Loss Support: Share a 200,000 USDT Reward Pool",
-   "url": "https://www.gate.com/announcements/article/103555",
-   "why": "small",
-   "perUserUsd": 250,
-   "netUsd": 0.81
-  },
-  {
    "id": "binance:07139effa8de4ab2b16f23a35f8e4df1",
    "venue": "Binance",
    "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1",
    "why": "small",
-   "perUserUsd": 2089,
-   "netUsd": 0.47
+   "perUserUsd": 2101,
+   "netUsd": 0.48
   },
   {
    "id": "xt:65934897805209",
@@ -1494,7 +1527,7 @@
    "title": "JST Trading Competition — Share 50,000 JST!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65906234491161--JST-Trading-Competition-Share-50-000-JST",
    "why": "small",
-   "perUserUsd": 1721.2,
+   "perUserUsd": 1719.7,
    "netUsd": -4.14
   },
   {
@@ -1537,7 +1570,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 111.33599999999998,
+   "perUserUsd": 111.24,
    "netUsd": 2.11
   },
   {
@@ -1546,8 +1579,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4952.540000000001,
-   "netUsd": 173.33
+   "perUserUsd": 4948.32,
+   "netUsd": 173.19
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1602,8 +1635,8 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2194.2000000000003,
-   "netUsd": 0.6
+   "perUserUsd": 2183.4,
+   "netUsd": 0.59
   },
   {
    "id": "tg:Bitrue_official/11387",
@@ -1641,7 +1674,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.639,
+   "perUserUsd": 4.635,
    "netUsd": 0.02
   },
   {
@@ -1729,14 +1762,6 @@
    "why": "small",
    "perUserUsd": 66,
    "netUsd": 0.23
-  },
-  {
-   "id": "tg:Bitget_Announcements/18866",
-   "venue": "Bitget",
-   "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
-   "url": "https://www.bitget.com/support/articles/12560603904213",
-   "why": "small",
-   "netUsd": 2.84
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1839,7 +1864,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.33
+   "netUsd": 4.31
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -2009,12 +2034,20 @@
    "netUsd": 9.9
   },
   {
+   "id": "biconomy:65968386462105",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – EXCC, HNT & PUMP Locked Products: Enjoy Up to 24.33% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65968386462105-Biconomy-com-Earn-EXCC-HNT-PUMP-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
+   "why": "duplicate",
+   "of": "biconomy:66003635149721 (series)"
+  },
+  {
    "id": "biconomy:65941335037593",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – LTC, FET、PYTH & KAS Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65941335037593-Biconomy-com-Earn-LTC-FET-PYTH-KAS-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65968386462105 (series)"
+   "of": "biconomy:66003635149721 (series)"
   },
   {
    "id": "tg:LBanknews/21312",
@@ -2022,7 +2055,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24762.7,
+   "perUserUsd": 24741.6,
    "netUsd": 12.45
   },
   {
@@ -2031,7 +2064,7 @@
    "title": "Biconomy.com Earn – SUN, TIA、WLFI & ZIL Locked Products: Enjoy Up to 24.36% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65900063323033-Biconomy-com-Earn-SUN-TIA-WLFI-ZIL-Locked-Products-Enjoy-Up-to-24-36-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65968386462105 (series)"
+   "of": "biconomy:66003635149721 (series)"
   },
   {
    "id": "tg:Bitget_Announcements/18891",
@@ -2055,7 +2088,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24762.7,
+   "perUserUsd": 24741.6,
    "netUsd": 12.45
   },
   {
@@ -2064,7 +2097,7 @@
    "title": "Biconomy.com Earn – METAX, IGVB、PLTRB & QNT Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65858752354841-Biconomy-com-Earn-METAX-IGVB-PLTRB-QNT-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65968386462105 (series)"
+   "of": "biconomy:66003635149721 (series)"
   },
   {
    "id": "tg:MEXCofficialNews/39104",
@@ -2148,7 +2181,7 @@
    "title": "Biconomy.com Earn – TAG, PROS、FLOCK & ZEC Locked Products: Enjoy Up to 19.47% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65775440920985-Biconomy-com-Earn-TAG-PROS-FLOCK-ZEC-Locked-Products-Enjoy-Up-to-19-47-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65968386462105 (series)"
+   "of": "biconomy:66003635149721 (series)"
   },
   {
    "id": "biconomy:65752033848089",
@@ -2156,7 +2189,7 @@
    "title": "Biconomy.com Earn – HBAR, QNT、PI & VET Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65752033848089-Biconomy-com-Earn-HBAR-QNT-PI-VET-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65968386462105 (series)"
+   "of": "biconomy:66003635149721 (series)"
   },
   {
    "id": "tg:LBanknews/21265",
@@ -2164,7 +2197,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24762.7,
+   "perUserUsd": 24741.6,
    "netUsd": 12.45
   },
   {
@@ -2197,7 +2230,7 @@
    "title": "Biconomy.com Earn – ARX, GEN、MOODENG & BOME Locked Products: Enjoy Up to 24.33% APR in Rewards!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65717048319513-Biconomy-com-Earn-ARX-GEN-MOODENG-BOME-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
    "why": "duplicate",
-   "of": "biconomy:65968386462105 (series)"
+   "of": "biconomy:66003635149721 (series)"
   },
   {
    "id": "tg:LBanknews/21248",
@@ -2269,8 +2302,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 400.76,
-   "netUsd": 5.89
+   "perUserUsd": 395.2,
+   "netUsd": 5.81
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
