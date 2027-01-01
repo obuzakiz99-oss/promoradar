@@ -1,5 +1,5 @@
 {
- "at": 1798800921211,
+ "at": 1798802760192,
  "items": [
   {
    "id": "alphax:18966502056335",
@@ -375,6 +375,13 @@
    "url": "https://www.bitget.com/support/articles/12560603904027",
    "why": "ended",
    "of": "2026-12-29T10:00"
+  },
+  {
+   "id": "tg:LBanknews/21233",
+   "venue": "LBank",
+   "title": "We’re celebrating the holidays with @pudgypenguins and $250,000 in rewards!",
+   "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
+   "why": "news"
   },
   {
    "id": "tg:Phemex_Announcements/8210",
@@ -842,30 +849,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Toobit_announcements/6456",
-   "venue": "Toobit",
-   "title": "New TradFi Listings: Win from 150,000 USDT!",
-   "url": "https://www.toobit.com/activities/c/tradfi-listing14",
-   "why": "ended",
-   "of": "2026-12-28T10:00"
-  },
-  {
-   "id": "tg:MEXCofficialNews/39052",
-   "venue": "MEXC",
-   "title": "$1,000 Giveaway — M-Score Year-end Sprint",
-   "url": "https://t.me/MEXCofficialNews/39052",
-   "why": "ended",
-   "of": "2026-12-30T23:59"
-  },
-  {
-   "id": "tg:Kucoin_News/37658",
-   "venue": "KuCoin",
-   "title": "The vault is frozen — The rewards are real!",
-   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp",
-   "why": "ended",
-   "of": "2026-12-23T23:59"
-  },
-  {
    "id": "biconomy:65538513761945",
    "venue": "Biconomy.com",
    "title": "Biconomy.com Earn – RSGP, SHAZB、BOTB & MOODENG Locked Products: Enjoy Up to 12.17% APR in Rewards!",
@@ -1281,7 +1264,7 @@
    "title": "Binance Alpha Trading Competition: Trade Impossible Cloud Network (ICNT) and Share $200K Worth of Rewards…",
    "url": "https://www.binance.com/en/support/announcement/detail/3e270736bd414948bd2b0eb237365d29",
    "why": "small",
-   "perUserUsd": 34.5,
+   "perUserUsd": 34.83,
    "netUsd": 0.46
   },
   {
@@ -1571,7 +1554,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 111.288,
+   "perUserUsd": 111.33599999999998,
    "netUsd": 2.11
   },
   {
@@ -1580,8 +1563,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4952.52,
-   "netUsd": 173.33
+   "perUserUsd": 4957.31,
+   "netUsd": 173.5
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1636,8 +1619,8 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2173.7999999999997,
-   "netUsd": 0.59
+   "perUserUsd": 2215.8,
+   "netUsd": 0.61
   },
   {
    "id": "tg:Bitrue_official/11387",
@@ -1675,7 +1658,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.637,
+   "perUserUsd": 4.639,
    "netUsd": 0.02
   },
   {
@@ -1865,7 +1848,7 @@
    "title": "Stake $USDT, $CT or $MX to share 720,000 CT in rewards",
    "url": "https://mexc.com/launchpool/concrete/36",
    "why": "small",
-   "netUsd": 4.4
+   "netUsd": 4.44
   },
   {
    "id": "tg:Kucoin_News/37704",
@@ -2056,7 +2039,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24762.6,
+   "perUserUsd": 24786.55,
    "netUsd": 12.45
   },
   {
@@ -2089,7 +2072,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24762.6,
+   "perUserUsd": 24786.55,
    "netUsd": 12.45
   },
   {
@@ -2198,7 +2181,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24762.6,
+   "perUserUsd": 24786.55,
    "netUsd": 12.45
   },
   {
@@ -2303,8 +2286,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 397.2,
-   "netUsd": 5.84
+   "perUserUsd": 398.88,
+   "netUsd": 5.87
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
