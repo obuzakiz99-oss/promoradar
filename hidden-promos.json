@@ -1,5 +1,5 @@
 {
- "at": 1798774946241,
+ "at": 1798776872678,
  "items": [
   {
    "id": "tg:HotsCoinAnnouncements/2934",
@@ -399,6 +399,13 @@
    "url": "https://www.kucoin.com/competition/ka_proof_TisSeason261217",
    "why": "ended",
    "of": "2026-12-31T23:59"
+  },
+  {
+   "id": "tg:Bitrue_official/11365",
+   "venue": "Bitrue",
+   "title": "1,000 USDT new AI user rewards—what’s next?",
+   "url": "https://www.bitrue.com/ai-trading-challenge?cn=580012",
+   "why": "news"
   },
   {
    "id": "tg:Kucoin_News/37684",
@@ -853,13 +860,6 @@
    "of": "2026-12-25T23:59"
   },
   {
-   "id": "tg:btsenews/5779",
-   "venue": "BTSE",
-   "title": "Knock knock — Someone’s at the door with a giveaway",
-   "url": "https://t.me/btsenews/5779",
-   "why": "news"
-  },
-  {
    "id": "biconomy:65524200782617",
    "venue": "Biconomy.com",
    "title": "TokenSpark — Biconomy ×STRN : Share 150,000 STRN!",
@@ -1157,14 +1157,6 @@
    "of": "2026-12-04T16:00"
   },
   {
-   "id": "hibt:18610694666767",
-   "venue": "Hibt",
-   "title": "Hibt Event Contracts Trading Competition: Get 2 USDT on Your First Trade & Share 10,000 USDT Prize Pool",
-   "url": "https://support.hibt.com/hc/en-us/articles/18610694666767-Hibt-Event-Contracts-Trading-Competition-Get-2-USDT-on-Your-First-Trade-Share-10-000-USDT-Prize-Pool",
-   "why": "ended",
-   "of": "2026-12-08T08:00"
-  },
-  {
    "id": "bybit:nigeria-p2p-featured-ads-program-update--art94fce56bd86d",
    "venue": "Bybit",
    "title": "Nigeria P2P Featured Ads Program Update",
@@ -1247,8 +1239,8 @@
    "title": "Binance Alpha Trading Competition: Trade Impossible Cloud Network (ICNT) and Share $200K Worth of Rewards…",
    "url": "https://www.binance.com/en/support/announcement/detail/3e270736bd414948bd2b0eb237365d29",
    "why": "small",
-   "perUserUsd": 37.53,
-   "netUsd": 0.5
+   "perUserUsd": 37.12,
+   "netUsd": 0.49
   },
   {
    "id": "tg:ourbitofficial/4405",
@@ -1464,7 +1456,7 @@
    "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1",
    "why": "small",
-   "perUserUsd": 2132,
+   "perUserUsd": 2124,
    "netUsd": 0.49
   },
   {
@@ -1512,7 +1504,7 @@
    "title": "JST Trading Competition — Share 50,000 JST!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65906234491161--JST-Trading-Competition-Share-50-000-JST",
    "why": "small",
-   "perUserUsd": 1745.8000000000002,
+   "perUserUsd": 1741.8,
    "netUsd": -4.13
   },
   {
@@ -1555,7 +1547,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 111.69599999999998,
+   "perUserUsd": 111.624,
    "netUsd": 2.12
   },
   {
@@ -1564,8 +1556,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4926.17,
-   "netUsd": 172.41
+   "perUserUsd": 4922.9400000000005,
+   "netUsd": 172.3
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1620,8 +1612,8 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2178,
-   "netUsd": 0.59
+   "perUserUsd": 2164.2,
+   "netUsd": 0.58
   },
   {
    "id": "tg:Bitrue_official/11387",
@@ -1659,7 +1651,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.654,
+   "perUserUsd": 4.651000000000001,
    "netUsd": 0.02
   },
   {
@@ -1747,7 +1739,7 @@
    "title": "Bitget PoolX Lists STRATO (STRATO) - Lock BTC to Share 110,000 STRATO!",
    "url": "https://www.bitget.com/support/articles/12560603904213",
    "why": "small",
-   "netUsd": 2.74
+   "netUsd": 2.72
   },
   {
    "id": "tg:WhiteBIT/13712",
@@ -1933,15 +1925,6 @@
    "netUsd": 0.12
   },
   {
-   "id": "tg:Bitrue_official/11365",
-   "venue": "Bitrue",
-   "title": "1,000 USDT new AI user rewards—what’s next?",
-   "url": "https://www.bitrue.com/ai-trading-challenge?cn=580012",
-   "why": "small",
-   "perUserUsd": 3000,
-   "netUsd": 1
-  },
-  {
    "id": "tg:binance_announcements/9259",
    "venue": "Binance",
    "title": "During the Promotion Period, eligible organic new users can complete designated tasks on trading, Earn…",
@@ -2051,7 +2034,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24630.85,
+   "perUserUsd": 24614.7,
    "netUsd": 12.45
   },
   {
@@ -2084,7 +2067,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24630.85,
+   "perUserUsd": 24614.7,
    "netUsd": 12.45
   },
   {
@@ -2193,7 +2176,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 24630.85,
+   "perUserUsd": 24614.7,
    "netUsd": 12.45
   },
   {
@@ -2331,8 +2314,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 420.44,
-   "netUsd": 6.2
+   "perUserUsd": 419.48,
+   "netUsd": 6.18
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
