@@ -1,5 +1,5 @@
 {
- "at": 1798892760039,
+ "at": 1798894601834,
  "items": [
   {
    "id": "alphax:18966502056335",
@@ -231,6 +231,20 @@
    "url": "https://go.cex.io/ykos?c=7&a=17&o=2&s=sc",
    "why": "ended",
    "of": "2026-12-31T23:59"
+  },
+  {
+   "id": "tg:Bitrue_official/11376",
+   "venue": "Bitrue",
+   "title": "Trade $ZEC for a chance to share 5,000 USDT in daily airdrops",
+   "url": "https://www.bitrue.com/christmas-2026?cn=399990",
+   "why": "news"
+  },
+  {
+   "id": "biconomy:65717048319513",
+   "venue": "Biconomy.com",
+   "title": "Biconomy.com Earn – ARX, GEN、MOODENG & BOME Locked Products: Enjoy Up to 24.33% APR in Rewards!",
+   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65717048319513-Biconomy-com-Earn-ARX-GEN-MOODENG-BOME-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
+   "why": "news"
   },
   {
    "id": "tg:Bitget_Announcements/18858",
@@ -884,14 +898,6 @@
    "why": "news"
   },
   {
-   "id": "tg:Kucoin_News/37662",
-   "venue": "KuCoin",
-   "title": "Referrers earn both a 50 USDT Airdrop Position per qualified invitee and 40%+ trading commission on KuCoin…",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&subTabKey=6b17b101cc43ce0007f13de7&moduleKey=6b17b101cc43ce0007f13de9",
-   "why": "ended",
-   "of": "2026-12-17T16:00"
-  },
-  {
    "id": "biconomy:65557916758297",
    "venue": "Biconomy.com",
    "title": "XTEN Trading Competition — Share 45,000 XTEN!",
@@ -1197,8 +1203,8 @@
    "title": "NEAR Trading Competition — Share 3,000 NEAR!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/66010160401177--NEAR-Trading-Competition-Share-3-000-NEAR",
    "why": "small",
-   "perUserUsd": 1486.8000000000002,
-   "netUsd": 0.24
+   "perUserUsd": 1467.6000000000001,
+   "netUsd": 0.23
   },
   {
    "id": "poloniex:95053021700391",
@@ -1328,8 +1334,8 @@
    "title": "Binance Alpha Trading Competition: Trade Impossible Cloud Network (ICNT) and Share $200K Worth of Rewards…",
    "url": "https://www.binance.com/en/support/announcement/detail/3e270736bd414948bd2b0eb237365d29",
    "why": "small",
-   "perUserUsd": 33.39,
-   "netUsd": 0.45
+   "perUserUsd": 32.92,
+   "netUsd": 0.44
   },
   {
    "id": "binance:5522c0040e334568a3466d0875c84f53",
@@ -1518,7 +1524,7 @@
    "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
    "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1",
    "why": "small",
-   "perUserUsd": 1947.0000000000002,
+   "perUserUsd": 1948,
    "netUsd": 0.41
   },
   {
@@ -1566,7 +1572,7 @@
    "title": "JST Trading Competition — Share 50,000 JST!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65906234491161--JST-Trading-Competition-Share-50-000-JST",
    "why": "small",
-   "perUserUsd": 1721.3,
+   "perUserUsd": 1721.6000000000001,
    "netUsd": -4.14
   },
   {
@@ -1609,8 +1615,8 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b",
    "why": "raffle",
-   "perUserUsd": 108.04799999999999,
-   "netUsd": 2.05
+   "perUserUsd": 107.544,
+   "netUsd": 2.04
   },
   {
    "id": "alphax:18935903394959",
@@ -1618,8 +1624,8 @@
    "title": "2027 New Year Lucky Draw: 100% Win Rate!",
    "url": "https://announcement.alphax.com/hc/en-us/articles/18935903394959-2027-New-Year-Lucky-Draw-100-Win-Rate",
    "why": "raffle",
-   "perUserUsd": 4718.85,
-   "netUsd": 165.15
+   "perUserUsd": 4698.830000000001,
+   "netUsd": 164.45
   },
   {
    "id": "tg:HTXGlobalAnnouncementChannel/16093",
@@ -1675,7 +1681,7 @@
    "title": "PUMP Trading Competition — Share 3,000,000 PUMP!",
    "url": "https://biconomy.zendesk.com/hc/en-us/articles/65868543219993--PUMP-Trading-Competition-Share-3-000-000-PUMP",
    "why": "small",
-   "perUserUsd": 2126.4,
+   "perUserUsd": 2111.4,
    "netUsd": 0.56
   },
   {
@@ -1722,7 +1728,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
    "why": "small",
-   "perUserUsd": 4.502,
+   "perUserUsd": 4.481000000000001,
    "netUsd": 0.02
   },
   {
@@ -2068,7 +2074,7 @@
    "title": "Trade, roll the dice and unlock daily rewards until Jan 12",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 23594.25,
+   "perUserUsd": 23494.15,
    "netUsd": 12.45
   },
   {
@@ -2109,7 +2115,7 @@
    "title": "The $250,000 LBank x @pudgypenguins prize pool includes 0.5 $BTC, an NVIDIA RTX 5090 and $50,000 worth of…",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 23594.25,
+   "perUserUsd": 23494.15,
    "netUsd": 12.45
   },
   {
@@ -2209,7 +2215,7 @@
    "title": "Complete missions and roll the dice for a chance to win",
    "url": "https://www.lbank.com/event-new/Christmas-10004238-LBankxPenguins?qcode=9i44g&scode=smarket-tg",
    "why": "raffle",
-   "perUserUsd": 23594.25,
+   "perUserUsd": 23494.15,
    "netUsd": 12.45
   },
   {
@@ -2219,22 +2225,6 @@
    "url": "https://www.mexc.com/earn-center/futures-auto-earn",
    "why": "duplicate",
    "of": "tg:MEXCofficialNews/39116 (url)"
-  },
-  {
-   "id": "tg:Bitrue_official/11376",
-   "venue": "Bitrue",
-   "title": "Trade $ZEC for a chance to share 5,000 USDT in daily airdrops",
-   "url": "https://www.bitrue.com/christmas-2026?cn=399990",
-   "why": "duplicate",
-   "of": "tg:Bitrue_official/11405 (url)"
-  },
-  {
-   "id": "biconomy:65717048319513",
-   "venue": "Biconomy.com",
-   "title": "Biconomy.com Earn – ARX, GEN、MOODENG & BOME Locked Products: Enjoy Up to 24.33% APR in Rewards!",
-   "url": "https://biconomy.zendesk.com/hc/en-us/articles/65717048319513-Biconomy-com-Earn-ARX-GEN-MOODENG-BOME-Locked-Products-Enjoy-Up-to-24-33-APR-in-Rewards",
-   "why": "duplicate",
-   "of": "biconomy:66003635149721 (series)"
   },
   {
    "id": "kucoin:369884",
@@ -2265,8 +2255,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US",
    "why": "raffle",
-   "perUserUsd": 365.96,
-   "netUsd": 5.36
+   "perUserUsd": 369.84,
+   "netUsd": 5.42
   },
   {
    "id": "binance:2ef96a97faf1409d8573226751d42998",
